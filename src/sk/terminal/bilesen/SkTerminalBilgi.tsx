@@ -9,7 +9,7 @@ import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SkBilgiDugmesi } from '../../bilgi/SkBilgiDugmesi';
 import { bilgiCizilirMi } from '../../bilgi/SkBilgiKatalog';
-import { SkBilgiGovdesi } from '../../bilgi/SkBilgiSayfasi';
+import { SkBilgiGovdesi, bilgiPaneliSecenekleri } from '../../bilgi/SkBilgiSayfasi';
 import { SkYazi } from '../../kabuk/SkYazi';
 import { skT } from '../../kabuk/dil';
 import { his } from '../../kabuk/his';
@@ -34,13 +34,7 @@ export const SkTerminalBilgi: React.FC<{ kimlik: string }> = ({ kimlik }) => {
         useSheetStore.getState().open(
           'custom',
           { render: (id: string) => <SkBilgiGovdesi id={id} sayfa={sayfa} canli={[]} /> },
-          {
-            snapPoints: ['72%'],
-            enableDynamicSizing: true,
-            allowBackdropClose: true,
-            wrapWithBase: false,
-            backgroundStyle: { backgroundColor: r.zemin, borderTopLeftRadius: 0, borderTopRightRadius: 0 },
-          },
+          bilgiPaneliSecenekleri(),
         );
       }}
       style={styles.hedef}

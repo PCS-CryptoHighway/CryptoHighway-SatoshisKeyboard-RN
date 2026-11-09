@@ -56,6 +56,8 @@ export const SheetHost: React.FC<Props> = ({ containerStyle }) => {
 
   const snapPoints = useMemo(() => {
     if (!present) return DEFAULT_FALLBACK_SNAP_POINTS;
+    // Dinamik boyda tek nokta ölçülen boydur; varsayılan eklenirse ikinci durak doğar.
+    if (present.enableDynamicSizing && !present.snapPoints?.length) return [];
     const defaults =
       DEFAULT_SNAP_POINTS[present.type] ?? DEFAULT_FALLBACK_SNAP_POINTS;
     return present.snapPoints?.length ? present.snapPoints : defaults;

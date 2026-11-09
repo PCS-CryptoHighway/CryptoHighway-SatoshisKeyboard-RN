@@ -12,7 +12,9 @@
  *   boşsa bölüm çizilmez. `urun` alanı tipte yok, ekrana düşemez.
  */
 import React from 'react';
-import { ScrollView, StyleSheet, View, Pressable } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, View, Pressable } from 'react-native';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSheetStore } from '../../store/sheetStore';
 import { SkYazi } from '../kabuk/SkYazi';
 import { OLCU, rdl } from '../kabuk/tema';
@@ -24,21 +26,27 @@ import { SkIzBolumu, panelSayfasiDegistir } from '../uyanis/iz/SkIzBolumu';
 export type SkCanliDeger = { etiket: string; deger: string };
 export type SkBilgiIstegi = { kimlik: string; canli: SkCanliDeger[] };
 
+/**
+ * ⓘ panelinin tek ölçü kaynağı (iki katalog da buradan açar). iOS `panelBoyu`
+ * eşi: `min(ölçülen gövde, ekranın %72'si)`. Sabit nokta yok: verilirse kısa
+ * sayfa da ona kadar sürüklenir.
+ */
+export const bilgiPaneliSecenekleri = () => ({
+  enableDynamicSizing: true,
+  maxDynamicContentSize: Dimensions.get('window').height * 0.72,
+  allowBackdropClose: true,
+  wrapWithBase: false,
+  backgroundStyle: { backgroundColor: rdl().zemin, borderTopLeftRadius: 0, borderTopRightRadius: 0 },
+});
+
 /** Sayfayı açar. Katalogda yoksa AÇMAZ (uydurma sayfa doğmaz). */
 export const bilgiSayfasiAc = (istek: SkBilgiIstegi): boolean => {
   const sayfa = SkBilgiKatalog.sayfa(istek.kimlik);
   if (!sayfa) return false;
-  const r = rdl();
   useSheetStore.getState().open(
     'custom',
     { render: id => <SkBilgiGovdesi id={id} kimlik={istek.kimlik} sayfa={sayfa} canli={istek.canli} /> },
-    {
-      snapPoints: ['72%'],
-      enableDynamicSizing: true,
-      allowBackdropClose: true,
-      wrapWithBase: false,
-      backgroundStyle: { backgroundColor: r.zemin, borderTopLeftRadius: 0, borderTopRightRadius: 0 },
-    },
+    bilgiPaneliSecenekleri(),
   );
   return true;
 };
@@ -53,6 +61,11 @@ type GovdeProps = { id: string; kimlik?: string; sayfa: SkBilgiSayfa; canli: SkC
 export const SkBilgiGovdesi: React.FC<GovdeProps> = ({ id, kimlik, sayfa, canli, kapat: disKapat }) => {
   const r = rdl();
   const kapat = disKapat ?? (() => useSheetStore.getState().close(id));
+  // Boyu ve kaydırmayı `SheetHost` yalnız kendi kaydırıcısından alır; düz
+  // `ScrollView` ile panel hiç açılmaz. Cüzdan katmanı `Modal`: orada sheet yok.
+  const Kaydirici = disKapat ? ScrollView : BottomSheetScrollView;
+  // Panel ekranın dibine iner: üç düğmeli gezinmede DONE çubuğun altında kalırdı.
+  const altBosluk = useSafeAreaInsets().bottom;
   const baslik = (metin: string, anahtar: string, ust = 16) => (
     <SkYazi rol="etiket" renk={r.soluk} tekSatir style={{ marginTop: ust }}>
       {skT(anahtar, metin)}
@@ -65,7 +78,7 @@ export const SkBilgiGovdesi: React.FC<GovdeProps> = ({ id, kimlik, sayfa, canli,
     </View>
   );
   return (
-    <ScrollView testID="sk-bilgi-sayfasi" bounces={false} contentContainerStyle={styles.govde}>
+    <Kaydirici testID="sk-bilgi-sayfasi" bounces={false} contentContainerStyle={[styles.govde, !disKapat && { paddingBottom: 24 + altBosluk }]}>
       {baslik('WHAT IT IS', 'sk.bilgi.ne', 0)}
       <SkYazi rol="kartBasligi" renk={r.vurgu} tekSatir style={styles.baslik}>{sayfa.baslik}</SkYazi>
       <SkYazi rol="satirMetni" renk={r.metin} style={styles.govdeMetni}>{sayfa.nedir}</SkYazi>
@@ -112,7 +125,7 @@ export const SkBilgiGovdesi: React.FC<GovdeProps> = ({ id, kimlik, sayfa, canli,
       >
         <SkYazi rol="dugme" renk={r.vurguUstu} tekSatir>{skT('sk.bilgi.kapat', 'DONE')}</SkYazi>
       </Pressable>
-    </ScrollView>
+    </Kaydirici>
   );
 };
 

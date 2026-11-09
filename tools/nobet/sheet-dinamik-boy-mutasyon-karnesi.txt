@@ -1,0 +1,17 @@
+taban: {'nobet': 0, 'jest': 0} tsc 0
+++ M1 ⓘ kök kusur: hep düz ScrollView: öldü {'nobet': 1, 'jest': 1}
+++ M2 dal ters: öldü {'nobet': 1, 'jest': 1}
+++ M3 gövdeye düz ScrollView etiketi: öldü {'nobet': 1}
+++ M4 ⓘ dinamik kapanır: öldü {'nobet': 1, 'jest': 1}
+++ M5 tavan %72 değil: öldü {'nobet': 1, 'jest': 1}
+++ M6 alt güvenli alan düşer: öldü {'nobet': 1}
+++ M7 SheetHost varsayılan durak ekler: öldü {'nobet': 1, 'jest': 1}
+++ M8 sabit durak eklenir (X89 hâli): öldü {'jest': 1}
+++ M9 terminal elle dinamik: öldü {'nobet': 1}
+++ M10 terminal seçeneği düşürür: öldü {'jest': 1}
+++ M11 terminal gövdeye kapat verir: öldü {'nobet': 1, 'jest': 1}
+++ M12 bayraksız modal düz ScrollView: öldü {'nobet': 1}
+ok C1 kontrol: yorum değişir: yeşil kaldı {'nobet': 0, 'jest': 0}
+ok C2 kontrol: yorumda yasak sözcük: yeşil kaldı {'nobet': 0, 'jest': 0}
+geri alma tabanı: {'nobet': 0, 'jest': 0}
+SONUÇ: öldü 12 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
