@@ -1,3 +1,10 @@
+## 2026-11-09 · RN X105 — RN aynaları iOS sk 4e819da0 + Server sk 4caf0f17'ye tazelendi · dal `sk-x105`, taban origin/sk **e33216e9** · orkestra d33a3228 · **push yok**
+
+- **Üreteçle, yeni TR baytı 0:** terminal `AYNA.json` + `perps.rules.ts` kaynak başlığı (gövde aynı) · `ilerleme/kaynak/kaynak.json` · `defterler/sozlesme/kaynak.json` · `server-rotalar.json` yalnız `kaynak` (511 rota, küme aynı).
+- **Sabitler:** terminal `ayna.mjs` · tahta `uret.mjs` · `tahta_serit.py` → 4e819da0 / 4caf0f17 (BOARDS 56 anahtar + 1 çoğul birebir).
+- **Değişmeyen:** iOS 5a22c9fd..4e819da0 `.strings` farkı (hunt/locker sıra, «Reforge maliyeti → bedeli») RN'de ya zaten aynı ya da aynalanmıyor. Train dil, bilgi, uyanış, sefer, mağaza ve öteki üreteçler yeni uçlara karşı `--dogrula` 🟢. P17 kalıbı RN'de X66 «güncelle» yedeğinde kalır.
+- **Kabul:** tsc 0 · `npx jest --no-cache --maxWorkers=2 --testTimeout=60000` 209 süit **3526 ✓ · 0 ✕** (13 atlanan) · `SK_SUNUCU_KOK=<Server-541-x105> SK_IOS_KOK=../IOS-541-x75 SK_IOS_REF=4e819da0 bash tools/nobet/pre-push < /dev/null` → 🟢 72 · 🔴 0 · 🟠 1 borç (sanal_dolar P1X tavanı) · ⚪ 3 = taban, exit 0. Ad taraması 0.
+
 ## 2026-11-09 · RN X83 — Classic B bulguları (X76 R4 · R5 · R6 · R8 · R9 · R10) + X86 · dal `sk-x83`, taban **a3931da1** (X90 ucu) · orkestra d33a3228 · **push yok**
 
 - **R4 kök:** etiketler (`kurEtiketi`, `skT`, `seciliParaDili`) dili çizimde bir kez okuyor; `languageChanged` abonesi hiç yoktu, 104 dosyanın 50'si `useTranslation`sız. Dosya dosya abonelik yerine kök: `useSeciliDil` + `AppNavigator` `RootNavigator`/`Sidebar`'a `key`. Ekranlar yeniden kurulur, gezinme durumu kapta kalır. **Ölçüldü, `key` kalır:** `Main>TerminalTab>Profile>LanguageSelect` derin rota dil değişiminden sonra aynı · SK `sk-train>SkTrainDers` aynı, geri tuşu köke döner · açık sheet açık kalır, etiket dilini alır · SK terminal marj taslağı «123» korunur (store). Değişimde kaydırma başa döner ve grafik yeniden yüklenir; dil yalnız `LanguageSelect`te seçilir, bedeli kabul edilebilir. Gerçek açık sefer ölçülemedi: route korunuyor, veri sunucudan.
