@@ -58,6 +58,7 @@ export const AbonelikDurumuEkrani: React.FC = () => {
           accessibilityRole="button"
           hitSlop={geriPayi.hitSlop ?? 8}
           onLayout={geriPayi.onLayout}
+          style={geriPayi.ustte}
           onPress={() => {
             // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();

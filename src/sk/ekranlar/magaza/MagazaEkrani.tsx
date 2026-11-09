@@ -62,7 +62,7 @@ export const MagazaEkrani: React.FC = () => {
             // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
           }}
-          style={styles.geri}
+          style={[styles.geri, geriPayi.ustte]}
         >
           <MYazi renk={r.metin} rol="bolum">‹</MYazi>
         </Pressable>

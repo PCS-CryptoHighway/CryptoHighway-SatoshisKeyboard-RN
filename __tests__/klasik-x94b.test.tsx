@@ -59,6 +59,7 @@ describe('useDokunmaPayi', () => {
     expect(20 + p.left! + p.right!).toBe(DOKUNMA_HEDEFI);
     act(() => son.onLayout(yerlesim(220, 24)));
     expect(son.hitSlop).toEqual({ top: 10, bottom: 10, left: 0, right: 0 });
+    expect(son.ustte).toEqual({ zIndex: 1 });
   });
 });
 
@@ -73,7 +74,8 @@ describe('BackHeader', () => {
     act(() => d().props.onLayout(yerlesim(120, 24)));
     const p = d().props.hitSlop;
     expect(24 + p.top + p.bottom).toBeGreaterThanOrEqual(DOKUNMA_HEDEFI);
-    expect(d().props.style).toBe(stil);
+    expect(d().props.style).toEqual(stil);
+    expect(JSON.stringify(stil)).toContain('"zIndex":1');
   });
 });
 
@@ -99,6 +101,8 @@ describe('rol taraması: geri dönen her Pressable 44 dp', () => {
   ])('%s ölçülen payı kullanır', y => {
     expect(oku(y)).toMatch(/useDokunmaPayi\(\)/);
     expect(oku(y)).toMatch(/onLayout=\{(payi|geriPayi)\.onLayout\}/);
+    // Komşu payın üstüne binip dokunuşu yutmasın (Android, X94b mağaza ölçümü).
+    expect(oku(y)).toMatch(/(payi|geriPayi)\.ustte/);
   });
 
   it('her geri: ölçülen pay ya da 44 boylu kutu + hitSlop', () => {

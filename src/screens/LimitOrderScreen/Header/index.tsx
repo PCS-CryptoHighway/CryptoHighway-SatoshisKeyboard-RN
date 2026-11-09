@@ -20,7 +20,7 @@ const Header = () => {
   const geriPayi = useDokunmaPayi(); // X94b: 20 dp ok → 44 dp alan
   return (
     <View style={styles.container}>
-      <Pressable onPress={goBack} testID="limit-emir-geri" accessibilityRole="button" onLayout={geriPayi.onLayout} hitSlop={geriPayi.hitSlop}>
+      <Pressable onPress={goBack} style={geriPayi.ustte} testID="limit-emir-geri" accessibilityRole="button" onLayout={geriPayi.onLayout} hitSlop={geriPayi.hitSlop}>
         <Icon
           name="arrow-left"
           height={20}

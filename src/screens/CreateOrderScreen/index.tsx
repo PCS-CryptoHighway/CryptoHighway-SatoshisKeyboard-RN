@@ -83,7 +83,7 @@ const CreateOrderScreen = () => {
     <View style={[styles.container, { paddingTop: top }]}>
       {/* Header */}
       <View style={styles.header}>
-        <Pressable onPress={goBack} testID="emir-olustur-geri" accessibilityRole="button" onLayout={geriPayi.onLayout} hitSlop={geriPayi.hitSlop ?? 8}>
+        <Pressable onPress={goBack} style={geriPayi.ustte} testID="emir-olustur-geri" accessibilityRole="button" onLayout={geriPayi.onLayout} hitSlop={geriPayi.hitSlop ?? 8}>
           <Icon
             name="arrow-left"
             height={20}

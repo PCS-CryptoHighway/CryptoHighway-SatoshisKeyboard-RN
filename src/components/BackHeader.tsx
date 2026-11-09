@@ -27,7 +27,7 @@ const BackHeader: React.FC<{
   const payi = useDokunmaPayi();
   return (
     <View style={[styles.container, { paddingHorizontal }, style]}>
-      <Pressable style={styles.leftSection} onPress={onPress} testID={testID} accessibilityRole="button" onLayout={payi.onLayout} hitSlop={payi.hitSlop}>
+      <Pressable style={[styles.leftSection, payi.ustte]} onPress={onPress} testID={testID} accessibilityRole="button" onLayout={payi.onLayout} hitSlop={payi.hitSlop}>
         <Icon name="arrow-left" color={COLORS.white} size={20} />
         {title && <Text style={styles.title}>{title}</Text>}
       </Pressable>
