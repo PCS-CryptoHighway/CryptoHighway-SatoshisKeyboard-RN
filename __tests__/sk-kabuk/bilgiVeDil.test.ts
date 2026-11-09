@@ -10,10 +10,10 @@ import en from '../../src/sk/kabuk/dil/en.json';
 import tr from '../../src/sk/kabuk/dil/tr.json';
 import ayna from '../../src/sk/bilgi/AYNA.json';
 
-test('katalog: manifestin her dosyası yüklü; sayfa sayısı manifestle aynı (153: 135 + RN-7 kabuk 2 kökleri inventory 6 · boards 4 · notify 1 + sk-rn-sk-streak streak 3 · trial 3 + sk-rn-streak-2 week 1 + Blok 158 ch 18 = 171)', () => {
+test('katalog: manifestin her dosyası yüklü; sayfa sayısı manifestle aynı (153: 135 + RN-7 kabuk 2 kökleri inventory 6 · boards 4 · notify 1 + sk-rn-sk-streak streak 3 · trial 3 + sk-rn-streak-2 week 1 + Blok 158 ch 18 = 171 + RN X85 train 25 = 196)', () => {
   expect(SkBilgiKatalog.yukluDosyalar().sort()).toEqual(SkBilgiKatalog.manifestDosyalari().sort());
   expect(SkBilgiKatalog.sayfaSayisi()).toBe(SkBilgiKatalog.beklenenSayfa());
-  expect(SkBilgiKatalog.sayfaSayisi()).toBe(171);
+  expect(SkBilgiKatalog.sayfaSayisi()).toBe(196);
 });
 
 test("TR onay kapısı (iOS ayna.py `tr_onayli`): Server bekleyen grubun TR'si aynada YOK, TR oyuncu EN okur", () => {
@@ -43,6 +43,16 @@ test('beş pilin ⓘ kimliği katalogda; olmayan kimlik ÇİZİLMEZ', () => {
   }
   expect(bilgiCizilirMi('uydurma.kimlik')).toBe(false);
   expect(SkBilgiKatalog.sayfa('uydurma.kimlik')).toBeUndefined();
+});
+
+test('Train ⓘ (RN X85, Server X77): P01–P18 ders sayfaları iki dilde katalogda, ayrı TR baytı, inşaatçı alanı yok', () => {
+  const dersler = Array.from({ length: 18 }, (_, i) => `train.ders.p${String(i + 1).padStart(2, '0')}`);
+  for (const k of dersler) expect(bilgiCizilirMi(k)).toBe(true);
+  const enBaslik = SkBilgiKatalog.sayfa('train.page')!.nedir;
+  (i18next as { language: string }).language = 'tr-TR';
+  expect(SkBilgiKatalog.sayfa('train.page')!.nedir).not.toBe(enBaslik);
+  for (const k of dersler) expect(SkBilgiKatalog.sayfa(k)).not.toHaveProperty('kararRef');
+  (i18next as { language: string }).language = 'en';
 });
 
 test('TR: sayfa TR aynasından, yoksa EN (kayıp yok)', () => {

@@ -1,0 +1,409 @@
+{
+ "grup": "train",
+ "dil": "en",
+ "kaynak": "el — Train ⓘ sayfaları (TRAIN-MIMARI-NOTU §3.10, dilim TS-4). M0 taslağında yalnız ⓘ kimlikleri var (M0/build/frags.js:58-80), metni yok; cikar.mjs yazmaz, yalnız denetler. train.ders.* metni pilotların kendi ⓘ sheet'inden (KARAR 10: içerik aynı; yalnız KARAR 34 Wilder ATR ve KARAR 12 tanım düzeltmesi, kararRef'te yazılı).",
+ "sayfalar": {
+  "train.page": {
+   "baslik": "Train",
+   "zincir": "off-chain",
+   "nedir": "Lessons you play on live market data with virtual money. The market is the teacher: rules are explained while you play, and a lesson's main sentence comes after your own rounds.",
+   "nasil": [
+    "A round is one try. A campaign is a set of rounds that can span days. The ledger lists every round and fee; the scorecard sums up a finished campaign.",
+    "Each lesson has its own balance in VIRTUAL $. Your wallet is never touched.",
+    "Every fill pays a 0.1% fee in VIRTUAL $.",
+    "A round you opened yourself that closes on real candles counts toward your Daily Streak, win or lose.",
+    "The streak day is the UTC day you made the call, and a day counts once.",
+    "No live price: OFFLINE, and nothing new opens. An open round waits, and missed candles are read from the exchange's real history.",
+    "If that history can't be read either, the round is VOID: it stays in your ledger and counts for nothing.",
+    "No gold or badge is paid for a Train round, campaign or path: no amount has been decided."
+   ],
+   "prototip": "The game server runs every round, fee and result, even while you are away; your phone only shows them. Prices come live from Binance, and no candle is invented.",
+   "dengeler": [
+    "Live candles set the pace: a round can take hours and a campaign days.",
+    "No hit rate is promised. The result is whatever the market does."
+   ]
+  },
+  "train.lesson": {
+   "baslik": "Today's lesson",
+   "zincir": "off-chain",
+   "nedir": "The lesson to play next: your open campaign if you have one, otherwise the next lesson open to you.",
+   "nasil": [
+    "The card's length comes from real candle time: candle size × rounds.",
+    "One campaign per lesson can be open at a time.",
+    "Starting needs a live price. Without one, the lesson shows OFFLINE and does not start.",
+    "Once the campaign is over, the lesson's main sentence appears, built from your own numbers."
+   ],
+   "prototip": "The game server picks this lesson from your campaigns and keeps every round; nothing lives only on your phone."
+  },
+  "train.lessons": {
+   "baslik": "Lessons",
+   "zincir": "off-chain",
+   "nedir": "Every lesson ready to play. Pick any one, in any order: lessons are not locked.",
+   "nasil": [
+    "Only lessons that passed review and can be played are listed. The count is what is live now, not a target.",
+    "DECISION lessons: you choose, and the candles score your choice.",
+    "PERCEPTION lessons: you read a live chart. The rule scores it at once with a line on why, or the price scores it when the candle closes.",
+    "A question is 2–3 choices at one moment on a live chart, never a test cut off from the data.",
+    "Plain facts are not lessons: they live in ⓘ lines like this one."
+   ],
+   "prototip": "The list comes from the game server. A lesson appears once it is published there, with the same rules for everyone.",
+   "dengeler": [
+    "Lessons arrive in small batches, so the list starts short."
+   ]
+  },
+  "train.paths": {
+   "baslik": "Paths",
+   "zincir": "off-chain",
+   "nedir": "A ladder of lessons. The first path is open; each path opens the next.",
+   "nasil": [
+    "The next path opens when you finish the current path's closing campaign: the one that uses its ideas together.",
+    "You don't need every lesson in a path. Its closing campaign is enough.",
+    "Lessons inside a path are free to play; only the step from path to path is locked.",
+    "Finished means played to the rule's end. A completed campaign and a bust both count; no profit is required.",
+    "A VOID campaign doesn't count.",
+    "A locked path says in one line what opens it.",
+    "A path's lesson count is what is live now."
+   ],
+   "prototip": "The game server opens paths from your finished campaigns. A path can't be bought or skipped."
+  },
+  "train.truemind": {
+   "baslik": "TRUE MIND",
+   "zincir": "off-chain",
+   "nedir": "Your TRUE MIND, the same score kept on its own screen: a measure of showing up and moving, day after day.",
+   "nasil": [
+    "Movement is a finished LFA chain (Omegatsu), a market-price trade in the Item Terminal or a closed Pro position.",
+    "Train rounds are not movement here: they count toward your Daily Streak, not TRUE MIND.",
+    "The base is 1. It never drops below it.",
+    "It pays nothing: no Gold, no items."
+   ],
+   "prototip": "Kept and rolled on the game server. This card only shows it."
+  },
+  "train.practice": {
+   "baslik": "Practice",
+   "zincir": "off-chain",
+   "nedir": "Shortcuts to three places where you use what lessons teach, on live prices.",
+   "nasil": [
+    "DŌJŌ: LFA practice.",
+    "CRYPTOTERMINAL: the Fun terminal, live prices and VIRTUAL $.",
+    "ARCADE: up or down rounds on live prices.",
+    "There you play by that place's own rules. It is not a lesson round and doesn't count toward a lesson or a path."
+   ],
+   "prototip": "Each place keeps its own records on the game server; this section only opens them."
+  },
+  "train.masterclass": {
+   "baslik": "Masterclass",
+   "zincir": "off-chain",
+   "nedir": "The hard tier: several ideas in one campaign, under the same rules as every lesson.",
+   "nasil": [
+    "Nothing is tuned to make it harder: fees, candles and limits are the lessons' own.",
+    "It is harder because it joins several ideas in one campaign, runs longer and shows no hint line; the explanation stays in its ⓘ.",
+    "It opens after the closing campaign of the path it builds on.",
+    "Locked, it says in one line what opens it. It can't be bought or skipped."
+   ],
+   "prototip": "The game server opens it from your finished campaigns.",
+   "dengeler": [
+    "Longer campaigns ask for more days on live candles."
+   ]
+  },
+  "train.ders.p01": {
+   "baslik": "Risk and reward",
+   "zincir": "off-chain",
+   "nedir": "TP is the price where a round takes its profit. SL is the price where it takes its loss. You set both in ATR: the average size of one 15-minute candle, right now. R:R is what a win pays for each dollar a loss costs. Net R:R counts the fees too.",
+   "nasil": [
+    "Price: live BTCUSDT trades from Binance.",
+    "Chart and ATR: 15-minute candles.",
+    "Every round opens long at the live price.",
+    "You pick only TP and SL, from 0.5 to 3 ATR.",
+    "Each round risks VIRTUAL $100 at SL, fees included. Size follows.",
+    "Every fill pays a 0.1% fee in VIRTUAL $.",
+    "The first trade that touches TP or SL closes it.",
+    "A round can run for hours. Leave the app: the server keeps it running.",
+    "Ten rounds make a campaign. It spreads across days.",
+    "No connection: OFFLINE, and no round opens."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p02": {
+   "baslik": "Position size campaign",
+   "zincir": "off-chain",
+   "nedir": "The rule is fixed and written. You never pick direction or timing. You choose one thing: how much of your balance a stop may cost.",
+   "nasil": [
+    "BTCUSDT 15m. A close above the high of the last 20 candles is a long signal; below their low, a short.",
+    "Stop 1 ATR(14) away, target 1.5 ATR. Neither in 2 h (8 candles): exit at market.",
+    "Size = amount at risk ÷ (stop distance + entry and stop fees). A stop still costs exactly your %.",
+    "30 trades, up to 5 a day. Below half of the start, the campaign ends.",
+    "Signals run 24/7 and wait for you until the next 15m close. Pick a %, tap Open: you enter at the live price; your signal-to-entry time is logged.",
+    "After 5 trades your own cutoff opens: 1.5x, 2x or 2.5x your average, never past the close. Reliable around 100 trades.",
+    "No % in time: logged as missed. Away from the app: valid, not an error. App open: error, counted in the scorecard.",
+    "Rule record: not measured yet. Your campaign counts it live.",
+    "Every fill pays a 0.1% fee in VIRTUAL $. Result = gross - fees. No slippage."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p03": {
+   "baslik": "Breakout: real or fake?",
+   "zincir": "off-chain",
+   "nedir": "The range is where price has been for the last 5 hours. When price steps outside, some breaks keep going and some slip back in. You decide how much proof you need, and the next 5 candles (75 minutes) show what that choice was worth.",
+   "nasil": [
+    "Range: high and low of the last 20 closed 15-minute candles (5 hours). Redrawn every 15 minutes.",
+    "Break: the live price clears the top of the range or drops through its floor. You have 60 seconds, and never beyond the candle close.",
+    "Enter now: VIRTUAL $1,000 in the break's direction, at the live price.",
+    "Wait: enter only if the break candle closes outside AND its volume beats the 20-candle average. Entry at that close.",
+    "Pass: stay out. No choice in time means the chance is gone. It stays in your ledger but does not count toward the round or the Daily Streak.",
+    "Score: 5 candles (75 minutes) after the break candle. Close beyond the level = HELD, otherwise FELL BACK. Positions close there, even while you are away.",
+    "Every fill pays a 0.1% fee in VIRTUAL $."
+   ],
+   "prototip": "Live Binance prices. Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p04": {
+   "baslik": "Support & resistance zones",
+   "zincir": "off-chain",
+   "nedir": "Support is a price area where buyers stepped in before and price turned up. Resistance is where sellers took over and price turned down. They are drawn as zones, not lines, because price rarely turns at the exact same number.",
+   "nasil": [
+    "Drag on the live BTCUSDT 5m chart to draw a zone. Up to 3 open at once.",
+    "Below price it is support, above price resistance. Set for you.",
+    "Lock it. From then on it cannot move.",
+    "Unit: ATR(14), the Wilder-smoothed average true range, set once when you lock.",
+    "First touch starts the score. HELD: price moves 1 ATR away within 6 candles. BROKEN: a candle closes past the far edge first. NO REACTION: neither.",
+    "Not reached within 24 hours: NOT TESTED, no points. If the price record for a minute is missing: VOID, no points."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice.",
+   "dengeler": [
+    "A zone is only a guess until price comes back to it."
+   ]
+  },
+  "train.ders.p05": {
+   "baslik": "Late entry",
+   "zincir": "off-chain",
+   "nedir": "When BTC, ETH or SOL starts moving fast, the terminal flags it. You follow the move or let it go. Nobody tells you which is right. Each round ends with a replay: the whole move, your entry marked on it. After three entries your own numbers come back to you.",
+   "nasil": [
+    "Flag: last 3 fifteen-minute candles, from lowest low (or highest high) to live price, span ≥ 2.5x ATR(14). ATR(14) comes from closed 15m candles, Wilder-smoothed.",
+    "After a flag you have 15:00 to follow it or let it go.",
+    "Move start = that low or high. Your stop sits there.",
+    "Target: same distance past your entry (1:1). Round ends at stop, target or after 2 hours.",
+    "Close the app and the round runs on. It ends on real candles; the replay waits for you.",
+    "Size: VIRTUAL $1,000 per entry. Later entry, wider stop, more at risk.",
+    "Every fill pays a 0.1% fee in VIRTUAL $.",
+    "R = net result ÷ risk. Risk = loss at your stop, entry and stop fees included.",
+    "Point in move = (entry - start) ÷ (peak - start); peak = furthest price after the start, until the round ends."
+   ],
+   "prototip": "Live Binance prices. Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p06": {
+   "baslik": "Now or in slices?",
+   "zincir": "off-chain",
+   "nedir": "Buying all at once ties the whole amount to one price: today's. Buying in slices spreads it over several prices, so your average lands somewhere along the road.",
+   "nasil": [
+    "Choose a coin, an amount, slice count and gap.",
+    "Pick the plan you would commit to. Both still go on.",
+    "All-now buys everything at the live price. Spread buys slice 1 now, the rest on schedule, each at the live price of that moment.",
+    "Every fill pays a 0.1% fee in VIRTUAL $. It is paid from cash, on top of the fill.",
+    "At the end the scorecard compares both. No past-date replays."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice.",
+   "dengeler": [
+    "Spreading does not promise a better price. If the price climbs during the campaign, later slices cost more and all-now finishes ahead.",
+    "What it can shrink: the regret of one bad entry moment, and how wide your result swings, because part of the money waits in cash."
+   ]
+  },
+  "train.ders.p07": {
+   "baslik": "Exit capacity",
+   "zincir": "off-chain",
+   "nedir": "A sell eats the bids from the top down. The deeper the book, the less the price gives way. A big market value does not sell itself. Exit capacity is how much the book can take right now.",
+   "nasil": [
+    "Sell VIRTUAL $10,000 in each. Read the books. Guess the slippage.",
+    "The fill uses the book after your lock.",
+    "Live exchange order book, refreshed every 2.5 s.",
+    "Your amount becomes coins at the mid price and is sold level by level.",
+    "Slippage = average fill vs mid.",
+    "Exit cost = slippage + fee.",
+    "Every fill pays a 0.1% fee in VIRTUAL $; depth never cuts it.",
+    "Only slippage is scored. No book, no number."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p08": {
+   "baslik": "Margin and liquidation",
+   "zincir": "off-chain",
+   "nedir": "Margin is the VIRTUAL $ you lock into this one position. If losses shrink it to the maintenance level, the exchange closes the position for you. That forced close is liquidation.",
+   "nasil": [
+    "Isolated margin: only this margin can be lost.",
+    "m = 0.4% maintenance (Binance tier 1).",
+    "Liquidation price, long: entry × (1 - 1/L) ÷ (1 - m); short: entry × (1 + 1/L) ÷ (1 + m).",
+    "Quick read: distance ≈ 1/L - m.",
+    "Every fill pays a 0.1% fee in VIRTUAL $: opening fee from your balance, not your margin; closing fee from P&L.",
+    "Liquidation takes all margin, exit fee inside.",
+    "Funding at each funding time: size × mark price × the real rate; above 0 longs pay shorts, below 0 the reverse. It comes from your balance first, then from margin. No fee.",
+    "Fills = last BTCUSDT perpetual trade; liquidation = mark price. ATR(14) = Wilder-smoothed average true range of closed 1h mark candles."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p09": {
+   "baslik": "Trend and range",
+   "zincir": "off-chain",
+   "nedir": "In a range, buyers and sellers are in balance and price swings between two edges. It often pokes past an edge and comes back, which traps people who thought a trend had started. In a trend, the balance breaks: price leaves the range and stays out. Sideways stretches tend to outlast directional ones.",
+   "nasil": [
+    "The box is the high and low of the last 16 closed candles (BTCUSDT 15M, 4 hours). It is drawn for you.",
+    "Call it: TREND if the next 4 hours will leave the box, RANGE if they will stay in it. Your call locks with the box. Up to 3 open, at least 1 hour apart.",
+    "Unit: ATR, a smoothed average of the true range over 14 closed candles, set once when you lock.",
+    "The window is the 16 candles after the one you locked in. Its last close decides: inside the box is RANGE, 1 ATR or more outside is TREND, in between is UNDECIDED with no score.",
+    "TREND is right if the window became TREND. RANGE is right if it became RANGE.",
+    "If a candle record inside the window is missing: VOID, no points.",
+    "No order, no fill, no fee: you only read the market."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice.",
+   "dengeler": [
+    "Your read is only a guess until the window closes."
+   ]
+  },
+  "train.ders.p10": {
+   "baslik": "Correlation: moving together",
+   "zincir": "off-chain",
+   "nedir": "Two coins can rise and fall together, drift apart, or move against each other. That tie can be measured as one number from -1 to +1. You read the chart, guess the number, then see the real one.",
+   "nasil": [
+    "Market: spot, daily closes. First coin BTC, ETH or SOL; second coin ETH, SOL, JUP or PAXG (a token backed by bullion).",
+    "Window: the last 120 closed days before you open the guess. Today's open candle is left out, and the window does not move after that.",
+    "Measure: the correlation of the two closing prices over the last 15, 30, 90 and 120 days, then the average of those four.",
+    "Zones: TOGETHER > +0.5 · OPPOSITE < -0.5 · LOOSE in between. You score a hit when your guess lands in the same zone as the average. The gap is shown too.",
+    "Lock: move the slider, then LOCK GUESS. The measure opens only after that. If either coin's series never arrives, the guess is VOID: one series alone gives no measure.",
+    "Round: 5 measured guesses. You win it if your hits beat the lazy pick, which is saying TOGETHER every time.",
+    "No positions, no fees."
+   ],
+   "prototip": "Live Binance data. Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p11": {
+   "baslik": "Fees inside R",
+   "zincir": "off-chain",
+   "nedir": "R is the loss one stop brings: VIRTUAL $100, fees included. Shrink the stop and the position grows to keep R fixed. The 0.1% fee grows with it and eats a bigger part of R. FEE ÷ R shows that part before you start. TP always sits at twice the stop distance. Below a certain stop, even a TP ends in a loss.",
+   "nasil": [
+    "Price: live BTCUSDT trades from Binance.",
+    "Each round you pick 1-minute or 15-minute candles. ATR is computed from them.",
+    "Every round opens long at the live price.",
+    "You set the stop from 0.5 to 3 ATR. TP follows at 2R.",
+    "Each round risks VIRTUAL $100 at SL, fees included. Size follows.",
+    "Every fill pays a 0.1% fee in VIRTUAL $.",
+    "The first trade that touches TP or SL closes the round. TP fills at its level; SL fills at the trade that set it off.",
+    "A 15-minute round can run for hours. Leave the app: the server keeps it running.",
+    "Ten rounds make a campaign.",
+    "No connection: OFFLINE, and no round opens."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p12": {
+   "baslik": "Loss mirror",
+   "zincir": "off-chain",
+   "nedir": "A loss weighs more in the mind than a gain of the same size. It does not show in words; it shows in when you close. The mirror records how long you hold a round that is up and how long you hold one that is down, from your own rounds only. After you close by hand, the round's TP and SL stay on watch. The ledger writes which one price reached later. No judgement is added; the numbers are yours.",
+   "nasil": [
+    "Price: live BTCUSDT trades from Binance. 15-minute candles; ATR is computed from them.",
+    "Every round opens long at the live price. Stop sits 1 ATR below, TP 2 ATR above. Same for every round.",
+    "Each round risks VIRTUAL $100 at SL, fees included. Size follows.",
+    "Every fill pays a 0.1% fee in VIRTUAL $.",
+    "Your only choice: CLOSE NOW or hold. CLOSE NOW fills at the first live trade after your tap.",
+    "If you hold, the first trade that touches TP or SL closes the round. TP fills at its level; SL fills at the trade that set it off.",
+    "After a hand close, TP and SL stay on watch. The ledger writes which one price reached later.",
+    "A round can run for hours. Leave the app: the server keeps it running.",
+    "Ten rounds make a campaign. The mirror compares hold times after round 10.",
+    "No connection: OFFLINE, no round opens, no hand close."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p13": {
+   "baslik": "Process or outcome",
+   "zincir": "off-chain",
+   "nedir": "A round can be played by the rule and still lose, or break the rule and still gain. The market decides the result; you decide the process. The closing card writes the two on separate lines, and Progress counts them in four boxes. Your rule has two parts: the stop is set before entry, and the risk is the planned amount. Each round you choose both again. No judgement is added; the ledger is yours.",
+   "nasil": [
+    "Price: live BTCUSDT trades from Binance. 15-minute candles; ATR is computed from them.",
+    "Before each round you choose two things: STOP before or after entry, and RISK at 1x, 2x or 3x the plan. Both must be chosen; the round is not counted until it closes.",
+    "Every round opens long at the live price. TP sits 2 ATR above. With BEFORE ENTRY, the stop sits 1 ATR below from the first moment.",
+    "With AFTER ENTRY, the round opens with no stop. You can set one later, 1 ATR below the live price at that moment. A floor closes the round at a net loss of 3x the chosen risk; it stays on until the round ends, even after a stop is set.",
+    "Size follows the chosen risk and a 1 ATR stop, fees included. Every fill pays a 0.1% fee in VIRTUAL $.",
+    "CLOSE NOW fills at the first live trade after your tap. TP fills at its level; a stop or the floor fills at the trade that set it off.",
+    "The closing card writes PROCESS (kept or broken, with which part) and OUTCOME (gain or loss) on separate lines. The two never mix.",
+    "A round can run for hours. Leave the app: the server keeps it running.",
+    "Ten rounds make a campaign. The sentence comes after round 10, from the boxes.",
+    "No connection: OFFLINE, no round opens, no hand close, no stop is set. A round whose missed trades cannot be read is VOID and enters no box."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p14": {
+   "baslik": "Same slice every day, or faster when it's cheap?",
+   "zincir": "off-chain",
+   "nedir": "The flat plan ignores price: cash ÷ steps, one slice per step, cash reaches zero on the last step. The paced plan reads a valuation gauge first. The gauge places today's price among the coin's own daily closes: 0 means as cheap as it has been, 100 as expensive. In the cheap zone the plan spends a share of what cash is left; the cheaper, the bigger the share. Above the zone it buys nothing that day. Two forces shape it: the share rises as the gauge falls, and the pile it draws from shrinks with every fill. So the first cheap days are the heaviest buys, and later ones get smaller even at the same reading. Cash gets close to zero but rarely touches it.",
+   "nasil": [
+    "Choose a coin, a cash pile, the number of steps and the gap between them.",
+    "Paced start: GENTLE uses the base share. CATCH-UP doubles it, for someone who joins after the cheap days have already begun.",
+    "Pick the plan you would commit to. Both still go on, at the same live prices.",
+    "Every fill pays a 0.1% fee in VIRTUAL $, from cash, on top of the fill. A step with no buy pays no fee.",
+    "If the connection is down at a step, the fill waits and is taken from the exchange's own record of that minute. If that record never comes, the step is marked VOID and stays visible.",
+    "One gap after the last step, the end price is read and the scorecard opens. No past-date replays."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice.",
+   "dengeler": [
+    "Pacing does not promise a better price. If the gauge never reads cheap, the paced plan sits in cash while the flat plan buys. If the coin keeps falling, both average down and both lose."
+   ]
+  },
+  "train.ders.p15": {
+   "baslik": "Trapped side: forced out",
+   "zincir": "off-chain",
+   "nedir": "When price breaks out, the traders on the wrong side may be closed by the exchange. Those closes are orders in the same direction as the break. You see how much of that is happening, then decide; the next 5 candles show whether it carried the move.",
+   "nasil": [
+    "Market: perpetual futures, BTC ETH SOL. Range: last 20 closed 15-minute candles (5 hours).",
+    "Break: price leaves the range. You get 60 seconds, never past the candle close.",
+    "Trapped side: shorts on an up break, longs on a down break. Forced flow = their forced closes since the candle opened beat the other side's.",
+    "The exchange shows at most one forced order per coin per second, so these totals are a floor.",
+    "Ride: VIRTUAL $1,000 with the break. Fade: the same against it. Pass: stay out.",
+    "Score: 5 candles (75 minutes) after the break candle. Close beyond the level = HELD, otherwise FELL BACK. Positions close there, even while you are away.",
+    "No choice in time: it stays in your ledger but does not count toward the round or the Daily Streak.",
+    "Every fill pays a 0.1% fee in VIRTUAL $."
+   ],
+   "prototip": "Live Binance futures data. Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p16": {
+   "baslik": "Impulse: four paths",
+   "zincir": "off-chain",
+   "nedir": "Some candles are bigger, busier and cleaner than the ones around them. When one closes, price usually does one of four things next. You call which one; the following candles show what really happened.",
+   "nasil": [
+    "Market: spot BTC ETH SOL, 15-minute candles. Range unit = the average true range of the last 14 closed candles.",
+    "Impulse: a closed candle with range ≥ 1.5 units, volume above the last 20 candles' average, and body ≥ 70% of its range. All three, or no call.",
+    "Call: 60 seconds after the impulse closes. Pick one of four paths.",
+    "Straight on: the very next candle already closes past the impulse's far end. Retest, then go: a close returns into the impulse body first, never past its near end, then a close passes the far end. Rest, then go: closes hold between the impulse close and its far end, then one passes it. It fails: a close passes the near end first.",
+    "Score: only closes count, read candle by candle for up to 12 candles (3 hours). No decision in 12: no score, the card stays in your ledger.",
+    "Round: 6 called impulses. You win it if your hits beat the lazy pick, which is choosing the round's most common path every time.",
+    "No choice in time: it stays in your ledger but does not count toward the round or the Daily Streak. No positions, no fees."
+   ],
+   "prototip": "Live Binance data. Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p17": {
+   "baslik": "Acceptance and rejection",
+   "zincir": "off-chain",
+   "nedir": "A level is accepted when price spends time there and candle bodies close inside it. It is rejected when price pokes in and gets pushed out, mostly leaving wicks. A level price never settled in is more likely to push it back again.",
+   "nasil": [
+    "Drag over a high or low price visited in the last 5 days (BTCUSDT 1H). Up to 3 open at once.",
+    "Call it: ACCEPTED if price sat there and closed candles there, REJECTED if price was pushed away fast. Your call locks with the zone.",
+    "Unit: ATR, a smoothed average of the true range over 14 closed candles, set once when you lock.",
+    "First touch starts the score. TURNED: price moves 1 ATR back within 6 candles. THROUGH: a candle closes past the far edge first. NO REACTION: neither.",
+    "REJECTED is right if price turned. ACCEPTED is right if it did not.",
+    "Not reached within 72 hours: NOT TESTED, no points. If the trade record for a touch is missing: VOID, no points."
+   ],
+   "dengeler": [
+    "Your read is only a guess until price comes back."
+   ],
+   "prototip": "Education · VIRTUAL $ · not investment advice."
+  },
+  "train.ders.p18": {
+   "baslik": "Cumulative delta: read the push",
+   "zincir": "off-chain",
+   "nedir": "Every trade has one side that crossed the spread: a buyer taking an offer, or a seller hitting a bid. Delta is bought minus sold volume from those trades; added up minute by minute it becomes a line. Put it under price and ask: did the push move price?",
+   "nasil": [
+    "Market: spot BTC ETH SOL. Every live trade, summed in 1-minute steps. One window = one 15-minute candle.",
+    "Push: the window's delta reaches at least a tenth of its volume. Less is no push.",
+    "Price: close minus open, in range units (average true range of 14 closed candles). Under 0.3 units is flat.",
+    "Harmony: push and price go the same way. Absorption: a push, but price stays flat. Divergence: price goes against the push. Balance: no push, whatever price does.",
+    "Call: 60 seconds once the window has closed and its record is in. The bands are drawn; the numbers open after you lock.",
+    "Round: 6 called windows. You win it if your hits beat the lazy pick, which is choosing the round's most common reading every time.",
+    "No choice in time: it stays in your ledger but does not count toward the round or the Daily Streak. No positions, no fees."
+   ],
+   "prototip": "Live Binance data. Education · VIRTUAL $ · not investment advice."
+  }
+ }
+}

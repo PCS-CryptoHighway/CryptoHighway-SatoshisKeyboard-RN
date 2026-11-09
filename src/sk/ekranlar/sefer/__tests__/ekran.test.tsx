@@ -357,7 +357,7 @@ describe('HUNT', () => {
     const { r } = await kur('hunt');
     expect(api.get).toHaveBeenCalledWith('/hunt/durum');
     const m = metinler(r);
-    expect(m).toEqual(expect.arrayContaining(['THE HUNT', 'One mark at a time.', 'A mark is not a wish. A wish waits. A mark trains.']));
+    expect(m).toEqual(expect.arrayContaining(['HUNT LEDGER', 'One mark at a time.', 'A mark is not a wish. A wish waits. A mark trains.']));
     expect(var_(r, 'hunt-hak-hunt.right.ready')).toBe(true);
     expect(var_(r, 'hunt-hak-lfa')).toBe(false);
     expect(var_(r, 'hunt-slot-1-dolu')).toBe(true);
@@ -430,7 +430,7 @@ describe('HUNT', () => {
     mockI18n.language = 'tr';
     api.get.mockResolvedValue({ data: huntDurumuHam() });
     const { r } = await kur('hunt');
-    expect(metinler(r)).toEqual(expect.arrayContaining(['THE HUNT', 'Hazır — günün ilk zinciri açtı.']));
+    expect(metinler(r)).toEqual(expect.arrayContaining(['AV DEFTERİ', 'Hazır — günün ilk zinciri açtı.']));
   });
 });
 

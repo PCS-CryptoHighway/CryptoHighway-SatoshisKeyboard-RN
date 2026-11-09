@@ -67,7 +67,9 @@ const KAYNAKLAR = [
   // A-8 uyanış: eşik + 13 vuruşun ⓘ'leri (landing · strike · wallet · arcade · bar), ev Server.
   // Blok 158: Activity'nin `ch.activity.*` ⓘ'leri (TRUE MIND · Market · LFA; iOS `SKBilgiDugmesi`) —
   // `ch` grubu inşaatçı alanı (`kararRef`) taşır → ayıklanır.
-  ...['landing', 'strike', 'wallet', 'arcade', 'bar', 'ch'].flatMap(g => [
+  // RN X85 (Server X77 4498dfc4): Train ekranlarının `train.*` ⓘ'leri (P01–P18 dersleri dahil, grup bütün alınır);
+  // `kararRef` taşır → ayıklanır.
+  ...['landing', 'strike', 'wallet', 'arcade', 'bar', 'ch', 'train'].flatMap(g => [
     { ad: `${g}.icerik.json`,    kaynak: resolve(SERVER, 'info', `${g}.icerik.json`),       hedef: 'icerik',    ev: 'Server', ayikla: true },
     { ad: `${g}.icerik.tr.json`, kaynak: resolve(SERVER, 'info-tr', `${g}.icerik.tr.json`), hedef: 'icerik-tr', ev: 'Server', ayikla: true },
   ]),

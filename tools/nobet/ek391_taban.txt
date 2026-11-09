@@ -35,6 +35,9 @@ src/sk/bilgi/icerik-tr/strike.icerik.tr.json	sayfalar.strike.leaderboard.prototi
 src/sk/bilgi/icerik-tr/strike.icerik.tr.json	sayfalar.strike.offer.nasil[3]	strike
 src/sk/bilgi/icerik-tr/strike.icerik.tr.json	sayfalar.strike.result.nasil[0]	strike
 src/sk/bilgi/icerik-tr/strike.icerik.tr.json	sayfalar.strike.result.prototip	strike
+src/sk/bilgi/icerik-tr/train.icerik.tr.json	sayfalar.train.ders.p05.nasil[2]	Stop
+src/sk/bilgi/icerik-tr/train.icerik.tr.json	sayfalar.train.ders.p05.nasil[7]	stop
+src/sk/bilgi/icerik-tr/train.icerik.tr.json	sayfalar.train.ders.p08.nasil[6]	short
 src/sk/bilgi/icerik-tr/transparency.icerik.tr.json	sayfalar.transparency.locked.nasil[0]	reforge
 src/sk/bilgi/icerik-tr/transparency.icerik.tr.json	sayfalar.transparency.stock.nasil[0]	reforge
 src/sk/bilgi/icerik-tr/vote.icerik.tr.json	sayfalar.vote.lock.nasil[2]	key

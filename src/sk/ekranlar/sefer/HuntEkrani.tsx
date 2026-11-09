@@ -1,5 +1,5 @@
 /**
- * THE HUNT (AV DEFTERİ) — Android ekranı (A-22). iOS `Components/Hunt/HuntLedgerView.swift`.
+ * HUNT LEDGER (AV DEFTERİ) — Android ekranı (A-22). iOS `Components/Hunt/HuntLedgerView.swift`.
  *
  * Rastgeleliğin üstüne oyuncunun iradesi: ulaşamadığın şeyi İŞARETLERSİN ve
  * kazanılmış bir teslim noktasında ödül havuzu işaretinin ailesine YASLANIR.

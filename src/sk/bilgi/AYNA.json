@@ -330,8 +330,28 @@
         "urunKarari",
         "kararRef"
       ]
+    },
+    "icerik/train.icerik.json": {
+      "ev": "Server",
+      "sha256": "f6f7fcacb16ccdc497f78d2a097e0c2e7a788084999298ee6f6beebbdb751a7c",
+      "sayfa": 25,
+      "ayiklanan": [
+        "urun",
+        "urunKarari",
+        "kararRef"
+      ]
+    },
+    "icerik-tr/train.icerik.tr.json": {
+      "ev": "Server",
+      "sha256": "0e145fc56cfbcf1b5d68bfc2620a460e0563928fa7a4e83cfa7258539c5eb9d1",
+      "sayfa": 25,
+      "ayiklanan": [
+        "urun",
+        "urunKarari",
+        "kararRef"
+      ]
     }
   },
-  "sayfa": 171,
+  "sayfa": 196,
   "trBekleyen": []
 }

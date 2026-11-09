@@ -79,6 +79,9 @@ import weekTr from './icerik-tr/week.icerik.tr.json';
 // Blok 158 (iOS 72a330b9): Activity'nin `ch.activity.*` ⓘ'leri (TRUE MIND · Market · LFA).
 import chEn from './icerik/ch.icerik.json';
 import chTr from './icerik-tr/ch.icerik.tr.json';
+// RN X85 (Server X77 4498dfc4): Train ekranlarının `train.*` ⓘ'leri, `train.ders.p01..p18` dahil.
+import trainEn from './icerik/train.icerik.json';
+import trainTr from './icerik-tr/train.icerik.tr.json';
 
 export type SkBilgiSayfa = {
   baslik: string;
@@ -100,6 +103,8 @@ const DOSYALAR: Record<string, Dosya> = {
   'icerik/arcade.icerik.json': arcadeEn as unknown as Dosya,
   'icerik/ch.icerik.json': chEn as unknown as Dosya,
   'icerik-tr/ch.icerik.tr.json': chTr as unknown as Dosya,
+  'icerik/train.icerik.json': trainEn as unknown as Dosya,
+  'icerik-tr/train.icerik.tr.json': trainTr as unknown as Dosya,
   'icerik-tr/arcade.icerik.tr.json': arcadeTr as unknown as Dosya,
   'icerik/events.icerik.json': eventsEn as unknown as Dosya,
   'icerik-tr/events.icerik.tr.json': eventsTr as unknown as Dosya,
