@@ -85,6 +85,16 @@ IOS = [
      r"if await model\.al\(\)[\s\S]{0,200}?haptic\(\.successPop\)[\s\S]*?model\.ucretTalepEt\(\)[\s\S]{0,200}?haptic\(\.successPop\)"),
     ("launch-ac", I + "SK/Ekranlar/Launch/SKLaunchFormu.swift", r"if await model\.lansmanAc\(\)[\s\S]{0,300}?haptic\(\.successPop\)"),
     ("lfa-cikar-rigid", I + "ViewModel/LFAViewModel.swift", r"playEnhanced\(ActionSound\.unequip\)\s*HapticManager\.fire\(\.rigid\)"),
+    # X114 D4-1 · SK LFA oyun ekranı (LFAPlayView): yüzey dokunuşu medium, kaydırma heavy;
+    # TAP hapı medium; ULTI heavy; sağ hap Omegatsu successPop / Onegetsu heavy.
+    ("lfa-oyun-uretec", I + "View/Main/Game/LFAPlayView.swift",
+     r"let haptic = UIImpactFeedbackGenerator\(style: \.medium\)\s*private let heavyHaptic = UIImpactFeedbackGenerator\(style: \.heavy\)"),
+    ("lfa-oyun-yuzey", I + "View/Main/Game/LFAPlayView.swift",
+     r"playAttackThrottled\(\.lfaHit\)\s*if SFXManager\.shared\.hapticEnabled \{ haptic\.impactOccurred\(\) \}[\s\S]{0,200}?"
+     r"playAttackThrottled\(\.lfaDash\)\s*if SFXManager\.shared\.hapticEnabled \{ heavyHaptic\.impactOccurred\(\) \}"),
+    ("lfa-oyun-tap-hapi", I + "View/Main/Game/LFAPlayView.swift", r"playAttackThrottled\(\.lfaHit\)\s*SFXManager\.shared\.haptic\(\.medium\)"),
+    ("lfa-oyun-sag-hap", I + "View/Main/Game/LFAPlayView.swift",
+     r"play\(\.success, haptic: \.successPop\)[\s\S]{0,200}?play\(\.combo, haptic: \.heavy\)"),
 ]
 
 # iOS'ta haptik OLMAYAN olaylar: (kural, dosya, gövde başı deseni) — gövdede "haptic" geçmemeli.
@@ -132,6 +142,12 @@ R = [
     ("launch-success-uc", "src/sk/piyasa/LaunchKartlari.tsx",
      r"ok && his\('success'\)[\s\S]*n > 0 && his\('success'\)[\s\S]*ok && his\('success'\)"),
     # Blok 86: çıkarma hissi kancaya taşındı (iOS LFAViewModel.unequipItem; üç RN yolu aynı)
+    # X114 D4-1: oyun ekranı yüzeyi ve rayı (iOS LFAPlayView satırlarıyla)
+    ("lfa-oyun-yuzey", "src/sk/lfa/oyun/DokunmaYuzeyi.tsx",
+     r"fx\.his\('heavy'\);\s*useLFAStore\.getState\(\)\.sendDash\(\);[\s\S]{0,160}?fx\.his\('medium'\);\s*useLFAStore\.getState\(\)\.sendNormal\(\);"),
+    ("lfa-oyun-ray", "src/sk/lfa/oyun/AksiyonRayi.tsx",
+     r"fx\.his\('heavy'\);\s*useLFAStore\.getState\(\)\.sendUltimate\(\);[\s\S]*?fx\.his\('medium'\);\s*useLFAStore\.getState\(\)\.sendNormal\(\);"
+     r"[\s\S]*?fx\.his\('success'\);\s*useLFAStore\.getState\(\)\.sendOmegatsu\(\);[\s\S]*?fx\.his\('heavy'\);\s*useLFAStore\.getState\(\)\.sendOnegetsu\(\);"),
     ("lfa-cikar-rigid", "src/hook/LFA/lfa.hook.ts", r"mutationFn: \(slot: number\) => unequipItem\(uid!, 'lfa', slot\),\s*onSuccess: \(\) => \{\s*fx\.eylem\('unequip', 'rigid'\);"),
     # tür kümesi iOS `UIImpactFeedbackGenerator` + `HapticManager.fire(.error)`
     ("fx-tur-kumesi", "src/sk/fx/fx.ts",
@@ -150,6 +166,8 @@ YOK = [
 
 # ── Envanter: haptik `'medium'` geçen her kod satırı (dosya → onaylı adet) ──
 ONAYLI = {
+    "src/sk/lfa/oyun/DokunmaYuzeyi.tsx": 1,           # X114 D4-1 yüzey dokunuşu (LFAPlayView haptic .medium)
+    "src/sk/lfa/oyun/AksiyonRayi.tsx": 1,             # X114 D4-1 TAP hapı (LFAPlayView haptic(.medium))
     "src/sk/uyanis/ekran/Baglanti.tsx": 2,            # Bağla · sağlayıcı kapısı (iOS haptic(.medium) · login .medium)
     "src/sk/uyanis/ekran/parcalar.tsx": 1,            # AksiyonTusu basış (SKBasisMandali .medium)
     "src/sk/ekranlar/salon/DovusSahnesi.tsx": 2,      # perfect · yeniden gönder (FightBoutView .medium)
@@ -356,6 +374,8 @@ TUR_DESENI = [
 TUM_DISI = ("src/sk/fx/fx.ts", "src/sk/kabuk/his.ts")  # tanım yerleri
 
 TUM = {
+    "src/sk/lfa/oyun/AksiyonRayi.tsx": {"heavy": 2, "medium": 1, "success": 1},
+    "src/sk/lfa/oyun/DokunmaYuzeyi.tsx": {"heavy": 1, "medium": 1},
     "src/components/LFA/OnegetsuIndicator.tsx": {"heavy": 2, "light": 1},
     "src/components/LFAGame/OverloadButton.tsx": {"light": 1, "success": 1},
     "src/components/LFAGame/TheCore.tsx": {"light": 1},

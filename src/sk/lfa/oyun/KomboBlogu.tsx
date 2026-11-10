@@ -9,7 +9,8 @@
  * - Yalnız bu yaprak kombo'ya abone: dokunuşta ekran kökü yeniden çizilmez (iOS sıcak yol kuralı).
  */
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useLFAStore, selectCombo } from '../../../store/LFA/LFAStore';
 import { useTema } from '../../tema';
 import { SkYazi } from '../../kabuk/SkYazi';
