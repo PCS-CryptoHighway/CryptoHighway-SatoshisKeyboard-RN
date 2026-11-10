@@ -10,6 +10,7 @@ import React, { useRef } from 'react';
 import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import { useLFAStore } from '../../../store/LFA/LFAStore';
 import { fx } from '../../fx/fx';
+import { skT } from '../../kabuk/dil';
 import { ParmakIzci } from './dokunma';
 
 export const DokunmaYuzeyi: React.FC = () => {
@@ -37,7 +38,7 @@ export const DokunmaYuzeyi: React.FC = () => {
   return (
     <View
       testID="lfa-oyun-yuzey"
-      accessibilityLabel="LFA"
+      accessibilityLabel={skT('sk.cip.lfa.play', 'LFA PLAY')}
       style={StyleSheet.absoluteFill}
       onTouchStart={basla}
       onTouchEnd={bitir}
