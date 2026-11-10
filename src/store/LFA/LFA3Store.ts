@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AppState } from 'react-native';
 import { useAuthStore } from '../authStore';
 
 // ============== TYPES ==============
@@ -278,6 +279,43 @@ const initialState = {
   }>,
 };
 
+// ============== SICAK YOL (Laser ekranı) ==============
+//
+// Ölçüm (AVD, `tools/perf/lfa-kare.sh`): ekran `requestAnimationFrame` ile her karede `tick`
+// çağırır; `tick` CPS 0'ken bile her karede `lastTickTime` yazıyordu ve alan kalıcı listede →
+// boşta 10 s'de 602 kare (kesintisiz 60 fps) ve saniyede ~60 JSON + AsyncStorage yazımı. Makine
+// yükü yüksekken JS iş parçacığı bu yükte boğuluyor, ekran boş kalıyordu.
+//   · CPS 0'ken `lastTickTime` en çok saniyede bir yazılır (çevrimdışı hesap saniye hassasiyetinde).
+//   · Kalıcı yazım saniyede bire kısılır, her zaman SON durumu yazar; uygulama arka plana geçince
+//     bekleyen yazım hemen boşaltılır (son saniye kaybolmaz).
+export const TICK_YAZIM_ARALIGI_MS = 1000;
+export const KALICI_YAZIM_ARALIGI_MS = 1000;
+
+const kalici = {
+  bekleyen: null as { anahtar: string; deger: string } | null,
+  zamanlayici: null as ReturnType<typeof setTimeout> | null,
+};
+const lfaAnahtari = (name: string): string => {
+  const uid = useAuthStore.getState().user?.uid;
+  return uid ? `${name}-${uid}` : name;
+};
+/** Bekleyen kalıcı yazımı hemen yapar (arka plan geçişi · testler). */
+export const lfaKaliciBosalt = async (): Promise<void> => {
+  if (kalici.zamanlayici) clearTimeout(kalici.zamanlayici);
+  kalici.zamanlayici = null;
+  const b = kalici.bekleyen;
+  kalici.bekleyen = null;
+  if (b) await AsyncStorage.setItem(b.anahtar, b.deger);
+};
+const kisilmisYaz = (name: string, value: string): void => {
+  kalici.bekleyen = { anahtar: lfaAnahtari(name), deger: value };
+  if (kalici.zamanlayici) return;
+  kalici.zamanlayici = setTimeout(() => { void lfaKaliciBosalt(); }, KALICI_YAZIM_ARALIGI_MS);
+};
+AppState.addEventListener?.('change', durum => {
+  if (durum !== 'active') void lfaKaliciBosalt();
+});
+
 export const useLFAGameStore = create<LFAGameState>()(
   persist(
     (set, get) => ({
@@ -321,9 +359,10 @@ export const useLFAGameStore = create<LFAGameState>()(
         const state = get();
         const now = Date.now();
 
-        // Always update lastTickTime even if no CPS
+        // CPS yokken: lastTickTime en çok saniyede bir (her karede yazmak ekranı boşta 60 fps
+        // çizdiriyor ve her karede kalıcı yazım tetikliyordu — yukarıdaki SICAK YOL notu).
         if (state.totalCps <= 0) {
-          set({ lastTickTime: now });
+          if (now - state.lastTickTime >= TICK_YAZIM_ARALIGI_MS) set({ lastTickTime: now });
           return;
         }
 
@@ -447,10 +486,9 @@ export const useLFAGameStore = create<LFAGameState>()(
           const key = uid ? `${name}-${uid}` : name;
           return await AsyncStorage.getItem(key);
         },
-        setItem: async (name, value) => {
-          const uid = useAuthStore.getState().user?.uid;
-          const key = uid ? `${name}-${uid}` : name;
-          await AsyncStorage.setItem(key, value);
+        // Kısılmış: saniyede en çok bir yazım, her zaman son durum (SICAK YOL notu).
+        setItem: (name, value) => {
+          kisilmisYaz(name, value);
         },
         removeItem: async name => {
           const uid = useAuthStore.getState().user?.uid;
