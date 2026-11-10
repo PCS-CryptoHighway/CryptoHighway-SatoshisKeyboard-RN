@@ -47,9 +47,9 @@ from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul
 AD = "tahta_serit"
 MASA = os.path.dirname(KOK)
 IOS_KOK = os.environ.get("SK_TAHTA_IOS_KOK") or os.path.join(MASA, "IOS")
-IOS_REF = os.environ.get("SK_TAHTA_IOS_REF") or "099067d8"  # RN ayna 099067d8; önce RN X105 4e819da0; önce RN X85 8c4d4126; önce RN X75 5a22c9fd; önce RN X61 ad165ae7 (Onay 106 «Royale maçı» baytı); önce RN Blok 214 2fc7dabd (önce 179 792aa12e · 93907ef7)
+IOS_REF = os.environ.get("SK_TAHTA_IOS_REF") or "3581d767"  # RN ayna 3581d767; önce RN ayna 099067d8; önce RN X105 4e819da0; önce RN X85 8c4d4126; önce RN X75 5a22c9fd; önce RN X61 ad165ae7 (Onay 106 «Royale maçı» baytı); önce RN Blok 214 2fc7dabd (önce 179 792aa12e · 93907ef7)
 SRV_KOK = os.environ.get("SK_TAHTA_SERVER_KOK") or os.path.join(MASA, "Server")
-SRV_REF = os.environ.get("SK_TAHTA_SERVER_REF") or "fd2323ca"  # RN ayna 099067d8; önce RN X105 4caf0f17; önce RN X85 4498dfc4; önce RN X75 6a4ea344; önce RN X61 239a4ea7 (Server 438-S f6b6b3d2); önce RN Blok 214 02904ccb (önce 179 220571a1 · da66ca27)
+SRV_REF = os.environ.get("SK_TAHTA_SERVER_REF") or "52710750"  # RN ayna 3581d767; önce RN ayna fd2323ca; önce RN X105 4caf0f17; önce RN X85 4498dfc4; önce RN X75 6a4ea344; önce RN X61 239a4ea7 (Server 438-S f6b6b3d2); önce RN Blok 214 02904ccb (önce 179 220571a1 · da66ca27)
 
 IOS_TAHTA_SERVIS = "CryptoHighway/SK/Servis/SKKulvarTahtasiServisi.swift"
 IOS_KESIM_SERVIS = "CryptoHighway/SK/Servis/SKKesimKayitlariServisi.swift"

@@ -198,11 +198,11 @@ const CANLI: Iddia[] = [
   ["SONRAKİ ANAHTAR %d'DE", [3], "SONRAKİ ANAHTAR 3'TE"],
   ["SONRAKİ ANAHTAR %d'DE", [6], "SONRAKİ ANAHTAR 6'DA"],
   ["SONRAKİ ANAHTAR %d'DE", [40], "SONRAKİ ANAHTAR 40'TA"],
-  // sk.ajan.likMesafesi
-  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket marjın %%%@'si.", ["10x", "9,5", "10"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket marjın %10'u."],
-  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket marjın %%%@'si.", ["10x", "9,5", "20"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket marjın %20'si."],
-  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket marjın %%%@'si.", ["10x", "9,5", "2,50"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket marjın %2,50'si."],
-  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket marjın %%%@'si.", ["10x", "9,5", "6"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket marjın %6'sı."],
+  // sk.ajan.likMesafesi — X119: «marjın» → «teminatın» (Onay 268 B; iOS probe 3581d767 aynası)
+  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket teminatın %%%@'si.", ["10x", "9,5", "10"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket teminatın %10'u."],
+  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket teminatın %%%@'si.", ["10x", "9,5", "20"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket teminatın %20'si."],
+  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket teminatın %%%@'si.", ["10x", "9,5", "2,50"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket teminatın %2,50'si."],
+  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket teminatın %%%@'si.", ["10x", "9,5", "6"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket teminatın %6'sı."],
   // streak.dayBoundary.voice
   ["Streak günü senin saatinle %@'te kapanır", ["03:00"], "Streak günü senin saatinle 03:00'te kapanır"],
   ["Streak günü senin saatinle %@'te kapanır", ["06:00"], "Streak günü senin saatinle 06:00'da kapanır"],
