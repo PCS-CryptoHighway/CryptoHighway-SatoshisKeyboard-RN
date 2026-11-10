@@ -78,8 +78,11 @@ const SkLegendKoku: React.FC<{ dunya: SkDunyaAdi; altPay: number }> = ({ dunya, 
 
 /**
  * Keyboard · Workshop kökü (iOS `SKEnvanterKoku`, I4-K2): SK Inventory'nin dürüst
- * iskeleti — çekmecenin SK INVENTORY satırının anahtarı ve iOS'un ⓘ'si `inventory.nft`.
+ * iskeleti, iOS'un ⓘ'si `inventory.nft`. X114 D3 (iOS X97 #11): rayda başlık çipin adıdır
+ * (KEYBOARD · `sk.cip.keyboard`, Legend kökü gibi); çekmecenin SK INVENTORY satırı ayrı
+ * köke gider (`yol.ts › skEnvanter`) ve kendi adını taşır.
  */
+export const ENVANTER_RAY_BASLIGI = { baslik: 'KEYBOARD', dilAnahtari: 'sk.cip.keyboard' } as const;
 const SkEnvanterKoku: React.FC<{ dunya: SkDunyaAdi; altPay: number }> = ({ dunya, altPay }) => {
   const r = rdl();
   const kaydirma = useSkKaydirma(dunya);
@@ -90,7 +93,7 @@ const SkEnvanterKoku: React.FC<{ dunya: SkDunyaAdi; altPay: number }> = ({ dunya
       style={{ backgroundColor: r.zemin }}
       contentContainerStyle={[styles.legend, { paddingBottom: 12 + altPay }]}
     >
-      <SkBosKokKarti baslik="SK INVENTORY" dilAnahtari="sk.cekmece.sk.inventory" bilgi="inventory.nft" />
+      <SkBosKokKarti {...ENVANTER_RAY_BASLIGI} bilgi="inventory.nft" />
     </ScrollView>
   );
 };

@@ -266,6 +266,10 @@ test('Workshop kökü: SK INVENTORY dürüst iskeleti (iOS SKEnvanterKoku, I4-K2
   expect(var_(r, 'sk-envanter-koku')).toBe(true);
   expect(var_(r, 'sk-bekleyen-keyboard-workshop')).toBe(false);
   expect(var_(r, 'sk-bilgi-inventory.nft')).toBe(true);
+  // X114 D3 (iOS X97 #11): rayda başlık çipin adı KEYBOARD (`sk.cip.keyboard`), SK INVENTORY değil.
+  const kok = bul(r, 'sk-envanter-koku')[0];
+  const baslik = kok.findAll(n => n.props.testID === 'sk-bos-kok-baslik' && typeof n.props.children === 'string');
+  expect([...new Set(baslik.map(n => n.props.children))]).toEqual(['KEYBOARD']);
 });
 
 test('X114 D1: okunmamış H2O üst çubukta düğme çizmez; okununca düğme gelir (iOS X97 #17)', async () => {

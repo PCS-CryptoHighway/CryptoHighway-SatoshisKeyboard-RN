@@ -52,7 +52,7 @@ export const SkBosKokKarti: React.FC<KartProps> = ({ baslik, dilAnahtari, bilgi,
   return (
     <View style={[styles.kart, { backgroundColor: r.kart, borderColor: r.cizgi }]}>
       <View style={styles.baslikSatiri}>
-        <SkYazi rol="kartBasligi" renk={r.metin} tekSatir>{skT(dilAnahtari, baslik)}</SkYazi>
+        <SkYazi testID="sk-bos-kok-baslik" rol="kartBasligi" renk={r.metin} tekSatir>{skT(dilAnahtari, baslik)}</SkYazi>
         {bilgi ? <SkBilgiDugmesi kimlik={bilgi} /> : null}
       </View>
       <SkYazi testID="sk-bos-kok-durum" rol="satirMetni" renk={r.soluk} tekSatir>{skT(anahtar, yedek)}</SkYazi>
