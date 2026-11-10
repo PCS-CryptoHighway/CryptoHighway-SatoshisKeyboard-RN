@@ -4,7 +4,7 @@
  * ağ istisnası da ham mesajla dönüyordu. Rol: mesajı basan her okuma yolu.
  */
 import i18next from 'i18next';
-import { ApiClient } from '../src/services/apiClient';
+import { ApiClient, jetonBaglantiHatasiMi } from '../src/services/apiClient';
 import { baglantiHatasiMi, toAppError } from '../src/utils/error';
 import { hataCumlesi } from '../src/sk/ekranlar/defterler/ortak/okuma';
 import { getUserCount } from '../src/services/stats/stats.service';
@@ -70,6 +70,60 @@ describe('apiClient', () => {
     const r = await c.request('/x', 'GET');
     expect(r.error?.code).toBe('ENTITY_NOT_FOUND');
     expect(r.error?.status).toBe(404);
+  });
+});
+
+describe('X113b · jeton (Firebase) yolu', () => {
+  const agHatasi = () =>
+    Object.assign(new Error('[auth/network-request-failed] A network error has occurred.'), {
+      code: 'auth/network-request-failed',
+    });
+
+  it('jeton ağdan alınamazsa istek gitmez, NETWORK + OFFLINE döner (fırlatmaz)', async () => {
+    const f = jest.fn();
+    global.fetch = f as never;
+    const c = new ApiClient({ baseURL: 'http://127.0.0.1:1', getToken: async () => { throw agHatasi(); } });
+    const r = await c.request('/active-intel', 'GET');
+    expect(f).not.toHaveBeenCalled();
+    expect(r.error).toEqual({ code: 'NETWORK', message: EN });
+    dil = 'tr';
+    expect((await c.request('/x', 'GET')).error?.message).toBe(TR);
+  });
+
+  it('kodsuz bağlantı cümlesi de OFFLINE', async () => {
+    global.fetch = jest.fn() as never;
+    const c = new ApiClient({ baseURL: 'http://127.0.0.1:1', getToken: async () => { throw new TypeError('Network request failed'); } });
+    expect((await c.request('/x', 'GET')).error?.code).toBe('NETWORK');
+  });
+
+  it('programlama hatası ve başka Firebase kodu gizlenmez: fırlar', async () => {
+    global.fetch = jest.fn() as never;
+    const bug = new ApiClient({ baseURL: 'http://127.0.0.1:1', getToken: async () => { throw new TypeError("Cannot read property 'call' of undefined"); } });
+    await expect(bug.request('/x', 'GET')).rejects.toThrow("Cannot read property 'call'");
+    const oturum = new ApiClient({
+      baseURL: 'http://127.0.0.1:1',
+      getToken: async () => { throw Object.assign(new Error('user token expired'), { code: 'auth/user-token-expired' }); },
+    });
+    await expect(oturum.request('/x', 'GET')).rejects.toThrow('user token expired');
+  });
+
+  it('sınıflama: yalnız ağ', () => {
+    expect(jetonBaglantiHatasiMi(agHatasi())).toBe(true);
+    expect(jetonBaglantiHatasiMi(new TypeError('undefined is not a function'))).toBe(false);
+    expect(jetonBaglantiHatasiMi({ code: 'auth/user-disabled', message: 'x' })).toBe(false);
+  });
+
+  it('jeton başarılıysa istek gider (yol kırılmadı)', async () => {
+    const f = jest.fn().mockResolvedValue({
+      ok: true, status: 200, statusText: 'OK',
+      text: async () => JSON.stringify({ data: { a: 1 } }),
+      headers: { get: () => 'application/json' },
+    });
+    global.fetch = f as never;
+    const c = new ApiClient({ baseURL: 'http://127.0.0.1:1', getToken: async () => 'tok' });
+    const r = await c.request<{ a: number }>('/x', 'GET');
+    expect(r.data).toEqual({ a: 1 });
+    expect(JSON.stringify(f.mock.calls[0][1])).toContain('Bearer tok');
   });
 });
 

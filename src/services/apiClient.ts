@@ -3,6 +3,7 @@ import { useAuthStore } from '../store/authStore';
 import { getIdToken } from '@react-native-firebase/auth';
 import i18n from 'i18next';
 import { skT } from '../sk/kabuk/dil';
+import { baglantiHatasiMi } from '../utils/error';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -118,7 +119,16 @@ export class ApiClient {
     }
     const url = urlObj.toString();
 
-    const token = this.getToken ? await this.getToken() : undefined;
+    // X113b: jeton da ağdan gelir (Firebase yenileme). Ağ/jeton bağlantı hatası →
+    // OFFLINE; programlama hatası (eksik yöntem vb.) gizlenmez, fırlar.
+    let token: string | undefined;
+    try {
+      token = this.getToken ? await this.getToken() : undefined;
+    } catch (e: any) {
+      if (!jetonBaglantiHatasiMi(e)) throw e;
+      console.warn('[ApiClient] Token unreachable', { method, path, code: e?.code });
+      return { data: undefined, error: baglantiYok() };
+    }
     const isFormData =
       typeof FormData !== 'undefined' && body instanceof FormData;
 
@@ -323,6 +333,15 @@ function safeJsonParse(text: string) {
 export const BAGLANTI_YOK_KODU = 'NETWORK';
 function baglantiYok(): ApiError {
   return { code: BAGLANTI_YOK_KODU, message: skT('sk.m3.durum.offline', 'OFFLINE · NOT CONNECTED') };
+}
+
+/**
+ * X113b — Firebase jetonu ağ yüzünden alınamadı: `auth/network-request-failed`
+ * (yenileme sunucusuna ulaşılamadı) ya da kodsuz bağlantı cümlesi. Başka Firebase
+ * kodu (oturum düştü vb.) ve programlama hatası bağlantı DEĞİL.
+ */
+export function jetonBaglantiHatasiMi(e: any): boolean {
+  return e?.code === 'auth/network-request-failed' || baglantiHatasiMi(e);
 }
 
 function normalizeBaseURL(baseURL: string): string {
