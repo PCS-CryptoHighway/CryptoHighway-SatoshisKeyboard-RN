@@ -22,6 +22,7 @@ import { skT } from '../kabuk/dil';
 import { his } from '../kabuk/his';
 import { SkBilgiKatalog, type SkBilgiSayfa } from './SkBilgiKatalog';
 import { SkIzBolumu, panelSayfasiDegistir } from '../uyanis/iz/SkIzBolumu';
+import { useSeciliDil } from '../../localization/i18n';
 
 export type SkCanliDeger = { etiket: string; deger: string };
 export type SkBilgiIstegi = { kimlik: string; canli: SkCanliDeger[] };
@@ -45,7 +46,11 @@ export const bilgiSayfasiAc = (istek: SkBilgiIstegi): boolean => {
   if (!sayfa) return false;
   useSheetStore.getState().open(
     'custom',
-    { render: id => <SkBilgiGovdesi id={id} kimlik={istek.kimlik} sayfa={sayfa} canli={istek.canli} /> },
+    {
+      render: id => (
+        <SkBilgiGovdesi id={id} kimlik={istek.kimlik} sayfa={sayfa} coz={() => SkBilgiKatalog.sayfa(istek.kimlik)} canli={istek.canli} />
+      ),
+    },
     bilgiPaneliSecenekleri(),
   );
   return true;
@@ -56,9 +61,24 @@ export const bilgiSayfasiAc = (istek: SkBilgiIstegi): boolean => {
  * `kapat` (A-8): sayfa genel panelde değil bir sheet'in kendi katmanında
  * açıldıysa (cüzdan sheet'i) kapatan o katmandır.
  */
-type GovdeProps = { id: string; kimlik?: string; sayfa: SkBilgiSayfa; canli: SkCanliDeger[]; kapat?: () => void };
+type GovdeProps = {
+  id: string;
+  kimlik?: string;
+  sayfa: SkBilgiSayfa;
+  /**
+   * X122b: sayfayı ÇİZİM anında seçili dilde verir. Sheet kökün dil anahtarının
+   * dışında yaşar (`AppNavigator` › `SheetHost`); açılışta yakalanan `sayfa`
+   * dil değişince eski dilde kalıyor, başlıklar (`skT`) yeni dile geçiyordu.
+   */
+  coz?: () => SkBilgiSayfa | undefined;
+  canli: SkCanliDeger[];
+  kapat?: () => void;
+};
 
-export const SkBilgiGovdesi: React.FC<GovdeProps> = ({ id, kimlik, sayfa, canli, kapat: disKapat }) => {
+export const SkBilgiGovdesi: React.FC<GovdeProps> = ({ id, kimlik, sayfa: acilistaki, coz, canli, kapat: disKapat }) => {
+  // X122b: dile abone; başlık ve gövde aynı anda, aynı dilde çizilir.
+  useSeciliDil();
+  const sayfa = coz?.() ?? acilistaki;
   const r = rdl();
   const kapat = disKapat ?? (() => useSheetStore.getState().close(id));
   // Boyu ve kaydırmayı `SheetHost` yalnız kendi kaydırıcısından alır; düz

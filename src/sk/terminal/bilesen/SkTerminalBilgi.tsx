@@ -33,7 +33,7 @@ export const SkTerminalBilgi: React.FC<{ kimlik: string }> = ({ kimlik }) => {
         his('light');
         useSheetStore.getState().open(
           'custom',
-          { render: (id: string) => <SkBilgiGovdesi id={id} sayfa={sayfa} canli={[]} /> },
+          { render: (id: string) => <SkBilgiGovdesi id={id} sayfa={sayfa} coz={() => terminalBilgiSayfasi(kimlik)} canli={[]} /> },
           bilgiPaneliSecenekleri(),
         );
       }}

@@ -120,3 +120,49 @@ describe('sheet dışı katman (cüzdan Modal)', () => {
     expect(kapat).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('X122b · dil değişince ⓘ sayfası tek dilde kalır (başlık ve gövde birlikte)', () => {
+  const i18next = require('i18next').default ?? require('i18next');
+  const metinler = (k: ReactTestRenderer): string[] =>
+    k.root.findAll(n => typeof n.props.children === 'string').map(n => n.props.children as string);
+
+  beforeAll(async () => {
+    if (!i18next.isInitialized) await i18next.init({ lng: 'tr', resources: {} });
+  });
+  afterAll(async () => {
+    await act(async () => { await i18next.changeLanguage('en'); });
+  });
+
+  test('genel ⓘ: TR açılır, EN olunca başlık · bölüm başlığı · gövde EN', async () => {
+    await act(async () => { await i18next.changeLanguage('tr'); });
+    const tr = SkBilgiKatalog.sayfa(KIMLIK)!;
+    act(() => { bilgiSayfasiAc({ kimlik: KIMLIK, canli: [] }); });
+    const k = ciz(<SheetHost />);
+    expect(metinler(k)).toEqual(expect.arrayContaining([tr.baslik, 'NEDİR', tr.nedir]));
+    await act(async () => { await i18next.changeLanguage('en'); });
+    const en = SkBilgiKatalog.sayfa(KIMLIK)!;
+    expect(en.nedir).not.toBe(tr.nedir);
+    const m = metinler(k);
+    expect(m).toEqual(expect.arrayContaining([en.baslik, 'WHAT IT IS', en.nedir]));
+    expect(m).not.toContain(tr.nedir);
+    expect(m).not.toContain('NEDİR');
+  });
+
+  test('terminal ⓘ: aynı kural (`terminalBilgiSayfasi`)', async () => {
+    const tk = ['perps.flow', 'terminal.feed', 'terminal.markets'].find(x => terminalBilgiSayfasi(x));
+    if (!tk) return;
+    await act(async () => { await i18next.changeLanguage('tr'); });
+    const tr = terminalBilgiSayfasi(tk)!;
+    const d = ciz(<SkTerminalBilgi kimlik={tk} />);
+    const dugme = d.root.findAll(n => n.props.testID === `sk-bilgi-${tk}` && n.props.onPress)[0];
+    act(() => dugme.props.onPress());
+    const k = ciz(<SheetHost />);
+    expect(metinler(k)).toContain(tr.nedir);
+    await act(async () => { await i18next.changeLanguage('en'); });
+    const en = terminalBilgiSayfasi(tk)!;
+    if (en.nedir !== tr.nedir) {
+      expect(metinler(k)).toContain(en.nedir);
+      expect(metinler(k)).not.toContain(tr.nedir);
+    }
+  });
+});
