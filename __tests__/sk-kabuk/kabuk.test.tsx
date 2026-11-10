@@ -68,7 +68,9 @@ import { useSkDurum } from '../../src/sk/kabuk/durum';
 import { useFlagsStore } from '../../src/store/flagsStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ray } from '../../src/sk/kabuk/sozlesme';
-import { cipCizilirMi, RAY_YUKSEKLIGI } from '../../src/sk/kabuk/SkRaySatiri';
+import { cipCizilirMi, RAY_GORUNEN, RAY_HEDEF_TASMASI, RAY_YUKSEKLIGI } from '../../src/sk/kabuk/SkRaySatiri';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { OLCU } from '../../src/sk/kabuk/tema';
 import { SkBakiyeSeridi } from '../../src/sk/kabuk/SkUstBar';
 import { bosKok, YOL_TABANI } from '../../src/sk/kabuk/yol';
@@ -126,10 +128,31 @@ test('kök: beş sekme, üst çubuk, ray, Fun terminali (A-9 kökü; sahte ekran
   expect(var_(r, 'ch-terminal')).toBe(false);
 });
 
+test('X124-r: ray bandı 37 dp tek sabit, dokunma payı bandın altına 7 dp taşar', async () => {
+  const r = await kur();
+  expect(RAY_GORUNEN).toBe(37);
+  expect(RAY_HEDEF_TASMASI).toBe(OLCU.hedef - 37);
+  const stil = (n: { props: { style?: unknown } }) => Object.assign({}, ...[n.props.style].flat(5).filter(Boolean));
+  const satir = bul(r, 'sk-ray-terminal').find(n => n.props.style);
+  expect(stil(satir!).height).toBe(RAY_YUKSEKLIGI);
+  const kaydirici = satir!.findAll(n => n.props.horizontal === true && n.props.style)[0];
+  expect(stil(kaydirici).height).toBe(OLCU.hedef);
+  expect(stil(kaydirici).marginBottom).toBe(-RAY_HEDEF_TASMASI);
+  const cip = bul(r, 'sk-cip-TERMINAL')[0];
+  const bant = cip.findAll(n => n.props.style && stil(n).height === RAY_GORUNEN);
+  expect(bant.length).toBeGreaterThan(0);
+  const kabuk = readFileSync(join(__dirname, '../../src/sk/kabuk/SkKabuk.tsx'), 'utf8');
+  expect(kabuk).toMatch(/cubukBoyu = insets\.top \+ UST_BAR_YUKSEKLIGI \+ RAY_YUKSEKLIGI/);
+  // Emülatör ölçümü: kırpan kap varsa taşan dokunuş Android'de hiç gelmez (pay içi y+10 px geçti, y+30 px geçmedi).
+  expect(stil(satir!).overflow).toBe('visible');
+  expect(kabuk).toMatch(/cam: \{[^}]*overflow: 'visible'/);
+});
+
 test('X82 R1+R7: ray yüksekliği çizimle aynı, pil · çip · üst bar hedefi 44 dp', async () => {
   const r = await kur();
   // R1: sabit, satırı belirleyen hedeften türer; 30 kalsaydı cam içeriğin 23 dp'sini örterdi.
-  expect(RAY_YUKSEKLIGI).toBe(OLCU.hedef + 1);
+  // X124-r: görünen bant 37 (iOS RDLOlcu.rayYuksekligi), satır = bant + çizgi; dokunma yine 44.
+  expect(RAY_YUKSEKLIGI).toBe(37 + 1);
   const boy = (id: string) => {
     const stil = [bul(r, id)[0].props.style].flat(5).filter(Boolean);
     return Object.assign({}, ...stil) as { height?: number; minWidth?: number };

@@ -48,11 +48,17 @@ import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import type { SkCanliDeger } from '../bilgi/SkBilgiSayfasi';
 
 /**
- * Satırın GERÇEK yüksekliği: dokunma hedefi + üst çizgi. Sabit ile çizim ayrışırsa
- * cam içeriğin üstüne biner (X76 R1: 30 sanılan satır 53 dp çiziliyordu, içeriğin
- * ilk 23 dp'si camın altında kalıyordu). Görsel pil ve çip ölçüsü değişmedi.
+ * X124-r (iOS `RDLOlcu.rayYuksekligi = 37`, ölçeksiz; Ö1: RN 45 dp ↔ iOS 28 pt → karar 37):
+ * GÖRÜNEN ray bandı 37 dp, TEK SABİT. Satırın yerleşimdeki boyu bant + üst çizgi; cam
+ * (`SkKabuk › cubukBoyu`) bunu okur, içerik camın altında kalmaz (X76 R1 dersi).
+ * Dokunma hedefi yine 44: haplar bandın ALTINA `RAY_HEDEF_TASMASI` kadar taşar (iOS X97 #2:
+ * yukarı değil aşağı, üstte çubuğun kendi 44'ü var). Android'de kaydırıcı kendi sınırı dışındaki
+ * dokunuşu çocuğa vermez, bu yüzden taşma `hitSlop` değil: kaydırıcı 44 boyda ve alt payı
+ * negatif — bant görünür 37, dokunma 44.
  */
-export const RAY_YUKSEKLIGI = OLCU.hedef + 1;
+export const RAY_GORUNEN = 37;
+export const RAY_YUKSEKLIGI = RAY_GORUNEN + 1;
+export const RAY_HEDEF_TASMASI = OLCU.hedef - RAY_GORUNEN;
 
 /** Çip Android'de çizilir mi (D7: yalnız `henuzYok` düşer). */
 export const cipCizilirMi = (cip: SkCip): boolean => cip.hedef.tur !== 'henuzYok';
@@ -142,7 +148,7 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
 
   return (
     <View testID={`sk-ray-${d}`} style={[styles.satir, { borderTopColor: r.cizgi }]}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.icerik}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.kaydirici} contentContainerStyle={styles.icerik}>
         <View accessibilityRole="radiogroup" accessibilityLabel={skT('sk.rail.mode', 'Mode')} style={styles.pil}>
           <View pointerEvents="none" style={[styles.pilCerceve, { borderColor: r.cizgi }]} />
           {pil.secenekler.map(s => {
@@ -156,10 +162,12 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
                 onPress={() => secim(s.anahtar)}
                 style={styles.hedef}
               >
-                <View style={[styles.secenek, secili && { backgroundColor: r.brandCyan }]}>
-                  <SkYazi rol="rozet" renk={secili ? r.vurguUstu : r.soluk} tekSatir>
-                    {skT(pilDilAnahtari(s), s.etiket)}
-                  </SkYazi>
+                <View style={styles.bant}>
+                  <View style={[styles.secenek, secili && { backgroundColor: r.brandCyan }]}>
+                    <SkYazi rol="rozet" renk={secili ? r.vurguUstu : r.soluk} tekSatir>
+                      {skT(pilDilAnahtari(s), s.etiket)}
+                    </SkYazi>
+                  </View>
                 </View>
               </Pressable>
             );
@@ -182,10 +190,12 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
               onPress={() => { if (kapali) kapaliSoyle(cip); else { his('light'); cipGit(cip); } }}
               style={styles.hedef}
             >
-              <View style={[styles.cip, etkin && { backgroundColor: r.vurgu10 }]}>
-                <SkYazi rol="satirMetni" renk={etkin ? r.vurgu : kapali ? r.solukIkincil : r.soluk} tekSatir>
-                  {skT(cipDilAnahtari(cip), cip.ad)}
-                </SkYazi>
+              <View style={styles.bant}>
+                <View style={[styles.cip, etkin && { backgroundColor: r.vurgu10 }]}>
+                  <SkYazi rol="satirMetni" renk={etkin ? r.vurgu : kapali ? r.solukIkincil : r.soluk} tekSatir>
+                    {skT(cipDilAnahtari(cip), cip.ad)}
+                  </SkYazi>
+                </View>
               </View>
             </Pressable>
           );
@@ -195,15 +205,22 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
   );
 };
 
+const PIL_CERCEVE_BOYU = 22;
 const styles = StyleSheet.create({
-  satir: { borderTopWidth: 1 },
-  icerik: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: 12, height: OLCU.hedef },
-  /** Dokunma alanı 44 dp; pil çerçevesi ve çip zemini içeride eski ölçüsünde çizilir (R7). */
-  hedef: { minWidth: OLCU.hedef, height: OLCU.hedef, alignItems: 'center', justifyContent: 'center' },
-  pil: { flexDirection: 'row', alignItems: 'center', height: OLCU.hedef, paddingHorizontal: 3 },
-  pilCerceve: { position: 'absolute', left: 0, right: 0, top: 11, bottom: 11, borderWidth: 1, borderRadius: OLCU.dugmeKosesi },
+  // Bant 37 + çizgi; taşan 7 dp'lik dokunma payı içeriğin üstüne biner (zIndex), görünmez.
+  satir: { borderTopWidth: 1, height: RAY_YUKSEKLIGI, zIndex: 1, overflow: 'visible' },
+  kaydirici: { height: OLCU.hedef, marginBottom: -RAY_HEDEF_TASMASI },
+  icerik: { flexDirection: 'row', alignItems: 'flex-start', gap: 2, paddingHorizontal: 12, height: OLCU.hedef },
+  /** Dokunma alanı 44 dp (bandın altına taşar); görünen pil/çip `bant` içinde, 37'de ortalı. */
+  hedef: { minWidth: OLCU.hedef, height: OLCU.hedef, alignItems: 'center', justifyContent: 'flex-start' },
+  bant: { height: RAY_GORUNEN, justifyContent: 'center', alignItems: 'center' },
+  pil: { flexDirection: 'row', alignItems: 'flex-start', height: OLCU.hedef, paddingHorizontal: 3 },
+  pilCerceve: {
+    position: 'absolute', left: 0, right: 0, top: (RAY_GORUNEN - PIL_CERCEVE_BOYU) / 2, height: PIL_CERCEVE_BOYU,
+    borderWidth: 1, borderRadius: OLCU.dugmeKosesi,
+  },
   secenek: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: OLCU.cipKosesi },
-  bilgi: { paddingHorizontal: 4, height: OLCU.hedef, justifyContent: 'center' },
-  ayrac: { width: 1, height: 16, marginRight: 4 },
+  bilgi: { paddingHorizontal: 4, height: RAY_GORUNEN, justifyContent: 'center' },
+  ayrac: { width: 1, height: 16, marginRight: 4, marginTop: (RAY_GORUNEN - 16) / 2 },
   cip: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: OLCU.cipKosesi },
 });

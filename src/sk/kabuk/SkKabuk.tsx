@@ -90,6 +90,8 @@ export const SkKabuk: React.FC<Props> = ({ dunya, kokeDon }) => {
 const styles = StyleSheet.create({
   kok: { flex: 1 },
   icerik: { flex: 1 },
-  cam: { position: 'absolute', left: 0, right: 0, top: 0, overflow: 'hidden' },
+  // X124-r: ray hapları bandın 7 dp altına taşar (dokunma 44, görünen 37); cam kırparsa
+  // taşan dokunuş Android'de hiç gelmez. Bulanıklık ve renk katmanı kendi `absoluteFill`inde kalır.
+  cam: { position: 'absolute', left: 0, right: 0, top: 0, overflow: 'visible' },
   saat: { position: 'absolute', left: 0, right: 0, top: 0 },
 });
