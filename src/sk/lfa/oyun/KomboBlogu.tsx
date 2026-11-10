@@ -1,0 +1,57 @@
+/**
+ * Kombo bloğu (X114-D4-1; iOS `LFAPlayView.comboDisplay` L1284–1437 + `comboTierSatiri` L1440–1483).
+ *
+ * - 80 pt kalın eş aralıklı rakam, vurgu renginde (iOS: giyilen doktrinin rengi; RN'de doktrin
+ *   verisi yok → temanın vurgusu, D4-4'te doktrinle değişir).
+ * - SIFIR YASASI: kombo 0'da rakam boş, ama 86 pt yer ayrılır — düzen zıplamaz.
+ * - Kademe satırı: iOS `ComboTier` merdiveni (`rehber/icerik.ts › KOMBO_BASAMAKLARI`, iOS'ta
+ *   da kasıtlı EN) + «n/10» basamağı; idle'da sessiz. Renk basamağın kendi parıltısı.
+ * - Yalnız bu yaprak kombo'ya abone: dokunuşta ekran kökü yeniden çizilmez (iOS sıcak yol kuralı).
+ */
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { useLFAStore, selectCombo } from '../../../store/LFA/LFAStore';
+import { useTema } from '../../tema';
+import { SkYazi } from '../../kabuk/SkYazi';
+import { KOMBO_BASAMAKLARI, basamakEtiketi, komboBasamagi } from '../../ekranlar/rehber/icerik';
+import { renk } from '../../ekranlar/rehber/renk';
+
+export const RAKAM_PUNTO = 80;
+export const RAKAM_YERI = 86;
+
+export const KomboBlogu: React.FC = () => {
+  const t = useTema();
+  const r = t.renk;
+  const kombo = useLFAStore(selectCombo);
+  const basamak = komboBasamagi(kombo);
+  const tanim = basamak > 0 ? KOMBO_BASAMAKLARI[basamak - 1] : null;
+
+  return (
+    <View testID="lfa-oyun-kombo" pointerEvents="none" style={styles.kutu}>
+      <View style={styles.rakamYeri}>
+        <Text
+          testID="lfa-oyun-kombo-rakam"
+          style={[styles.rakam, { color: r.vurgu }]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.4}
+        >
+          {kombo > 0 ? String(kombo) : ''}
+        </Text>
+      </View>
+      {tanim ? (
+        <View testID="lfa-oyun-kademe" style={styles.kademe}>
+          <SkYazi rol="etiket" renk={renk(tanim.parilti, t)} tekSatir>{tanim.etiket}</SkYazi>
+          <SkYazi rol="etiket" renk={r.soluk} tekSatir mono>{basamakEtiketi(basamak)}</SkYazi>
+        </View>
+      ) : null}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  kutu: { alignItems: 'center', gap: 6 },
+  rakamYeri: { minHeight: RAKAM_YERI, justifyContent: 'center', alignSelf: 'stretch', alignItems: 'center' },
+  rakam: { fontSize: RAKAM_PUNTO, fontWeight: '900', fontFamily: 'monospace', fontVariant: ['tabular-nums'] },
+  kademe: { alignItems: 'center', gap: 2 },
+});
