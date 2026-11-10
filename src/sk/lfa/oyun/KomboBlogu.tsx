@@ -18,6 +18,16 @@ import { renk } from '../../ekranlar/rehber/renk';
 
 export const RAKAM_PUNTO = 80;
 export const RAKAM_YERI = 86;
+/**
+ * Punto basamak sayısından (ölçüm yok): `adjustsFontSizeToFit` Android'de her değer değişiminde
+ * metni yeniden ölçüyordu — D4-0 betiğiyle janky %78–82, yavaş UI 18–22 (sıcak yol). Eş aralıklı
+ * yazıda bir basamak ≈ 0,6 em; 6 basamağa dek 80, üstünde genişliğe sığacak kadar küçülür.
+ */
+const SIGAN_GENISLIK = 360;
+export const rakamPuntosu = (kombo: number): number => {
+  const basamak = Math.max(1, String(Math.max(0, Math.floor(kombo))).length);
+  return Math.min(RAKAM_PUNTO, Math.floor(SIGAN_GENISLIK / (basamak * 0.6)));
+};
 
 export const KomboBlogu: React.FC = () => {
   const t = useTema();
@@ -31,10 +41,8 @@ export const KomboBlogu: React.FC = () => {
       <View style={styles.rakamYeri}>
         <Text
           testID="lfa-oyun-kombo-rakam"
-          style={[styles.rakam, { color: r.vurgu }]}
+          style={[styles.rakam, { color: r.vurgu, fontSize: rakamPuntosu(kombo) }]}
           numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.4}
         >
           {kombo > 0 ? String(kombo) : ''}
         </Text>
@@ -52,6 +60,6 @@ export const KomboBlogu: React.FC = () => {
 const styles = StyleSheet.create({
   kutu: { alignItems: 'center', gap: 6 },
   rakamYeri: { minHeight: RAKAM_YERI, justifyContent: 'center', alignSelf: 'stretch', alignItems: 'center' },
-  rakam: { fontSize: RAKAM_PUNTO, fontWeight: '900', fontFamily: 'monospace', fontVariant: ['tabular-nums'] },
+  rakam: { fontWeight: '900', fontFamily: 'monospace', fontVariant: ['tabular-nums'] },
   kademe: { alignItems: 'center', gap: 2 },
 });

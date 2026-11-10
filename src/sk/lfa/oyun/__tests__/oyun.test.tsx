@@ -11,7 +11,7 @@ import { lfaFazi } from '../faz';
 import { AZAMI_PARMAK, KAYDIRMA_ESIGI, ParmakIzci, dokunusTuru } from '../dokunma';
 import { LfaOyunEkrani } from '../LfaOyunEkrani';
 import { KABUK_DISI_ALT_PAY, kisaBedel } from '../AksiyonRayi';
-import { RAKAM_YERI } from '../KomboBlogu';
+import { RAKAM_PUNTO, RAKAM_YERI, rakamPuntosu } from '../KomboBlogu';
 
 const kok = join(__dirname, '..', '..', '..', '..', '..');
 const oku = (y: string) => readFileSync(join(kok, y), 'utf8');
@@ -87,6 +87,19 @@ describe('kombo bloğu', () => {
     expect(metin(r)).toEqual(expect.arrayContaining(['◇  COMBO  ◇', '2/10']));
     act(() => useLFAStore.setState({ rawCombo: '1500' }));
     expect(metin(r)).toEqual(expect.arrayContaining(['◇  MASSIVE  ◇', '4/10']));
+  });
+});
+
+describe('rakam puntosu (sıcak yol: ölçüm yok)', () => {
+  it('6 basamağa dek 80; üstünde basamak sayısıyla küçülür, 1B+ sığar', () => {
+    expect(rakamPuntosu(0)).toBe(RAKAM_PUNTO);
+    expect(rakamPuntosu(999_999)).toBe(80);
+    expect(rakamPuntosu(10_000_000)).toBeLessThan(80);
+    const en = String(9_999_999_999).length;
+    expect(rakamPuntosu(9_999_999_999) * 0.6 * en).toBeLessThanOrEqual(360);
+  });
+  it('adjustsFontSizeToFit kullanılmaz (D4-0: janky %78–82 → %14–19)', () => {
+    expect(oku('src/sk/lfa/oyun/KomboBlogu.tsx')).not.toMatch(/adjustsFontSizeToFit\s*[\n/>]/);
   });
 });
 
