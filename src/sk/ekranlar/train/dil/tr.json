@@ -69,6 +69,7 @@
   "sk.train.eylem.yeniSefer": "YENİ SEFER BAŞLAT",
   "sk.train.hata.BOX_CHANGED": "Kutu değişti. Bak ve yeniden kilitle.",
   "sk.train.hata.CAMPAIGN_CLOSED": "Bu sefer zaten bitti.",
+  "sk.train.hata.ESZAMANLI": "Sefer bu arada değişti. Hiçbir şey kaydedilmedi. Yeniden dene.",
   "sk.train.hata.INVALID_DECISION": "Bu seçim bu tur için geçerli değil.",
   "sk.train.hata.KART_ACIK": "Bir kart zaten açık.",
   "sk.train.hata.LESSON_LOCKED": "Henüz değil: koşul yukarıda yazılı.",

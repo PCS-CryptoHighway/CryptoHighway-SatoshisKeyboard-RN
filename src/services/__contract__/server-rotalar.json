@@ -1,5 +1,5 @@
 {
-  "kaynak": "Server sk @ 52710750",
+  "kaynak": "Server sk @ a2c60f4d",
   "uretici": "src/services/__contract__/rotalar-uret.js",
   "not": "Express rota tablosu kaynaktan (AST). \":param\" → \"{}\". conditional = if bloğu içinde bağlı.",
   "rotalar": [

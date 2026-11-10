@@ -1,3 +1,8 @@
+## 2026-11-10 · RN ayna — iOS sk fb49bd8e + Server sk a2c60f4d (X58 N2 `hata.ESZAMANLI`) · dal `sk-ayna-fb49`, taban origin/sk df217c72 · orkestra ba8dd763 · **push yok**
+
+- **Üreteçler (elle yazım yok):** train dil +1 satır `sk.train.hata.ESZAMANLI` EN + TR (iOS baytı, Server a2c60f4d Onay 271; RN'de yeni TR yok) · terminal AYNA + `perps.rules.ts` başlığı · ilerleme ve defterler kaynak · `server-rotalar.json` kaynak satırı (511 rota, detached Server ağacından) · tahta pinleri (`tahta/dil/uret.mjs`, `tools/nobet/tahta_serit.py`) · terminal pinleri (`terminal/araclar/ayna.mjs`).
+- **`eszamanli` vakası EKLENMEDİ (ölçüldü):** Server `turAc` ESZAMANLI'yi yalnız anlık kilidi taşıyan kalıplarda verir (`AnlikDegistiHatasi`: `kalip/bolge.ts` · `kalip/kabul-ret.ts` · `tur.service.ts` anlık imzası). RN'de P04 `bolge`, P17 `kabul-ret`, P18 `akis` `KalipIskeleti` (`train/kalip/kayit.tsx`); tek oynanan kalıp `KalipSinyal` tur açmaz (`POST /tur/:id/karar`). RN'de `turAc` çağıran görünüm yok → cevap `servis.ts › hataSinifla`ya ulaşmaz. **Açık iş:** P04/P17/P18'den biri RN'de oynanır olunca iOS `SKTrainHatasi.eszamanli` eşi (`INVALID_DECISION` + `details.neden = 'ESZAMANLI'`, öteki 400 dallarından önce; soluk, hata sesi yok) aynı dilimde eklenir.
+
 ## 2026-11-10 · RN X124-r — ray bandı 37 dp ölçeksiz, dokunma 44 (iOS `RDLOlcu.rayYuksekligi = 37`) · dal `sk-x124r`, taban `sk-laser` fca4c830 · orkestra ba8dd763 · **push yok**
 
 - **Ölçü (Ö1, X114):** RN ray satırı 118 px = 45 dp; iOS görünen 28 pt; orkestra kararı 37 dp ölçeksiz + hitSlop 44 (547 iOS eşi).

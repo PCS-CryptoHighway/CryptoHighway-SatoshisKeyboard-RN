@@ -69,6 +69,7 @@
   "sk.train.eylem.yeniSefer": "START A NEW CAMPAIGN",
   "sk.train.hata.BOX_CHANGED": "The box changed. Check it and lock again.",
   "sk.train.hata.CAMPAIGN_CLOSED": "This campaign has already ended.",
+  "sk.train.hata.ESZAMANLI": "The campaign changed in the meantime. Nothing was saved. Try again.",
   "sk.train.hata.INVALID_DECISION": "That choice is not valid for this round.",
   "sk.train.hata.KART_ACIK": "A card is already open.",
   "sk.train.hata.LESSON_LOCKED": "Not yet: the condition is written above.",
