@@ -1709,7 +1709,7 @@
   },
   "createOrder": {
     "leverage": "Kaldıraç",
-    "margin": "Marjin",
+    "margin": "Teminat",
     "balance": "Bakiye: sanal {{balance}}",
     "positionSize": "Pozisyon Boyutu",
     "assetAmount": "{{asset}} Miktarı",
