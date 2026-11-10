@@ -13,7 +13,7 @@
  *  · hiçbir hata "bağlandı" demez; satır uyanışın hata tablosundan.
  *
  * Metinler: başlık/alt/düğmeler uyanış tablosundan (iOS `SKUyanis*`), neden
- * satırı Server'ın tek cümlesinden (`hesap/dil.json`).
+ * satırı Server'ın tek cümlesinden (`hesap/dil-tablo.json`).
  */
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';

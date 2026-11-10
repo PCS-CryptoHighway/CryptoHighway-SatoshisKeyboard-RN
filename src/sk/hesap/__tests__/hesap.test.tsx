@@ -45,7 +45,7 @@ import ReactTestRenderer, { act } from 'react-test-renderer';
 import { useFlagsStore } from '../../../store/flagsStore';
 import { servisler, useUyanisServis } from '../../uyanis/servis/servisler';
 import { SkHesapBaglaSheet } from '../SkHesapBaglaSheet';
-import tablo from '../dil.json';
+import tablo from '../dil-tablo.json';
 import { kardes, olcumlu } from '../../../../tools/jest/kardesDepo';
 
 const CUZDAN = (connected: boolean) => ({
