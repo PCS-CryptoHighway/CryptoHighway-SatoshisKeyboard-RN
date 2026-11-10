@@ -2,6 +2,7 @@ import { API_URL } from '@env';
 import { useAuthStore } from '../store/authStore';
 import { getIdToken } from '@react-native-firebase/auth';
 import i18n from 'i18next';
+import { skT } from '../sk/kabuk/dil';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -102,7 +103,15 @@ export class ApiClient {
     const basePlusPath = path.startsWith('http')
       ? path
       : `${this.baseURL}${path.startsWith('/') ? '' : '/'}${path}`;
-    const urlObj = new URL(basePlusPath);
+    // X113: adres boş ya da geçersizse istek hiç gitmez → OFFLINE (iOS `APIConfig.adres`
+    // nil = OFFLINE). Eskiden `new URL` fırlatıyor, ekranda «Invalid URL: …» kalıyordu.
+    let urlObj: URL;
+    try {
+      urlObj = new URL(basePlusPath);
+    } catch (e: any) {
+      console.warn('[ApiClient] No API address', { method, path, message: e?.message });
+      return { data: undefined, error: baglantiYok() };
+    }
 
     if (options?.params) {
       appendParams(urlObj.searchParams, options.params);
@@ -212,20 +221,17 @@ export class ApiClient {
       return { data: payload as T, error: undefined };
     } catch (e: any) {
       const isAbort = e?.name === 'AbortError';
-      const errorPayload = {
-        message: isAbort ? 'Request timed out' : e?.message ?? 'Network error',
-      };
-
-      // Timeout / network / bilinmeyen: console.error
+      // Timeout / network / bilinmeyen: teknik ayrıntı yalnız loga (console.error).
       console.error('[ApiClient] Request exception', {
         method,
         url,
-        message: errorPayload.message,
+        message: isAbort ? 'Request timed out' : e?.message ?? 'Network error',
       });
 
+      // X113: cevapsız istek oyuncuya OFFLINE der, teknik metin basılmaz.
       return {
         data: undefined,
-        error: errorPayload,
+        error: baglantiYok(),
       };
     }
   }
@@ -307,6 +313,16 @@ function safeJsonParse(text: string) {
   } catch {
     return text;
   }
+}
+
+/**
+ * X113 — sunucuya ulaşılamadı (adres yok · ağ · zaman aşımı). `code: 'NETWORK'`
+ * (`toAppError` eşler); `message` mevcut onaylı OFFLINE cümlesi (`sk.m3.durum.offline`),
+ * böylece mesajı basan her okuma yolu teknik metin yerine OFFLINE der.
+ */
+export const BAGLANTI_YOK_KODU = 'NETWORK';
+function baglantiYok(): ApiError {
+  return { code: BAGLANTI_YOK_KODU, message: skT('sk.m3.durum.offline', 'OFFLINE · NOT CONNECTED') };
 }
 
 function normalizeBaseURL(baseURL: string): string {

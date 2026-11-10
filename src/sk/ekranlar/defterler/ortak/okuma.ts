@@ -13,6 +13,7 @@
  */
 import i18next from 'i18next';
 import { toAppError } from '../../../../utils/error';
+import { skT } from '../../../kabuk/dil';
 
 export type Okuma<T> = { veri: T; hata?: undefined } | { veri?: undefined; hata: string };
 
@@ -24,6 +25,8 @@ export const hataCumlesi = (e: unknown): string => {
     i18next.t('errors.auth.unknown', { defaultValue: 'An unexpected error occurred. Please try again.' });
   try {
     const app = toAppError(e);
+    // X113: sunucuya ulaşılamadı → mevcut OFFLINE cümlesi; teknik metin («Invalid URL: …») basılmaz.
+    if (app.code === 'NETWORK') return skT('sk.m3.durum.offline', 'OFFLINE · NOT CONNECTED');
     // Eşlenen kod (ağ · yetki · sunucu kodu) uygulamanın kendi cümlesiyle;
     // eşlenmeyende sunucunun mesajı, o da yoksa genel cümle.
     if (app.code !== 'UNKNOWN') {

@@ -101,6 +101,8 @@ const FIREBASE_TO_APP: Record<string, { code: AppErrorCode; key: string }> = {
 };
 
 const BACKEND_TO_APP: Record<string, { code: AppErrorCode; key: string }> = {
+  // X113: `apiClient` cevapsız istek kodu (adres yok · ağ · zaman aşımı).
+  NETWORK: { code: 'NETWORK', key: 'errors.auth.network' },
   UNKNOWN_ERROR: { code: 'UNKNOWN_ERROR', key: 'errors.backend.unknown' },
   ENTITY_NOT_FOUND: {
     code: 'ENTITY_NOT_FOUND',
@@ -155,6 +157,16 @@ const BACKEND_TO_APP: Record<string, { code: AppErrorCode; key: string }> = {
 
 const FALLBACK = { code: 'UNKNOWN' as const, key: 'errors.auth.unknown' };
 
+/**
+ * X113 — kodsuz, statüsüz bağlantı istisnası (fetch/URL'in kendi cümleleri). Her
+ * TypeError DEĞİL: programlama hatası OFFLINE diye gizlenmez, yalnız bu cümleler.
+ */
+const BAGLANTI_CUMLELERI = /network request failed|network error|failed to fetch|request timed out|invalid url|aborted/i;
+export function baglantiHatasiMi(error: any): boolean {
+  if (!error || error.status !== undefined || error.code !== undefined) return false;
+  return typeof error.message === 'string' && BAGLANTI_CUMLELERI.test(error.message);
+}
+
 export function toAppError(error: any): AppError {
   const fbCode: string | undefined = error?.code;
   const beCode: string | undefined = error?.code;
@@ -165,6 +177,7 @@ export function toAppError(error: any): AppError {
   const mapping =
     (fbCode && FIREBASE_TO_APP[fbCode]) ||
     (beCode && BACKEND_TO_APP[beCode]) ||
+    (baglantiHatasiMi(error) ? BACKEND_TO_APP.NETWORK : undefined) ||
     FALLBACK;
 
   // Extract message from various possible locations

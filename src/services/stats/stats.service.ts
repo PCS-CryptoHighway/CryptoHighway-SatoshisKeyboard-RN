@@ -28,12 +28,8 @@ export const getUserCount = async (): Promise<UserCountResponse> => {
     return json.data;
   } catch (error) {
     console.warn('[StatsService] getUserCount error:', error);
-    // Fallback values - UI'da hata olsa bile gösterilecek
-    return {
-      count: 0,
-      limit: 10000,
-      remaining: 10000,
-      isEarlyBirdActive: true,
-    };
+    // X113 (OFFLINE kuralı): sunucuya ulaşılamazsa uydurma sayı (0 / 10000 kalan)
+    // döndürülmez; hata kancaya gider, bant veri gelmeden çizilmez.
+    throw error;
   }
 };
