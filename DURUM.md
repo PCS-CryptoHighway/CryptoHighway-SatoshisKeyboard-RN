@@ -1,3 +1,11 @@
+## 2026-11-10 · RN Laser — Laser ekranı her karede çizim + kalıcı yazım yapıyordu (yük altında boş ekran) · dal `sk-laser`, taban `sk-ayna-3581` 7fb6d338 · orkestra ba8dd763 · **push yok**
+
+- **Kök (ölçüldü):** `LFALaserScreen` `requestAnimationFrame` ile her karede `LFA3Store.tick` çağırır; `tick` CPS 0'ken bile her karede `set({ lastTickTime })` yapıyordu ve `lastTickTime` `persist` listesinde. Sonuç: dokunulmayan ekran **10 s'de 602 kare** (kesintisiz 60 fps) ve saniyede ~60 JSON + AsyncStorage yazımı. Makine yükü 600'e çıktığında JS iş parçacığı boğuldu: arayüz ağacı dolu, ekran boş (D4 turu, `D4-kare/taban-laser-3.png`). Düşük yükte (47) ekran çiziliyordu; boş ekran yükle beliren belirti, kök sürekli yazım. Kod 1.3'ten (`4e26333a`, 2026-03-29). Hangi yığın: SK yığını (`SkNavigator › LFALaserScreen`, `yol.ts › lfaLaser`); Classic'te aynı ekran aynı store.
+- **Onarım `ee920642`:** CPS 0'ken `lastTickTime` en çok saniyede bir; kalıcı yazım saniyede bire kısıldı, her zaman son durumu yazar, uygulama arka plana geçince boşaltılır (`lfaKaliciBosalt`). CPS > 0 dalı (kombo + lastTickTime birlikte) aynen.
+- **Ölçüm (AVD, `tools/perf/lfa-kare.sh`):** boşta 10 s **602 → 0 kare**; çekirdeğe 40 dokunuş önce janky %3,2–3,3 · p90 26–34 ms (yük 25) → sonra %0–4,2 · p90 24–27 ms (yük 10). Kareler `LASER-kare/once-laser-en.png` · `sonra-laser-en.png`, tablo `LASER-kare/kare-zamani.tsv`.
+- **Test:** `src/store/LFA/__tests__/laserSicakYol.test.ts` 6 test (60 karede ≤ 1 store değişimi · lastTickTime saniyede ilerler · CPS > 0 kombo akar · 1 s'de tek yazım son durumla · yazımlar arası ≥ 1 s · boşaltma hemen yazar); elle mutasyon **5/5 tuttu** (zamanlayıcı mutantı ilk denemede kaçtı → ikinci pencere testi eklendi).
+- **Kabul (temiz ağaç `RN-541-lz` @ ee920642):** tsc 0 · `npx jest --no-cache --maxWorkers=2 --testTimeout=60000` 215 süit **3589 ✓ · 0 ✕** (13 atlanan) · `SK_SUNUCU_KOK=…/Server (52710750) SK_IOS_KOK=../IOS-541-d4 SK_IOS_REF=3581d767 bash tools/nobet/pre-push < /dev/null` → 🔴 0 = taban, exit 0. Ad taraması 0.
+
 ## 2026-11-10 · RN X114 D4-0 + D4-1 — LFA kare zamanı ölçeği · SK LFA oyun ekranı çekirdeği (iOS `LFAPlayView` eşi) · dal `sk-d4`, taban origin/sk **e3bff180** · orkestra ba8dd763 · **push yok**
 
 Not: `X114-D4-RN-LFA-NOTU-2026-11-10.md` (proje kökü).
