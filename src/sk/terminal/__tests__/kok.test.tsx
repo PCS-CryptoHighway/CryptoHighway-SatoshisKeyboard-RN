@@ -28,6 +28,7 @@ jest.mock('../../kabuk/ustBarOzeti', () => ({ useUstBarTazele: () => () => {} })
 
 import { SkTerminalKoku } from '../SkTerminalKoku';
 import { useTerminal } from '../servis';
+import { tT } from '../dil';
 import { beslemeSaati } from '../besleme';
 import { kanonaCevir, kanonikMetin } from '../kural/kanon';
 import { EMIR_BASLANGIC, POZISYON_BASLANGIC } from '../makine';
@@ -194,6 +195,26 @@ test('Ç7 servis kapalı: neden yazılır', async () => {
   await ciz();
   expect(metinler()).toContain('The terminal is not open on this server yet.');
   expect(metinler().some(m => m.startsWith('This month you paid'))).toBe(false);
+  // X114 D2 (iOS X97 #10 `modulSatiri`): Live Flow modül kapalıyken kök ailesinin cümlesi.
+  const akis = r.root.findAll(n => n.props.testID === 'sk-terminal-akis-durum' && typeof n.props.metin === 'string')[0];
+  expect(akis.props.metin).toBe('NOT OPEN ON THIS SERVER');
+});
+
+test('X114 D2: akış hatası modül kapalı → sk.m3.durum.kapali (TR); öteki hâl terminal cümlesi aynen', async () => {
+  const i18n = jest.requireMock('i18next') as { language: string };
+  i18n.language = 'tr';
+  try {
+    useTerminal.setState({ acik: true, neden: null, akis: null, akisHatasi: { tur: 'modulKapali' } } as never);
+    await ciz();
+    const durum = () => r.root.findAll(n => n.props.testID === 'sk-terminal-akis-durum' && typeof n.props.metin === 'string')[0].props.metin;
+    expect(durum()).toBe('BU SUNUCUDA AÇIK DEĞİL');
+    useTerminal.setState({ akisHatasi: { tur: 'ulasilamadi' } } as never);
+    await ciz();
+    expect(durum()).toBe(tT('sk.terminal.hata.ag'));
+  } finally {
+    i18n.language = 'en';
+    useTerminal.setState({ akisHatasi: null } as never);
+  }
 });
 
 test('Ç8 %10 · MAX teminatı P1X bakiyesinden ÷100 (usdBalance 10000 P1X = $100)', async () => {

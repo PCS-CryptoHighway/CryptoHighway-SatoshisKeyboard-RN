@@ -93,6 +93,16 @@ export const HATA_METNI: Record<HataTuru, string> = {
   ulasilamadi: 'sk.terminal.hata.ag',
 };
 
+/**
+ * X114 D2 (iOS X97 #10 `SKTerminalHatasi.modulSatiri`): Live Flow / Signal Board kendi
+ * sayfası da olur; orada «terminal açık değil» konuyu yanlış söyler. Modül kapalı satırı
+ * kök ailesinin onaylı cümlesi (`sk.m3.durum.kapali`, kabuk dili); öteki hâller aynen.
+ * Döndürdüğü bir ANAHTAR + hangi tablodan okunacağı: kabuk anahtarı terminal tablosunda yok.
+ */
+export const MODUL_KAPALI_SATIRI = 'sk.m3.durum.kapali';
+export const modulSatiri = (tur: HataTuru): { anahtar: string; kabuk: boolean } =>
+  tur === 'modulKapali' ? { anahtar: MODUL_KAPALI_SATIRI, kabuk: true } : { anahtar: HATA_METNI[tur], kabuk: false };
+
 /** `apiClient`in hata biçimi (`ApiError`): `{ status?, code?, message, details? }`. */
 export type SunucuHatasi = { status?: number; code?: string; message?: string; details?: unknown };
 

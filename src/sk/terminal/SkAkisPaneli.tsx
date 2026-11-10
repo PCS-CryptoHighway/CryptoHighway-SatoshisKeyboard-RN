@@ -17,7 +17,8 @@ import { rdl } from './tema';
 import { tT, tTf } from './dil';
 import { once } from './bicim';
 import { kisa, seciliParaDili } from '../para/sanalDolar';
-import { HATA_METNI } from './hata';
+import { modulSatiri } from './hata';
+import { skT } from '../kabuk/dil';
 import { useTerminal } from './servis';
 import { useOdak } from './odak';
 import type { AkisSatiriDTO } from './sozlesme';
@@ -26,6 +27,13 @@ import { SkTerminalBilgi } from './bilesen/SkTerminalBilgi';
 
 export const AKIS_YENILEME_MS = 60_000;
 export const AKIS_SATIRI = 14;
+
+/** X114 D2: neden satırı; modül kapalıysa kabuğun onaylı cümlesi (iOS `modulSatiri`). */
+const durumSatiri = (tur: Parameters<typeof modulSatiri>[0] | undefined): string => {
+  if (tur === undefined) return tT('sk.terminal.akis.bekliyor');
+  const s = modulSatiri(tur);
+  return s.kabuk ? skT(s.anahtar, 'NOT OPEN ON THIS SERVER') : tT(s.anahtar);
+};
 
 export const SkAkisPaneli: React.FC = () => {
   const akis = useTerminal(s => s.akis);
@@ -64,11 +72,7 @@ export const SkAkisPaneli: React.FC = () => {
           )}
         </>
       ) : (
-        <YuzeyDurumu
-          metin={tT(
-            akisHatasi ? HATA_METNI[akisHatasi.tur] : neden ? HATA_METNI[neden.tur] : 'sk.terminal.akis.bekliyor',
-          )}
-        />
+        <YuzeyDurumu testID="sk-terminal-akis-durum" metin={durumSatiri(akisHatasi?.tur ?? neden?.tur)} />
       )}
     </Kart>
   );
