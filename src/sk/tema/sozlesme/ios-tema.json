@@ -234,7 +234,7 @@
     "focus"
   ],
   "acikTemaKapisiYesil": false,
-  "varsayilanTemaIOS": "pro",
+  "varsayilanTemaIOS": "default",
   "classicTema": "pro",
   "aileAdlari": {
     "sfMono": "SF Mono",

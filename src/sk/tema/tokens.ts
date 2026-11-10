@@ -24,9 +24,9 @@
  *   · Classic paleti SABİT: Classic kapsamında etkin tema Pro'dur (iOS
  *     `TemaYonetici.classicTema`); RN'in Classic ekranları `src/theme/colors.ts`
  *     okur ve o dosya da sabittir (`sozlesme/classic-palet.json`).
- *   · Varsayılan tema Default (bayrak şartı, Reader 2026-09-25). ⚠ iOS kodu
- *     bugün `.pro` açıyor (plan §0.6 "Açılış teması" açık maddesi); RN A-10'dan
- *     beri Default açar. Fark bilinçlidir ve `VARSAYILAN_TEMA_IOS`ta yazılıdır.
+ *   · Varsayılan tema Default (bayrak şartı, Reader 2026-09-25). RN A-10'dan
+ *     beri Default açar; iOS da X95'ten (2fe8996d) beri Default açıyor — fark
+ *     kapandı, `VARSAYILAN_TEMA_IOS` iOS'tan üretilen değerle aynı tutulur.
  */
 
 // ── Temalar ──────────────────────────────────────────────────────────────
@@ -49,8 +49,8 @@ export const TEMA_ADLARI: Record<SkTemaAdi, string> = {
 };
 
 export const VARSAYILAN_TEMA: SkTemaAdi = 'default';
-/** iOS `TemaYonetici.varsayilanTema` bugün — açık madde (plan §0.6). */
-export const VARSAYILAN_TEMA_IOS: SkTemaAdi = 'pro';
+/** iOS `TemaYonetici.varsayilanTema` (X95'ten beri Default; RN ile aynı). */
+export const VARSAYILAN_TEMA_IOS: SkTemaAdi = 'default';
 /** iOS `TemaYonetici.classicTema`: Classic kapsamında çizilen tema. */
 export const CLASSIC_TEMA: SkTemaAdi = 'pro';
 
