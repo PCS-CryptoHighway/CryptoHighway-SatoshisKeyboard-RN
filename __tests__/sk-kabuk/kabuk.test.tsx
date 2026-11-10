@@ -55,8 +55,9 @@ jest.mock('../../src/services/apiClient', () => ({
 jest.mock('../../src/sk/ekranlar/ayarlar/bildirimIzni', () => ({ izinDurumu: () => Promise.resolve('izinli'), sistemAyarlariniAc: jest.fn() }));
 const mockTazele = jest.fn();
 let mockSeri: number | null = 0;
+let mockH2o: string | null = '-';
 jest.mock('../../src/sk/kabuk/ustBarOzeti', () => ({
-  useUstBarOzeti: () => ({ avatarUrl: '', para: '-', gold: '-', h2o: '-', seri: mockSeri, okunmamis: 3, bagli: false, cevrimici: 0 }),
+  useUstBarOzeti: () => ({ avatarUrl: '', para: '-', gold: '-', h2o: mockH2o, seri: mockSeri, okunmamis: 3, bagli: false, cevrimici: 0 }),
   useUstBarTazele: () => mockTazele,
 }));
 
@@ -69,6 +70,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ray } from '../../src/sk/kabuk/sozlesme';
 import { cipCizilirMi, RAY_YUKSEKLIGI } from '../../src/sk/kabuk/SkRaySatiri';
 import { OLCU } from '../../src/sk/kabuk/tema';
+import { SkBakiyeSeridi } from '../../src/sk/kabuk/SkUstBar';
 import { bosKok, YOL_TABANI } from '../../src/sk/kabuk/yol';
 import { useQuestDurumu } from '../../src/store/questStore';
 
@@ -264,6 +266,33 @@ test('Workshop kökü: SK INVENTORY dürüst iskeleti (iOS SKEnvanterKoku, I4-K2
   expect(var_(r, 'sk-envanter-koku')).toBe(true);
   expect(var_(r, 'sk-bekleyen-keyboard-workshop')).toBe(false);
   expect(var_(r, 'sk-bilgi-inventory.nft')).toBe(true);
+});
+
+test('X114 D1: okunmamış H2O üst çubukta düğme çizmez; okununca düğme gelir (iOS X97 #17)', async () => {
+  mockH2o = null;
+  try {
+    const r = await kur();
+    expect(var_(r, 'sk-ust-bar-h2o')).toBe(false);
+  } finally {
+    mockH2o = '-';
+  }
+  mockH2o = '40';
+  try {
+    const r = await kur();
+    expect(var_(r, 'sk-ust-bar-h2o')).toBe(true);
+  } finally {
+    mockH2o = '-';
+  }
+});
+
+test('X114 D1: bakiye şeridi (çekmece) okunmamış H2O\'yu da çizmez (iOS SKBakiyeSeridi)', () => {
+  const ozet = { avatarUrl: '', para: '$1', gold: '2', seri: 0, okunmamis: 0, bagli: false, cevrimici: 0 };
+  let r!: ReactTestRenderer.ReactTestRenderer;
+  act(() => { r = ReactTestRenderer.create(<SkBakiyeSeridi ozet={{ ...ozet, h2o: null }} renk="#fff" />); });
+  expect(r.root.findAll(n => n.props.testID === 'sk-bakiye-h2o').length).toBe(0);
+  expect(JSON.stringify(r.toJSON())).not.toContain('H2O');
+  act(() => { r.update(<SkBakiyeSeridi ozet={{ ...ozet, h2o: '40' }} renk="#fff" />); });
+  expect(r.root.findAll(n => n.props.testID === 'sk-bakiye-h2o').length).toBeGreaterThan(0);
 });
 
 test('Pro piyasa pili: BTC\'de tek piyasa; coin dönünce ETH · PAXG; pil piyasayı seçer, kök değişmez', async () => {

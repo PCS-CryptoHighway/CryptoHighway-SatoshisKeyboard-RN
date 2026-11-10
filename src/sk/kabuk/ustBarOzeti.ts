@@ -36,7 +36,8 @@ export type SkUstBarOzeti = {
   avatarUrl: string;
   para: string;
   gold: string;
-  h2o: string;
+  /** `null` = okunamadı: düğme ve şerit parçası çizilmez (iOS `h2o: String?`, X97 #17 · RN X114 D1). */
+  h2o: string | null;
   /** Gösterilecek seri; 0 = `DAY ONE`; `null` = okunamadı (iOS `seri: Int?`). */
   seri: number | null;
   okunmamis: number;
@@ -77,11 +78,12 @@ export const seriDegeri = (govde: unknown, simdi: Date = new Date()): number | n
 
 /**
  * `GET /sk/wallet` gövdesi → H2O metni (iOS `SKPaketParasi.metin` H2O kuralı:
- * centi; tam ise kesirsiz, değilse iki hane; ayraç oyuncunun dili). Okunamazsa `-`.
+ * centi; tam ise kesirsiz, değilse iki hane; ayraç oyuncunun dili). Okunamazsa `null`
+ * (X114 D1: iOS X97 #17 — okunmamış H2O'da düğme yok; önce `-` basan boş düğmeydi).
  */
-export const h2oMetni = (govde: unknown, dil: ParaDili): string => {
+export const h2oMetni = (govde: unknown, dil: ParaDili): string | null => {
   const c = cuzdanCoz(govde)?.balances?.h2oCenti;
-  if (c === undefined) return '-';
+  if (c === undefined) return null;
   const hane = c % 100 === 0 ? 0 : 2;
   return sayiMetni(c / 100, dil, { min: hane, max: hane });
 };

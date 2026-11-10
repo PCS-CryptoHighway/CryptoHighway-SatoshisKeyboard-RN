@@ -174,14 +174,14 @@ describe('üst çubuk H2O sunucudan (/sk/wallet balances.h2oCenti)', () => {
     expect((await oku()).h2o).toBe('0');
   });
 
-  it('cüzdan modülü kapalı (403) → "-"', async () => {
+  it('cüzdan modülü kapalı (403) → null (X114 D1: düğme çizilmez)', async () => {
     sunucu({ '/sk/wallet': { error: { status: 403, message: 'kapalı' } } });
-    expect((await oku()).h2o).toBe('-');
+    expect((await oku()).h2o).toBeNull();
   });
 
-  it('balances yok → "-"', async () => {
+  it('balances yok → null', async () => {
     sunucu({ '/sk/wallet': { data: {} } });
-    expect((await oku()).h2o).toBe('-');
+    expect((await oku()).h2o).toBeNull();
   });
 });
 
@@ -195,7 +195,7 @@ describe('h2oMetni (iOS `SKPaketParasi.metin` H2O kuralı)', () => {
     expect(h2oMetni({ balances: { h2oCenti: c } }, d)).toBe(beklenen);
   });
   it.each([undefined, null, {}, { balances: null }, { balances: { h2oCenti: 1.5 } }, { balances: { h2oCenti: '40' } }])(
-    'okunamayan %p → "-"',
-    ham => expect(h2oMetni(ham, 'en')).toBe('-'),
+    'okunamayan %p → null',
+    ham => expect(h2oMetni(ham, 'en')).toBeNull(),
   );
 });

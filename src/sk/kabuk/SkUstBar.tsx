@@ -72,7 +72,10 @@ export const SkUstBar: React.FC<Props> = ({ dunya }) => {
           <SkRehberCipi deneme={ozet.deneme} onPress={() => { his(); git('tutorials'); }} />
           <Deger metin={ozet.para} renk={r.vurgu} onPress={() => git('wallet')} />
           <Deger metin={ozet.gold} etiket={skT('sk.birim.gold', 'gold')} renk={r.metin} onPress={() => git('wallet')} />
-          <Deger metin={ozet.h2o} etiket={skT('sk.birim.h2o', 'H2O')} renk={r.veri} onPress={() => git('wallet')} />
+          {/* X114 D1 (iOS X97 #17): okunmamış H2O'da düğme yok — boş etiketli düğme ve fazladan aralık çizilmez. */}
+          {ozet.h2o !== null ? (
+            <Deger testID="sk-ust-bar-h2o" metin={ozet.h2o} etiket={skT('sk.birim.h2o', 'H2O')} renk={r.veri} onPress={() => git('wallet')} />
+          ) : null}
           <Pressable
             testID="sk-ust-bar-seri"
             // iOS `ZeroLaw.daysVoice` (SKUstBar.swift:346): "12 day streak" · "Henüz günlük Streak yok, ilk gün".
@@ -129,8 +132,8 @@ export const SkUstBar: React.FC<Props> = ({ dunya }) => {
 };
 
 /** ⚠ DEĞER VE BİRİM AYRI METİNLERDİR: "gold" çevrilebilir, sayı değildir. */
-const Deger: React.FC<{ metin: string; etiket?: string; renk: string; onPress: () => void }> = ({ metin, etiket, renk, onPress }) => (
-  <Pressable onPress={() => { his(); onPress(); }} style={styles.deger}>
+const Deger: React.FC<{ metin: string; etiket?: string; renk: string; onPress: () => void; testID?: string }> = ({ metin, etiket, renk, onPress, testID }) => (
+  <Pressable testID={testID} onPress={() => { his(); onPress(); }} style={styles.deger}>
     <SkYazi rol="satirMetni" renk={renk} mono>{metin}</SkYazi>
     {etiket ? <SkYazi rol="satirMetni" renk={renk}>{etiket}</SkYazi> : null}
   </Pressable>
@@ -143,9 +146,14 @@ export const SkBakiyeSeridi: React.FC<{ ozet: SkUstBarOzeti; renk: string }> = (
     <SkYazi rol="satirMetni" renk={renk}>·</SkYazi>
     <SkYazi rol="satirMetni" renk={renk} mono>{ozet.gold}</SkYazi>
     <SkYazi rol="satirMetni" renk={renk}>{skT('sk.birim.gold', 'gold')}</SkYazi>
-    <SkYazi rol="satirMetni" renk={renk}>·</SkYazi>
-    <SkYazi rol="satirMetni" renk={renk} mono>{ozet.h2o}</SkYazi>
-    <SkYazi rol="satirMetni" renk={renk}>{skT('sk.birim.h2o', 'H2O')}</SkYazi>
+    {/* X114 D1: iOS `SKBakiyeSeridi` gibi okunmamış H2O şeritte de yok. */}
+    {ozet.h2o !== null ? (
+      <>
+        <SkYazi rol="satirMetni" renk={renk}>·</SkYazi>
+        <SkYazi testID="sk-bakiye-h2o" rol="satirMetni" renk={renk} mono>{ozet.h2o}</SkYazi>
+        <SkYazi rol="satirMetni" renk={renk}>{skT('sk.birim.h2o', 'H2O')}</SkYazi>
+      </>
+    ) : null}
   </View>
 );
 
