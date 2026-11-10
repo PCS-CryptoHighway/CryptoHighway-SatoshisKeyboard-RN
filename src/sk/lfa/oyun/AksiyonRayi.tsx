@@ -5,9 +5,8 @@
  *   ULTI      → `sendUltimate()`, yalnız `canUltimate` penceresinde açık (iOS `.disabled(!canUltimate)`).
  *   TAP       → `sendNormal()` (yüzeyle aynı eylem; iOS TAP hapı yalnız orta titreşim).
  *   ONE/OMEG  → `canOmegatsu` ise Omegatsu, değilse Onegetsu; Omegatsu fazı sürerken kapalı.
- * Alt etiketler iOS anahtarlarıyla (`lfa.action.*.sub`, `etiket.*`); tabloya D4-2 girer, o güne
- * dek `skT` iOS'un EN baytını yedek olarak basar (yeni TR uydurulmaz). ONE/OMEG adları iOS'ta da
- * sabit İngilizce.
+ * Alt etiketler iOS anahtarlarıyla (`lfa.action.*.sub`, `etiket.*`), oyun dil tablosundan (D4-2,
+ * `dil.ts › oyunT`; iOS baytı, üreteç `dil/uret.mjs`). ONE/OMEG adları iOS'ta da sabit İngilizce.
  *
  * ALT PAY (X97 #1 eşi): SK kabuğunda `altPay` = kapsülün örttüğü yükseklik (iOS
  * `SKAltNavigator.ortuPayi` = normalize(yükseklik + altPay + insetUst); RN `SkKabuk` aynı formül).
@@ -21,12 +20,10 @@ import { LFA_SABITLERI } from '../../../store/LFA/lfaSabitleri';
 import { ONEGETSU_P1X_BEDELI } from '../../../components/LFA/LfaSoketKoprusu';
 import { useTema } from '../../tema';
 import { SkYazi } from '../../kabuk/SkYazi';
-import { skT, skDil } from '../../kabuk/dil';
 import { fx } from '../../fx/fx';
 import { kisa, seciliParaDili } from '../../para/sanalDolar';
 import { sayiMetni } from '../../sayi/sayi';
-// `%@` / `%N$@` tek biçimleyiciden (konumlu biçim yasası, `sayi/__tests__/konumluBicim`).
-import { bicimle } from '../../terminal/dil';
+import { oyunT, oyunTf } from './dil';
 
 export const KABUK_DISI_ALT_PAY = 40;
 const P1X_DOLAR = 100;
@@ -63,23 +60,23 @@ export const AksiyonRayi: React.FC<{ altPay?: number }> = ({ altPay }) => {
 
   const saniye = sayiMetni(LFA_SABITLERI.OMEGATSU_PHASE_MS / 1000, seciliParaDili(), { min: 1, max: 1 });
   const sagAlt = canOmegatsu
-    ? bicimle(skT('lfa.action.omeg.sub', skDil() === 'tr' ? 'BOSS · %@ sn' : 'BOSS · %@s'), saniye)
-    : bicimle(skT('lfa.action.one.sub', '%@'), kisaBedel(ONEGETSU_P1X_BEDELI));
+    ? oyunTf('lfa.action.omeg.sub', saniye)
+    : oyunTf('lfa.action.one.sub', kisaBedel(ONEGETSU_P1X_BEDELI));
 
   return (
     <View testID="lfa-oyun-ray" style={[styles.ray, { paddingBottom: altPay ?? KABUK_DISI_ALT_PAY }]}>
       <Hap
         testID="lfa-oyun-ulti"
-        ad={skT('etiket.ulti', 'ULTI')}
-        alt={skT('lfa.action.ulti.sub', 'BURN COMBO')}
+        ad={oyunT('etiket.ulti')}
+        alt={oyunT('lfa.action.ulti.sub')}
         renk={r.amber ?? r.vurgu}
         acik={canUltimate}
         onPress={ulti}
       />
       <Hap
         testID="lfa-oyun-tap"
-        ad={skT('etiket.tap', 'TAP')}
-        alt={skT('lfa.action.tap.sub', 'ATTACK')}
+        ad={oyunT('etiket.tap')}
+        alt={oyunT('lfa.action.tap.sub')}
         renk={r.vurgu}
         acik
         onPress={tap}
