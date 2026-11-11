@@ -135,12 +135,17 @@ export class KocMotoru {
     else if (onceki) this.goster(sec(KOC_OMEG_KAPANDI, this.o.zar()), 'hard', KOC.kapandiTutusSn, true);
   }
 
-  /** Ekran kayboldu: bekleyen her zamanlayıcı iptal. */
+  /**
+   * Ekran kayboldu (ya da effect yeniden koşuyor): bekleyen her zamanlayıcı iptal, yuva boşalır.
+   * Dinleyicilere dokunulmaz — her abone kendi aboneliğini bırakır. (Emülatör ölçümü: dinleyiciler
+   * silinince ve gizleme zamanlayıcısı iptal edilince yuva «görünür» kalıyordu; koç bir daha
+   * konuşmadı, satır donuk kaldı.)
+   */
   bitir() {
     this.tutamaklar.forEach(t => this.o.iptal(t));
     this.tutamaklar.clear();
     this.bekleyen = null;
-    this.dinleyiciler.clear();
+    if (this.durum.gorunur) this.yaz({ ...this.durum, gorunur: false });
   }
 }
 

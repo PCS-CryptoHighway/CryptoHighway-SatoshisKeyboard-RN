@@ -65,5 +65,5 @@ const styles = StyleSheet.create({
   kutu: { alignItems: 'center', gap: 6 },
   rakamYeri: { minHeight: RAKAM_YERI, justifyContent: 'center', alignSelf: 'stretch', alignItems: 'center' },
   rakam: { fontWeight: '900', fontFamily: 'monospace', fontVariant: ['tabular-nums'] },
-  kademe: { alignItems: 'center', gap: 2 },
+  kademe: { alignItems: 'center', gap: 2, overflow: 'visible' },
 });

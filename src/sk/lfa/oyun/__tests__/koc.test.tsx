@@ -256,6 +256,20 @@ describe('motor', () => {
     expect(m.oku().gorunur).toBe(false);
   });
 
+  it('bitir yuva doluyken: yuva boşalır, abone kalır; yeniden başlayınca konuşur (effect yeniden koşusu)', () => {
+    const { m, ilerle } = kur();
+    let cagri = 0;
+    m.abone(() => { cagri++; });
+    m.goster('dolu', 'medium', 10);
+    m.bitir();
+    expect(m.oku().gorunur).toBe(false);
+    const once = cagri;
+    m.basla();
+    ilerle(1000);
+    expect(m.oku()).toMatchObject({ metin: 'ask. how?', gorunur: true });
+    expect(cagri).toBeGreaterThan(once);
+  });
+
   it('bitir: bekleyen zamanlayıcılar iptal, dinleyici çağrılmaz', () => {
     const { m, ilerle, bekleyenIs } = kur();
     let cagri = 0;
@@ -369,6 +383,16 @@ describe('ekran: koç katmanı, hale, dokunuş', () => {
     const mh = stil(bul(r, 'lfa-oyun-kademe-hale').find(n => typeof n.type === 'string')!);
     expect(mh.width).toBe(2 * KOMBO_HALE_YARICAP);
     expect([KOC_HALE_YARICAP, KOMBO_HALE_YARICAP, HALE_DIKEY_OLCEK, HALE_MERKEZ_OPAKLIK]).toEqual([130, 90, 0.32, 0.85]);
+    // Ortalama yüzdesiz (Android'de `left: '50%'` + eksi kenar boşluğu haleyi metnin sağına kaydırdı):
+    // kap tam kaplar ve ortalar; hiçbir hale kutusunda yüzde konum yok.
+    for (const id of ['lfa-koc-hale', 'lfa-oyun-kademe-hale']) {
+      const ic = bul(r, id).find(n => typeof n.type === 'string')!;
+      let ust = ic.parent;
+      while (ust && (typeof ust.type !== 'string' || ust.props.testID === id)) ust = ust.parent;
+      const kap = stil(ust!);
+      expect(kap).toMatchObject({ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' });
+      expect(JSON.stringify([kap, stil(ic)])).not.toMatch(/%/);
+    }
     act(() => r.unmount());
   });
 

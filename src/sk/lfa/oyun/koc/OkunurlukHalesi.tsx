@@ -16,31 +16,47 @@ export const HALE_MERKEZ_OPAKLIK = 0.85;
 export const KOC_HALE_YARICAP = 130;
 export const KOMBO_HALE_YARICAP = 90;
 
-export const OkunurlukHalesi: React.FC<{ yaricap: number; testID?: string }> = ({ yaricap, testID }) => {
+export const OkunurlukHalesi: React.FC<{
+  yaricap: number;
+  testID?: string;
+}> = ({ yaricap, testID }) => {
   const derinlik = useTema().renk.derinlik;
   const cap = yaricap * 2;
   return (
-    <View
-      testID={testID}
-      pointerEvents="none"
-      style={[
-        styles.kutu,
-        { width: cap, height: cap, marginLeft: -yaricap, marginTop: -yaricap, transform: [{ scaleY: HALE_DIKEY_OLCEK }] },
-      ]}
-    >
-      <Svg width={cap} height={cap}>
-        <Defs>
-          <RadialGradient id="okunurluk" cx="50%" cy="50%" r="50%">
-            <Stop offset="0" stopColor={derinlik} stopOpacity={HALE_MERKEZ_OPAKLIK} />
-            <Stop offset="1" stopColor={derinlik} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Rect x="0" y="0" width={cap} height={cap} fill="url(#okunurluk)" />
-      </Svg>
+    // Ortalama yüzdesiz: tam kaplayan kap + ortalanmış 2r kutu (Android'de `left: '50%'` + eksi
+    // kenar boşluğu ortalamadı — emülatörde hale metnin sağına kaydı, D4-3 ölçümü).
+    <View pointerEvents="none" style={styles.kap}>
+      <View
+        testID={testID}
+        style={{
+          width: cap,
+          height: cap,
+          transform: [{ scaleY: HALE_DIKEY_OLCEK }],
+        }}
+      >
+        <Svg width={cap} height={cap}>
+          <Defs>
+            <RadialGradient id="okunurluk" cx="50%" cy="50%" r="50%">
+              <Stop
+                offset="0"
+                stopColor={derinlik}
+                stopOpacity={HALE_MERKEZ_OPAKLIK}
+              />
+              <Stop offset="1" stopColor={derinlik} stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Rect x="0" y="0" width={cap} height={cap} fill="url(#okunurluk)" />
+        </Svg>
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  kutu: { position: 'absolute', left: '50%', top: '50%' },
+  kap: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'visible',
+  },
 });

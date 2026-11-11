@@ -69,7 +69,7 @@ export const KocSatiri: React.FC<{ motor: KocMotoru }> = ({ motor }) => {
 };
 
 const styles = StyleSheet.create({
-  kutu: { height: KOC_KUTU_BOYU, alignSelf: 'stretch', justifyContent: 'center', alignItems: 'center' },
-  satir: { paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
+  kutu: { height: KOC_KUTU_BOYU, alignSelf: 'stretch', justifyContent: 'center', alignItems: 'center', overflow: 'visible' },
+  satir: { paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', overflow: 'visible' },
   metin: { fontFamily: 'monospace', textAlign: 'center' },
 });
