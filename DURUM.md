@@ -1,3 +1,9 @@
+## 2026-11-11 · RN küçük iki dal — ölü `sidebar.sections.inventory.nfts` (KARAR 132) + tema sözleşmesi `rayYuksekligi` (iOS X124-i) · dallar `sk-tema-ray37` → `sk-olu-nfts` (üst üste), taban origin/sk bd054857 · orkestra ba8dd763 · **push yok**
+
+- **`8cdf6f58` tema:** iOS fb49bd8e `RDLOlcu.rayYuksekligi = 37` ekledi; RN `src/sk/tema/sozlesme/ios-tema.json` taşımıyordu → iOS ağacı fb49bd8e'deyken `sk_tema_sozlesme` 🔴 (önceki ayna koşusu iOS ağacı 3581d767'deyken koştuğu için görmedi). Üreteç yeniden koşuldu (+1 satır), `OLCU_SABIT.rayYuksekligi = 37`, `tokenler.test` iOS değerine çivili, `SkRaySatiri › RAY_GORUNEN` artık bu sabiti okur (37 tek kaynak). Mutasyon 3/3 (token 36 · JSON satırı yok · ray sabiti 38).
+- **`09ef1f02` nfts:** Reader 11-11 «ölü anahtarlar silinsin». `sidebar.sections.inventory.nfts` EN «NFTs (Soon)» · TR «NFTs» silindi; çağıran 0 (Sidebar yalnız `title` · `items` · `refinement` okur; X122a ölçümü). `lockScreen.modules.nfts` ayrı anahtar, dokunulmadı. `esya_rn_mutasyon.py` M56 çapası komşu `refinement`e taşındı; mutasyon 156/156 tuttu (M56 öldü).
+- **Kabul:** tam jest ve pre-push aşağıda (yığının ucunda).
+
 ## 2026-11-10 · RN X114 D4-2 — LFA oyun ekranının dil tablosu, iOS `LFAPlayView`dan üreteçle · dal `sk-d42`, taban origin/sk **f77dee56** (ayna) · orkestra ba8dd763 · **push yok**
 
 - **Üreteç `src/sk/lfa/oyun/dil/uret.mjs`** (salon/sefer deseni, iOS sabit ref `git show`, iOS'a yazmaz): anahtar listesi elle yazılmaz, iOS ekran dosyasından çıkarılır — `"etiket.*"`/`"lfa.*"` literalleri + `Text("…")` cümle-anahtarı, iOS EN tablosunda (strings ya da stringsdict) olanlar. Tabloda olmayan literal 🔴; bilinen tek çapa `lfa.game` (`.coachmarkAnchor`, metin değil) `CAPA`da. TR'si olmayan anahtar 🔴 (yeni TR uydurulmaz). `--dogrula` çıkış 0 🟢 · 1 🔴 · 2 ⚪.
