@@ -1386,7 +1386,6 @@
       "inventory": {
         "title": "Inventory",
         "items": "Items",
-        "nfts": "NFTs (Soon)",
         "refinement": "Quantum Reforge"
       },
       "purchase": "Subscribe",

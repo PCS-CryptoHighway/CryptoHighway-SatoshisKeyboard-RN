@@ -94,7 +94,8 @@ M = [
     ("M53 realize düğmesi Gerçekleştir'e döner", "src/sk/ekran/dil/tr.json", "\"Tümünü Kapat\"", "\"Tümünü Gerçekleştir\""),
     ("M54 realize düğmesi Realize Et olur (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Tümünü Realize Et\""),
     # Blok 272 eki 5 · onay 19 D-1 (öğe ğ yazımı) — defter yeniden doldu: satır çapaları description3'e
-    ("M56 ğ'li öğe döner (kenar çubuğu envanter)", LO, "\"items\": \"Eşyalar\",\n        \"nfts\"", "\"items\": \"Öğeler\",\n        \"nfts\""),
+    # 11-11 (KARAR 132, Reader «ölü anahtarlar silinsin»): `inventory.nfts` silindi → çapa komşusu `refinement`.
+    ("M56 ğ'li öğe döner (kenar çubuğu envanter)", LO, "\"items\": \"Eşyalar\",\n        \"refinement\"", "\"items\": \"Öğeler\",\n        \"refinement\""),
     # Blok 480: hukuki öğe istisnası kapandı (Şartlar Server'a eşit); M57 yeni hukuki ürün istisnasının bayatlığını sınar.
     ("M57 hukuki ürün istisnası bayat (Server §4 başlığı değişir)", LO, "\"4. SANAL ÜRÜNLER VE UYGULAMA-İÇİ SATIN ALMALAR\"", "\"4. SANAL EŞYALAR VE UYGULAMA-İÇİ SATIN ALMALAR\""),
     # Onay 22: defter yine boş → M58/M59 boş-defter kuralına (E4: defter ⊆ BEKLENEN kümeleri)
