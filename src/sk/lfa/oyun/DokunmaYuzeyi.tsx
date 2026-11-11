@@ -12,6 +12,7 @@ import { useLFAStore } from '../../../store/LFA/LFAStore';
 import { fx } from '../../fx/fx';
 import { skT } from '../../kabuk/dil';
 import { ParmakIzci } from './dokunma';
+import { kocDokunus } from './koc/KocKatmani';
 
 export const DokunmaYuzeyi: React.FC = () => {
   const izci = useRef(new ParmakIzci()).current;
@@ -25,9 +26,11 @@ export const DokunmaYuzeyi: React.FC = () => {
       if (tur === 'kaydirma') {
         fx.his('heavy');
         useLFAStore.getState().sendDash();
+        kocDokunus();
       } else if (tur === 'dokunus') {
         fx.his('medium');
         useLFAStore.getState().sendNormal();
+        kocDokunus();
       }
     }
   };

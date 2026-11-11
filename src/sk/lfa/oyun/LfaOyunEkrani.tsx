@@ -7,7 +7,8 @@
  * D4-6 kaplamalar · D4-7 rota. ROTA BAĞLI DEĞİL: Classic `LFAScreen`, Mini ve Laser aynen durur.
  *
  * Katman sırası (Android dokunuşu en üstteki kardeşe verir — X94b): zemin → yüzey → kombo
- * (`pointerEvents none`, yüzeyi delmez) → ray (en üstte, hapları yüzeyin altında kalmaz).
+ * (`pointerEvents none`, yüzeyi delmez) → koç (D4-3, bindirme, `pointerEvents none`) → ray (en üstte,
+ * hapları yüzeyin altında kalmaz).
  * Kök hiçbir store alanına abone değildir; kombo ve pencereler yapraklarda okunur.
  */
 import React from 'react';
@@ -16,6 +17,7 @@ import { useTema } from '../../tema';
 import { DokunmaYuzeyi } from './DokunmaYuzeyi';
 import { KomboBlogu } from './KomboBlogu';
 import { AksiyonRayi } from './AksiyonRayi';
+import { KocKatmani } from './koc/KocKatmani';
 
 export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
   const r = useTema().renk;
@@ -26,6 +28,7 @@ export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
         <View pointerEvents="none" style={styles.ust}>
           <KomboBlogu />
         </View>
+        <KocKatmani />
         <AksiyonRayi altPay={altPay} />
       </View>
     </View>

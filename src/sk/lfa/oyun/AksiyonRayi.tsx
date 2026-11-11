@@ -24,6 +24,7 @@ import { fx } from '../../fx/fx';
 import { kisa, seciliParaDili } from '../../para/sanalDolar';
 import { sayiMetni } from '../../sayi/sayi';
 import { oyunT, oyunTf } from './dil';
+import { kocDokunus } from './koc/KocKatmani';
 
 export const KABUK_DISI_ALT_PAY = 40;
 const P1X_DOLAR = 100;
@@ -46,6 +47,7 @@ export const AksiyonRayi: React.FC<{ altPay?: number }> = ({ altPay }) => {
   const tap = () => {
     fx.his('medium');
     useLFAStore.getState().sendNormal();
+    kocDokunus(); // iOS TAP hapı da `triggerPump` → koçun 28. dokunuş sayacı
   };
   const sag = () => {
     if (useLFAStore.getState().isOmegatsuActive) return;

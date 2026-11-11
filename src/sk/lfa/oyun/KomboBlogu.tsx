@@ -16,6 +16,7 @@ import { useTema } from '../../tema';
 import { SkYazi } from '../../kabuk/SkYazi';
 import { KOMBO_BASAMAKLARI, basamakEtiketi, komboBasamagi } from '../../ekranlar/rehber/icerik';
 import { renk } from '../../ekranlar/rehber/renk';
+import { KOMBO_HALE_YARICAP, OkunurlukHalesi } from './koc/OkunurlukHalesi';
 
 export const RAKAM_PUNTO = 80;
 export const RAKAM_YERI = 86;
@@ -50,6 +51,8 @@ export const KomboBlogu: React.FC = () => {
       </View>
       {tanim ? (
         <View testID="lfa-oyun-kademe" style={styles.kademe}>
+          {/* X97 #13: «COMBO» etiketi merkez halede kaybolmasın — okunurluk zemini (iOS 90). */}
+          <OkunurlukHalesi yaricap={KOMBO_HALE_YARICAP} testID="lfa-oyun-kademe-hale" />
           <SkYazi rol="etiket" renk={renk(tanim.parilti, t)} tekSatir>{tanim.etiket}</SkYazi>
           <SkYazi rol="etiket" renk={r.soluk} tekSatir mono>{basamakEtiketi(basamak)}</SkYazi>
         </View>
