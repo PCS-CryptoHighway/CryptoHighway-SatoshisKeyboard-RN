@@ -115,11 +115,7 @@ export const WebSocketProvider = ({ children, token }: Props) => {
   );
 
   const baglantiDinle = useCallback(
-    (fn: (acik: boolean) => void) => {
-      // Önce bugünkü gerçek durum: köprü soket zaten açıkken kurulursa vuruşlar kuyrukta kalmaz.
-      fn(istemci.durum === 'acik');
-      return istemci.durumDinle(d => fn(d === 'acik'));
-    },
+    (fn: (acik: boolean) => void) => istemci.baglantiDinle(fn),
     [istemci],
   );
 

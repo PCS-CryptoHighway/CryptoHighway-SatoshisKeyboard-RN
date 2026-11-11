@@ -90,6 +90,16 @@ export class WsIstemcisi {
     return () => this.durumDinleyicileri.delete(fn);
   }
 
+  /**
+   * Açık mı? (X114-D4-5 LFA vuruş kutusu) — abone olunca ÖNCE bugünkü gerçek durum bildirilir,
+   * sonra her değişim. Bugünkü durum atlanırsa soket zaten açıkken kurulan dinleyici «kopuk» sanır
+   * ve vuruşlar sonsuza dek kuyrukta kalır. `acik` yalnız `onopen`da yazılır.
+   */
+  baglantiDinle(fn: (acik: boolean) => void): () => void {
+    fn(this.durum === 'acik');
+    return this.durumDinle(d => fn(d === 'acik'));
+  }
+
   /** Token geldi ya da değişti. Açık sokette `refreshAuth`, yoksa bağlan. */
   tokenDegisti(token: string | null): void {
     const onceki = this.token;

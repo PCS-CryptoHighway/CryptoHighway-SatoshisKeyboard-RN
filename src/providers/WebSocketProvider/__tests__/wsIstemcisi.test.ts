@@ -98,6 +98,31 @@ describe('yeniden bağlanma gecikmesi', () => {
 });
 
 describe('WsIstemcisi', () => {
+  it('X114-D4-5 Provider bağlamı baglantiDinle\'yi istemciden verir (bugünkü durum kuralı tek yerde)', () => {
+    const kaynak = require('fs').readFileSync(require('path').join(__dirname, '..', 'WebSocketProvider.tsx'), 'utf8') as string;
+    const m = kaynak.match(/const baglantiDinle = useCallback\(([\s\S]*?)\n  \);/);
+    expect(m).not.toBeNull();
+    expect(m![1]).toMatch(/=> istemci\.baglantiDinle\(fn\)/);
+    expect(m![1]).not.toMatch(/durumDinle/);
+    expect(kaynak).toMatch(/sendMessage,\n\s+baglantiDinle,/);
+  });
+
+  it('X114-D4-5 baglantiDinle: bugünkü durum hemen, sonra açılış/kapanış; açık yalnız onopen\'da', () => {
+    const { istemci, soketler } = kur();
+    istemci.tokenDegisti('t1');
+    const kopuk: boolean[] = [];
+    istemci.baglantiDinle(v => kopuk.push(v));
+    expect(kopuk).toEqual([false]); // soket kuruldu ama açılmadı (el sıkışma penceresi)
+    soketler[0].ac();
+    expect(kopuk[kopuk.length - 1]).toBe(true);
+    const sonradan: boolean[] = [];
+    const birak = istemci.baglantiDinle(v => sonradan.push(v));
+    expect(sonradan).toEqual([true]); // açıkken kurulan dinleyici «bağlı» duyar
+    soketler[0].kapan(1006);
+    expect(sonradan[sonradan.length - 1]).toBe(false);
+    birak();
+  });
+
   it('ikinci cihaz girişi: sessionReplaced + 4000 sonrası kendiliğinden bağlanmaz (döngü yok)', () => {
     const { istemci, soketler, zamanlar, zamaniIlerlet } = kur();
     istemci.tokenDegisti('t1');
