@@ -330,6 +330,8 @@ export const OLCULER: Record<SkTemaAdi, SkOlcu> = {
 export const OLCU_SABIT = {
   cipKosesi: 4,
   altBarPayi: 92,
+  /** iOS `RDLOlcu.rayYuksekligi` (X124-i): ray satırının GÖRÜNEN boyu, ölçeksiz; dokunma `hedef`. */
+  rayYuksekligi: 37,
   hedef: 44,
 } as const;
 

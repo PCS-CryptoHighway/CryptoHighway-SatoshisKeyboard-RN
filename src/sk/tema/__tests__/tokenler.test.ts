@@ -145,6 +145,7 @@ test('ölçüler: 9 tema × 7 + sabitler iOS `SKOlcu`/`RDLOlcu` ile birebir', ()
   expect(OLCULER).toEqual(ios.olcu);
   expect(OLCU_SABIT.cipKosesi).toBe(ios.olcuSabit.cipKosesi);
   expect(OLCU_SABIT.altBarPayi).toBe(ios.olcuSabit.altBarPayi);
+  expect(OLCU_SABIT.rayYuksekligi).toBe(ios.olcuSabit.rayYuksekligi);
 });
 
 test('hareket: süreler ve yaylar iOS `RDLMotion` ile birebir', () => {

@@ -56,7 +56,7 @@ import type { SkCanliDeger } from '../bilgi/SkBilgiSayfasi';
  * dokunuşu çocuğa vermez, bu yüzden taşma `hitSlop` değil: kaydırıcı 44 boyda ve alt payı
  * negatif — bant görünür 37, dokunma 44.
  */
-export const RAY_GORUNEN = 37;
+export const RAY_GORUNEN = OLCU.rayYuksekligi; // iOS `RDLOlcu.rayYuksekligi` (37), tema sözleşmesinden
 export const RAY_YUKSEKLIGI = RAY_GORUNEN + 1;
 export const RAY_HEDEF_TASMASI = OLCU.hedef - RAY_GORUNEN;
 
