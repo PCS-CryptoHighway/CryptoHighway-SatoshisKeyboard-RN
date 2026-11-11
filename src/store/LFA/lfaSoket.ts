@@ -11,6 +11,7 @@
  */
 import type { WSMessageIn, WSMessageOut } from '../../providers/WebSocketProvider/types';
 import { useLFAStore } from './LFAStore';
+import { LfaKutusu } from './lfaKutusu';
 
 /** Sunucunun bu soketten yolladığı LFA tipleri (`lfa.socket.ts` + `wssOnline.ts`). */
 export const LFA_GELEN_TIPLER = ['lfa:state_update', 'lfa:action_rejected', 'lfa:omegatsu_result'] as const;
@@ -62,15 +63,31 @@ export interface LFAActionRejection {
   reason: string;
 }
 
-export const lfaGonderisi = (action: LFAEylem, simdi: number = Date.now()): WSMessageOut => ({
-  type: 'lfa:action',
-  payload: { action, timestamp: simdi },
-});
+/** Tek mesaj kurucusu kutuda (vuruş anında damgalanır); burada aynı ad yeniden verilir. */
+export { lfaGonderisi } from './lfaKutusu';
 
 export type LfaSoketBaglantisi = {
-  sendMessage: (msg: WSMessageOut) => void;
+  /** `true` = yazıldı; `false` = soket kapalı → vuruş kutuya döner. */
+  sendMessage: (msg: WSMessageOut) => boolean;
   subscribeMessages: (fn: (msg: WSMessageIn) => void) => () => void;
+  /** Bağlantı açıldı/kapandı (gerçek soket durumu). */
+  baglantiDinle: (fn: (acik: boolean) => void) => () => void;
 };
+
+/**
+ * Tek vuruş kutusu (X114-D4-5) — köprü kurulunca doğar. Oyun ekranı düşen vuruşu buradan dinler
+ * (iOS `RealTimeCenter.lfaOutboxDrops`); köprü yoksa dinleyecek bir şey yoktur.
+ */
+let aktifKutu: LfaKutusu | null = null;
+const dusenDinleyicileri = new Set<(n: number) => void>();
+export const lfaDusenVurusDinle = (f: (n: number) => void): (() => void) => {
+  dusenDinleyicileri.add(f);
+  return () => {
+    dusenDinleyicileri.delete(f);
+  };
+};
+/** Test ve ölçüm için. */
+export const lfaKutusu = (): LfaKutusu | null => aktifKutu;
 
 export type LfaSoketTepkileri = {
   /** `p1xEarned ≠ "0"`: cüzdan REST'ten yeniden okunur, sayı payload'dan kopyalanmaz. */
@@ -89,7 +106,21 @@ const dizeMi = (v: unknown): v is string => typeof v === 'string';
  */
 export const lfaSoketKopru = (ws: LfaSoketBaglantisi, tepki: LfaSoketTepkileri): (() => void) => {
   const store = useLFAStore.getState();
-  store.bagla(action => ws.sendMessage(lfaGonderisi(action)));
+  let bagli = false;
+  const kutu = new LfaKutusu({
+    simdi: () => Date.now(),
+    zamanla: (is, ms) => setTimeout(is, ms),
+    iptal: t => clearTimeout(t as ReturnType<typeof setTimeout>),
+    gonder: msg => ws.sendMessage(msg),
+    bagliMi: () => bagli,
+  });
+  aktifKutu = kutu;
+  const dusenBirak = kutu.dusenDinle(n => dusenDinleyicileri.forEach(f => f(n)));
+  const baglantiBirak = ws.baglantiDinle(acik => {
+    bagli = acik;
+    if (acik) kutu.baglandi();
+  });
+  store.bagla(action => kutu.vurus(action));
   const birak = ws.subscribeMessages(mesaj => {
     switch (mesaj.type) {
       case 'lfa:state_update': {
@@ -122,6 +153,10 @@ export const lfaSoketKopru = (ws: LfaSoketBaglantisi, tepki: LfaSoketTepkileri):
   });
   return () => {
     birak();
+    baglantiBirak();
+    dusenBirak();
+    kutu.kapat();
+    if (aktifKutu === kutu) aktifKutu = null;
     useLFAStore.getState().bagla(null);
   };
 };

@@ -14,6 +14,8 @@ import {
   lfaGonderisi,
   lfaSoketKopru,
   type LfaSoketTepkileri,
+  lfaDusenVurusDinle,
+  lfaKutusu,
 } from '../lfaSoket';
 import { selectCombo, useLFAStore } from '../LFAStore';
 import type { WSMessageIn, WSMessageOut } from '../../../providers/WebSocketProvider/types';
@@ -58,14 +60,29 @@ olcumluBlok(serverDepo)('LFA WS sözleşmesi (Server aynası)', () => {
   });
 });
 
-const sahteSoket = () => {
+const sahteSoket = (baslangicAcik = true) => {
   const gonderilen: WSMessageOut[] = [];
   const dinleyiciler = new Set<(m: WSMessageIn) => void>();
+  const baglanti = new Set<(acik: boolean) => void>();
+  let acik = baslangicAcik;
   return {
     gonderilen,
+    ac: (v: boolean) => {
+      acik = v;
+      baglanti.forEach(f => f(v));
+    },
     ws: {
       sendMessage: (m: WSMessageOut) => {
+        if (!acik) return false;
         gonderilen.push(m);
+        return true;
+      },
+      baglantiDinle: (fn: (v: boolean) => void) => {
+        fn(acik);
+        baglanti.add(fn);
+        return () => {
+          baglanti.delete(fn);
+        };
       },
       subscribeMessages: (fn: (m: WSMessageIn) => void) => {
         dinleyiciler.add(fn);
@@ -142,6 +159,54 @@ describe('lfaSoketKopru — tek soket, sunucu durumu store\'u ezer', () => {
     expect(t.kayit).toEqual(['red:INSUFFICIENT_P1X_FOR_ONEGETSU', 'omegatsu:99']);
     expect(useLFAStore.getState().omegatsuResult?.ranked).toBe(false);
     expect(selectCombo(useLFAStore.getState())).toBe(0);
+    birak();
+  });
+});
+
+describe('X114-D4-5 · köprü vuruş kutusundan geçer (iOS LFA Tap Outbox)', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    useLFAStore.getState().resetGame();
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('soket açıkken köprü kurulursa vuruş hemen gider (bugünkü durum ilk anda okunur)', () => {
+    const s = sahteSoket(true);
+    const birak = lfaSoketKopru(s.ws, tepkiler());
+    useLFAStore.getState().sendNormal();
+    expect(s.gonderilen).toHaveLength(1);
+    birak();
+  });
+
+  it('kopukken vuruş ATILMAZ; bağlantı gelince insan temposuyla akar, damga vuruş anı', () => {
+    const s = sahteSoket(false);
+    const birak = lfaSoketKopru(s.ws, tepkiler());
+    const t0 = Date.now();
+    useLFAStore.getState().sendNormal();
+    jest.advanceTimersByTime(150);
+    useLFAStore.getState().sendDash();
+    expect(s.gonderilen).toHaveLength(0);
+    expect(lfaKutusu()?.bekleyen).toBe(2);
+    s.ac(true);
+    expect(s.gonderilen).toHaveLength(1);
+    jest.advanceTimersByTime(150);
+    expect(s.gonderilen.map(m => (m.payload as { timestamp: number }).timestamp - t0)).toEqual([0, 150]);
+    birak();
+    expect(lfaKutusu()).toBeNull();
+  });
+
+  it('25 sn+ eski vuruş düşer ve oyun ekranına bildirilir', () => {
+    const s = sahteSoket(false);
+    const birak = lfaSoketKopru(s.ws, tepkiler());
+    const duyulan: number[] = [];
+    const dinle = lfaDusenVurusDinle(n => duyulan.push(n));
+    useLFAStore.getState().sendNormal();
+    useLFAStore.getState().sendNormal();
+    jest.advanceTimersByTime(26_000);
+    s.ac(true);
+    expect(duyulan).toEqual([2]);
+    expect(s.gonderilen).toHaveLength(0);
+    dinle();
     birak();
   });
 });

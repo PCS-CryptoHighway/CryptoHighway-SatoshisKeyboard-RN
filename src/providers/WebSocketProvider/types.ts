@@ -52,7 +52,10 @@ export interface WebSocketContextType {
   isConnected: boolean;
   /** `devredildi` = hesap başka cihazda açıldı; kendiliğinden bağlanılmaz. */
   durum: IstemciDurumu;
-  sendMessage: (msg: WSMessageOut) => void;
+  /** `true` = soket açık ve mesaj yazıldı (LFA vuruş kutusu düşeni kuyruğa alır, X114-D4-5). */
+  sendMessage: (msg: WSMessageOut) => boolean;
+  /** Bağlantı açıldı/kapandı (`acik` yalnız `onopen`da yazılır); abone olunca bugünkü durum hemen bildirilir. Çözücü döner. */
+  baglantiDinle: (fn: (acik: boolean) => void) => () => void;
   subscribeMessages: (listener: WSMessageListener) => () => void;
   onlineCount: number | null;
   reconnect: () => Promise<void>;

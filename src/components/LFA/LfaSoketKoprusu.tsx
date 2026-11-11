@@ -54,11 +54,11 @@ export const omegatsuBildirimi = (sonuc: LFAOmegatsuResult): void => {
 };
 
 const LfaSoketKoprusu = () => {
-  const { sendMessage, subscribeMessages } = useWebSocket();
+  const { sendMessage, subscribeMessages, baglantiDinle } = useWebSocket();
   useEffect(
     () =>
       lfaSoketKopru(
-        { sendMessage, subscribeMessages },
+        { sendMessage, subscribeMessages, baglantiDinle },
         {
           cuzdaniBayatlat: () => {
             const uid = useAuthStore.getState().user?.uid;
@@ -77,7 +77,7 @@ const LfaSoketKoprusu = () => {
           },
         },
       ),
-    [sendMessage, subscribeMessages],
+    [sendMessage, subscribeMessages, baglantiDinle],
   );
   return null;
 };

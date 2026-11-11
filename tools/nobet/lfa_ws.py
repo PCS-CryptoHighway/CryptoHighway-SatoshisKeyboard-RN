@@ -17,6 +17,11 @@ Dört yasa:
   L4 BİLİNEN KIRIK — `src/services/__contract__/bilinen-kirik.json` içinde `lfa`
      yolu taşıyan kayıt 0 (liste yalnız küçülür; REST sözleşmesi bayat kaydı
      ayrıca kırar).
+  L5 VURUŞ KUTUSU (X114-D4-5) — bağlantı kopukken vuruş düşmez: store'un göndericisi
+     `lfaSoket.ts`te kutudan geçer (`bagla(… => kutu.vurus(…))`), doğrudan `sendMessage`
+     değil; kutunun dört sınırı (`lfaKutusu.ts › KUTU`: tavan · yaş · aralık tabanı/tavanı)
+     iOS `RealTimeService.swift` (`lfaOutboxCap` · `lfaOutboxMaxAgeMs` · `lfaReplayGapMinMs` ·
+     `lfaReplayGapMaxMs`) ile aynı. iOS `git show <ref>` ile okunur; yoksa ⚪ (yeşil değil).
 
 Dedektör her koşuda kendini sınar (mutasyon): kör bir sayaç "0" derse yeşil ile
 "bakamadım" aynı şekle bürünürdü (RN/CLAUDE.md).
@@ -24,10 +29,11 @@ Dedektör her koşuda kendini sınar (mutasyon): kör bir sayaç "0" derse yeşi
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from ortak import KOK, KIRMIZI, OLCULEMEDI, YESIL, bitir, izlenen_dosyalar  # noqa: E402
+from ortak import KOK, KIRMIZI, OLCULEMEDI, YESIL, bitir, izlenen_dosyalar, kardes_kaynak  # noqa: E402
 from hex_yok import yorumsuz  # noqa: E402
 
 SOKET_DOSYA = "src/store/LFA/lfaSoket.ts"
@@ -36,6 +42,10 @@ KIRIK_DOSYA = "src/services/__contract__/bilinen-kirik.json"
 SERVER_SOKET = "src/features/lfa/lfa.socket.ts"
 SERVER_WSS = "src/sockets/wssOnline.ts"
 SERVER_TIPLER = "src/features/lfa/lfa.types.ts"
+KUTU_DOSYA = "src/store/LFA/lfaKutusu.ts"
+IOS_SERVIS = "CryptoHighway/Service/RealTime/RealTimeService.swift"
+KUTU_ALANLARI = (("tavan", "lfaOutboxCap"), ("azamiYasMs", "lfaOutboxMaxAgeMs"),
+                 ("aralikTabanMs", "lfaReplayGapMinMs"), ("aralikTavanMs", "lfaReplayGapMaxMs"))
 EN_AZ_KOD = 900  # 2026-10-08 ölçümü: 1.0xx test dışı .ts/.tsx; dip alarmı
 
 PARA_ADI = re.compile(
@@ -112,6 +122,46 @@ def l2(rn_kod, soket_kod, wss_kod, tip_kod):
     return isabet
 
 
+def _sayi(m):
+    return float(m.group(1).replace("_", "")) if m else None
+
+
+def l5(soket_kod, kutu_kod, ios_kod):
+    """Vuruş kutusu: gönderici kutudan geçer · RN sınırları = iOS sınırları."""
+    isabet = []
+    soket = yorumsuz(soket_kod or "")
+    if not re.search(r"\.bagla\(\s*\w+\s*=>\s*kutu\.vurus\(", soket):
+        isabet.append((SOKET_DOSYA, 0, "gonderici_kutusuz"))
+    if re.search(r"\.bagla\(\s*\w+\s*=>\s*ws\.sendMessage\(", soket):
+        isabet.append((SOKET_DOSYA, 0, "dogrudan_gonderim"))
+    kutu = yorumsuz(kutu_kod or "")
+    ios = ios_kod or ""
+    for rn_ad, ios_ad in KUTU_ALANLARI:
+        rn = _sayi(re.search(rf"\b{rn_ad}:\s*([\d_]+)", kutu))
+        iy = _sayi(re.search(rf"\blet {ios_ad}(?::\s*\w+)?\s*=\s*([\d_]+)", ios))
+        if rn is None or iy is None or rn != iy:
+            isabet.append((KUTU_DOSYA, 0, f"kutu_siniri:{rn_ad}={rn}!=iOS {ios_ad}={iy}"))
+    return isabet
+
+
+KUTU_SOKET_IYI = "store.bagla(action => kutu.vurus(action));"
+KUTU_IYI = "export const KUTU = { tavan: 240, azamiYasMs: 25_000, aralikTabanMs: 12, aralikTavanMs: 400 } as const;"
+IOS_IYI = """private let lfaOutboxCap = 240
+private let lfaOutboxMaxAgeMs: Double = 25_000
+private let lfaReplayGapMinMs: Double = 12
+private let lfaReplayGapMaxMs: Double = 400"""
+L5_MUTASYONLARI = [
+    ((KUTU_SOKET_IYI, KUTU_IYI, IOS_IYI), set()),
+    (("store.bagla(action => ws.sendMessage(lfaGonderisi(action)));", KUTU_IYI, IOS_IYI), {"gonderici_kutusuz", "dogrudan_gonderim"}),
+    (("// store.bagla(action => kutu.vurus(action));", KUTU_IYI, IOS_IYI), {"gonderici_kutusuz"}),
+    ((KUTU_SOKET_IYI, KUTU_IYI.replace("tavan: 240", "tavan: 300"), IOS_IYI), {"kutu_siniri"}),
+    ((KUTU_SOKET_IYI, KUTU_IYI.replace("25_000", "30_000"), IOS_IYI), {"kutu_siniri"}),
+    ((KUTU_SOKET_IYI, KUTU_IYI, IOS_IYI.replace("= 12", "= 8")), {"kutu_siniri"}),
+    ((KUTU_SOKET_IYI, KUTU_IYI.replace("aralikTavanMs: 400", ""), IOS_IYI), {"kutu_siniri"}),
+    ((KUTU_SOKET_IYI, KUTU_IYI, ""), {"kutu_siniri"}),
+]
+
+
 SOKET_IYI = """export const LFA_GELEN_TIPLER = ['lfa:state_update', 'lfa:action_rejected', 'lfa:omegatsu_result'] as const;
 export const LFA_EYLEMLERI = ['Normal', 'Dash', 'Onegetsu', 'Ultimate', 'Omegatsu', 'Passive'] as const;
 export const LFA_GONDERI_ALANLARI = ['action', 'timestamp'] as const;"""
@@ -170,6 +220,10 @@ def mutasyon():
         bulunan = {ad.split(":")[0] for _y, _n, ad in l2(*girdi)}
         if bulunan != beklenen:
             kor.append(f"l2 {girdi[0][:40]!r}…: beklenen {sorted(beklenen)} · bulunan {sorted(bulunan)}")
+    for girdi, beklenen in L5_MUTASYONLARI:
+        bulunan = {ad.split(":")[0] for _y, _n, ad in l5(*girdi)}
+        if bulunan != beklenen:
+            kor.append(f"l5 {girdi[0][:40]!r}…: beklenen {sorted(beklenen)} · bulunan {sorted(bulunan)}")
     return kor
 
 
@@ -183,13 +237,23 @@ def server_koku():
     return next((a for a in adaylar if a and os.path.exists(os.path.join(a, ".git"))), None)
 
 
+def ios_oku():
+    """iOS servisini sabit ref'ten okur (`kardes_kaynak`); okunamazsa None."""
+    k = kardes_kaynak("IOS")
+    try:
+        return subprocess.run(["git", "-C", k["kok"], "show", f"{k['ref']}:{IOS_SERVIS}"],
+                              capture_output=True, text=True, check=True).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+
+
 def main():
     liste = "--liste" in sys.argv[1:]
     kor = mutasyon()
     if kor:
         for k in kor:
             print(f"   {k}")
-        toplam = len(MUTASYONLAR) + len(KIRIK_MUTASYONLARI) + len(L2_MUTASYONLARI)
+        toplam = len(MUTASYONLAR) + len(KIRIK_MUTASYONLARI) + len(L2_MUTASYONLARI) + len(L5_MUTASYONLARI)
         bitir(KIRMIZI, f"lfa_ws: dedektör kör — {len(kor)}/{toplam} mutasyon yakalanmadı")
 
     kod = [y for y in izlenen_dosyalar("src") if kapsam(y)]
@@ -225,15 +289,25 @@ def main():
             kirmizi.extend(l2_isabet)
             ayna = "🟢 mesaj seti = Server" if not l2_isabet else "🔴 mesaj seti ≠ Server"
 
+    ios = ios_oku()
+    if ios is None:
+        kutu_ayna = "⚪ iOS yok"
+    else:
+        rn_soket = oku(SOKET_DOSYA) if os.path.exists(os.path.join(KOK, SOKET_DOSYA)) else ""
+        rn_kutu = oku(KUTU_DOSYA) if os.path.exists(os.path.join(KOK, KUTU_DOSYA)) else ""
+        l5_isabet = l5(rn_soket, rn_kutu, ios)
+        kirmizi.extend(l5_isabet)
+        kutu_ayna = "🟢 kutu = iOS" if not l5_isabet else "🔴 kutu ≠ iOS"
+
     if liste or kirmizi:
         for y, no, ad in kirmizi:
             print(f"   {y}:{no} {ad}")
-    toplam = len(MUTASYONLAR) + len(KIRIK_MUTASYONLARI) + len(L2_MUTASYONLARI)
+    toplam = len(MUTASYONLAR) + len(KIRIK_MUTASYONLARI) + len(L2_MUTASYONLARI) + len(L5_MUTASYONLARI)
     ozet = (f"{len(kod)} kod · L1+L3+L4 {len(kirmizi)} · gönderici {gonderici} · L2 {ayna}"
-            f" · mutasyon {toplam}/{toplam}")
+            f" · L5 {kutu_ayna} · mutasyon {toplam}/{toplam}")
     if kirmizi:
         bitir(KIRMIZI, f"lfa_ws: {ozet}")
-    if not sunucu:
+    if not sunucu or ios is None:
         bitir(OLCULEMEDI, f"lfa_ws: {ozet}")
     bitir(YESIL, f"lfa_ws: {ozet}")
 

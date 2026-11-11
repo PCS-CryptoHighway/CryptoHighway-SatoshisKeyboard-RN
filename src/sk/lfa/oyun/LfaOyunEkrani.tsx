@@ -18,6 +18,7 @@ import { DokunmaYuzeyi } from './DokunmaYuzeyi';
 import { KomboBlogu } from './KomboBlogu';
 import { AksiyonRayi } from './AksiyonRayi';
 import { KocKatmani } from './koc/KocKatmani';
+import { DusenVurusSatiri } from './DusenVurusSatiri';
 
 export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
   const r = useTema().renk;
@@ -27,6 +28,7 @@ export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
       <View pointerEvents="box-none" style={styles.govde}>
         <View pointerEvents="none" style={styles.ust}>
           <KomboBlogu />
+          <DusenVurusSatiri />
         </View>
         <KocKatmani />
         <AksiyonRayi altPay={altPay} />

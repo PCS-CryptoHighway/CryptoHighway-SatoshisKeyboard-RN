@@ -107,7 +107,18 @@ export const WebSocketProvider = ({ children, token }: Props) => {
 
   const sendMessage = useCallback(
     (msg: WSMessageOut) => {
-      if (!istemci.gonder(msg)) logger.warn('WS kapalı, gönderilemedi', { type: msg.type });
+      const gitti = istemci.gonder(msg);
+      if (!gitti) logger.warn('WS kapalı, gönderilemedi', { type: msg.type });
+      return gitti;
+    },
+    [istemci],
+  );
+
+  const baglantiDinle = useCallback(
+    (fn: (acik: boolean) => void) => {
+      // Önce bugünkü gerçek durum: köprü soket zaten açıkken kurulursa vuruşlar kuyrukta kalmaz.
+      fn(istemci.durum === 'acik');
+      return istemci.durumDinle(d => fn(d === 'acik'));
     },
     [istemci],
   );
@@ -140,11 +151,12 @@ export const WebSocketProvider = ({ children, token }: Props) => {
       isConnected: durum === 'acik',
       durum,
       sendMessage,
+      baglantiDinle,
       subscribeMessages,
       onlineCount,
       reconnect,
     }),
-    [durum, sendMessage, subscribeMessages, onlineCount, reconnect],
+    [durum, sendMessage, baglantiDinle, subscribeMessages, onlineCount, reconnect],
   );
 
   return (
