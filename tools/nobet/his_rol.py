@@ -170,6 +170,7 @@ ONAYLI = {
     "src/sk/lfa/oyun/AksiyonRayi.tsx": 1,             # X114 D4-1 TAP hapı (LFAPlayView haptic(.medium))
     "src/sk/lfa/oyun/kaplama/Toren.tsx": 1,           # D4-6 Dōjō ritüeli (LFAPlayView playEnhanced(ritualSting, haptic: .medium))
     "src/sk/lfa/oyun/kaplama/patlama.ts": 1,          # Blok 568 kademe ilanı combo/high (TierAnnouncerWatcher playEnhanced(.combo, haptic: .medium))
+    "src/sk/lfa/oyun/kaplama/sonuc.ts": 1,            # Blok 568 Omegatsu sonucu Normal kademe (LFAOmegatsuResultHost play(.success, haptic: .medium))
     "src/sk/uyanis/ekran/Baglanti.tsx": 2,            # Bağla · sağlayıcı kapısı (iOS haptic(.medium) · login .medium)
     "src/sk/uyanis/ekran/parcalar.tsx": 1,            # AksiyonTusu basış (SKBasisMandali .medium)
     "src/sk/ekranlar/salon/DovusSahnesi.tsx": 2,      # perfect · yeniden gönder (FightBoutView .medium)
@@ -381,7 +382,9 @@ TUM_DISI = ("src/sk/fx/fx.ts", "src/sk/kabuk/his.ts")  # tanım yerleri
 TUM = {
     "src/sk/lfa/oyun/AksiyonRayi.tsx": {"heavy": 2, "medium": 1, "success": 1},
     "src/sk/lfa/oyun/DokunmaYuzeyi.tsx": {"heavy": 1, "medium": 1},
-    "src/sk/lfa/oyun/kaplama/PatlamaKatmani.tsx": {"dinamik": 1},  # Blok 568 kademe ilanı `fx.his(ilan.his)` — tür `kademeIlani` (patlama.ts: success · heavy · medium; TierAnnouncerWatcher)
+    "src/sk/lfa/oyun/kaplama/PatlamaKatmani.tsx": {"dinamik": 1},
+    "src/sk/lfa/oyun/kaplama/OmegatsuSonucu.tsx": {"dinamik": 1, "light": 2, "success": 1},  # Blok 568 sonuç: `kutlamaHaptigi` merdiveni (dinamik) · kolon tıkları + kapanış .light · MUGETSU .successPop
+    "src/sk/lfa/oyun/kaplama/sonuc.ts": {"heavy": 3, "light": 2, "medium": 1, "secim": 1, "success": 3},  # Blok 568 `kutlamaHaptigi` tablosu — LFAOmegatsuResultHost playTierCelebration + 0,50 selectionChange / 0,85 light  # Blok 568 kademe ilanı `fx.his(ilan.his)` — tür `kademeIlani` (patlama.ts: success · heavy · medium; TierAnnouncerWatcher)
     "src/sk/lfa/oyun/LentoSeridi.tsx": {"light": 1},
     "src/sk/lfa/oyun/kaplama/Toren.tsx": {"medium": 1},  # D4-6 Dōjō ritüeli  # Blok 563 📖 el kitabı (iOS RDLInfoButton hapticFeedback())
     "src/components/LFA/OnegetsuIndicator.tsx": {"heavy": 2, "light": 1},

@@ -33,6 +33,7 @@ import { ApsGostergesi } from './ApsGostergesi';
 import { SkorBalonu } from './SkorBalonu';
 import { DojoRitueli, UstaMantrasi } from './kaplama/Toren';
 import { Patlama } from './kaplama/PatlamaKatmani';
+import { OmegatsuSonucu } from './kaplama/OmegatsuSonucu';
 import { SARSINTI_DONUSUMU } from './kaplama/sarsinti';
 import { useOyunYerlesimi } from './yerlesim';
 
@@ -77,6 +78,8 @@ export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
       <UstaMantrasi />
       {/* Blok 568: «+N» patlamaları ve kademe bannerı — merkez tek yuva (iOS `RealizePopHost`). */}
       <Patlama />
+      {/* Blok 568: Omegatsu sonucu — «CHAIN COMPLETE» kartı, dokunuşla kapanır (iOS `LFAOmegatsuResultHost`). */}
+      <OmegatsuSonucu />
     </Animated.View>
   );
 };

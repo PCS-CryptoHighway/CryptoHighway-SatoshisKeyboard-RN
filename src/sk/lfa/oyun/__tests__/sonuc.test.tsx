@@ -54,7 +54,7 @@ kosulluBlok(iosVar, 'IOS')('iOS kaynağı — RN sayıları buradan', () => {
   });
   it('TRY AGAIN havuzu baytıyla; indeks anahtarı; rekor sessiz tohum; bayrak anahtarları', () => {
     const k = host();
-    const blok = k.match(/private static let tryAgainMessages: \[String\] = \[([\s\S]*?)\n    \]/)![1];
+    const blok = k.match(/private static let tryAgainMessages: \[String\] = \[([\s\S]*?)\n {4}\]/)![1];
     const iosHavuz = [...blok.matchAll(/^\s*"((?:[^"\\]|\\.)*)",\s*$/gm)].map(m => m[1].replace(/\\"/g, '"').replace(/\\'/g, "'"));
     expect(iosHavuz).toEqual([...TEKRAR_DENE_MESAJLARI]);
     expect(k).toMatch(/let indexKey = "lfaTryAgainMessageIndex"\s*let nextIndex = UserDefaults\.standard\.integer\(forKey: indexKey\) \+ 1/);
@@ -71,7 +71,7 @@ kosulluBlok(iosVar, 'IOS')('iOS kaynağı — RN sayıları buradan', () => {
   it('ısı: 90 sn pencere, 3 / 5 / 8 bantları', () => {
     const k = iosOku('Utils/SessionHeatTracker.swift');
     expect(k).toMatch(/private let coolWindow: TimeInterval = 90/);
-    expect(k).toMatch(/if n >= 8 \{ return "\\\(n\)x  UNSTOPPABLE" \}\s*if n >= 5 \{ return "\\\(n\)x  UNCHAINED" \}\s*if n >= 3 \{ return "\\\(n\)x  ASCENDING" \}\s*return nil/);
+    expect(k).toMatch(/if n >= 8 \{ return "\\\(n\)x {2}UNSTOPPABLE" \}\s*if n >= 5 \{ return "\\\(n\)x {2}UNCHAINED" \}\s*if n >= 3 \{ return "\\\(n\)x {2}ASCENDING" \}\s*return nil/);
     expect(ISI_PENCERESI_SN).toBe(90);
   });
   it('zamanlama: giriş 0,4/0,78 · 0,94 · çıkış reveal 0,96 · askı 0,35 · hale · flaş · hero · kolonlar · sayım · sayaç · drop · mühür · süpürme · DAY ONE · karartma', () => {
@@ -129,7 +129,7 @@ kosulluBlok(iosVar, 'IOS')('iOS kaynağı — RN sayıları buradan', () => {
     expect(k).toMatch(/case "Ancient":[\s\S]*?play\(\.rare, haptic: \.heavy\)[\s\S]*?\+ 0\.10\) \{\s*SFXManager\.shared\.haptic\(\.successPop\)/);
     expect(k).toMatch(/case "Paragon":[\s\S]*?play\(\.rare, haptic: \.successPop\)/);
     expect(k).toMatch(/case "Normal":\s*SFXManager\.shared\.play\(\.success, haptic: \.medium\)/);
-    expect(k).toMatch(/default:  \/\/ "Basic" veya bilinmeyen\s*SFXManager\.shared\.play\(\.success, haptic: \.light\)/);
+    expect(k).toMatch(/default: {2}\/\/ "Basic" veya bilinmeyen\s*SFXManager\.shared\.play\(\.success, haptic: \.light\)/);
     expect(k).toMatch(/\+ 0\.50\) \{\s*guard showOmegatsuResult else \{ return \}\s*SFXManager\.shared\.play\(\.combo, haptic: \.selectionChange\)/);
     expect(k).toMatch(/\+ 0\.85\) \{\s*guard showOmegatsuResult else \{ return \}\s*SFXManager\.shared\.play\(\.tap, haptic: \.light\)/);
     expect(k).toMatch(/SFXManager\.shared\.play\(\.dismiss, haptic: \.light\)\s*withAnimation\(RDLMotion\.honest\(RDLMotion\.reveal\)\) \{\s*showOmegatsuResult = false/);
