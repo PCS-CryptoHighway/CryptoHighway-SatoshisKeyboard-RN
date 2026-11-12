@@ -103,6 +103,7 @@ it('sonuç yokken boş; gelince kart: kademe etiketi, başlık, TRY AGAIN, kolon
   expect(bul(r, 'lfa-sonuc-bonus')).toHaveLength(0);
   expect(bul(r, 'lfa-sonuc-siralama')).toHaveLength(0);
   expect(bul(r, 'lfa-sonuc-drop')).toHaveLength(0);
+  expect(bul(r, 'lfa-sonuc-ilkseri')).toHaveLength(0); // streak 12: DAY ONE yalnız == 1
   // Mesaj rotasyonu: ilk açılış indeks 1 ve diske yazılır.
   expect(metin(r, 'lfa-sonuc-mesaj')).toBe(TEKRAR_DENE_MESAJLARI[1]);
   expect(await AsyncStorage.getItem(MESAJ_INDEKS_ANAHTARI)).toBe('1');
@@ -187,6 +188,17 @@ it('sıralamaya girmedi: ranked false + PACE iki satır; bilinmeyen sebep sessiz
   expect(bul(r, 'lfa-sonuc-sebep')).toHaveLength(0);
 });
 
+it('ranked bilinmiyor (eski sunucu nil) → sıralama satırı yok; skor tam 100 → MUGETSU (eşik ≥)', async () => {
+  const r = ciz();
+  await ac({ ranked: undefined as unknown as boolean, rankedReason: 'PACE', displayScore: '100', score: '100' });
+  expect(bul(r, 'lfa-sonuc-siralama')).toHaveLength(0);
+  expect(bul(r, 'lfa-sonuc-sebep')).toHaveLength(0);
+  ilerle(1100);
+  await bekle();
+  expect(metin(r, 'lfa-sonuc-damga')).toBe('MUGETSU');
+  expect(__sonSarsinti()).toBe(0.7);
+});
+
 it('günlük bonus hapı: ilk zincir + ödül > 0 → sanal $ (P1X ÷ 100), EN / TR', async () => {
   const r = ciz();
   await ac({ isFirstChainOfDay: true, dailyP1xReward: '1500' });
@@ -245,6 +257,7 @@ it('dokunuşla kapanış: light haptik, sonuç hemen sıfır, 0,22 sn sonra kart
   expect(bul(r, 'lfa-patlama')).toHaveLength(0);
   hisler.length = 0;
   act(() => { r.root.findAll(n => n.props.testID === 'lfa-sonuc-kart')[0].props.onPress(); });
+  act(() => { r.root.findAll(n => n.props.testID === 'lfa-sonuc-karartma')[0].props.onPress(); }); // çift dokunuş tek kapanış
   expect(hisler).toEqual(['light']);
   expect(useLFAStore.getState().omegatsuResult).toBeNull();
   expect(bul(r, 'lfa-sonuc').length).toBeGreaterThan(0);

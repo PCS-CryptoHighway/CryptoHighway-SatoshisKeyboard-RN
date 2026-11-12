@@ -4,8 +4,8 @@
  * `TierAnnouncerWatcher`, `lfaOutboxDrops`).
  *
  * · Her kombo artışı (iyimser ya da sunucu) yayıcıya gider (0,28 sn birleştirme); kademe yukarı geçişi
- *   önce ilan edilir (haptik merdiveni; MASSIVE+ merkez banner, 1,5 sn tap-pop bastırma) ve o karenin
- *   deltası ATLANIR (iOS: banner o anın kutlaması, aynı yuvaya yazılsa birleşirdi).
+ *   önce ilan edilir (haptik merdiveni; MASSIVE+ merkez banner, 1,5 sn tap-pop bastırma — o karenin deltası da
+ *   bastırmada düşer; banner o anın kutlaması).
  * · Düşen vuruş beyanı `patlamaYolla` ile gelir (`DusenVurusSatiri`).
  * · Sonuç ekranı açıkken gelen pop bekler (son gelen kazanır), kapanınca 0,30 sn sonra gösterilir.
  *   `pops` ayarı kapalıysa gösterilmez. Yeni pop eskisini devralır (jeton).
@@ -110,7 +110,6 @@ export const Patlama: React.FC = () => {
         const delta = v - sonKombo;
         sonKombo = v;
         const yeni = komboBasamagi(v);
-        let banner = false;
         if (sonBasamak === null) sonBasamak = yeni;
         else if (yeni !== sonBasamak) {
           const ilan = kademeIlani(sonBasamak, yeni, s.omegatsuResult != null);
@@ -118,14 +117,15 @@ export const Patlama: React.FC = () => {
           if (ilan) {
             fx.his(ilan.his);
             if (ilan.banner) {
-              banner = true;
+              // Banner'ı tap-pop'tan korur: o karenin ve 1,5 sn'nin deltaları yayıcıda DÜŞER (iOS suppressUntil;
+              // `didBanner` iOS'ta da watcher devrinden beri hep false — koruma bastırmadır).
               vurusYayicisi.bastir(BANNER_BASTIRMA_SN);
               const k = KOMBO_BASAMAKLARI[yeni - 1];
               patlamaYolla({ heroText: k.etiket, buyukluk: ilan.banner, ton: 'kazanc', aksan: adliRenk(k.parilti, ortam.current.tema) });
             }
           }
         }
-        if (delta > 0 && !banner) vurusYayicisi.yay(delta);
+        if (delta > 0) vurusYayicisi.yay(delta);
       }
       // iOS `onChange(omegatsuResult)`: kapanınca bekleyen pop 0,30 sn sonra.
       if (once.omegatsuResult != null && s.omegatsuResult == null && bekleyen.current) {

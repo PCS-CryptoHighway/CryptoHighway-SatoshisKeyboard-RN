@@ -203,8 +203,11 @@ it('mesaj rotasyonu, rekor sessiz tohum, ısı sayacı', () => {
   expect(isi.bant).toBe('3x  ASCENDING');
   isi.kazancKaydet(); isi.kazancKaydet();
   expect(isi.bant).toBe('5x  UNCHAINED');
-  for (let i = 0; i < 3; i++) isi.kazancKaydet();
+  isi.kazancKaydet(); isi.kazancKaydet();
+  expect(isi.bant).toBe('7x  UNCHAINED');
+  isi.kazancKaydet();
   expect(isi.bant).toBe('8x  UNSTOPPABLE');
+  expect([isiBandi(7), isiBandi(8), isiBandi(4), isiBandi(5)]).toEqual(['7x  UNCHAINED', '8x  UNSTOPPABLE', '4x  ASCENDING', '5x  UNCHAINED']);
   t += 90_001;
   expect(isi.seviye).toBe(0);
   expect(isi.bant).toBeNull();
