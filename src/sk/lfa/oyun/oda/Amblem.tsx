@@ -146,7 +146,7 @@ const AmblemIc: React.FC<Props> = ({ w, merkezY, aksan, enerji, seviye, nefes, o
         { opacity: Animated.add(taban, derin), transform: [{ scale: olcek }] },
       ]}
     >
-      <View key={`${aksan}-${cizgi.toFixed(4)}`} style={StyleSheet.absoluteFill}>
+      <View key={aksan} style={StyleSheet.absoluteFill}>
         <View testID="lfa-oda-amblem-ic" style={StyleSheet.absoluteFill}>
           <Halka d={LOGO_IC} aksan={aksan} alfa={0.9} cizgi={cizgi} birlesim="miter" />
         </View>

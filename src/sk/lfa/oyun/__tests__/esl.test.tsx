@@ -275,7 +275,10 @@ describe('ekranda: dünya, halkalar, etiket, APS, ray, lento', () => {
     const d = bul(r, 'lfa-dunya')[0];
     expect(d.props.pointerEvents).toBe('none');
     expect(d.props.importantForAccessibility).toBe('no-hide-descendants');
-    for (const id of ['lfa-dunya-alt', 'lfa-dunya-isik', 'lfa-dunya-ufuk', 'lfa-oda-amblem', 'lfa-oda-amblem-ic', 'lfa-oda-amblem-orta', 'lfa-oda-amblem-dis', 'lfa-dunya-parcacik', 'lfa-dunya-ust', 'lfa-dunya-parlama']) {
+    // Faza bağlı katmanlar dört fazın her biri için bağlı (yalnız opaklık geçer): ışık ve vinyet 4'er.
+    expect(bul(r, 'lfa-dunya-isik')).toHaveLength(4);
+    expect(bul(r, 'lfa-dunya-vinyet')).toHaveLength(4);
+    for (const id of ['lfa-dunya-alt', 'lfa-dunya-ufuk', 'lfa-oda-amblem', 'lfa-oda-amblem-ic', 'lfa-oda-amblem-orta', 'lfa-oda-amblem-dis', 'lfa-dunya-parcacik', 'lfa-dunya-ust', 'lfa-dunya-parlama']) {
       expect([id, bul(r, id).length]).toEqual([id, 1]);
     }
     // Amblem merkezi = sayı yerinin ortası (komboUstY 380 + 43), çerçeve 356,96.
@@ -295,8 +298,40 @@ describe('ekranda: dünya, halkalar, etiket, APS, ray, lento', () => {
     olc(r);
     expect(bul(r, 'lfa-oda-amblem')).toHaveLength(0);
     expect(bul(r, 'lfa-dunya-parcacik')).toHaveLength(0);
-    expect(bul(r, 'lfa-dunya-isik')).toHaveLength(1);
+    expect(bul(r, 'lfa-dunya-isik')).toHaveLength(4);
     expect(bul(r, 'lfa-dunya-ufuk')).toHaveLength(1);
+  });
+
+  it('faz değişimi katman BAĞLAMAZ: dört faz katmanı yerinde, yalnız opaklık yerel sürücüde 0,7 sn', () => {
+    const timing = jest.spyOn(Animated, 'timing');
+    const r = ciz(<OdaDunyasi />);
+    olc(r);
+    const once = bul(r, 'lfa-dunya-isik');
+    timing.mockClear();
+    act(() => useLFAStore.setState({ rawCombo: '5' }));
+    act(() => useLFAStore.setState({ canUltimate: true }));
+    const sonra = bul(r, 'lfa-dunya-isik');
+    expect(sonra).toHaveLength(4);
+    sonra.forEach((n, i) => expect(n).toBe(once[i])); // aynı örnekler: yeniden bağlanma yok
+    const gecis = timing.mock.calls.map(c => c[1] as { duration: number; useNativeDriver: boolean }).filter(c => c.duration === 700);
+    expect(gecis.length).toBeGreaterThan(0);
+    expect(gecis.every(c => c.useNativeDriver)).toBe(true);
+    const op = (f: string) => stil(r.root.findAll(n => n.props.testID === `lfa-dunya-alt-${f}` && typeof n.type === 'string')[0]).opacity;
+    expect(op('idle')).toBeDefined();
+  });
+
+  it('radyal degradeler küçük rasterlenir (1/4) ve büyütülür; taban yerel doğrusal degrade', () => {
+    const r = ciz(<OdaDunyasi />);
+    olc(r);
+    for (const id of ['lfa-dunya-isik', 'lfa-dunya-vinyet', 'lfa-dunya-parlama']) {
+      const kap = bul(r, id)[0];
+      const kucuk = kap.findAll(n => typeof n.type === 'string' && JSON.stringify(stil(n).transform) === JSON.stringify([{ scale: 4 }]));
+      expect([id, kucuk.length > 0]).toEqual([id, true]);
+    }
+    // Dört faz × taban; renkler faz başına bir kez (`colors` taşıyan en dış örnek sayılır).
+    const tabanlar = r.root.findAll(n => n.props.testID === 'lfa-dunya-taban' && n.props.colors && n.parent?.props.testID !== 'lfa-dunya-taban');
+    expect(new Set(tabanlar.map(n => n.props.colors.join())).size).toBe(1);
+    expect(tabanlar.length).toBeGreaterThanOrEqual(4);
   });
 
   it('Pro temasında taban boşluk lacivertleri (020617 / 0A1526)', () => {

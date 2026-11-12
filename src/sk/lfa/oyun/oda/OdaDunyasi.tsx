@@ -10,8 +10,9 @@
  *
  * A-5 «katman»: degradeler ve parçacıklar yalnız faz / aksan / boy değişince çizilir. Nefes (3,4 sn),
  * sürüklenme (5 sn) ve parlama yalnız katman opaklığı / ölçeği / kaydırmasıdır, yerel sürücüde.
- * Faz geçişi (iOS `intensity` 0,7 sn easeInOut): yeni fazın katmanı eskinin üstünde 0,7 sn'de belirir,
- * sonra eski bırakılır — her karede yeniden çizim yok.
+ * Faz geçişi (iOS `intensity` 0,7 sn easeInOut): dört fazın taban/ışık/vinyet katmanları bir kez çizilip
+ * bağlı kalır, yalnız opaklıkları çapraz geçer (`FazKatmanlari`) — her karede ve her faz değişiminde
+ * yeniden çizim yok. Radyal degradeler küçük rasterlenip büyütülür (`KucukRadyal`).
  * Kapılar (iOS): «ambient» kapalı → amblem ve parçacıklar çizilmez (motif + parçacık `fxAmbientOn`
  * kapılı), taban / ışık / zemin / vinyet kalır; Reduce Motion → nefes ve sürüklenme durur.
  *
@@ -22,7 +23,8 @@
  */
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
-import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
+import LinearGradient from 'react-native-linear-gradient';
 import { useLFAStore } from '../../../../store/LFA/LFAStore';
 import { useTema } from '../../../tema';
 import { HAREKET_IOS } from '../../../tema/tokens';
@@ -30,7 +32,7 @@ import { useEfektAyarlari } from '../../../ekranlar/ayarlar/efekt';
 import { renk as rehberRenk } from '../../../ekranlar/rehber/renk';
 import { selectLfaFazi, useOyunYerlesimi, type OdaBoyu } from '../yerlesim';
 import { durust, useHareketKapisi } from '../hareket';
-import { FazGecisi } from '../FazGecisi';
+import { FazKatmanlari } from '../FazKatmanlari';
 import { useGiyilenAksan } from '../aksan';
 import { RAKAM_YERI } from '../KomboBlogu';
 import type { LfaFazi } from '../faz';
@@ -66,25 +68,44 @@ const ileriGeri = (v: Animated.Value, sn: number) =>
 
 // ── Katmanlar ─────────────────────────────────────────────────────────────────────────────────
 
-const Taban: React.FC<{ oda: OdaBoyu; ust: string; orta: string; aksan: string; i: number }> = ({ oda, ust, orta, aksan, i }) => {
+const alfaRenk = (renk: string, a: number) => {
+  const h = renk.replace('#', '').slice(0, 6);
+  const k = (i: number) => parseInt(h.slice(2 * i, 2 * i + 2), 16);
+  return `rgba(${k(0)},${k(1)},${k(2)},${a})`;
+};
+
+/** (1) taban + aksan derecelendirmesi — yerel doğrusal degrade (bitmap yok; ölçüm: tam ekran SVG bitmap'i UI iş parçacığını yoruyordu). */
+const Taban: React.FC<{ ust: string; orta: string; aksan: string; i: number }> = ({ ust, orta, aksan, i }) => {
   const a = aksanDerecesi(i);
   return (
-    <Svg width={oda.w} height={oda.h}>
-      <Defs>
-        <LinearGradient id="dunya-taban" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor={ust} />
-          <Stop offset="0.5" stopColor={orta} />
-          <Stop offset="1" stopColor={ust} />
-        </LinearGradient>
-        <LinearGradient id="dunya-aksan" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor={aksan} stopOpacity={a.ust} />
-          <Stop offset="0.5" stopColor={aksan} stopOpacity={0} />
-          <Stop offset="1" stopColor={aksan} stopOpacity={a.alt} />
-        </LinearGradient>
-      </Defs>
-      <Rect x={0} y={0} width={oda.w} height={oda.h} fill="url(#dunya-taban)" />
-      <Rect x={0} y={0} width={oda.w} height={oda.h} fill="url(#dunya-aksan)" />
-    </Svg>
+    <>
+      <LinearGradient testID="lfa-dunya-taban" colors={[ust, orta, ust]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={[alfaRenk(aksan, a.ust), alfaRenk(aksan, 0), alfaRenk(aksan, a.alt)]} style={StyleSheet.absoluteFill} />
+    </>
+  );
+};
+
+/**
+ * Radyal degrade, KÜÇÜK çizilip büyütülür: SVG bitmap'i `1 / KUCULTME` boyda rasterlenir, katman
+ * `KUCULTME` kat ölçeklenir. Pürüzsüz degrade çözünürlük istemez; tam boy bitmap'ler (ışık ~2000 px,
+ * parlama ~3800 px kare) emülatörde boşta yavaş UI 150+ / p50 81 ms veriyordu (Blok 563 ölçümü).
+ */
+export const KUCULTME = 4;
+const KucukRadyal: React.FC<{ id: string; r: number; duraklar: Array<[number, string, number]> }> = ({ id, r, duraklar }) => {
+  const k = r / KUCULTME;
+  return (
+    <View style={[styles.kutu, { width: 2 * k, height: 2 * k, left: r - k, top: r - k, transform: [{ scale: KUCULTME }] }]}>
+      <Svg width={2 * k} height={2 * k}>
+        <Defs>
+          <RadialGradient id={id} cx={k} cy={k} r={k} gradientUnits="userSpaceOnUse">
+            {duraklar.map(([o, renk, alfa], n) => (
+              <Stop key={n} offset={o} stopColor={renk} stopOpacity={alfa} />
+            ))}
+          </RadialGradient>
+        </Defs>
+        <Rect x={0} y={0} width={2 * k} height={2 * k} fill={`url(#${id})`} />
+      </Svg>
+    </View>
   );
 };
 
@@ -104,16 +125,7 @@ const ImzaIsigi: React.FC<{ oda: OdaBoyu; aksan: string; e: number; nefes: Anima
         { opacity: opaklik, transform: [{ scale: olcek }] },
       ]}
     >
-      <Svg width={2 * r} height={2 * r}>
-        <Defs>
-          <RadialGradient id="dunya-isik" cx={r} cy={r} r={r} gradientUnits="userSpaceOnUse">
-            <Stop offset="0" stopColor={aksan} stopOpacity={k.tepeAlfa} />
-            <Stop offset="0.5" stopColor={aksan} stopOpacity={k.ortaAlfa} />
-            <Stop offset="1" stopColor={aksan} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Rect x={0} y={0} width={2 * r} height={2 * r} fill="url(#dunya-isik)" />
-      </Svg>
+      <KucukRadyal id="dunya-isik" r={r} duraklar={[[0, aksan, k.tepeAlfa], [0.5, aksan, k.ortaAlfa], [1, aksan, 0]]} />
     </Animated.View>
   );
 };
@@ -151,18 +163,15 @@ const Vinyet: React.FC<{ oda: OdaBoyu; i: number }> = ({ oda, i }) => {
   const bit = Math.max(oda.w, oda.h) * v.bitisOrani;
   const bas = Math.min(oda.w, oda.h) * v.basOrani;
   const s = bas / bit;
+  // Kutu 2·bitiş; `max·0,78` her oranda yarı köşegeni (≤ max·0,71) aşar, ekranı tam örter.
   return (
-    <Svg width={oda.w} height={oda.h}>
-      <Defs>
-        <RadialGradient id="dunya-vinyet" cx={oda.w / 2} cy={oda.h / 2} r={bit} gradientUnits="userSpaceOnUse">
-          <Stop offset="0" stopColor="#000000" stopOpacity={0} />
-          <Stop offset={s} stopColor="#000000" stopOpacity={0} />
-          <Stop offset={s + (1 - s) / 2} stopColor="#000000" stopOpacity={0} />
-          <Stop offset="1" stopColor="#000000" stopOpacity={v.alfa} />
-        </RadialGradient>
-      </Defs>
-      <Rect x={0} y={0} width={oda.w} height={oda.h} fill="url(#dunya-vinyet)" />
-    </Svg>
+    <View testID="lfa-dunya-vinyet" style={[styles.kutu, { width: 2 * bit, height: 2 * bit, left: oda.w / 2 - bit, top: oda.h / 2 - bit }]}>
+      <KucukRadyal
+        id="dunya-vinyet"
+        r={bit}
+        duraklar={[[0, '#000000', 0], [s, '#000000', 0], [s + (1 - s) / 2, '#000000', 0], [1, '#000000', v.alfa]]}
+      />
+    </View>
   );
 };
 
@@ -181,16 +190,7 @@ const Parlama: React.FC<{ oda: OdaBoyu; aksan: string; f: Animated.Value }> = ({
         },
       ]}
     >
-      <Svg width={2 * m} height={2 * m}>
-        <Defs>
-          <RadialGradient id="dunya-parlama" cx={m} cy={m} r={m} gradientUnits="userSpaceOnUse">
-            <Stop offset="0" stopColor={aksan} stopOpacity={PARLAMA.tepe} />
-            <Stop offset="0.5" stopColor={aksan} stopOpacity={PARLAMA.orta} />
-            <Stop offset="1" stopColor={aksan} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Rect x={0} y={0} width={2 * m} height={2 * m} fill="url(#dunya-parlama)" />
-      </Svg>
+      <KucukRadyal id="dunya-parlama" r={m} duraklar={[[0, aksan, PARLAMA.tepe], [0.5, aksan, PARLAMA.orta], [1, aksan, 0]]} />
     </Animated.View>
   );
 };
@@ -252,14 +252,14 @@ const OdaDunyasiIc: React.FC = () => {
   const merkezY = komboUstY !== null ? komboUstY + RAKAM_YERI / 2 : oda.h * 0.34;
 
   return (
-    <View testID="lfa-dunya" pointerEvents="none" style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <FazGecisi
+    <View testID="lfa-dunya" pointerEvents="none" style={[StyleSheet.absoluteFill, styles.kirp]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <FazKatmanlari
         faz={faz}
         kapi={kapi}
         testID="lfa-dunya-alt"
         ciz={f => (
           <>
-            <Taban oda={oda} ust={ust} orta={orta} aksan={aksan} i={i0(f)} />
+            <Taban ust={ust} orta={orta} aksan={aksan} i={i0(f)} />
             <ImzaIsigi oda={oda} aksan={aksan} e={enerji(i0(f))} nefes={nefes} />
           </>
         )}
@@ -274,17 +274,9 @@ const OdaDunyasiIc: React.FC = () => {
       {ambient ? (
         <Amblem w={oda.w} merkezY={merkezY} aksan={aksan} enerji={enerji(iSimdi)} seviye={iSimdi} nefes={nefes} ortam={ortam} />
       ) : null}
-      <FazGecisi
-        faz={faz}
-        kapi={kapi}
-        testID="lfa-dunya-ust"
-        ciz={f => (
-          <>
-            {ambient ? <Parcaciklar oda={oda} aksan={aksan} e={enerji(i0(f))} i={i0(f)} nefes={nefes} surukle={surukle} /> : null}
-            <Vinyet oda={oda} i={i0(f)} />
-          </>
-        )}
-      />
+      {/* Parçacıklar tek takım: faz değişince boy/alfa/yükseliş anında oturur (iOS 0,7 sn geçiş — bilinen fark). */}
+      {ambient ? <Parcaciklar oda={oda} aksan={aksan} e={enerji(iSimdi)} i={iSimdi} nefes={nefes} surukle={surukle} /> : null}
+      <FazKatmanlari faz={faz} kapi={kapi} testID="lfa-dunya-ust" ciz={f => <Vinyet oda={oda} i={i0(f)} />} />
       <Parlama oda={oda} aksan={aksan} f={parlama} />
     </View>
   );
@@ -295,4 +287,5 @@ export const OdaDunyasi = React.memo(OdaDunyasiIc);
 
 const styles = StyleSheet.create({
   kutu: { position: 'absolute' },
+  kirp: { overflow: 'hidden' },
 });
