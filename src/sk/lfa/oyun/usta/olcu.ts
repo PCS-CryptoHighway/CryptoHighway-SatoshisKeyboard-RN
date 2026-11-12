@@ -35,7 +35,7 @@ export const FAZ_VARLIGI: Record<LfaFazi, { opaklik: number; olcek: number; kalk
 /**
  * Lentonun (iOS `LFAModeStickyHeader` alt çizgisi) altındaki boşluk: kapüşon tepesi bu kadar
  * aşağıdan başlar, faz yaklaşmasındaki en büyük kalkış (−10) da lentoya değmez (iOS X60-E C16).
- * RN oyun ekranında lento = ekranın kendi üst kenarı (SK rayının altı).
+ * Blok 563'ten beri RN oyun ekranında da lento şeridi var (`LentoSeridi`); tepe `yerlesim.ustaUstY`.
  */
 export const LENTO_PAYI = 12;
 

@@ -14,6 +14,12 @@ import { KOC_KUTU_BOYU, KOC_TABAN_PAY, kocUstPay } from '../koc/kocPayi';
 import { HALE_DIKEY_OLCEK, HALE_MERKEZ_OPAKLIK, KOC_HALE_YARICAP, KOMBO_HALE_YARICAP } from '../koc/OkunurlukHalesi';
 import { LfaOyunEkrani } from '../LfaOyunEkrani';
 import { useLFAStore } from '../../../../store/LFA/LFAStore';
+// Blok 563: ekranın lento şeridi mod kartını (gezinme kancası) taşır; testte gezinme kabı yok.
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useNavigation: () => ({ navigate: jest.fn(), dispatch: jest.fn() }),
+}));
+
 
 const IOS = kardesKaynak('IOS');
 const iosVar = spawnSync('git', ['-C', IOS.kok, 'rev-parse', '--git-dir']).status === 0;

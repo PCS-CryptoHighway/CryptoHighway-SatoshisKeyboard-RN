@@ -23,11 +23,10 @@ import { useLFAStore } from '../../../../store/LFA/LFAStore';
 import { useSecimler } from '../../../ekranlar/salon/secimler';
 import { HAT_RENGI } from '../../../ekranlar/salon/kimlik';
 import { useTema } from '../../../tema';
-import { selectLfaFazi, useOyunYerlesimi, type OdaBoyu } from '../yerlesim';
+import { selectLfaFazi, useOyunYerlesimi, ustaUstY, type OdaBoyu } from '../yerlesim';
 import { PANEL_YAYI, durust, useHareketKapisi } from '../hareket';
 import {
   FAZ_VARLIGI,
-  LENTO_PAYI,
   NABIZ,
   USTA_MUREKKEP,
   dayanakOtelemesi,
@@ -48,8 +47,8 @@ const dongu = (v: Animated.Value, ms: number) =>
 const DURGUN = 0.5;
 
 /** Kapüşon + yüz kuyusu + omuzlar + kenar ışığı. Yalnız boy ve aksan değişince çizilir. */
-const Govde = React.memo<{ oda: OdaBoyu; aksan: string }>(({ oda, aksan }) => {
-  const g = kapusonGeometrisi(oda, LENTO_PAYI);
+const Govde = React.memo<{ oda: OdaBoyu; aksan: string; ustY: number }>(({ oda, aksan, ustY }) => {
+  const g = kapusonGeometrisi(oda, ustY);
   return (
     <Svg width={oda.w} height={oda.h}>
       <Defs>
@@ -72,8 +71,8 @@ const Govde = React.memo<{ oda: OdaBoyu; aksan: string }>(({ oda, aksan }) => {
 });
 
 /** Göz: aksan halesi + yumuşak beyaz çekirdek; parıltısı katman opaklığıdır. */
-const Goz = React.memo<{ oda: OdaBoyu; aksan: string }>(({ oda, aksan }) => {
-  const { goz } = kapusonGeometrisi(oda, LENTO_PAYI);
+const Goz = React.memo<{ oda: OdaBoyu; aksan: string; ustY: number }>(({ oda, aksan, ustY }) => {
+  const { goz } = kapusonGeometrisi(oda, ustY);
   return (
     <Svg width={oda.w} height={oda.h}>
       <Defs>
@@ -90,6 +89,7 @@ const Goz = React.memo<{ oda: OdaBoyu; aksan: string }>(({ oda, aksan }) => {
 
 const UstaIc: React.FC = () => {
   const oda = useOyunYerlesimi(s => s.oda);
+  const ustY = ustaUstY(useOyunYerlesimi(s => s.lentoAltY));
   const faz = useLFAStore(selectLfaFazi);
   const hat = useSecimler(s => s.yururluk);
   const vurgu = useTema().renk.vurgu;
@@ -137,7 +137,7 @@ const UstaIc: React.FC = () => {
 
   const donusum = useMemo(() => {
     if (!oda) return null;
-    const dy = dayanakOtelemesi(LENTO_PAYI, oda.h / 2);
+    const dy = dayanakOtelemesi(ustY, oda.h / 2);
     const bob = salinim.interpolate({ inputRange: [0, 1], outputRange: [-NABIZ.salinimPt, NABIZ.salinimPt] });
     // Faz kalkışı ölçekten sonra (iOS `.offset(y: lift)`), ölçek kapüşon tepesinden (iOS anchor ustY).
     const faz_ = [{ translateY: kalkis }, { translateY: dy }, { scale: olcek }, { translateY: -dy }, { translateY: bob }];
@@ -146,24 +146,24 @@ const UstaIc: React.FC = () => {
       goz: faz_,
       gozOpaklik: Animated.multiply(opaklik, parilti.interpolate({ inputRange: [0, 1], outputRange: [NABIZ.gozTaban, 1] })),
     };
-  }, [oda, kalkis, olcek, salinim, nefes, opaklik, parilti]);
+  }, [oda, ustY, kalkis, olcek, salinim, nefes, opaklik, parilti]);
 
   if (!oda || !donusum) return null;
   return (
     // `key`: aksan ya da boy değişince iki katman yeniden kurulur (Android'de SVG içeriği değişip katman
     // eski rengi gösterdi — OdaAurasi'de ölçüldü). Animasyon değerleri bu bileşende, kurulum sıfırlamaz.
-    <View key={`${aksan}-${oda.w}x${oda.h}`} testID="lfa-usta" pointerEvents="none" style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <View key={`${aksan}-${oda.w}x${oda.h}-${ustY}`} testID="lfa-usta" pointerEvents="none" style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Animated.View
         testID="lfa-usta-govde"
         style={[StyleSheet.absoluteFill, { opacity: opaklik, transform: donusum.govde }]}
       >
-        <Govde oda={oda} aksan={aksan} />
+        <Govde oda={oda} aksan={aksan} ustY={ustY} />
       </Animated.View>
       <Animated.View
         testID="lfa-usta-goz"
         style={[StyleSheet.absoluteFill, { opacity: donusum.gozOpaklik, transform: donusum.goz }]}
       >
-        <Goz oda={oda} aksan={aksan} />
+        <Goz oda={oda} aksan={aksan} ustY={ustY} />
       </Animated.View>
     </View>
   );

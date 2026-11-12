@@ -10,6 +10,7 @@
  */
 import React, { useState } from 'react';
 import { Modal, ScrollView, StyleSheet, View } from 'react-native';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Text } from '../../harf/Metin';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -37,7 +38,19 @@ export const LFA_MOD_GRUPLARI: ReadonlyArray<[string, LfaModu[]]> = [
   ['lfa.mode.group.manage', ['hub', 'equipment', 'rank', 'information']],
 ];
 
-export const LfaModKarti: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
+/**
+ * iOS `LFAPairSelectCard.Chrome`. `kart` (varsayılan — öteki beş mod aynen) ya da `lento`: yalnız LFA
+ * Core sahnesi (V21 «kapıdaki slab lento olur»). Lento dolgusuz; odanın koyu tonuyla (`rdlDerinlik`)
+ * örter — üst kenar yumuşar (0 → %94, 0,35'te), ekran kenarına ve tepeye taşar (yatay 16, üst 12) —
+ * ve kirişin altında kuşanılan aksanın %18'i, 0,5 pt hairline (X60-548b G2: usta kirişin ALTINDAN belirir).
+ */
+export type LfaModKabugu = { tur: 'kart' } | { tur: 'lento'; cizgi: string };
+
+export const LfaModKarti: React.FC<{ simdiki: LfaModu; kabuk?: LfaModKabugu; sag?: React.ReactNode }> = ({
+  simdiki,
+  kabuk = { tur: 'kart' },
+  sag,
+}) => {
   const tema = useTema();
   const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>();
   const [acik, setAcik] = useState(false);
@@ -51,7 +64,12 @@ export const LfaModKarti: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
   };
   return (
     <>
-      <Bas testID="lfa-mod-karti" onPress={() => setAcik(true)} style={[stiller.kart, stiller.borderRadius12, { backgroundColor: tema.renk.kart }]}>
+      <Bas
+        testID="lfa-mod-karti"
+        onPress={() => setAcik(true)}
+        style={[stiller.kart, kabuk.tur === 'kart' ? [stiller.borderRadius12, { backgroundColor: tema.renk.kart }] : null]}
+      >
+        {kabuk.tur === 'lento' ? <Lento derinlik={hex(tema, 'derinlik')} cizgi={kabuk.cizgi} /> : null}
         <View style={[stiller.ikonDaire, { backgroundColor: alfa(vurgu, 0.15) }]}>
           <IlerlemeIkon ad={mod.glif} boy={16} renk={vurgu} />
         </View>
@@ -64,6 +82,7 @@ export const LfaModKarti: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
             {t(`lfa.mode.sub.${simdiki}`)}
           </Text>
         </View>
+        {sag}
       </Bas>
       <Modal visible={acik} animationType="slide" onRequestClose={() => setAcik(false)}>
         <View testID="lfa-mod-secici" style={[stiller.sayfa, { backgroundColor: tema.renk.derinlik, paddingTop: insets.top + 16, paddingBottom: insets.bottom + 12 }]}>
@@ -110,7 +129,25 @@ export const LfaModKarti: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
   );
 };
 
+const Lento: React.FC<{ derinlik: string; cizgi: string }> = ({ derinlik, cizgi }) => (
+  <View testID="lfa-mod-lento" pointerEvents="none" style={stiller.lento}>
+    <Svg width="100%" height="100%" preserveAspectRatio="none">
+      <Defs>
+        <LinearGradient id="lento" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor={derinlik} stopOpacity={0} />
+          <Stop offset="0.35" stopColor={derinlik} stopOpacity={0.94} />
+          <Stop offset="1" stopColor={derinlik} stopOpacity={0.94} />
+        </LinearGradient>
+      </Defs>
+      <Rect x="0" y="0" width="100%" height="100%" fill="url(#lento)" />
+    </Svg>
+    <View testID="lfa-mod-lento-cizgi" style={[stiller.lentoCizgi, { backgroundColor: cizgi }]} />
+  </View>
+);
+
 const stiller = StyleSheet.create({
+  lento: { position: 'absolute', left: -16, right: -16, top: -12, bottom: 0 },
+  lentoCizgi: { position: 'absolute', left: 16, right: 16, bottom: 0, height: 0.5 },
   kart: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, marginHorizontal: 16, marginTop: 12 },
   ikonDaire: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   metinler: { flex: 1, gap: 2 },

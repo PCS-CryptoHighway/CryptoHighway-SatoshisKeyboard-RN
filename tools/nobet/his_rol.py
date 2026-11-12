@@ -271,6 +271,8 @@ IOS_L = [
     ("dovus-kapi-kopru-secim", I + "View/Main/Games/FightArena/FightBoutView.swift", r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*vm\.clearBout\(\)"),
     ("lfa-rehber-kopru-secim", I + "View/Main/Game/LFATutorialView.swift", r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*dismiss\(\)"),
     ("lfa-mod-secim", I + "Components/LFAGame/LFAPairSelectCard.swift", r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*currentMode = mode"),
+    # Blok 563 · LFA Core lento şeridinin 📖 kapısı (`RDLInfoButton`): basış light, sonra el kitabı
+    ("bilgi-dugmesi-light", I + "Components/Tutorial/RDLInfoButton.swift", r"Button \{\s*hapticFeedback\(\)\s*action\(\)"),
     # Ayarlar / ilerleme
     ("istatistik-secim", I + "View/Main/Profile/ProfileSubViews/UserStats.swift", r"playEnhanced\(\.tab, haptic: \.selectionChange\)\s*statsVM\.fetchStatistics"),
     ("grafik-segment-secim", I + "Components/Settings/GraphicsSettingsView.swift", r"guard !on else \{ return \}\s*SFXManager\.shared\.playEnhanced\(\.select, haptic: \.selectionChange\)\s*onPick\(value\)"),
@@ -376,6 +378,7 @@ TUM_DISI = ("src/sk/fx/fx.ts", "src/sk/kabuk/his.ts")  # tanım yerleri
 TUM = {
     "src/sk/lfa/oyun/AksiyonRayi.tsx": {"heavy": 2, "medium": 1, "success": 1},
     "src/sk/lfa/oyun/DokunmaYuzeyi.tsx": {"heavy": 1, "medium": 1},
+    "src/sk/lfa/oyun/LentoSeridi.tsx": {"light": 1},  # Blok 563 📖 el kitabı (iOS RDLInfoButton hapticFeedback())
     "src/components/LFA/OnegetsuIndicator.tsx": {"heavy": 2, "light": 1},
     "src/components/LFAGame/OverloadButton.tsx": {"light": 1, "success": 1},
     "src/components/LFAGame/TheCore.tsx": {"light": 1},

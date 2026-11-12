@@ -6,9 +6,15 @@
  * Sonraki dilimler: D4-2 dil · D4-3 koç ve hale · D4-4 usta ve oda (A-5, bu dosyada bağlı) · D4-5 çevrimdışı kutu ·
  * D4-6 kaplamalar · D4-7 rota. ROTA BAĞLI DEĞİL: Classic `LFAScreen`, Mini ve Laser aynen durur.
  *
- * Katman sırası (Android dokunuşu en üstteki kardeşe verir — X94b): zemin → usta → oda aurası (D4-4,
- * ikisi de `pointerEvents none`) → yüzey → kombo (`pointerEvents none`, yüzeyi delmez) → koç (D4-3, bindirme, `pointerEvents none`) → ray (en üstte,
- * hapları yüzeyin altında kalmaz).
+ * Blok 563 görsel eşlik (iOS `LFAPlayView.body` L512–749): odanın dünyası ve halkaları, lento şeridi
+ * («LFA Core»), boştaki «◇ BEGIN THE WORK ◇», APS göstergesi, skor balonunun yeri, ray plakası.
+ * Dikey düzen iOS gibi: lento → (boşluk) → sayı bloğu → skor yeri (36 + 8) → (boşluk) → ray; sayı
+ * bloğu lento ile ray arasında ortalı (X60-548b G3).
+ *
+ * Katman sırası (Android dokunuşu en üstteki kardeşe verir — X94b): dünya (taban, ışık, ufuk,
+ * halkalar, parçacık, vinyet) → usta → oda aurası (hepsi `pointerEvents none`) → yüzey → gövde:
+ * lento (dokunulur) · kombo (`pointerEvents none`, yüzeyi delmez) · APS · koç (bindirme,
+ * `pointerEvents none`) · ray (en üstte, hapları yüzeyin altında kalmaz).
  * Kök hiçbir store alanına abone değildir; kombo ve pencereler yapraklarda okunur.
  */
 import React from 'react';
@@ -21,6 +27,10 @@ import { KocKatmani } from './koc/KocKatmani';
 import { DusenVurusSatiri } from './DusenVurusSatiri';
 import { Usta } from './usta/Usta';
 import { OdaAurasi } from './oda/OdaAurasi';
+import { OdaDunyasi } from './oda/OdaDunyasi';
+import { LentoSeridi } from './LentoSeridi';
+import { ApsGostergesi } from './ApsGostergesi';
+import { SkorBalonu } from './SkorBalonu';
 import { useOyunYerlesimi } from './yerlesim';
 
 export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
@@ -34,16 +44,26 @@ export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
         useOyunYerlesimi.getState().odaOlc({ w: width, h: height });
       }}
     >
-      {/* D4-4: usta zemin katmanında, yüzeyin ALTINDA (iOS FocusChamberEnvironment) — dokunuşa görünmez. */}
+      {/* Blok 563: odanın dünyası (iOS FocusChamberEnvironment.world) — en altta, dokunuşa görünmez. */}
+      <OdaDunyasi />
+      {/* D4-4: usta dünyanın üstünde, yüzeyin ALTINDA (iOS ReaderPresence) — dokunuşa görünmez. */}
       <Usta />
       {/* D4-4: odanın aurası sayının arkasında (iOS oyun alanı zemini) — «sayı bir ışık kaynağı». */}
       <OdaAurasi />
       <DokunmaYuzeyi />
       <View pointerEvents="box-none" style={styles.govde}>
-        <View pointerEvents="none" style={styles.ust}>
+        <LentoSeridi />
+        <View
+          pointerEvents="none"
+          style={styles.ust}
+          // Sayı bloğunun gövdedeki yeri lento şeridinin altından ölçülür (kök koordinatına çevrilir).
+          onLayout={e => useOyunYerlesimi.getState().govdeOlc(e.nativeEvent.layout.y)}
+        >
           <KomboBlogu />
+          <SkorBalonu />
           <DusenVurusSatiri />
         </View>
+        <ApsGostergesi />
         <KocKatmani />
         <AksiyonRayi altPay={altPay} />
       </View>

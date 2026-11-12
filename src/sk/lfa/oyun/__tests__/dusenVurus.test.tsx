@@ -15,6 +15,12 @@ import { lfaSoketKopru } from '../../../../store/LFA/lfaSoket';
 import { useLFAStore } from '../../../../store/LFA/LFAStore';
 import { LfaOyunEkrani } from '../LfaOyunEkrani';
 import { DUSEN_TUTUS_MS } from '../DusenVurusSatiri';
+// Blok 563: ekranın lento şeridi mod kartını (gezinme kancası) taşır; testte gezinme kabı yok.
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useNavigation: () => ({ navigate: jest.fn(), dispatch: jest.fn() }),
+}));
+
 
 const soket = () => {
   const baglanti = new Set<(v: boolean) => void>();

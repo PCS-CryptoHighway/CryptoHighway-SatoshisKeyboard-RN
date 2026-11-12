@@ -24,8 +24,8 @@ import { KOC } from './havuz';
 import { KocMotoru, gercekKocOrtami, type KocAni, type KocOrtami } from './motor';
 import { KocSatiri } from './KocSatiri';
 import { kocUstPay } from './kocPayi';
-import { selectLfaFazi, useOyunYerlesimi } from '../yerlesim';
-import { FAZ_OLCEGI, LENTO_PAYI, koniSonuY } from '../usta/olcu';
+import { selectLfaFazi, useOyunYerlesimi, ustaUstY } from '../yerlesim';
+import { FAZ_OLCEGI, koniSonuY } from '../usta/olcu';
 import { PANEL_YAYI, durust, useHareketKapisi } from '../hareket';
 
 let aktifMotor: KocMotoru | null = null;
@@ -79,8 +79,9 @@ export const KocKatmani: React.FC<{ ortam?: KocOrtami }> = ({ ortam = gercekKocO
   const faz = useLFAStore(selectLfaFazi);
   const oda = useOyunYerlesimi(s => s.oda);
   const komboUstY = useOyunYerlesimi(s => s.komboUstY);
+  const ustY = ustaUstY(useOyunYerlesimi(s => s.lentoAltY));
   const pay = kocUstPay({
-    koniSonuY: oda ? koniSonuY(LENTO_PAYI, oda, FAZ_OLCEGI[faz]) : undefined,
+    koniSonuY: oda ? koniSonuY(ustY, oda, FAZ_OLCEGI[faz]) : undefined,
     oyunUstY: oda ? 0 : undefined,
     komboUstY: komboUstY ?? undefined,
   });
