@@ -40,6 +40,8 @@ const EKRAN_ANAHTARLARI = [
   'lfa.run.notRanked', 'lfa.run.notRanked.PACE', 'lfa.run.notRanked.CADENCE',
   'omegatsu.result.chainComplete', 'omegatsu.result.dailyStreakBonus', 'omegatsu.result.lfaAgain', 'omegatsu.result.tryAgain',
   'streak.first.keepAlive',
+  // Blok 569: eşya düşüşü kartı — iOS `ItemDropPopup` (üreteç `EK_KAYNAKLAR`).
+  'celebrate.drop.earned', 'drop.owned.bridge',
 ].sort();
 const COGULLAR = ['lfa.outbox.dropped', 'lfa.sensei.daysOnWatch'];
 
@@ -52,7 +54,7 @@ kosullu(iosVar, 'IOS')('üretici --dogrula: tablo iOS Localizable (+ stringsdict
 });
 
 describe('tablo', () => {
-  it('anahtar kümesi: ekranın 22 metin anahtarı + ritüel mantrası + sonuç ekranının 14 anahtarı + iki çoğulun #one/#other satırı; EN = TR', () => {
+  it('anahtar kümesi: ekranın 22 metin anahtarı + ritüel mantrası + sonuç ekranının 14 anahtarı + düşüş kartının 2 anahtarı + iki çoğulun #one/#other satırı; EN = TR', () => {
     const beklenen = [...EKRAN_ANAHTARLARI, ...COGULLAR.flatMap(k => [`${k}#one`, `${k}#other`])].sort();
     expect(Object.keys(OYUN_DIL_TABLOSU.en).sort()).toEqual(beklenen);
     expect(Object.keys(OYUN_DIL_TABLOSU.tr).sort()).toEqual(beklenen);
@@ -104,5 +106,15 @@ describe('aksiyon rayı tablodan okur', () => {
     const m = metinler();
     for (const s of ['TAP', 'ATTACK', 'ULTI', 'BURN COMBO']) expect(m).toContain(s);
     expect(m.some(s => /^BOSS · .+s$/.test(s))).toBe(true);
+  });
+});
+
+describe('Blok 569 · eşya düşüşü kartı (iOS `ItemDropPopup`)', () => {
+  it('köprü satırı ve toast eki iOS baytıyla', () => {
+    expect(oyunT('drop.owned.bridge')).toBe('YOURS · SEE IT IN INVENTORY');
+    expect(oyunT('celebrate.drop.earned')).toBe('earned');
+    mockDil = 'tr';
+    expect(oyunT('drop.owned.bridge')).toBe('SENİN · ENVANTERDE GÖR');
+    expect(oyunT('celebrate.drop.earned')).toBe('kazanıldı');
   });
 });

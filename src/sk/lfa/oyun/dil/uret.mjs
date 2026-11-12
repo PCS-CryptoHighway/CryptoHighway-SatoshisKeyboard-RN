@@ -42,9 +42,14 @@ export const EKRAN = 'CryptoHighway/View/Main/Game/LFAPlayView.swift';
 /**
  * Ekranın doğrudan okuduğu öteki iOS kaynakları: Blok 563 D4-6 Dōjō ritüelinin mantrası (`MantraVault.baseMantra`) ·
  * Blok 568 Omegatsu sonuç ekranı (`LFAOmegatsuResultHost`, `omegatsu.result.*` · `lfa.omegatsu.*` · `lfa.run.notRanked*` ·
- * `lfa.chainNumber` · `streak.first.keepAlive`).
+ * `lfa.chainNumber` · `streak.first.keepAlive`) · Blok 569 eşya düşüşü kartı (`ItemDropPopup`, `drop.owned.bridge` ·
+ * `celebrate.drop.earned`).
  */
-export const EK_KAYNAKLAR = ['CryptoHighway/Utils/MantraVault.swift', 'CryptoHighway/Components/LFAGame/LFAOmegatsuResultHost.swift'];
+export const EK_KAYNAKLAR = [
+  'CryptoHighway/Utils/MantraVault.swift',
+  'CryptoHighway/Components/LFAGame/LFAOmegatsuResultHost.swift',
+  'CryptoHighway/Components/Animations/ItemDropPopup.swift',
+];
 /**
  * Ara değerli anahtar (`"lfa.run.notRanked.\\(sebep)"`): sonek kümesi iOS'un kendi `sebep == "PACE" || sebep == "CADENCE"`
  * kapısından okunur (ELLE yazılmaz; kapı değişirse 🔴).
@@ -89,7 +94,7 @@ export const ekranAnahtarlari = (swift, enDuz, enCogul) => {
   const anahtarlar = new Set();
   const eksik = [];
   // `"lfa.run.notRanked.\(sebep)"` gibi ara değerli literal: kök + `ACILIM` sonekleri.
-  for (const m of kod.matchAll(/"((?:etiket|lfa|omegatsu|streak\.first)\.[\w.]+)(\\\(\w+\))?"/g)) {
+  for (const m of kod.matchAll(/"((?:etiket|lfa|omegatsu|streak\.first|drop\.owned|celebrate\.drop)\.[\w.]+)(\\\(\w+\))?"/g)) {
     if (CAPA.has(m[1])) continue;
     const adaylar = m[2] ? (m[1] in ACILIM ? (kod.match(ACILIM[m[1]])?.slice(1) ?? []).map(son => m[1] + son) : []) : [m[1]];
     if (adaylar.length === 0) eksik.push(m[1]);
