@@ -34,6 +34,12 @@ const EKRAN_ANAHTARLARI = [
   'lfa.name.aps', 'lfa.name.tier', 'lfa.outbox.dropped', 'lfa.sensei.daysOnWatch', 'lfa.tier.idle',
   // Blok 563 D4-6: Dōjō ritüelinin mantrası — iOS `MantraVault.baseMantra` (üreteç `EK_KAYNAKLAR`).
   'lfa.mantra.base',
+  // Blok 568 D4-6: Omegatsu sonuç ekranı — iOS `LFAOmegatsuResultHost` (üreteç `EK_KAYNAKLAR`; `lfa.run.notRanked.\(sebep)` → `ACILIM`).
+  'lfa.chainNumber', 'lfa.omegatsu.chamberOpen', 'lfa.omegatsu.eyebrow', 'lfa.omegatsu.newPeak',
+  'lfa.omegatsu.stat.peakAps', 'lfa.omegatsu.stat.score',
+  'lfa.run.notRanked', 'lfa.run.notRanked.PACE', 'lfa.run.notRanked.CADENCE',
+  'omegatsu.result.chainComplete', 'omegatsu.result.dailyStreakBonus', 'omegatsu.result.lfaAgain', 'omegatsu.result.tryAgain',
+  'streak.first.keepAlive',
 ].sort();
 const COGULLAR = ['lfa.outbox.dropped', 'lfa.sensei.daysOnWatch'];
 
@@ -46,7 +52,7 @@ kosullu(iosVar, 'IOS')('üretici --dogrula: tablo iOS Localizable (+ stringsdict
 });
 
 describe('tablo', () => {
-  it('anahtar kümesi: ekranın 22 metin anahtarı + ritüel mantrası + iki çoğulun #one/#other satırı; EN = TR', () => {
+  it('anahtar kümesi: ekranın 22 metin anahtarı + ritüel mantrası + sonuç ekranının 14 anahtarı + iki çoğulun #one/#other satırı; EN = TR', () => {
     const beklenen = [...EKRAN_ANAHTARLARI, ...COGULLAR.flatMap(k => [`${k}#one`, `${k}#other`])].sort();
     expect(Object.keys(OYUN_DIL_TABLOSU.en).sort()).toEqual(beklenen);
     expect(Object.keys(OYUN_DIL_TABLOSU.tr).sort()).toEqual(beklenen);

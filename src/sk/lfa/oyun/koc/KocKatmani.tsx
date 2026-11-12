@@ -22,7 +22,7 @@ import { useSecimler } from '../../../ekranlar/salon/secimler';
 import { HAT_DOKTRINI, HAT_UNVANI } from '../../../ekranlar/salon/kimlik';
 import { SON_SERI_ANAHTARI } from '../../../ekranlar/gunlukDonus/hatirlatici';
 import { KOC } from './havuz';
-import { ZIRVE_ANAHTARI, ZIRVE_TUTUS_SN, zirveAc, zirveAdim, zirveCumlesi, zirveYazilacak, type ZirveDurumu } from '../kaplama/zirve';
+import { ZIRVE_ANAHTARI, ZIRVE_TUTUS_SN, zirveAc, zirveAdim, zirveCumlesi, zirveKaydet, zirveYazilacak, type ZirveDurumu } from '../kaplama/zirve';
 import { sayiMetni } from '../../../sayi/sayi';
 import { seciliParaDili } from '../../../para/sanalDolar';
 import { KocMotoru, gercekKocOrtami, type KocAni, type KocOrtami } from './motor';
@@ -59,7 +59,10 @@ export const KocKatmani: React.FC<{ ortam?: KocOrtami }> = ({ ortam = gercekKocO
     AsyncStorage.getItem(ZIRVE_ANAHTARI)
       .then(v => {
         const n = Number.parseInt(v ?? '', 10);
-        if (canli) zirve.current = zirveAc(Number.isFinite(n) && n > 0 ? n : 0, selectCombo(useLFAStore.getState()));
+        if (canli) {
+          zirve.current = zirveAc(Number.isFinite(n) && n > 0 ? n : 0, selectCombo(useLFAStore.getState()));
+          zirveKaydet(zirve.current); // Blok 568: Omegatsu sonucu rekoru zincir anında mühürler (iOS `globalPeakWatch` flush)
+        }
       })
       .catch(() => {});
 

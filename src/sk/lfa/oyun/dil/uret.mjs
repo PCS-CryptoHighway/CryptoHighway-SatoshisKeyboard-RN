@@ -39,8 +39,17 @@ const REF = arg('--ref', KARDES.ref);
 const DOGRULA = args.includes('--dogrula');
 
 export const EKRAN = 'CryptoHighway/View/Main/Game/LFAPlayView.swift';
-/** Ekranın doğrudan okuduğu öteki iOS kaynakları (Blok 563 D4-6: Dōjō ritüelinin mantrası `MantraVault.baseMantra`). */
-export const EK_KAYNAKLAR = ['CryptoHighway/Utils/MantraVault.swift'];
+/**
+ * Ekranın doğrudan okuduğu öteki iOS kaynakları: Blok 563 D4-6 Dōjō ritüelinin mantrası (`MantraVault.baseMantra`) ·
+ * Blok 568 Omegatsu sonuç ekranı (`LFAOmegatsuResultHost`, `omegatsu.result.*` · `lfa.omegatsu.*` · `lfa.run.notRanked*` ·
+ * `lfa.chainNumber` · `streak.first.keepAlive`).
+ */
+export const EK_KAYNAKLAR = ['CryptoHighway/Utils/MantraVault.swift', 'CryptoHighway/Components/LFAGame/LFAOmegatsuResultHost.swift'];
+/**
+ * Ara değerli anahtar (`"lfa.run.notRanked.\\(sebep)"`): sonek kümesi iOS'un kendi `sebep == "PACE" || sebep == "CADENCE"`
+ * kapısından okunur (ELLE yazılmaz; kapı değişirse 🔴).
+ */
+export const ACILIM = { 'lfa.run.notRanked.': /sebep == "(\w+)" \|\| sebep == "(\w+)"/ };
 /** Tabloda olmayan, bilerek metin sayılmayan literaller (çapa kimliği). */
 export const CAPA = new Set(['lfa.game']);
 
@@ -79,10 +88,15 @@ export const ekranAnahtarlari = (swift, enDuz, enCogul) => {
   const var_ = k => k in enDuz || k in enCogul;
   const anahtarlar = new Set();
   const eksik = [];
-  for (const m of kod.matchAll(/"((?:etiket|lfa)\.[\w.]+)"/g)) {
+  // `"lfa.run.notRanked.\(sebep)"` gibi ara değerli literal: kök + `ACILIM` sonekleri.
+  for (const m of kod.matchAll(/"((?:etiket|lfa|omegatsu|streak\.first)\.[\w.]+)(\\\(\w+\))?"/g)) {
     if (CAPA.has(m[1])) continue;
-    if (var_(m[1])) anahtarlar.add(m[1]);
-    else eksik.push(m[1]);
+    const adaylar = m[2] ? (m[1] in ACILIM ? (kod.match(ACILIM[m[1]])?.slice(1) ?? []).map(son => m[1] + son) : []) : [m[1]];
+    if (adaylar.length === 0) eksik.push(m[1]);
+    for (const k of adaylar) {
+      if (var_(k)) anahtarlar.add(k);
+      else eksik.push(k);
+    }
   }
   for (const m of kod.matchAll(/\bText\(\s*"((?:[^"\\]|\\.)+)"\s*\)/g)) {
     if (!m[1].includes('\\(') && var_(m[1])) anahtarlar.add(m[1]);

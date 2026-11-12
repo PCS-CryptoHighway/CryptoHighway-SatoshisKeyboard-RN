@@ -38,3 +38,12 @@ export const zirveYazilacak = (d: ZirveDurumu): number | null => (d.kosan > d.ha
 /** iOS `fireSurpassRitual` cümlesi — unvanlı ve unvansız iki hâl. */
 export const zirveCumlesi = (yeni: string, onceki: string, unvan: string | null): string =>
   unvan ? `${yeni}. You passed ${onceki}, ${unvan}. The master keeps this one.` : `${yeni}. A new mark. Past ${onceki}.`;
+
+// ── Açık oturumun zirve kaydı (Blok 568; iOS `LFAOmegatsuResultHost.globalPeakWatch` → chain-complete flush) ──
+let acikZirve: ZirveDurumu | null = null;
+/** Koç katmanı oturumu açınca kaydeder; sonuç ekranı zincir anında okur. */
+export const zirveKaydet = (d: ZirveDurumu | null) => {
+  acikZirve = d;
+};
+/** Zincir tamamlandı: rekor geçildiyse yazılacak değer (iOS nadir an — disk yazımı güvenli); yoksa null. */
+export const zirveMuhru = (): number | null => (acikZirve ? zirveYazilacak(acikZirve) : null);

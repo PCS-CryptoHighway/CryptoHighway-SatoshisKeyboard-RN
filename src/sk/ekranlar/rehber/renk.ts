@@ -26,6 +26,8 @@ export const SABIT = {
   /** Asset `color-text-dark` / `color-text-muted-dark` — temaya sağır. */
   colorTextDark: 'FFFFFF',
   colorTextMutedDark: 'BEBEBE',
+  /** `Color.celikArduvaz` — muted slate (LFA Omegatsu «Basic» kademesi, Blok 568). */
+  celikArduvaz: '64748B',
   siyah: '000000',
   beyaz: 'FFFFFF',
   /** LFA rehberi Primal Ancient satırı: iOS `"FF0000"` literal. */
