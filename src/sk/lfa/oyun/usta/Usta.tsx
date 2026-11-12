@@ -2,7 +2,10 @@
  * The Reader — LFA seansının ustası (X114-D4-4; iOS `ReaderFigure` .kapuson + `ReaderPresence`).
  *
  * A-5 kararı (`A5-SKIA-SVG-NOTU-2026-11-11.md`): kurulu `react-native-svg` + «katman» tekniği.
- * · Yollar BİR KEZ çizilir (yalnız oda boyu ya da aksan değişince) ve donanım katmanına alınır.
+ * · Yollar BİR KEZ çizilir (yalnız oda boyu ya da aksan değişince); react-native-svg Android'de çizimi
+ *   kendi bitmap'inde tutar, dönüşüm/opaklık onu yeniden rasterlemez. Ek donanım dokusu
+ *   (`renderToHardwareTextureAndroid`) KONMAZ — ölçüldü (emülatör boşta, usta + aura): dokulu p50 48 ms,
+ *   yavaş UI 154; dokusuz p50 23 ms, yavaş UI 0, janky %0 (`D4-kare/d44/kare-zamani-ayir.tsv`).
  * · Nefes, salınım, faz ölçeği/opaklığı/kalkışı ve göz parıltısı yalnız dönüşüm ve opaklıktır,
  *   yerel sürücüyle (native driver) oynar. Hiçbir karede yol yeniden rasterlenmez (A-5: +16 ms).
  * · Faz yaprakta okunur (dize seçici): kombo saydıkça usta yeniden çizilmez.
@@ -147,21 +150,17 @@ const UstaIc: React.FC = () => {
 
   if (!oda || !donusum) return null;
   return (
-    // `key`: Android donanım dokusu içindeki SVG değişince tazelenmiyor (OdaAurasi'de ölçüldü); aksan ya da
-    // boy değişince iki katman yeniden kurulur. Animasyon değerleri bu bileşende, kurulum onları sıfırlamaz.
+    // `key`: aksan ya da boy değişince iki katman yeniden kurulur (Android'de SVG içeriği değişip katman
+    // eski rengi gösterdi — OdaAurasi'de ölçüldü). Animasyon değerleri bu bileşende, kurulum sıfırlamaz.
     <View key={`${aksan}-${oda.w}x${oda.h}`} testID="lfa-usta" pointerEvents="none" style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Animated.View
         testID="lfa-usta-govde"
-        renderToHardwareTextureAndroid
-        shouldRasterizeIOS
         style={[StyleSheet.absoluteFill, { opacity: opaklik, transform: donusum.govde }]}
       >
         <Govde oda={oda} aksan={aksan} />
       </Animated.View>
       <Animated.View
         testID="lfa-usta-goz"
-        renderToHardwareTextureAndroid
-        shouldRasterizeIOS
         style={[StyleSheet.absoluteFill, { opacity: donusum.gozOpaklik, transform: donusum.goz }]}
       >
         <Goz oda={oda} aksan={aksan} />

@@ -1,7 +1,8 @@
 /**
  * Odanın aurası — «sayı bir ışık kaynağı» (X114-D4-4; iOS `LFAPlayView.focusChamberAura` L1894–1958).
  *
- * Sayı bloğunun arkasında, 500 × 500 kendi kutusunda (iOS OVERSIZED çerçeve; en geniş yarıçap 240):
+ * Sayının arkasında, 500 × 500 kendi kutusunda (iOS OVERSIZED çerçeve; en geniş yarıçap 240), kök
+ * katmanda sayı yerinin ortasına konumlu (`yerlesim.komboUstY` + 43):
  *   L1 etek     — yalnız ortam açıkken: aksan 0,06 + nefes·0,55 → 0,02 → saydam, r 240.
  *   L2 gövde    — aksan 0,10 + nefes + vuruş·0,30 → 0,04 + vuruş·0,10 → saydam, r 160 + vuruş·28.
  *   L3 çekirdek — beyaz 0,10 + vuruş·0,42 → aksan 0,14 + vuruş·0,30 → saydam, r 80 + vuruş·22.
@@ -9,7 +10,8 @@
  *                 180 pt halka, 2 pt aksan çizgi, ölçek 0,6 → 1,5, opaklık 0,5 → 0, 0,55 sn easeOut.
  * Aksan fazdan (iOS `chamberAccent`): Omegatsu penceresi menekşe · ULTI kehribar · değilse vurgu.
  *
- * A-5 «katman»: her degrade BİR KEZ çizilir (yalnız aksan değişince); nefes (iOS `glowBreath`
+ * A-5 «katman»: her degrade BİR KEZ çizilir (yalnız aksan değişince; ek donanım dokusu yok, bkz.
+ * `usta/Usta.tsx` ölçümü); nefes (iOS `glowBreath`
  * 0,10 ↔ 0,22, 2,6 sn) ve vuruş (iOS `chamberFlash`) yalnız katman opaklığı ve ölçeğidir, yerel
  * sürücüde. Doğrusal terimler ayrı katmanlara bölünür (taban + nefes payı + vuruş payı); sonuç iOS
  * formülüyle aynı tepe değerlerine oturur. Bilinen farklar: iOS L2/L3 `plusLighter` (toplamalı)
@@ -24,6 +26,8 @@ import { useTema } from '../../../tema';
 import { komboBasamagi } from '../../../ekranlar/rehber/icerik';
 import { HAREKET_IOS } from '../../../tema/tokens';
 import { DURUST_SURE, useHareketKapisi, type HareketKapisi } from '../hareket';
+import { useOyunYerlesimi } from '../yerlesim';
+import { RAKAM_YERI } from '../KomboBlogu';
 
 export const AURA_KUTU = 500;
 export const ETEK_R = 240;
@@ -72,7 +76,6 @@ const Katman: React.FC<{ testID: string; opacity?: Animated.AnimatedInterpolatio
 }) => (
   <Animated.View
     testID={testID}
-    renderToHardwareTextureAndroid
     style={[StyleSheet.absoluteFill, { opacity, transform: olcek ? [{ scale: olcek }] : [] }]}
   >
     {children}
@@ -101,6 +104,8 @@ const OdaAurasiIc: React.FC = () => {
   const faz = useLFAStore(selectAksanFazi);
   const aksan = faz === 'omeg' ? r.menekse : faz === 'ulti' ? r.amber : r.vurgu;
   const { az, hareket, ortam } = useHareketKapisi();
+  const oda = useOyunYerlesimi(st => st.oda);
+  const komboUstY = useOyunYerlesimi(st => st.komboUstY);
 
   const nefes = useRef(new Animated.Value(0)).current; // 0 = taban (0,10), 1 = tepe (0,22)
   const vurus = useRef(new Animated.Value(0)).current;
@@ -157,10 +162,20 @@ const OdaAurasiIc: React.FC = () => {
     outputRange: [(0.06 + 0.55 * NEFES.taban) / etekTepe, 1],
   });
 
+  if (!oda || komboUstY === null) return null;
+  // Merkez: sayı yerinin ortası (kök koordinatı). iOS'ta aura oyun alanının arka planıdır; RN'de kök
+  // katmanda, ustanın üstünde, dokunma yüzeyinin altında durur — sayı kutusunun İÇİNDE değil: orada
+  // her nefes karesi 80 pt sayının kutusunu yeniden kaydettiriyordu (emülatör boşta: yavaş UI 47,
+  // p90 48 ms; usta tek başına 1 / 26 ms).
+  const merkezY = komboUstY + RAKAM_YERI / 2;
   return (
-    <View testID="lfa-oda-aura" pointerEvents="none" style={styles.kap}>
-      {/* `key`: Android donanım dokusu içindeki SVG değişince tazelenmiyor (emülatör: ULTI'de aura
-          yeşil kaldı). Aksan değişince katmanlar yeniden kurulur — yalnız faz değişiminde, dokunuşta değil. */}
+    <View
+      testID="lfa-oda-aura"
+      pointerEvents="none"
+      style={[styles.kap, { left: oda.w / 2 - AURA_KUTU / 2, top: merkezY - AURA_KUTU / 2 }]}
+    >
+      {/* `key`: emülatörde ULTI'de aura yeşil kaldı (katman içindeki SVG değişince eski görüntü durdu).
+          Aksan değişince katmanlar yeniden kurulur — yalnız faz değişiminde, dokunuşta değil. */}
       <View key={aksan} testID="lfa-oda-katmanlar" style={styles.kutu}>
         {ortam ? (
           <Katman testID="lfa-oda-etek" opacity={etekOpaklik}>
@@ -203,10 +218,10 @@ const OdaAurasiIc: React.FC = () => {
   );
 };
 
-/** Memo: sayı bloğu her dokunuşta çizilir, aura çizilmez (yalnız aksan/ayar değişince). */
+/** Memo: ebeveyni çizilse de aura yalnız aksan, ayar ya da yerleşim değişince çizilir. */
 export const OdaAurasi = React.memo(OdaAurasiIc);
 
 const styles = StyleSheet.create({
-  kap: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', overflow: 'visible' },
+  kap: { position: 'absolute', width: AURA_KUTU, height: AURA_KUTU },
   kutu: { width: AURA_KUTU, height: AURA_KUTU },
 });

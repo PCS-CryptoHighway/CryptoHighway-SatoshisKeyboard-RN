@@ -160,11 +160,8 @@ describe('A-5 katman kuralı: her karede yol çizimi yok', () => {
     const yerel = [...kod.matchAll(/useNativeDriver:\s*true/g)].length;
     expect(yerel).toBeGreaterThanOrEqual(anim);
   });
-  it('katmanlar donanım dokusunda (renderToHardwareTextureAndroid)', () => {
-    const usta = kaynaklar.find(k => k[0] === 'usta/Usta.tsx')![1];
-    const oda = kaynaklar.find(k => k[0] === 'oda/OdaAurasi.tsx')![1];
-    expect(usta.match(/renderToHardwareTextureAndroid/g)).toHaveLength(2);
-    expect(oda.match(/renderToHardwareTextureAndroid/g)).toHaveLength(1); // ortak `Katman`
+  it('ek donanım dokusu YOK (emülatörde ölçüldü: usta + aura dokulu p50 48 ms / yavaş UI 154, dokusuz 23 ms / 0)', () => {
+    for (const [, src] of kaynaklar) expect(src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')).not.toMatch(/renderToHardwareTextureAndroid|shouldRasterizeIOS/);
   });
 });
 
@@ -204,16 +201,15 @@ describe('usta ve oda ekranda', () => {
     jest.restoreAllMocks();
   });
 
-  it('oda ölçülmeden usta çizilmez; ölçülünce iki donanım katmanı, dokunuşa ve a11y\'ye görünmez', () => {
+  it('oda ölçülmeden usta çizilmez; ölçülünce iki katman, dokunuşa ve a11y\'ye görünmez', () => {
     const r = ciz(<Usta />);
     expect(bul(r, 'lfa-usta')).toHaveLength(0);
     act(() => useOyunYerlesimi.getState().odaOlc(ODA));
     const kap = bul(r, 'lfa-usta')[0];
     expect(kap.props.pointerEvents).toBe('none');
     expect(kap.props.importantForAccessibility).toBe('no-hide-descendants');
-    for (const id of ['lfa-usta-govde', 'lfa-usta-goz']) {
-      expect(bul(r, id)[0].props.renderToHardwareTextureAndroid).toBe(true);
-    }
+    expect(bul(r, 'lfa-usta-govde')).toHaveLength(1);
+    expect(bul(r, 'lfa-usta-goz')).toHaveLength(1);
     // Boşta: opaklık 0,30, ölçek 0,90 tepeden (öteleme dayanağı = lento payı − tuval ortası).
     const g = stil(bul(r, 'lfa-usta-govde')[0]);
     expect(g.opacity).toBeCloseTo(0.3, 6);
@@ -291,10 +287,17 @@ describe('usta ve oda ekranda', () => {
     act(() => r.unmount());
   });
 
-  it('oda: üç radyal + şok halkası; aksan fazdan (vurgu → kehribar → menekşe)', () => {
+  it('oda: üç radyal + şok halkası; aksan fazdan (vurgu → kehribar → menekşe); sayı yerine konumlu', () => {
     const r = ciz(<OdaAurasi />);
+    expect(bul(r, 'lfa-oda-aura')).toHaveLength(0); // yerleşim ölçülmeden çizilmez
+    act(() => {
+      useOyunYerlesimi.getState().odaOlc(ODA);
+      useOyunYerlesimi.getState().komboOlc(500);
+    });
     const kutu = bul(r, 'lfa-oda-aura')[0];
     expect(kutu.props.pointerEvents).toBe('none');
+    // Merkez = sayı yerinin ortası (komboUstY + 86/2), yatayda oda ortası.
+    expect(stil(kutu)).toMatchObject({ position: 'absolute', width: AURA_KUTU, height: AURA_KUTU, left: ODA.w / 2 - 250, top: 500 + 43 - 250 });
     for (const id of ['lfa-oda-etek', 'lfa-oda-govde', 'lfa-oda-govde-nefes', 'lfa-oda-cekirdek', 'lfa-oda-vurus', 'lfa-oda-sok']) {
       expect(bul(r, id)).toHaveLength(1);
     }
@@ -321,6 +324,10 @@ describe('usta ve oda ekranda', () => {
   });
 
   it('vuruş: dokunuş tek yerel dizi başlatır (0,12 sn → 0,907, sonra 0,45 sn → 0); şok yalnız kademe yukarı', async () => {
+    act(() => {
+      useOyunYerlesimi.getState().odaOlc(ODA);
+      useOyunYerlesimi.getState().komboOlc(500);
+    });
     const r = ciz(<OdaAurasi />);
     await act(async () => { await Promise.resolve(); });
     const zaman = jest.spyOn(Animated, 'timing');
@@ -345,17 +352,22 @@ describe('usta ve oda ekranda', () => {
     expect(zaman).not.toHaveBeenCalled();
   });
 
-  it('ekranda: usta yüzeyin ALTINDA, aura sayının arkasında; dokunuş ustayı ve kökü yeniden çizmez', () => {
-    act(() => useOyunYerlesimi.getState().odaOlc(ODA));
+  it('ekranda: usta ve aura yüzeyin ALTINDA (kökte); dokunuş ustayı, aurayı ve kökü yeniden çizmez', () => {
+    act(() => {
+      useOyunYerlesimi.getState().odaOlc(ODA);
+      useOyunYerlesimi.getState().komboOlc(500);
+    });
     const casus = jest.spyOn(olcu, 'kapusonGeometrisi');
     const r = ciz(<LfaOyunEkrani />);
     const kok = r.root.findAll(n => n.props.testID === 'lfa-oyun-ekrani' && typeof n.type === 'string')[0];
     const sira = (kok.children as ReactTestRenderer.ReactTestInstance[]).map(c =>
       c.findAll(n => typeof n.props.testID === 'string', { deep: true })[0]?.props.testID,
     );
-    expect(sira.indexOf('lfa-usta')).toBeLessThan(sira.indexOf('lfa-oyun-yuzey'));
-    const kombo = bul(r, 'lfa-oyun-kombo')[0];
-    expect(kombo.findAll(n => n.props.testID === 'lfa-oda-aura' && typeof n.type === 'string')).toHaveLength(1);
+    expect(sira.indexOf('lfa-usta')).toBeGreaterThanOrEqual(0);
+    expect(sira.indexOf('lfa-usta')).toBeLessThan(sira.indexOf('lfa-oda-aura'));
+    expect(sira.indexOf('lfa-oda-aura')).toBeLessThan(sira.indexOf('lfa-oyun-yuzey'));
+    // Aura sayı kutusunun İÇİNDE değil (orada her nefes karesi sayıyı yeniden kaydettiriyordu, ölçüldü).
+    expect(bul(r, 'lfa-oyun-kombo')[0].findAll(n => n.props.testID === 'lfa-oda-aura')).toHaveLength(0);
     const ilkCizim = casus.mock.calls.length;
     const kokOnce = kok.props;
     const yuzey = bul(r, 'lfa-oyun-yuzey')[0];
@@ -378,11 +390,15 @@ describe('usta ve oda ekranda', () => {
     expect(useLFAStore.getState().rawCombo).toBe('10');
     expect(zaman.mock.calls.filter(c => c[1].toValue === VURUS.kesilen)).toHaveLength(10); // dokunuş + kaydırma: oda cevabı
     expect(casus.mock.calls.length).toBe(ilkCizim);
-    // Aura render'ı şok halkası ölçeğini (0,6 → 1,5) her çizimde kurar; dokunuşta hiç kurulmadı.
-    // (Koç satırı kendi solmasında çizilir — o bu dilimin dışı, süzülür.)
-    const auraCizimi = ara.mock.calls.filter(c => JSON.stringify(c[0].outputRange) === '[0.6,1.5]');
-    expect(auraCizimi).toHaveLength(0);
+    // Aura render'ı şok halkası ölçeğini (0,6 → 1,5) her çizimde kurar; dokunuşta (kademe değişse de,
+    // yerleşim aynıysa) hiç kurulmadı. (Koç satırı kendi solmasında çizilir — bu dilimin dışı, süzülür.)
+    const auraCizimi = () => ara.mock.calls.filter(c => JSON.stringify(c[0].outputRange) === '[0.6,1.5]');
+    expect(auraCizimi()).toHaveLength(0);
     expect(r.root.findAll(n => n.props.testID === 'lfa-oyun-ekrani' && typeof n.type === 'string')[0].props).toBe(kokOnce);
+    // Kök yeniden çizilse de (alt pay değişti) usta ve aura memo: yeniden çizilmez.
+    act(() => r.update(<LfaOyunEkrani altPay={30} />));
+    expect(auraCizimi()).toHaveLength(0);
+    expect(casus.mock.calls.length).toBe(ilkCizim);
     act(() => r.unmount());
   });
 });
