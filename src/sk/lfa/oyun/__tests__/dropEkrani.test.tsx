@@ -298,3 +298,15 @@ it('host «celebrations» ve «intensity» kanallarını okur (Ayarlar satırı 
   expect(tuketiciVarMi('celebrations')).toBe(true);
   expect(tuketiciVarMi('intensity')).toBe(true);
 });
+
+it('durust (iOS `RDLMotion.honest(_, travel:)`): Reduce Motion yol alan animasyonu 0,12 sn geçişe indirir, `travel: false` asılda kalır; motion kapalı → anında', () => {
+  const { Animated } = jest.requireActual('react-native');
+  const { durust } = jest.requireActual('../hareket');
+  const asil = { start: jest.fn(), stop: jest.fn(), reset: jest.fn() };
+  const v = new Animated.Value(0);
+  expect(durust(v, 1, { az: true, hareket: true }, () => asil, false)).toBe(asil);
+  expect(durust(v, 1, { az: true, hareket: true }, () => asil)).not.toBe(asil);
+  expect(durust(v, 1, { az: false, hareket: true }, () => asil)).toBe(asil);
+  expect(durust(v, 0.5, { az: false, hareket: false }, () => asil, false)).toBeNull();
+  expect((v as unknown as { __getValue: () => number }).__getValue()).toBe(0.5);
+});
