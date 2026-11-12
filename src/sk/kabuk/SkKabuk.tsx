@@ -9,7 +9,8 @@
  *
  * ═══ CAM CHROME — İÇERİKLE KAYAR (hüküm 37) ═══
  * Üst çubuk + ray CAM (`BlurView` + `rdlCam` = M0 `.chrome` zemin %62 +
- * bulanıklık; kırpan kapta, yalnız çubuk boyunda — Blok 567); içerikle 1:1
+ * bulanıklık; kırpan kapta, yalnız çubuk boyunda — Blok 567; bulanıklık `icerik`
+ * hedefinden, GPU'da — Blok 577 `SkCam`); içerikle 1:1
  * yukarı kayar, tepeye dönünce geri gelir — solma,
  * gizlenme YOK. Durum çubuğu şeridi SABİT, malzemesiz: %55 → 0 gradyan.
  * Ofset dünya başına paylaşılan değer (`kaydirma.ts`); kaydırması olmayan
@@ -18,7 +19,6 @@
  */
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { BlurView } from '@react-native-community/blur';
 import LinearGradient from 'react-native-linear-gradient';
 import Animated, { useAnimatedProps, useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -33,6 +33,7 @@ import { cipIcerideAcilir } from './SkRaySatiri';
 import { useKapsulOrtuPayi } from './SkAltNavigator';
 import { ray, type SkDunyaAdi } from './sozlesme';
 import { kapilariTazele } from './kapi';
+import { SkCamHedefi, SkCamBulaniklik, camHedefi } from './SkCam';
 
 /** iOS `SKSaatSeridi.tepe` — gradyanın tepe alfası (Instagram kaydı, ölçüldü). */
 export const SAAT_SERIDI_TEPE = 0.55;
@@ -66,16 +67,16 @@ export const SkKabuk: React.FC<Props> = ({ dunya, kokeDon }) => {
 
   return (
     <View testID={`sk-kabuk-${dunya}`} style={[styles.kok, { backgroundColor: r.zemin }]}>
-      <View style={[styles.icerik, { paddingTop: cubukBoyu }]}>
+      <SkCamHedefi ad={camHedefi.icerik(dunya)} style={[styles.icerik, { paddingTop: cubukBoyu, backgroundColor: r.zemin }]}>
         {acikCip && acikCip.hedef.tur === 'yol' ? (
           <SkBosKok key={acikCip.ad} yol={acikCip.hedef.yol} dunya={dunya} altPay={altPay} />
         ) : (
           <SkDunyaKoku dunya={dunya} pilDegeri={pilDegeri} altPay={altPay} />
         )}
-      </View>
+      </SkCamHedefi>
       <AnimatedView style={[styles.cam, { paddingTop: insets.top }, kayma]} animatedProps={dokunus}>
         <View testID="sk-cam-zemin" pointerEvents="none" style={styles.camZemin}>
-          <BlurView blurType="dark" blurAmount={16} style={StyleSheet.absoluteFill} />
+          <SkCamBulaniklik hedef={camHedefi.icerik(dunya)} miktar={16} />
           <View style={[StyleSheet.absoluteFill, { backgroundColor: r.cam }]} />
         </View>
         <SkUstBar dunya={dunya} />

@@ -21,12 +21,12 @@
  */
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { BlurView } from '@react-native-community/blur';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { SkYazi } from './SkYazi';
 import { SkIkon } from './SkIkon';
+import { SkCamBulaniklik, camHedefi } from './SkCam';
 import { OLCU, rdl, type Rdl } from './tema';
 import { skT } from './dil';
 import { his } from './his';
@@ -120,7 +120,8 @@ export const SkAltNavigator: React.FC<BottomTabBarProps> = ({ state, navigation 
         accessibilityLabel={skT('sk.sekme.navigator', 'Main navigator')}
         style={[styles.kapsul, { marginHorizontal: KAPSUL.yanKenar, borderColor: r.cizgi }, olcek]}
       >
-        <BlurView blurType="dark" blurAmount={20} style={StyleSheet.absoluteFill} />
+        {/* Blok 577: dünyanın sahnesini (kök + itilen ekranlar) hedefler; sahne kapsülün arkasına uzanır (567). */}
+        <SkCamBulaniklik hedef={camHedefi.sahne(dunya)} miktar={20} />
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: r.cam }]} />
         {SK_DUNYALAR.map(d => {
           const secili = d.ad === dunya;

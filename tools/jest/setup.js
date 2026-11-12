@@ -168,6 +168,7 @@ jest.mock('react-native-video', () => {
 jest.mock('@react-native-community/blur', () => ({
   __esModule: true,
   BlurView: mockHostView('BlurView'),
+  BlurTarget: mockHostView('BlurTarget'),
 }));
 jest.mock('@d11/react-native-fast-image', () => {
   const FastImage = mockHostView('FastImage');

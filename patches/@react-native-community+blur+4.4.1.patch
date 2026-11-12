@@ -1,0 +1,708 @@
+diff --git a/node_modules/@react-native-community/blur/android/build.gradle b/node_modules/@react-native-community/blur/android/build.gradle
+index acb9a88..287a5d2 100644
+--- a/node_modules/@react-native-community/blur/android/build.gradle
++++ b/node_modules/@react-native-community/blur/android/build.gradle
+@@ -65,7 +65,6 @@ android {
+ repositories {
+   mavenCentral()
+   google()
+-  maven { url 'https://jitpack.io' }
+ 
+   def found = false
+   def defaultDir = null
+@@ -139,5 +138,4 @@ dependencies {
+   implementation "com.facebook.react:react-native:+"
+   // From node_modules
+ 
+-  implementation 'com.github.Dimezis:BlurView:version-2.0.4'
+ }
+diff --git a/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/BlurViewManagerImpl.java b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/BlurViewManagerImpl.java
+index 4444313..868352d 100644
+--- a/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/BlurViewManagerImpl.java
++++ b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/BlurViewManagerImpl.java
+@@ -1,52 +1,46 @@
+ package com.reactnativecommunity.blurview;
+ 
+-import android.view.View;
+ import com.facebook.react.uimanager.ThemedReactContext;
+ 
+-import eightbitlab.com.blurview.BlurView;
+-
+-import java.util.Objects;
+ import javax.annotation.Nonnull;
++import javax.annotation.Nullable;
+ 
+ @SuppressWarnings("unused")
+ class BlurViewManagerImpl {
+ 
+   public static final String REACT_CLASS = "AndroidBlurView";
++  public static final String TARGET_CLASS = "AndroidBlurTarget";
+ 
+   public static final int defaultRadius = 10;
+   public static final int defaultSampling = 10;
+ 
+-  public static @Nonnull BlurView createViewInstance(@Nonnull ThemedReactContext ctx) {
+-    BlurView blurView = new BlurView(ctx);
+-    View decorView = Objects
+-      .requireNonNull(ctx.getCurrentActivity())
+-      .getWindow()
+-      .getDecorView();
+-    blurView
+-      .setupWith(decorView.findViewById(android.R.id.content))
+-      .setFrameClearDrawable(decorView.getBackground())
+-      .setBlurRadius(defaultRadius);
+-    return blurView;
++  public static @Nonnull RNBlurView createViewInstance(@Nonnull ThemedReactContext ctx) {
++    return new RNBlurView(ctx);
+   }
+ 
+-  public static void setRadius(BlurView view, int radius) {
+-    view.setBlurRadius(radius);
+-    view.invalidate();
++  public static @Nonnull RNBlurTarget createTargetInstance(@Nonnull ThemedReactContext ctx) {
++    return new RNBlurTarget(ctx);
+   }
+ 
+-  public static void setColor(BlurView view, int color) {
+-    view.setOverlayColor(color);
++  public static void setRadius(RNBlurView view, int radius) {
++    view.setRadius(radius);
+     view.invalidate();
+   }
+ 
+-  public static void setDownsampleFactor(BlurView view, int factor) {}
++  public static void setColor(RNBlurView view, @Nullable Integer color) {
++    view.setOverlay(color != null ? color : 0);
++  }
++
++  public static void setDownsampleFactor(RNBlurView view, int factor) {}
+ 
+-  public static void setAutoUpdate(BlurView view, boolean autoUpdate) {
+-    view.setBlurAutoUpdate(autoUpdate);
+-    view.invalidate();
++  /** The RenderNode snapshot is always live; kept for prop compatibility. */
++  public static void setAutoUpdate(RNBlurView view, boolean autoUpdate) {}
++
++  public static void setBlurEnabled(RNBlurView view, boolean enabled) {
++    view.setOn(enabled);
+   }
+ 
+-  public static void setBlurEnabled(BlurView view, boolean enabled) {
+-    view.setBlurEnabled(enabled);
++  public static void setBlurTarget(RNBlurView view, @Nullable String target) {
++    view.setTargetId(target);
+   }
+ }
+diff --git a/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/BlurViewPackage.java b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/BlurViewPackage.java
+index 7f48b1f..74845bf 100644
+--- a/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/BlurViewPackage.java
++++ b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/BlurViewPackage.java
+@@ -6,6 +6,7 @@ import com.facebook.react.bridge.NativeModule;
+ import com.facebook.react.bridge.ReactApplicationContext;
+ import com.facebook.react.uimanager.ViewManager;
+ import java.util.ArrayList;
++import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.List;
+ import javax.annotation.Nonnull;
+@@ -30,6 +31,6 @@ public class BlurViewPackage implements ReactPackage {
+   public List<ViewManager> createViewManagers(
+     @Nonnull ReactApplicationContext reactContext
+   ) {
+-    return Collections.<ViewManager>singletonList(new BlurViewManager(reactContext));
++    return Arrays.<ViewManager>asList(new BlurViewManager(reactContext), new BlurTargetManager(reactContext));
+   }
+ }
+diff --git a/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurTarget.java b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurTarget.java
+new file mode 100644
+index 0000000..a8d2662
+--- /dev/null
++++ b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurTarget.java
+@@ -0,0 +1,49 @@
++package com.reactnativecommunity.blurview;
++
++import android.content.Context;
++import android.graphics.Canvas;
++import android.graphics.RecordingCanvas;
++import android.graphics.RenderNode;
++import android.graphics.drawable.Drawable;
++import android.os.Build;
++import android.widget.FrameLayout;
++import androidx.annotation.NonNull;
++import androidx.annotation.Nullable;
++
++/**
++ * Content a RNBlurView may blur. On API 31+ its children (and its own background, so the
++ * snapshot is opaque) are recorded into a RenderNode that the BlurView replays on the GPU;
++ * nothing is re-drawn in software. Laid out by React Native: Yoga places the children, so
++ * FrameLayout's own measure/layout pass must not move them (same contract as ReactViewGroup).
++ */
++class RNBlurTarget extends FrameLayout {
++  @Nullable final RenderNode node = RNBlurView.HARDWARE ? new RenderNode("RNBlurTarget") : null;
++
++  RNBlurTarget(@NonNull Context context) {
++    super(context);
++    setClipChildren(false);
++  }
++
++  @Override
++  protected void dispatchDraw(@NonNull Canvas canvas) {
++    if (node == null || !canvas.isHardwareAccelerated()) {
++      super.dispatchDraw(canvas);
++      return;
++    }
++    node.setPosition(0, 0, getWidth(), getHeight());
++    RecordingCanvas rc = node.beginRecording();
++    Drawable bg = getBackground();
++    if (bg != null) bg.draw(rc);
++    super.dispatchDraw(rc);
++    node.endRecording();
++    canvas.drawRenderNode(node);
++  }
++
++  @Override
++  protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
++    setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.getSize(heightMeasureSpec));
++  }
++
++  @Override
++  protected void onLayout(boolean changed, int left, int top, int right, int bottom) {}
++}
+diff --git a/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurView.java b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurView.java
+new file mode 100644
+index 0000000..c610f52
+--- /dev/null
++++ b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurView.java
+@@ -0,0 +1,157 @@
++package com.reactnativecommunity.blurview;
++
++import android.content.Context;
++import android.graphics.Canvas;
++import android.graphics.Color;
++import android.graphics.RecordingCanvas;
++import android.graphics.RenderEffect;
++import android.graphics.RenderNode;
++import android.graphics.Shader;
++import android.os.Build;
++import android.view.View;
++import android.view.ViewTreeObserver;
++import android.widget.FrameLayout;
++import androidx.annotation.NonNull;
++import androidx.annotation.Nullable;
++import com.facebook.react.uimanager.util.ReactFindViewUtil;
++
++/**
++ * Backdrop blur of a sibling RNBlurTarget (named from JS with `blurTarget`, the target's nativeID).
++ *
++ * API 31+: the target's RenderNode is replayed into a node only as large as this view plus the
++ * blur's reach, and blurred there with a RenderEffect on the RenderThread. Nothing is drawn in
++ * software and no full-screen layer is made: 4.4.1 (BlurView 2.0.4) re-drew the whole window
++ * on the UI thread every frame, and BlurView 3.x blurs a layer the size of the whole target.
++ * Moving content behind the glass only replays display lists; moving the glass only changes
++ * a node property. Below API 31, or without a bound target, only the overlay colour is drawn,
++ * clipped to this view.
++ */
++class RNBlurView extends FrameLayout {
++  /** 2.0.4's snapshot scale: the 4.4.1 JS radius times this is the blur radius in px. */
++  private static final float SCALE_FACTOR = 6f;
++  static final boolean HARDWARE = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
++
++  @Nullable private String targetId;
++  @Nullable private RNBlurTarget target;
++  private float radius = BlurViewManagerImpl.defaultRadius;
++  private int overlay = Color.TRANSPARENT;
++  private boolean enabled = true;
++
++  @Nullable private final RenderNode blurNode = HARDWARE ? new RenderNode("RNBlurView") : null;
++  @Nullable private final RenderNode contentNode = HARDWARE ? new RenderNode("RNBlurView content") : null;
++  private final int[] targetAt = new int[2];
++  private final int[] selfAt = new int[2];
++  private int dx = Integer.MIN_VALUE;
++  private int dy = Integer.MIN_VALUE;
++
++  /** Tracks the glass over its target (scroll-linked bar, capsule scale) and re-binds a re-mounted target. */
++  private final ViewTreeObserver.OnPreDrawListener watcher = () -> {
++    if (target == null || !target.isAttachedToWindow()) bind();
++    else if (place()) invalidate();
++    return true;
++  };
++
++  RNBlurView(@NonNull Context context) {
++    super(context);
++    setWillNotDraw(false);
++  }
++
++  void setTargetId(@Nullable String id) {
++    if (id == null ? targetId == null : id.equals(targetId)) return;
++    targetId = id;
++    target = null;
++    bind();
++    invalidate();
++  }
++
++  void setRadius(float r) {
++    radius = r;
++    if (blurNode != null) blurNode.setRenderEffect(effect());
++    invalidate();
++  }
++
++  void setOverlay(int color) {
++    overlay = color;
++    invalidate();
++  }
++
++  void setOn(boolean on) {
++    enabled = on;
++    invalidate();
++  }
++
++  private float reach() {
++    return radius * SCALE_FACTOR;
++  }
++
++  @Nullable
++  private RenderEffect effect() {
++    float r = reach();
++    return r > 0 ? RenderEffect.createBlurEffect(r, r, Shader.TileMode.CLAMP) : null;
++  }
++
++  private void bind() {
++    if (!HARDWARE || targetId == null || !isAttachedToWindow()) return;
++    View found = ReactFindViewUtil.findView(getRootView(), targetId);
++    if (!(found instanceof RNBlurTarget) || found == target) return;
++    target = (RNBlurTarget) found;
++    dx = dy = Integer.MIN_VALUE;
++    blurNode.setRenderEffect(effect());
++    invalidate();
++  }
++
++  /** Offset of the target in this view's space (plus the blur reach); true when it changed. */
++  private boolean place() {
++    target.getLocationOnScreen(targetAt);
++    getLocationOnScreen(selfAt);
++    int m = Math.round(reach());
++    int nx = targetAt[0] - selfAt[0] + m;
++    int ny = targetAt[1] - selfAt[1] + m;
++    if (nx == dx && ny == dy) return false;
++    dx = nx;
++    dy = ny;
++    contentNode.setTranslationX(nx);
++    contentNode.setTranslationY(ny);
++    // API 31 does not re-render a layer on a child's property change alone (BlurView #246).
++    if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S) blurNode.setRenderEffect(effect());
++    return true;
++  }
++
++  @Override
++  protected void onAttachedToWindow() {
++    super.onAttachedToWindow();
++    getViewTreeObserver().addOnPreDrawListener(watcher);
++    bind();
++  }
++
++  @Override
++  protected void onDetachedFromWindow() {
++    getViewTreeObserver().removeOnPreDrawListener(watcher);
++    super.onDetachedFromWindow();
++  }
++
++  @Override
++  public void draw(@NonNull Canvas canvas) {
++    int w = getWidth(), h = getHeight();
++    canvas.save();
++    canvas.clipRect(0, 0, w, h);
++    if (enabled && target != null && target.node != null && canvas.isHardwareAccelerated()) {
++      int m = Math.round(reach());
++      place();
++      contentNode.setPosition(0, 0, target.getWidth(), target.getHeight());
++      RecordingCanvas c = contentNode.beginRecording();
++      c.drawRenderNode(target.node);
++      contentNode.endRecording();
++      blurNode.setPosition(0, 0, w + 2 * m, h + 2 * m);
++      RecordingCanvas b = blurNode.beginRecording();
++      b.drawRenderNode(contentNode);
++      blurNode.endRecording();
++      canvas.translate(-m, -m);
++      canvas.drawRenderNode(blurNode);
++      canvas.translate(m, m);
++    }
++    if (overlay != Color.TRANSPARENT) canvas.drawColor(overlay);
++    canvas.restore();
++    super.draw(canvas);
++  }
++}
+diff --git a/node_modules/@react-native-community/blur/android/src/newarch/java/com/reactnativecommunity/blurview/BlurTargetManager.java b/node_modules/@react-native-community/blur/android/src/newarch/java/com/reactnativecommunity/blurview/BlurTargetManager.java
+new file mode 100644
+index 0000000..43a32f1
+--- /dev/null
++++ b/node_modules/@react-native-community/blur/android/src/newarch/java/com/reactnativecommunity/blurview/BlurTargetManager.java
+@@ -0,0 +1,40 @@
++package com.reactnativecommunity.blurview;
++
++import androidx.annotation.NonNull;
++import androidx.annotation.Nullable;
++import com.facebook.react.bridge.ReactApplicationContext;
++import com.facebook.react.module.annotations.ReactModule;
++import com.facebook.react.uimanager.ThemedReactContext;
++import com.facebook.react.uimanager.ViewGroupManager;
++import com.facebook.react.uimanager.ViewManagerDelegate;
++import com.facebook.react.viewmanagers.AndroidBlurTargetManagerDelegate;
++import com.facebook.react.viewmanagers.AndroidBlurTargetManagerInterface;
++
++@ReactModule(name = BlurViewManagerImpl.TARGET_CLASS)
++class BlurTargetManager extends ViewGroupManager<RNBlurTarget>
++    implements AndroidBlurTargetManagerInterface<RNBlurTarget> {
++
++  private final ViewManagerDelegate<RNBlurTarget> mDelegate;
++
++  public BlurTargetManager(ReactApplicationContext context) {
++    mDelegate = new AndroidBlurTargetManagerDelegate<>(this);
++  }
++
++  @Nullable
++  @Override
++  protected ViewManagerDelegate<RNBlurTarget> getDelegate() {
++    return mDelegate;
++  }
++
++  @NonNull
++  @Override
++  public String getName() {
++    return BlurViewManagerImpl.TARGET_CLASS;
++  }
++
++  @NonNull
++  @Override
++  protected RNBlurTarget createViewInstance(@NonNull ThemedReactContext context) {
++    return BlurViewManagerImpl.createTargetInstance(context);
++  }
++}
+diff --git a/node_modules/@react-native-community/blur/android/src/newarch/java/com/reactnativecommunity/blurview/BlurViewManager.java b/node_modules/@react-native-community/blur/android/src/newarch/java/com/reactnativecommunity/blurview/BlurViewManager.java
+index e62c8de..64cb7de 100644
+--- a/node_modules/@react-native-community/blur/android/src/newarch/java/com/reactnativecommunity/blurview/BlurViewManager.java
++++ b/node_modules/@react-native-community/blur/android/src/newarch/java/com/reactnativecommunity/blurview/BlurViewManager.java
+@@ -12,13 +12,12 @@ import com.facebook.react.uimanager.annotations.ReactProp;
+ import com.facebook.react.viewmanagers.AndroidBlurViewManagerDelegate;
+ import com.facebook.react.viewmanagers.AndroidBlurViewManagerInterface;
+ 
+-import eightbitlab.com.blurview.BlurView;
+ 
+ @ReactModule(name = BlurViewManagerImpl.REACT_CLASS)
+-class BlurViewManager extends ViewGroupManager<BlurView>
+-    implements AndroidBlurViewManagerInterface<BlurView> {
++class BlurViewManager extends ViewGroupManager<RNBlurView>
++    implements AndroidBlurViewManagerInterface<RNBlurView> {
+ 
+-  private final ViewManagerDelegate<BlurView> mDelegate;
++  private final ViewManagerDelegate<RNBlurView> mDelegate;
+ 
+   public BlurViewManager(ReactApplicationContext context) {
+     mDelegate = new AndroidBlurViewManagerDelegate<>(this);
+@@ -26,7 +25,7 @@ class BlurViewManager extends ViewGroupManager<BlurView>
+ 
+   @Nullable
+   @Override
+-  protected ViewManagerDelegate<BlurView> getDelegate() {
++  protected ViewManagerDelegate<RNBlurView> getDelegate() {
+     return mDelegate;
+   }
+ 
+@@ -38,41 +37,47 @@ class BlurViewManager extends ViewGroupManager<BlurView>
+ 
+   @NonNull
+   @Override
+-  protected BlurView createViewInstance(@NonNull ThemedReactContext context) {
++  protected RNBlurView createViewInstance(@NonNull ThemedReactContext context) {
+     return BlurViewManagerImpl.createViewInstance(context);
+   }
+ 
+   @Override
+   @ReactProp(name = "blurRadius", defaultInt = BlurViewManagerImpl.defaultRadius)
+-  public void setBlurRadius(BlurView view, int radius) {
++  public void setBlurRadius(RNBlurView view, int radius) {
+     BlurViewManagerImpl.setRadius(view, radius);
+   }
+ 
+   @Override
+   @ReactProp(name = "overlayColor", customType = "Color")
+-  public void setOverlayColor(BlurView view, Integer color) {
++  public void setOverlayColor(RNBlurView view, Integer color) {
+     BlurViewManagerImpl.setColor(view, color);
+   }
+ 
+   @Override
+   @ReactProp(name = "downsampleFactor", defaultInt = BlurViewManagerImpl.defaultSampling)
+-  public void setDownsampleFactor(BlurView view, int factor) {}
++  public void setDownsampleFactor(RNBlurView view, int factor) {}
+ 
+   @Override
+   @ReactProp(name = "autoUpdate", defaultBoolean = true)
+-  public void setAutoUpdate(BlurView view, boolean autoUpdate) {
++  public void setAutoUpdate(RNBlurView view, boolean autoUpdate) {
+     BlurViewManagerImpl.setAutoUpdate(view, autoUpdate);
+   }
+ 
+   @Override
+   @ReactProp(name = "enabled", defaultBoolean = true)
+-  public void setEnabled(BlurView view, boolean enabled) {
++  public void setEnabled(RNBlurView view, boolean enabled) {
+     BlurViewManagerImpl.setBlurEnabled(view, enabled);
+   }
+ 
+   @Override
+-  public void setBlurAmount(BlurView view, int value) {}
++  @ReactProp(name = "blurTarget")
++  public void setBlurTarget(RNBlurView view, @Nullable String value) {
++    BlurViewManagerImpl.setBlurTarget(view, value);
++  }
++
++  @Override
++  public void setBlurAmount(RNBlurView view, int value) {}
+ 
+   @Override
+-  public void setBlurType(BlurView view, @Nullable String value) {}
++  public void setBlurType(RNBlurView view, @Nullable String value) {}
+ }
+diff --git a/node_modules/@react-native-community/blur/android/src/oldarch/java/com/reactnativecommunity/blurview/BlurTargetManager.java b/node_modules/@react-native-community/blur/android/src/oldarch/java/com/reactnativecommunity/blurview/BlurTargetManager.java
+new file mode 100644
+index 0000000..7dac679
+--- /dev/null
++++ b/node_modules/@react-native-community/blur/android/src/oldarch/java/com/reactnativecommunity/blurview/BlurTargetManager.java
+@@ -0,0 +1,23 @@
++package com.reactnativecommunity.blurview;
++
++import androidx.annotation.NonNull;
++import com.facebook.react.bridge.ReactApplicationContext;
++import com.facebook.react.uimanager.ThemedReactContext;
++import com.facebook.react.uimanager.ViewGroupManager;
++
++class BlurTargetManager extends ViewGroupManager<RNBlurTarget> {
++
++  public BlurTargetManager(ReactApplicationContext reactContext) {}
++
++  @NonNull
++  @Override
++  public RNBlurTarget createViewInstance(@NonNull ThemedReactContext context) {
++    return BlurViewManagerImpl.createTargetInstance(context);
++  }
++
++  @NonNull
++  @Override
++  public String getName() {
++    return BlurViewManagerImpl.TARGET_CLASS;
++  }
++}
+diff --git a/node_modules/@react-native-community/blur/android/src/oldarch/java/com/reactnativecommunity/blurview/BlurViewManager.java b/node_modules/@react-native-community/blur/android/src/oldarch/java/com/reactnativecommunity/blurview/BlurViewManager.java
+index 1a28209..86a97f4 100644
+--- a/node_modules/@react-native-community/blur/android/src/oldarch/java/com/reactnativecommunity/blurview/BlurViewManager.java
++++ b/node_modules/@react-native-community/blur/android/src/oldarch/java/com/reactnativecommunity/blurview/BlurViewManager.java
+@@ -1,15 +1,15 @@
+ package com.reactnativecommunity.blurview;
+ 
+ import androidx.annotation.NonNull;
++import androidx.annotation.Nullable;
+ 
+ import com.facebook.react.bridge.ReactApplicationContext;
+ import com.facebook.react.uimanager.ThemedReactContext;
+ import com.facebook.react.uimanager.ViewGroupManager;
+ import com.facebook.react.uimanager.annotations.ReactProp;
+ 
+-import eightbitlab.com.blurview.BlurView;
+ 
+-class BlurViewManager extends ViewGroupManager<BlurView> {
++class BlurViewManager extends ViewGroupManager<RNBlurView> {
+ 
+   ReactApplicationContext mCallerContext;
+ 
+@@ -18,7 +18,7 @@ class BlurViewManager extends ViewGroupManager<BlurView> {
+   }
+ 
+   @Override
+-  public BlurView createViewInstance(ThemedReactContext context) {
++  public RNBlurView createViewInstance(ThemedReactContext context) {
+     return BlurViewManagerImpl.createViewInstance(context);
+   }
+ 
+@@ -29,25 +29,30 @@ class BlurViewManager extends ViewGroupManager<BlurView> {
+   }
+ 
+   @ReactProp(name = "blurRadius", defaultInt = BlurViewManagerImpl.defaultRadius)
+-  public void setRadius(BlurView view, int radius) {
++  public void setRadius(RNBlurView view, int radius) {
+     BlurViewManagerImpl.setRadius(view, radius);
+   }
+ 
+   @ReactProp(name = "overlayColor", customType = "Color")
+-  public void setColor(BlurView view, int color) {
++  public void setColor(RNBlurView view, int color) {
+     BlurViewManagerImpl.setColor(view, color);
+   }
+ 
+   @ReactProp(name = "downsampleFactor", defaultInt = BlurViewManagerImpl.defaultSampling)
+-  public void setDownsampleFactor(BlurView view, int factor) {}
++  public void setDownsampleFactor(RNBlurView view, int factor) {}
+ 
+   @ReactProp(name = "autoUpdate", defaultBoolean = true)
+-  public void setAutoUpdate(BlurView view, boolean autoUpdate) {
++  public void setAutoUpdate(RNBlurView view, boolean autoUpdate) {
+     BlurViewManagerImpl.setAutoUpdate(view, autoUpdate);
+   }
+ 
+   @ReactProp(name = "enabled", defaultBoolean = true)
+-  public void setBlurEnabled(BlurView view, boolean enabled) {
++  public void setBlurEnabled(RNBlurView view, boolean enabled) {
+     BlurViewManagerImpl.setBlurEnabled(view, enabled);
+   }
++
++  @ReactProp(name = "blurTarget")
++  public void setBlurTarget(RNBlurView view, @Nullable String target) {
++    BlurViewManagerImpl.setBlurTarget(view, target);
++  }
+ }
+diff --git a/node_modules/@react-native-community/blur/lib/typescript/components/BlurTarget.android.d.ts b/node_modules/@react-native-community/blur/lib/typescript/components/BlurTarget.android.d.ts
+new file mode 100644
+index 0000000..8c98eea
+--- /dev/null
++++ b/node_modules/@react-native-community/blur/lib/typescript/components/BlurTarget.android.d.ts
+@@ -0,0 +1,4 @@
++import type { ViewProps } from 'react-native';
++export declare type BlurTargetProps = ViewProps;
++declare const BlurTarget: (props: BlurTargetProps) => import("react").JSX.Element;
++export default BlurTarget;
+diff --git a/node_modules/@react-native-community/blur/lib/typescript/components/BlurView.android.d.ts b/node_modules/@react-native-community/blur/lib/typescript/components/BlurView.android.d.ts
+index 3f34afd..e323d17 100644
+--- a/node_modules/@react-native-community/blur/lib/typescript/components/BlurView.android.d.ts
++++ b/node_modules/@react-native-community/blur/lib/typescript/components/BlurView.android.d.ts
+@@ -8,9 +8,11 @@ export declare type BlurViewProps = ViewProps & {
+     overlayColor?: string;
+     enabled?: boolean;
+     autoUpdate?: boolean;
++    blurTarget?: string;
+ };
+ declare const BlurView: React.ForwardRefExoticComponent<ViewProps & {
+     blurAmount?: number | undefined;
++    blurTarget?: string | undefined;
+     blurType?: "dark" | "light" | "xlight" | undefined;
+     blurRadius?: number | undefined;
+     downsampleFactor?: number | undefined;
+diff --git a/node_modules/@react-native-community/blur/lib/typescript/index.d.ts b/node_modules/@react-native-community/blur/lib/typescript/index.d.ts
+index be7593d..92f465f 100644
+--- a/node_modules/@react-native-community/blur/lib/typescript/index.d.ts
++++ b/node_modules/@react-native-community/blur/lib/typescript/index.d.ts
+@@ -6,10 +6,11 @@ import type { VibrancyViewProps as VibrancyViewPropsIOS } from './components/Vib
+ declare type BlurViewProps = BlurViewPropsIOS | BlurViewPropsAndroid;
+ declare type VibrancyViewProps = VibrancyViewPropsIOS;
+ declare const BlurView: import("react").ForwardRefExoticComponent<BlurViewProps & import("react").RefAttributes<View>>;
++declare const BlurTarget: (props: import("react-native").ViewProps) => import("react").JSX.Element;
+ declare const VibrancyView: import("react").ForwardRefExoticComponent<import("react-native").ViewProps & {
+     blurType?: ("dark" | "light" | "xlight" | "prominent" | "regular" | "extraDark" | "chromeMaterial" | "material" | "thickMaterial" | "thinMaterial" | "ultraThinMaterial" | "chromeMaterialDark" | "materialDark" | "thickMaterialDark" | "thinMaterialDark" | "ultraThinMaterialDark" | "chromeMaterialLight" | "materialLight" | "thickMaterialLight" | "thinMaterialLight" | "ultraThinMaterialLight") | undefined;
+     blurAmount: number;
+     reducedTransparencyFallbackColor?: string | undefined;
+ } & import("react").RefAttributes<View>>;
+-export { BlurView, VibrancyView };
++export { BlurView, VibrancyView, BlurTarget };
+ export type { BlurViewProps, VibrancyViewProps };
+diff --git a/node_modules/@react-native-community/blur/src/components/BlurTarget.android.tsx b/node_modules/@react-native-community/blur/src/components/BlurTarget.android.tsx
+new file mode 100644
+index 0000000..b3ed978
+--- /dev/null
++++ b/node_modules/@react-native-community/blur/src/components/BlurTarget.android.tsx
+@@ -0,0 +1,10 @@
++import React from 'react';
++import type { ViewProps } from 'react-native';
++import NativeBlurTarget from '../fabric/BlurTargetNativeComponentAndroid';
++
++export type BlurTargetProps = ViewProps;
++
++/** Content a BlurView may blur (BlurView 3.x); name it with `nativeID`, pass that as `blurTarget`. */
++const BlurTarget = (props: BlurTargetProps) => <NativeBlurTarget {...props} />;
++
++export default BlurTarget;
+diff --git a/node_modules/@react-native-community/blur/src/components/BlurTarget.ios.tsx b/node_modules/@react-native-community/blur/src/components/BlurTarget.ios.tsx
+new file mode 100644
+index 0000000..0baf19b
+--- /dev/null
++++ b/node_modules/@react-native-community/blur/src/components/BlurTarget.ios.tsx
+@@ -0,0 +1,8 @@
++import React from 'react';
++import { View, type ViewProps } from 'react-native';
++
++export type BlurTargetProps = ViewProps;
++
++const BlurTarget = (props: BlurTargetProps) => <View {...props} />;
++
++export default BlurTarget;
+diff --git a/node_modules/@react-native-community/blur/src/components/BlurView.android.tsx b/node_modules/@react-native-community/blur/src/components/BlurView.android.tsx
+index aa572fb..b9dd75e 100644
+--- a/node_modules/@react-native-community/blur/src/components/BlurView.android.tsx
++++ b/node_modules/@react-native-community/blur/src/components/BlurView.android.tsx
+@@ -22,6 +22,8 @@ export type BlurViewProps = ViewProps & {
+   overlayColor?: string;
+   enabled?: boolean;
+   autoUpdate?: boolean;
++  /** nativeID of the BlurTarget whose content this view blurs (BlurView 3.x). */
++  blurTarget?: string;
+ };
+ 
+ const BlurView = forwardRef<View, BlurViewProps>(
+@@ -34,6 +36,7 @@ const BlurView = forwardRef<View, BlurViewProps>(
+       overlayColor,
+       enabled,
+       autoUpdate,
++      blurTarget,
+       children,
+       style,
+       ...rest
+@@ -97,6 +100,7 @@ const BlurView = forwardRef<View, BlurViewProps>(
+         blurType={blurType}
+         enabled={enabled}
+         autoUpdate={autoUpdate}
++        blurTarget={blurTarget}
+         pointerEvents="none"
+         style={StyleSheet.compose(styles.transparent, style)}
+       >
+diff --git a/node_modules/@react-native-community/blur/src/fabric/BlurTargetNativeComponentAndroid.ts b/node_modules/@react-native-community/blur/src/fabric/BlurTargetNativeComponentAndroid.ts
+new file mode 100644
+index 0000000..36a237d
+--- /dev/null
++++ b/node_modules/@react-native-community/blur/src/fabric/BlurTargetNativeComponentAndroid.ts
+@@ -0,0 +1,8 @@
++import codegenNativeComponent from 'react-native/Libraries/Utilities/codegenNativeComponent';
++import type { ViewProps, HostComponent } from 'react-native';
++
++interface NativeProps extends ViewProps {}
++
++export default codegenNativeComponent<NativeProps>('AndroidBlurTarget', {
++  excludedPlatforms: ['iOS'],
++}) as HostComponent<NativeProps>;
+diff --git a/node_modules/@react-native-community/blur/src/fabric/BlurViewNativeComponentAndroid.ts b/node_modules/@react-native-community/blur/src/fabric/BlurViewNativeComponentAndroid.ts
+index 59fd78f..70fe85f 100644
+--- a/node_modules/@react-native-community/blur/src/fabric/BlurViewNativeComponentAndroid.ts
++++ b/node_modules/@react-native-community/blur/src/fabric/BlurViewNativeComponentAndroid.ts
+@@ -13,6 +13,7 @@ interface NativeProps extends ViewProps {
+   overlayColor?: ColorValue;
+   enabled?: boolean;
+   autoUpdate?: boolean;
++  blurTarget?: string;
+ }
+ 
+ export default codegenNativeComponent<NativeProps>('AndroidBlurView', {
+diff --git a/node_modules/@react-native-community/blur/src/index.tsx b/node_modules/@react-native-community/blur/src/index.tsx
+index 0b83ebe..68ddc65 100644
+--- a/node_modules/@react-native-community/blur/src/index.tsx
++++ b/node_modules/@react-native-community/blur/src/index.tsx
+@@ -1,5 +1,6 @@
+ import BlurViewUntyped from './components/BlurView';
+ import VibrancyViewUntyped from './components/VibrancyView';
++import BlurTarget from './components/BlurTarget';
+ import type { View } from 'react-native'
+ 
+ import type { BlurViewProps as BlurViewPropsIOS } from './components/BlurView.ios';
+@@ -12,5 +13,5 @@ type VibrancyViewProps = VibrancyViewPropsIOS;
+ const BlurView = BlurViewUntyped as React.ForwardRefExoticComponent<BlurViewProps & React.RefAttributes<View>>
+ const VibrancyView = VibrancyViewUntyped as React.ForwardRefExoticComponent<VibrancyViewProps & React.RefAttributes<View>>
+ 
+-export { BlurView, VibrancyView };
++export { BlurView, VibrancyView, BlurTarget };
+ export type { BlurViewProps, VibrancyViewProps };
+\ No newline at end of file

@@ -53,6 +53,7 @@ import { SkUyanisEkrani } from '../sk/uyanis/ekran/SkUyanisEkrani';
 import { uyanisProbuKabukta } from '../sk/uyanis/esik/probe';
 import { SkKabuk } from '../sk/kabuk/SkKabuk';
 import { SkAltNavigator, dunyaRotasi, useKapsulOrtuPayi } from '../sk/kabuk/SkAltNavigator';
+import { SkCamHedefi, camHedefi } from '../sk/kabuk/SkCam';
 import { SkCekmece } from '../sk/kabuk/SkCekmece';
 import { SkDenemeToreni } from '../sk/deneme/SkDenemeToreni';
 import { SkBosKokEkrani } from '../sk/kabuk/SkBosKok';
@@ -125,16 +126,19 @@ const dunyaYigini = (dunya: SkDunyaAdi) => {
     // içeriğinde verir (iOS `SKAltKapsul` `safeAreaInset`); itilen ekran payı burada alır.
     const altPay = useKapsulOrtuPayi();
     const zemin = rdl().zemin;
+    // Blok 577: yığın kapsülün cam hedefidir (kapsül `tabBar`da, hedefin KARDEŞİ — Dimezis 3 kuralı).
     return (
-      <Yigin.Navigator
-        initialRouteName={SK_KOK_ROTASI}
-        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: zemin, paddingBottom: altPay } }}
-      >
-        <Yigin.Screen name={SK_KOK_ROTASI} component={Kok} options={{ contentStyle: { backgroundColor: zemin } }} />
-        {yiginEkranlari().map(e => (
-          <Yigin.Screen key={e.ad} name={e.ad} component={e.component} options={e.options} />
-        ))}
-      </Yigin.Navigator>
+      <SkCamHedefi ad={camHedefi.sahne(dunya)} style={[styles.kok, { backgroundColor: zemin }]}>
+        <Yigin.Navigator
+          initialRouteName={SK_KOK_ROTASI}
+          screenOptions={{ headerShown: false, contentStyle: { backgroundColor: zemin, paddingBottom: altPay } }}
+        >
+          <Yigin.Screen name={SK_KOK_ROTASI} component={Kok} options={{ contentStyle: { backgroundColor: zemin } }} />
+          {yiginEkranlari().map(e => (
+            <Yigin.Screen key={e.ad} name={e.ad} component={e.component} options={e.options} />
+          ))}
+        </Yigin.Navigator>
+      </SkCamHedefi>
     );
   };
   DunyaYigini.displayName = `SkDunyaYigini(${dunya})`;

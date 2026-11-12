@@ -76,6 +76,7 @@ import { SkBakiyeSeridi } from '../../src/sk/kabuk/SkUstBar';
 import { bosKok, YOL_TABANI } from '../../src/sk/kabuk/yol';
 import { useQuestDurumu } from '../../src/store/questStore';
 import { kapsulOrtuPayi } from '../../src/sk/kabuk/SkAltNavigator';
+import { camHedefi } from '../../src/sk/kabuk/SkCam';
 
 let son: ReactTestRenderer.ReactTestRenderer | undefined;
 const SES_12 = '12 day streak';
@@ -175,6 +176,46 @@ test('Blok 567 A: her BlurView kırpan kapta — Android örtüsü (`drawColor`)
     while (kap && typeof kap.type !== 'string') kap = kap.parent;
     expect(duz(kap!).overflow).toBe('hidden');
   }
+});
+
+/** Düğümün host ataları arasında `nativeID`i `ad` olan var mı. */
+const atasi = (n: Dugum, ad: string) => {
+  for (let p: Dugum | null = n.parent; p; p = p.parent) if (typeof p.type === 'string' && p.props.nativeID === ad) return true;
+  return false;
+};
+const hedefler = (r: ReactTestRenderer.ReactTestRenderer) => r.root.findAll(n => n.type === ('BlurTarget' as unknown));
+const camIcinde = (r: ReactTestRenderer.ReactTestRenderer, kapId: string) =>
+  bul(r, kapId)[0].findAll(n => n.type === ('BlurView' as unknown));
+const ustCam = (r: ReactTestRenderer.ReactTestRenderer) => camIcinde(r, 'sk-cam-zemin');
+const kapsulCam = (r: ReactTestRenderer.ReactTestRenderer) => camIcinde(r, 'sk-alt-navigator');
+
+test('Blok 577 A: her cam bir hedefi bulanıklaştırır — hedef var, opak zeminli ve camı İÇERMEZ (Dimezis 3)', async () => {
+  const r = await kur();
+  const camlar = r.root.findAll(n => n.type === ('BlurView' as unknown));
+  expect(camlar.length).toBe(2);
+  const adlar = new Map(hedefler(r).map(h => [h.props.nativeID as string, h]));
+  for (const c of camlar) {
+    const hedef = adlar.get(c.props.blurTarget);
+    expect(hedef).toBeDefined();
+    // Hedef camı içerirse kendi RenderNode'unu kendine çizer: cam hedefin KARDEŞİ olmalı.
+    expect(atasi(c, c.props.blurTarget)).toBe(false);
+    // Boş bölge pencere zemini değil, kök zemini bulanıklaşsın (4.4.1 kökü kök zemininden çiziyordu).
+    expect(duz(hedef!).backgroundColor).toBe(duz(bul(r, 'sk-kok')[0]).backgroundColor);
+  }
+});
+
+test('Blok 577 B: üst cam kabuğun içeriğini, kapsül etkin dünyanın sahnesini hedefler; sekme değişince kapsül izler', async () => {
+  const r = await kur();
+  const dunya = useSkDurum.getState().dunya;
+  expect(ustCam(r).map(c => c.props.blurTarget)).toEqual([camHedefi.icerik(dunya)]);
+  expect(kapsulCam(r).map(c => c.props.blurTarget)).toEqual([camHedefi.sahne(dunya)]);
+  // İçerik hedefi dünya kökünü, sahne hedefi kabuğu taşır (bulanıklanan şey gerçekten arkadaki içerik).
+  const kabuk = bul(r, `sk-kabuk-${dunya}`)[0];
+  expect(atasi(kabuk, camHedefi.sahne(dunya))).toBe(true);
+  expect(atasi(bul(r, `sk-terminal-fun`)[0], camHedefi.icerik(dunya))).toBe(true);
+  await bas(r, 'sk-sekme-pro');
+  expect(kapsulCam(r).map(c => c.props.blurTarget)).toEqual([camHedefi.sahne('pro')]);
+  expect(atasi(bul(r, 'ch-pro')[0], camHedefi.sahne('pro'))).toBe(true);
 });
 
 test('Blok 567 B: alt pay BİR KEZ — SK kökü kapsülün arkasına uzanır, payı kaydırma içeriği verir', async () => {
