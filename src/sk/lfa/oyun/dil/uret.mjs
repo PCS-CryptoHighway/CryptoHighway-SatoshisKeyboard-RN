@@ -3,7 +3,7 @@
  * LFA OYUN EKRANI dil tablosu — iOS `LFAPlayView.swift` + `Localizable`tan düz JSON'a (X114-D4-2).
  *
  * Desen salon/sefer üreteçleri (`git show <ref>:…`, iOS çalışma ağacı okunmaz, iOS'a yazılmaz).
- * Anahtar listesi ELLE YAZILMAZ — iOS ekran dosyasından ÇIKARILIR:
+ * Anahtar listesi ELLE YAZILMAZ — iOS ekran dosyasından (+ `EK_KAYNAKLAR`) ÇIKARILIR:
  *   · `"etiket.*"` / `"lfa.*"` dize literalleri (`AppLocale.t`, `AppLocale.plural`, `actionSubLabel`)
  *     EN tablosunda (strings ya da stringsdict) varsa → anahtar. Tabloda olmayan literal (ör.
  *     `.coachmarkAnchor("lfa.game")` — çapa kimliği, metin değil) `CAPA` listesinde AÇIKÇA ayrılır;
@@ -39,6 +39,8 @@ const REF = arg('--ref', KARDES.ref);
 const DOGRULA = args.includes('--dogrula');
 
 export const EKRAN = 'CryptoHighway/View/Main/Game/LFAPlayView.swift';
+/** Ekranın doğrudan okuduğu öteki iOS kaynakları (Blok 563 D4-6: Dōjō ritüelinin mantrası `MantraVault.baseMantra`). */
+export const EK_KAYNAKLAR = ['CryptoHighway/Utils/MantraVault.swift'];
 /** Tabloda olmayan, bilerek metin sayılmayan literaller (çapa kimliği). */
 export const CAPA = new Set(['lfa.game']);
 
@@ -91,7 +93,7 @@ export const ekranAnahtarlari = (swift, enDuz, enCogul) => {
 const en = kaynaklar('en');
 const tr = kaynaklar('tr');
 const enCogul = cogulMetin.cogulMetinleri(en.sozluk);
-const { anahtarlar, eksik } = ekranAnahtarlari(iosOku(EKRAN), en.duz, enCogul);
+const { anahtarlar, eksik } = ekranAnahtarlari([EKRAN, ...EK_KAYNAKLAR].map(y => iosOku(y)).join('\n'), en.duz, enCogul);
 
 let fark = 0;
 for (const k of eksik) {
