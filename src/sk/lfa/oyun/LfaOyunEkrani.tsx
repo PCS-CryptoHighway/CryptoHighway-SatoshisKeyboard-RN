@@ -4,7 +4,7 @@
  * Bu dilim: tam ekran dokunma yüzeyi · kombo bloğu + kademe merdiveni · aksiyon rayı + SK alt payı,
  * hepsi var olan `LFAStore` + WS sözleşmesine bağlı (sunucu gerçeği; cihaz yalnız iyimser sayar).
  * Sonraki dilimler: D4-2 dil · D4-3 koç ve hale · D4-4 usta ve oda (A-5, bu dosyada bağlı) · D4-5 çevrimdışı kutu ·
- * D4-6 kaplamalar · D4-7 rota. ROTA BAĞLI DEĞİL: Classic `LFAScreen`, Mini ve Laser aynen durur.
+ * D4-6 kaplamalar (Blok 563: Dōjō ritüeli, usta mantrası, zirve töreni; Omegatsu sonucu ve «+N» sonra) · D4-7 rota. ROTA BAĞLI DEĞİL: Classic `LFAScreen`, Mini ve Laser aynen durur.
  *
  * Blok 563 görsel eşlik (iOS `LFAPlayView.body` L512–749): odanın dünyası ve halkaları, lento şeridi
  * («LFA Core»), boştaki «◇ BEGIN THE WORK ◇», APS göstergesi, skor balonunun yeri, ray plakası.
@@ -31,6 +31,7 @@ import { OdaDunyasi } from './oda/OdaDunyasi';
 import { LentoSeridi } from './LentoSeridi';
 import { ApsGostergesi } from './ApsGostergesi';
 import { SkorBalonu } from './SkorBalonu';
+import { DojoRitueli, UstaMantrasi } from './kaplama/Toren';
 import { useOyunYerlesimi } from './yerlesim';
 
 export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
@@ -67,6 +68,9 @@ export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
         <KocKatmani />
         <AksiyonRayi altPay={altPay} />
       </View>
+      {/* D4-6 törenler: dokunuşa kapalı bindirme, en üstte (iOS zIndex 49 / 50). */}
+      <DojoRitueli />
+      <UstaMantrasi />
     </View>
   );
 };

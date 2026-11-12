@@ -7,8 +7,9 @@
  *   yok → koç ilk açılıştan konuşur (`KOC.ultiIpucuSiniri` kadar sayılmış kabul edilir).
  * · Dokunuş: yüzey ve TAP hapı `kocDokunus()` çağırır; sayaç motorda düz alan (sıcak yol).
  * · Sensei: kuşanılan hat `useSecimler.yururluk` (iOS `identityAmbienceLine`), son zincir günü
- *   `lfaLastChainStreak` (açılışta bir kez okunur), önceki zirve iOS `lfaPeakCombo` — RN'de yazarı
- *   yok (D4-6), 0.
+ *   `lfaLastChainStreak` (açılışta bir kez okunur), önceki zirve iOS `lfaPeakCombo` (D4-6: yazarı bu
+ *   katman — çıkışta, rekor geçildiyse; `kaplama/zirve.ts`).
+ * · Zirveyi aşma töreni (D4-6, iOS `fireSurpassRitual`): rekor ≥ 100 ilk geçildiğinde, koç boşsa, eşik anı.
  * · Konum: `kocUstPay` (X107) — ustanın koni sonu (`usta/olcu › koniSonuY`, fazın ölçeğiyle) + 4,
  *   en çok sayı bloğunun tepesi − 28. Oyun alanının tepesi kök koordinatında 0 (koç katmanı kökün
  *   tepesinde). Faz değişince satır yerine panel yayıyla kayar (iOS `.animation(honest(panel))`).
@@ -21,6 +22,9 @@ import { useSecimler } from '../../../ekranlar/salon/secimler';
 import { HAT_DOKTRINI, HAT_UNVANI } from '../../../ekranlar/salon/kimlik';
 import { SON_SERI_ANAHTARI } from '../../../ekranlar/gunlukDonus/hatirlatici';
 import { KOC } from './havuz';
+import { ZIRVE_ANAHTARI, ZIRVE_TUTUS_SN, zirveAc, zirveAdim, zirveCumlesi, zirveYazilacak, type ZirveDurumu } from '../kaplama/zirve';
+import { sayiMetni } from '../../../sayi/sayi';
+import { seciliParaDili } from '../../../para/sanalDolar';
 import { KocMotoru, gercekKocOrtami, type KocAni, type KocOrtami } from './motor';
 import { KocSatiri } from './KocSatiri';
 import { kocUstPay } from './kocPayi';
@@ -40,6 +44,8 @@ export const KocKatmani: React.FC<{ ortam?: KocOrtami }> = ({ ortam = gercekKocO
   if (!motorRef.current) motorRef.current = new KocMotoru(ortam);
   const motor = motorRef.current;
   const sonSeriGun = useRef(0);
+  // D4-6 zirve hafızası (iOS Sensei Memory): rekor açılışta bir kez okunur, oturum boyu sabit.
+  const zirve = useRef<ZirveDurumu | null>(null);
 
   useEffect(() => {
     aktifMotor = motor;
@@ -50,13 +56,19 @@ export const KocKatmani: React.FC<{ ortam?: KocOrtami }> = ({ ortam = gercekKocO
         if (canli && Number.isFinite(n) && n > 0) sonSeriGun.current = n;
       })
       .catch(() => {});
+    AsyncStorage.getItem(ZIRVE_ANAHTARI)
+      .then(v => {
+        const n = Number.parseInt(v ?? '', 10);
+        if (canli) zirve.current = zirveAc(Number.isFinite(n) && n > 0 ? n : 0, selectCombo(useLFAStore.getState()));
+      })
+      .catch(() => {});
 
     const an = (): KocAni => {
       const hat = useSecimler.getState().yururluk;
       return {
         kombo: selectCombo(useLFAStore.getState()),
         sensei: hat
-          ? { unvan: HAT_UNVANI[hat], doktrin: HAT_DOKTRINI[hat], sonSeriGun: sonSeriGun.current, oncekiZirve: 0 }
+          ? { unvan: HAT_UNVANI[hat], doktrin: HAT_DOKTRINI[hat], sonSeriGun: sonSeriGun.current, oncekiZirve: zirve.current?.hatirlanan ?? 0 }
           : null,
       };
     };
@@ -66,6 +78,16 @@ export const KocKatmani: React.FC<{ ortam?: KocOrtami }> = ({ ortam = gercekKocO
     const birak = useLFAStore.subscribe((s, once) => {
       if (s.canUltimate !== once.canUltimate) motor.ultiDegisti(s.canUltimate, KOC.ultiIpucuSiniri);
       if (s.canOmegatsu !== once.canOmegatsu) motor.omegDegisti(once.canOmegatsu, s.canOmegatsu);
+      // D4-6 zirveyi aşma töreni (iOS `fireSurpassRitual`): yalnız kombo değişiminde, bir kez.
+      const d = zirve.current;
+      if (d && s.rawCombo !== once.rawCombo) {
+        const kombo = selectCombo(s);
+        if (zirveAdim(d, kombo, motor.gorunur)) {
+          const hat = useSecimler.getState().yururluk;
+          const sayi = (n: number) => sayiMetni(n, seciliParaDili(), { min: 0, max: 0 });
+          motor.goster(zirveCumlesi(sayi(kombo), sayi(d.hatirlanan), hat ? HAT_UNVANI[hat] : null), 'hard', ZIRVE_TUTUS_SN, true);
+        }
+      }
     });
     return () => {
       canli = false;
@@ -73,6 +95,9 @@ export const KocKatmani: React.FC<{ ortam?: KocOrtami }> = ({ ortam = gercekKocO
       birak();
       motor.bitir();
       if (aktifMotor === motor) aktifMotor = null;
+      // Rekor yalnız çıkışta ve geçildiyse yazılır (iOS `onDisappear`; dokunuş başına disk yazımı yok).
+      const yaz = zirve.current ? zirveYazilacak(zirve.current) : null;
+      if (yaz !== null) AsyncStorage.setItem(ZIRVE_ANAHTARI, String(yaz)).catch(() => {});
     };
   }, [motor]);
 

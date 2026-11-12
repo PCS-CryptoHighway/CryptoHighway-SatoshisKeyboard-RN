@@ -168,6 +168,7 @@ YOK = [
 ONAYLI = {
     "src/sk/lfa/oyun/DokunmaYuzeyi.tsx": 1,           # X114 D4-1 yüzey dokunuşu (LFAPlayView haptic .medium)
     "src/sk/lfa/oyun/AksiyonRayi.tsx": 1,             # X114 D4-1 TAP hapı (LFAPlayView haptic(.medium))
+    "src/sk/lfa/oyun/kaplama/Toren.tsx": 1,           # D4-6 Dōjō ritüeli (LFAPlayView playEnhanced(ritualSting, haptic: .medium))
     "src/sk/uyanis/ekran/Baglanti.tsx": 2,            # Bağla · sağlayıcı kapısı (iOS haptic(.medium) · login .medium)
     "src/sk/uyanis/ekran/parcalar.tsx": 1,            # AksiyonTusu basış (SKBasisMandali .medium)
     "src/sk/ekranlar/salon/DovusSahnesi.tsx": 2,      # perfect · yeniden gönder (FightBoutView .medium)
@@ -272,6 +273,7 @@ IOS_L = [
     ("lfa-rehber-kopru-secim", I + "View/Main/Game/LFATutorialView.swift", r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*dismiss\(\)"),
     ("lfa-mod-secim", I + "Components/LFAGame/LFAPairSelectCard.swift", r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*currentMode = mode"),
     # Blok 563 · LFA Core lento şeridinin 📖 kapısı (`RDLInfoButton`): basış light, sonra el kitabı
+    ("dojo-rituel-medium", I + "View/Main/Game/LFAPlayView.swift", r"SFXManager\.shared\.playEnhanced\(ritualSting, haptic: \.medium\)"),
     ("bilgi-dugmesi-light", I + "Components/Tutorial/RDLInfoButton.swift", r"Button \{\s*hapticFeedback\(\)\s*action\(\)"),
     # Ayarlar / ilerleme
     ("istatistik-secim", I + "View/Main/Profile/ProfileSubViews/UserStats.swift", r"playEnhanced\(\.tab, haptic: \.selectionChange\)\s*statsVM\.fetchStatistics"),
@@ -378,7 +380,8 @@ TUM_DISI = ("src/sk/fx/fx.ts", "src/sk/kabuk/his.ts")  # tanım yerleri
 TUM = {
     "src/sk/lfa/oyun/AksiyonRayi.tsx": {"heavy": 2, "medium": 1, "success": 1},
     "src/sk/lfa/oyun/DokunmaYuzeyi.tsx": {"heavy": 1, "medium": 1},
-    "src/sk/lfa/oyun/LentoSeridi.tsx": {"light": 1},  # Blok 563 📖 el kitabı (iOS RDLInfoButton hapticFeedback())
+    "src/sk/lfa/oyun/LentoSeridi.tsx": {"light": 1},
+    "src/sk/lfa/oyun/kaplama/Toren.tsx": {"medium": 1},  # D4-6 Dōjō ritüeli  # Blok 563 📖 el kitabı (iOS RDLInfoButton hapticFeedback())
     "src/components/LFA/OnegetsuIndicator.tsx": {"heavy": 2, "light": 1},
     "src/components/LFAGame/OverloadButton.tsx": {"light": 1, "success": 1},
     "src/components/LFAGame/TheCore.tsx": {"light": 1},

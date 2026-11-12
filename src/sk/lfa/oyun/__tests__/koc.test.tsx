@@ -18,6 +18,7 @@ import { useLFAStore } from '../../../../store/LFA/LFAStore';
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
   useNavigation: () => ({ navigate: jest.fn(), dispatch: jest.fn() }),
+  useIsFocused: () => true,
 }));
 
 

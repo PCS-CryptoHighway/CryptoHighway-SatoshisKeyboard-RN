@@ -18,8 +18,8 @@
  *
  * Bilinen farklar (Reader görsel kabulü): kuşanılmış hattın doktrin dünyası (ensō / şimşek / örs, kendi
  * derecelendirmesi) ayrı dilim — hatlı oyuncu bu odayı hattın aksanıyla görür. Parlama iOS'ta
- * `plusLighter` (toplamalı) karışır, RN'de olağan bindirme. Giriş töreni (`.doctrineArenaIgnite`), boss
- * dilasyonu ve tutulan nefes terimleri D4-6 tören dilimine bağlı değil; bu dosyada 0.
+ * `plusLighter` (toplamalı) karışır, RN'de olağan bindirme. (8) giriş töreni (`dunyaToreni`, D4-6 Dōjō
+ * ritüeli) burada; iOS enerjisindeki tören / boss dilasyonu / tutulan nefes terimleri RN'de 0 (bilinen fark).
  */
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
@@ -195,6 +195,32 @@ const Parlama: React.FC<{ oda: OdaBoyu; aksan: string; f: Animated.Value }> = ({
   );
 };
 
+/** (8) SAHNE GİRİŞ TÖRENİ (iOS `investiture`): yarıçap `max·(0,28 + 0,95·(1 − v))`, aksan 0,62·v → 0,24·v. */
+export const TOREN = { tepe: 0.62, orta: 0.24, taban: 0.28, acilma: 0.95, sureSn: 1.6 } as const;
+let torenAktif: ((tepe: number) => void) | null = null;
+/** Dōjō ritüeli çağırır (iOS `.doctrineArenaIgnite`): dünya `tepe`den 1,6 sn easeOut söner. Ekran yoksa iş yok. */
+export const dunyaToreni = (tepe: number) => torenAktif?.(tepe);
+
+const GirisToreni: React.FC<{ oda: OdaBoyu; aksan: string; v: Animated.Value }> = ({ oda, aksan, v }) => {
+  const m = Math.max(oda.w, oda.h);
+  const enBuyuk = m * (TOREN.taban + TOREN.acilma);
+  return (
+    <Animated.View
+      testID="lfa-dunya-toren"
+      style={[
+        styles.kutu,
+        { width: 2 * enBuyuk, height: 2 * enBuyuk, left: oda.w * ISIK_MERKEZI.x - enBuyuk, top: oda.h * ISIK_MERKEZI.y - enBuyuk },
+        {
+          opacity: v,
+          transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [1, TOREN.taban / (TOREN.taban + TOREN.acilma)] }) }],
+        },
+      ]}
+    >
+      <KucukRadyal id="dunya-toren" r={enBuyuk} duraklar={[[0, aksan, TOREN.tepe], [0.5, aksan, TOREN.orta], [1, aksan, 0]]} />
+    </Animated.View>
+  );
+};
+
 // ── Dünya ─────────────────────────────────────────────────────────────────────────────────────
 
 const OdaDunyasiIc: React.FC = () => {
@@ -214,6 +240,20 @@ const OdaDunyasiIc: React.FC = () => {
   const nefes = useRef(new Animated.Value(0)).current;
   const surukle = useRef(new Animated.Value(0)).current;
   const parlama = useRef(new Animated.Value(0)).current;
+  const toren = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const ben = (tepe: number) => {
+      toren.stopAnimation();
+      toren.setValue(tepe);
+      Animated.timing(toren, { toValue: 0, duration: TOREN.sureSn * 1000, easing: Easing.out(Easing.ease), useNativeDriver: true }).start();
+    };
+    torenAktif = ben;
+    return () => {
+      toren.stopAnimation();
+      if (torenAktif === ben) torenAktif = null;
+    };
+  }, [toren]);
 
   useEffect(() => {
     if (!ortam) {
@@ -278,6 +318,7 @@ const OdaDunyasiIc: React.FC = () => {
       {ambient ? <Parcaciklar oda={oda} aksan={aksan} e={enerji(iSimdi)} i={iSimdi} nefes={nefes} surukle={surukle} /> : null}
       <FazKatmanlari faz={faz} kapi={kapi} testID="lfa-dunya-ust" ciz={f => <Vinyet oda={oda} i={i0(f)} />} />
       <Parlama oda={oda} aksan={aksan} f={parlama} />
+      <GirisToreni oda={oda} aksan={aksan} v={toren} />
     </View>
   );
 };

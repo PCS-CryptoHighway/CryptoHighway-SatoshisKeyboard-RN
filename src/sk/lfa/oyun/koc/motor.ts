@@ -45,6 +45,11 @@ export class KocMotoru {
 
   constructor(private readonly o: KocOrtami) {}
 
+  /** Koç şu an konuşuyor mu (iOS `coachVisible`) — zirve töreni boş anı bekler. */
+  get gorunur(): boolean {
+    return this.durum.gorunur;
+  }
+
   oku = (): KocDurumu => this.durum;
 
   abone = (f: () => void): (() => void) => {
