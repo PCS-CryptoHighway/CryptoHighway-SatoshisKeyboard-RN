@@ -205,7 +205,7 @@ describe('K3 · biçim (iOS SKSanalDolar)', () => {
 
 describe('K4 · besleme hâli (iOS tablosu)', () => {
   const h = (g: Partial<Parameters<typeof beslemeHali>[0]>) =>
-    beslemeHali({ adresVar: true, soket: 'acik', sonTikYasiMs: null, baglanmaSuresiMs: null, ...g });
+    beslemeHali({ adresVar: true, soket: 'acik', sonTikYasiMs: null, akisYasiMs: null, baglanmaSuresiMs: null, ...g });
   it('üç hâl, tek sayı', () => {
     expect(TAZELIK).toEqual({ tazeMs: 5000, baglanmaMs: 8000, denetimMs: 1000 });
     expect(h({ adresVar: false, sonTikYasiMs: 0 })).toBe('cevrimdisi');

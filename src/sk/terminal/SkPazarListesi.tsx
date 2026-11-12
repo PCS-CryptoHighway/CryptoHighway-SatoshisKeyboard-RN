@@ -6,11 +6,13 @@
  * eşyası yok). Kart en az 124: sembol (kart başlığı) · ad (etiket, soluk) ·
  * fiyat (satır, `veri`). Seçili kart: vurgu çerçeve + vurgu %10 zemin.
  * OFFLINE'da kart da başlıkla AYNI yasayı konuşur (iOS C2): son görülen fiyat
- * soluk durur, adın yerine "son görülen · N s"; tik hiç yoksa "—".
+ * soluk durur, adın yerine "son görülen · N s"; tik hiç yoksa "—". LAST TRADE
+ * (X135: bağlı, sembol sessiz) aynı satırı konuşur, OFFLINE demeden.
  *
  * Başlık: "BTC / USDT · 1 MIN" · ● LIVE · VIRTUAL $ · ⓘ terminal.chart ·
  * büyük değer (yalnız LIVE'da fiyat) · OFFLINE'da "son görülen $X · N s" +
- * kaynak izi FK6JTC1W · CONNECTING'de bekleme cümlesi (§9 D8).
+ * kaynak izi FK6JTC1W · LAST TRADE'de son işlemin fiyatı (soluk) + "son görülen · N sn"
+ * (iz kodu yok: FK6JTC1W OFFLINE'ın izi) · CONNECTING'de bekleme cümlesi (§9 D8).
  *
  * YAPRAK KURALI: her kart KENDİ fiyatını okur (`useTerminalBesleme`); kök
  * ve şerit fiyat okumaz.
@@ -64,7 +66,7 @@ const SeciliRozet: React.FC<{ sembol: string }> = ({ sembol }) => {
 const PazarKarti: React.FC<{ sembol: string; secili: boolean; sec: () => void }> = ({ sembol, secili, sec }) => {
   const r = rdl();
   const { hal, fiyat, yasMs } = useTerminalBesleme(sembol);
-  const sonGorulen = hal === 'cevrimdisi' && fiyat !== null && yasMs !== null;
+  const sonGorulen = (hal === 'cevrimdisi' || hal === 'sonIslem') && fiyat !== null && yasMs !== null;
   return (
     <Pressable
       testID={`sk-terminal-pazar-${sembol}`}
@@ -101,6 +103,7 @@ export const SkGrafikBasligi: React.FC = () => {
   const r = rdl();
   const sembol = useTerminal(s => s.emir.sembol);
   const { hal, fiyat, yasMs } = useTerminalBesleme(sembol);
+  const sonIslemFiyati = hal === 'sonIslem' && fiyat !== null;
   return (
     <Kart testID="sk-terminal-grafik-basligi" style={styles.aralik6}>
       <Satir>
@@ -111,8 +114,15 @@ export const SkGrafikBasligi: React.FC = () => {
         <SkTerminalBilgi kimlik="terminal.chart" />
       </Satir>
       <Satir aralik={8}>
-        <YuzeyDegeri testID="sk-terminal-fiyat" metin={hal === 'canli' && fiyat !== null ? fiyatIkiHane(fiyat, seciliParaDili()) : '—'} renk={r.veri} />
-        {hal === 'cevrimdisi' ? (
+        {/* X135: LAST TRADE'de büyük değer son işlemin fiyatıdır (soluk); yaşı yanındaki satırda. */}
+        <YuzeyDegeri
+          testID="sk-terminal-fiyat"
+          metin={(hal === 'canli' || sonIslemFiyati) && fiyat !== null ? fiyatIkiHane(fiyat, seciliParaDili()) : '—'}
+          renk={sonIslemFiyati ? r.soluk : r.veri}
+        />
+        {hal === 'sonIslem' ? (
+          sonIslemFiyati && yasMs !== null ? <YuzeyDurumu metin={tTf('sk.terminal.sonGorulenKisa', Math.floor(yasMs / 1000))} /> : null
+        ) : hal === 'cevrimdisi' ? (
           <>
             {fiyat !== null && yasMs !== null ? (
               <YuzeyDurumu metin={tTf('sk.terminal.sonGorulen', fiyatIkiHane(fiyat, seciliParaDili()), Math.floor(yasMs / 1000))} />

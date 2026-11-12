@@ -12,6 +12,8 @@
  *  Ç7 servis kapalı: kayıt nedeni söyler (uydurma $0 yok)
  *  Ç8 %10 · MAX teminatı P1X bakiyesinden ÷100 (iOS `bakiyeUsd`; RN-6)
  *  Ç9 TR seçiliyken sanal $ TR kuralıyla, fiyat ikinci dilime dek en-US (KARAR 52)
+ *  Ç10 LAST TRADE (X135, 575): bağlı, BTC sessiz, akış canlı — rozet LAST TRADE, ama LONG/SHORT ve CLOSE yine
+ *      sönük (para yolu yalnız LIVE'da; sunucu aynı 5 s'de 409)
  */
 import React from 'react';
 import { createHash, generateKeyPairSync, sign } from 'crypto';
@@ -140,6 +142,19 @@ test('Ç3 OFFLINE: tuşlar sönük, kart nedeni yazar', async () => {
   expect(kapali('sk-terminal-poz-kapat')).toBe(true);
   expect(metinler()).toContain('Feed offline · position frozen until prices return');
   expect(bul('sk-terminal-fiyat')[0].props.children).toBe('—');
+});
+
+test('Ç10 LAST TRADE: rozet LAST TRADE, para yolu kapalı', async () => {
+  beslemeSaati.tik('BTC', 81500, Date.now() - 5_400);
+  beslemeSaati.tik('ETH', 3000, Date.now() - 300);
+  useTerminal.setState({ pozisyonlar: [POZ] });
+  await act(async () => useTerminal.getState().emirOlayi({ tur: 'YAZ', alan: 'marjMetni', metin: '250' }));
+  await ciz();
+  expect(var_('sk-terminal-rozet-sonislem')).toBe(true);
+  expect(var_('sk-terminal-rozet-cevrimdisi')).toBe(false);
+  expect(kapali('sk-terminal-long')).toBe(true);
+  expect(kapali('sk-terminal-short')).toBe(true);
+  expect(kapali('sk-terminal-poz-kapat')).toBe(true);
 });
 
 test('Ç4 LIVE: kart dolu, CLOSE açık, LONG servise gider', async () => {

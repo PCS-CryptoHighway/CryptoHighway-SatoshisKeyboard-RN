@@ -46,6 +46,8 @@ export function fiyatDeposuKur(b: DepoBagimliliklari) {
   const tampon = new Map<string, number>();
   const dinleyiciler = new Map<string, Set<(a: FiyatAni) => void>>();
   const sonDurum = new Map<string, FiyatDurumu>();
+  /** Akış nabzı (X135): HERHANGİ bir sembolden son mesajın anı (terminal LAST TRADE ↔ OFFLINE ayrımı). */
+  let sonMesaj: number | null = null;
   let baglanti: Baglanti = 'bilinmiyor';
   let acilisAni = 0;
   let kareBekliyor = false;
@@ -91,6 +93,7 @@ export function fiyatDeposuKur(b: DepoBagimliliklari) {
     kareBekliyor = false;
     if (tampon.size === 0) return;
     const simdi = b.simdi();
+    sonMesaj = simdi;
     const degisen: string[] = [];
     tampon.forEach((fiyat, s) => {
       son.set(s, { fiyat, zaman: simdi });
@@ -112,6 +115,10 @@ export function fiyatDeposuKur(b: DepoBagimliliklari) {
 
   return {
     oku,
+
+    /** Herhangi bir sembolden son fiyat mesajının anı (`null` = hiç). Sunucu 500 ms'lik flush'ta yalnız işlem olan
+     * sembolleri yollar; BTC saniyede defalarca akar ⇒ bu an eskirse sunucunun akışı susmuştur. */
+    sonMesajAni: (): number | null => sonMesaj,
 
     /** `market:price_update` gövdesi. Şekil çalışma anında denetlenir. */
     fiyatlariAl(govde: unknown): number {

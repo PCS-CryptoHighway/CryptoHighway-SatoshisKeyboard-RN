@@ -7,11 +7,11 @@
   "dosyalar": {
     "dil/en.json": {
       "ev": "IOS",
-      "sha256": "fdecbefd699deb17759ba0e9cf2a2cbd6ae45d0dd4a07aca2f8e3cd450a1a199"
+      "sha256": "926a550f9bfd144928bd7e6c09e05c10bc4acf2ad322aaaf2774a340f865fcfb"
     },
     "dil/tr.json": {
       "ev": "IOS",
-      "sha256": "3512597ca62a9c374033cb7f12fff7678f726d231add1de39fa45ff1876dd2fd"
+      "sha256": "74af90c41d825b1cfad1f8ebeedac15e201394dfff92d612079efff45e39c6ed"
     },
     "bilgi/icerik/terminal.icerik.json": {
       "ev": "Server",

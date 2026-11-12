@@ -30,7 +30,7 @@ import { HATA_METNI } from '../hata';
 import { YuzeyDurumu, withAlpha } from '../bilesen/temel';
 import { GRAFIK_SAYFASI, GRAFIK_TABANI } from './grafikSayfasi';
 import { dakikaMumlari, tikIsle, type FiyatCizgisi, type Mum } from './cizgiler';
-import { cevrimdisiSatiri, sonGercekNokta, SOLUK_OPAKLIK } from './cevrimdisi';
+import { cevrimdisiSatiri, sonGercekNokta, sonIslemSatiri, SOLUK_OPAKLIK } from './cevrimdisi';
 import { useTerminalBesleme } from '../SkPazarListesi';
 
 /** Canlı tikin grafiğe iniş kadansı (M1-D §6: ≤ 4 Hz). */
@@ -120,15 +120,22 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
 
   const besleme = useTerminalBesleme(sembol);
   const cevrimdisi = besleme.hal === 'cevrimdisi';
+  // X135: LAST TRADE (bağlı, sembol sessiz) grafiği soldurmaz; katman OFFLINE demeden son işlemi + yaşını yazar.
+  const sonIslem = besleme.hal === 'sonIslem';
+  const yasSaati = cevrimdisi || sonIslem;
   const [simdi, setSimdi] = useState(() => Date.now());
   useEffect(() => {
-    if (!cevrimdisi) return;
+    if (!yasSaati) return;
     setSimdi(Date.now());
     const saat = setInterval(() => setSimdi(Date.now()), 1_000);
     return () => clearInterval(saat);
-  }, [cevrimdisi]);
+  }, [yasSaati]);
   const tik = besleme.fiyat !== null && besleme.yasMs !== null ? { fiyat: besleme.fiyat, zaman: Date.now() - besleme.yasMs } : null;
-  const katman = cevrimdisi ? cevrimdisiSatiri(sonGercekNokta(tik, gecmis.data ?? []), simdi) : null;
+  const katman = cevrimdisi
+    ? cevrimdisiSatiri(sonGercekNokta(tik, gecmis.data ?? []), simdi)
+    : sonIslem
+      ? sonIslemSatiri(sonGercekNokta(tik, gecmis.data ?? []), simdi)
+      : null;
 
   const bos = (gecmis.data?.length ?? 0) === 0 && !gecmis.isLoading;
   return (

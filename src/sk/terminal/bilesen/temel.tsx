@@ -126,7 +126,7 @@ const Rozet: React.FC<{ metin: string; renk: string; cerceve?: string; nokta?: s
   </View>
 );
 
-/** iOS `SKCanliRozeti`: LIVE (veri) · CONNECTING (soluk) · OFFLINE (amber). */
+/** iOS `SKCanliRozeti`: LIVE (veri) · CONNECTING (soluk) · LAST TRADE (soluk, çerçeveli) · OFFLINE (amber). */
 export const CanliRozeti: React.FC<{ hal: BeslemeHali }> = ({ hal }) => {
   const r = rdl();
   if (hal === 'canli') {
@@ -134,6 +134,11 @@ export const CanliRozeti: React.FC<{ hal: BeslemeHali }> = ({ hal }) => {
   }
   if (hal === 'baglaniyor') {
     return <Rozet testID="sk-terminal-rozet-baglaniyor" metin={tT('sk.rozet.baglaniyor', 'CONNECTING')} renk={r.soluk} />;
+  }
+  if (hal === 'sonIslem') {
+    // X135: bağlı, akış canlı, bu sembolde son işlem > 5 s — OFFLINE değil, LIVE da değil.
+    // Onaylı CH sözü (`terminal.price.lastKnown`), soluk ve çerçeveli (VIRTUAL $ ile aynı sakin dil; amber yok).
+    return <Rozet testID="sk-terminal-rozet-sonislem" metin={tT('terminal.price.lastKnown', 'LAST TRADE')} renk={r.soluk} cerceve={r.cizgi} />;
   }
   return <Rozet testID="sk-terminal-rozet-cevrimdisi" metin={tT('sk.rozet.cevrimdisi', 'OFFLINE')} renk={r.amber} cerceve={withAlpha(r.amber, 0.6)} />;
 };

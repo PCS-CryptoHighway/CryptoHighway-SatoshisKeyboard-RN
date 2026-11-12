@@ -136,5 +136,6 @@
   "sk.terminal.tp": "KÂR AL",
   "sk.terminal.trail": "İZLEYEN STOP",
   "sk.terminal.yeniPozisyon": "YENİ POZİSYON · %@ · %@",
-  "sk.zaman.simdi": "şimdi"
+  "sk.zaman.simdi": "şimdi",
+  "terminal.price.lastKnown": "SON İŞLEM"
 }

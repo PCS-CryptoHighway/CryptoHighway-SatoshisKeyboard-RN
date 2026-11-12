@@ -4,11 +4,18 @@
  * Yapraklar (piyasa kartı, grafik başlığı, kotasyon, pozisyon kartı, klavye)
  * fiyatı BURADAN okur; kök okumaz (kök yaprak kuralı, M1-D notu §6).
  *
- * ═══ ÜÇ HÂL, TEK SAYI (§4.5) ═══════════════════════════════════════════
- *   OFFLINE     adres yok · soket kapalı/devredildi · son tik > 5 s ·
- *               bağlanma > 8 s ve tik yok
+ * ═══ DÖRT HÂL, TEK SAYI (§4.5 · X135) ═══════════════════════════════════
+ *   OFFLINE     adres yok · soket kapalı/devredildi · sunucunun BÜTÜN fiyat
+ *               akışı > 5 s sessiz (son tik > 5 s ya da bağlanma > 8 s İLE)
+ *   LAST TRADE  soket bağlı + akış canlı, ama bu sembolün son işlemi > 5 s
+ *               (ya da 8 s'de bu sembolden hiç işlem yok) — `'sonIslem'`
  *   CONNECTING  soket bağlanıyor/bağlı ama bu sembolden henüz tik yok (≤ 8 s)
  *   LIVE        soket bağlı + bu sembolden ≤ 5 s'lik tik
+ * X135 (iOS `SKTerminalTazelik.hal`, 564 canlı ölçümü 11-12): sunucu akışa
+ * yalnız İŞLEM OLAN sembolü yazar (500 ms flush). SOL'ün 5 sn'lik doğal
+ * sessizliği soket bağlıyken "OFFLINE" yazdırıyordu; OFFLINE yalnız gerçek
+ * bağlantı kaybıdır. LAST TRADE LIVE değildir: para yolu `=== 'canli'`
+ * okur ve kapalı kalır (sunucu aynı 5 s'de 409).
  * Terminal 5 s'yi kullanır, A-2'nin fiyat deposunun 15 s'ini DEĞİL: §4.5
  * "prototipin 15 s'i düşer, iki taraf tek sayı" — sunucu da 5 s'den eski
  * tikle para yolunu açmaz (`TAZE_MS`). Depo değişmez; terminal yalnız
@@ -32,19 +39,35 @@ export const TAZELIK = {
   denetimMs: 1_000,
 } as const;
 
-export type BeslemeHali = 'canli' | 'baglaniyor' | 'cevrimdisi';
+export type BeslemeHali = 'canli' | 'baglaniyor' | 'sonIslem' | 'cevrimdisi';
 
-/** Saf hâl hesabı (iOS `SKTerminalBesleme.durum`). */
+/**
+ * Sunucunun fiyat akışı canlı mı (iOS `SKTerminalTazelik.akisCanli`): herhangi
+ * bir sembolden son mesajın yaşı `tazeMs`i AŞMADIYSA (sınır dahil). Hiç mesaj yok → değil.
+ */
+export const akisCanli = (akisYasiMs: number | null): boolean => akisYasiMs !== null && akisYasiMs <= TAZELIK.tazeMs;
+
+/**
+ * Saf hâl hesabı (iOS `SKTerminalTazelik.hal` + `SKTerminalBesleme.durum`).
+ * `sonTikYasiMs`: bu sembolün son tikinin yaşı (`null` = bu sembolden fiyat yok)
+ * · `akisYasiMs`: herhangi bir sembolden son mesajın yaşı (`null` = hiç).
+ */
 export function beslemeHali(g: {
   adresVar: boolean;
   soket: IstemciDurumu;
   sonTikYasiMs: number | null;
+  akisYasiMs: number | null;
   baglanmaSuresiMs: number | null;
 }): BeslemeHali {
   if (!g.adresVar) return 'cevrimdisi';
   if (g.soket !== 'acik' && g.soket !== 'baglaniyor') return 'cevrimdisi';
-  if (g.sonTikYasiMs !== null) return g.sonTikYasiMs > TAZELIK.tazeMs ? 'cevrimdisi' : 'canli';
-  if (g.baglanmaSuresiMs !== null && g.baglanmaSuresiMs > TAZELIK.baglanmaMs) return 'cevrimdisi';
+  // Akış nabzı yalnız bağlı sokette sayılır: bağlanırken eski mesaj canlılık değildir.
+  const akis = g.soket === 'acik' && akisCanli(g.akisYasiMs);
+  if (g.sonTikYasiMs !== null) {
+    if (g.sonTikYasiMs <= TAZELIK.tazeMs) return 'canli';
+    return akis ? 'sonIslem' : 'cevrimdisi';
+  }
+  if (g.baglanmaSuresiMs !== null && g.baglanmaSuresiMs > TAZELIK.baglanmaMs) return akis ? 'sonIslem' : 'cevrimdisi';
   return 'baglaniyor';
 }
 
@@ -54,6 +77,8 @@ type Tik = { fiyat: number; zaman: number };
 export const TERMINAL_SEMBOLLERI = ['BTC', 'ETH', 'SOL', 'JUP'] as const;
 
 const sonTik = new Map<string, Tik>();
+/** Elle tikin (testler, depo dışı kaynak) akış nabzı; depo nabzı `fiyatDeposu.sonMesajAni()`. */
+let elleAkis: number | null = null;
 let baglanmaBaslangici: number | null = null;
 let sonSoket: IstemciDurumu = 'kapali';
 
@@ -81,7 +106,16 @@ export const beslemeSaati = {
   /** Testler ve depo dışı kaynak için: elle tik. */
   tik(sembol: string, fiyat: number, zaman = Date.now()) {
     const s = tabanSembol(sembol);
-    if (s && Number.isFinite(fiyat) && fiyat > 0) sonTik.set(s, { fiyat, zaman });
+    if (s && Number.isFinite(fiyat) && fiyat > 0) {
+      sonTik.set(s, { fiyat, zaman });
+      if (elleAkis === null || zaman > elleAkis) elleAkis = zaman;
+    }
+  },
+  /** Herhangi bir sembolden son fiyat mesajının yaşı (`null` = bu oturumda hiç). */
+  akisYasiMs(simdi = Date.now()): number | null {
+    const depo = fiyatDeposu.sonMesajAni();
+    const an = depo === null ? elleAkis : elleAkis === null ? depo : Math.max(depo, elleAkis);
+    return an === null ? null : Math.max(0, simdi - an);
   },
   son(sembol: string): Tik | null {
     return sonTik.get(tabanSembol(sembol) ?? '') ?? null;
@@ -93,6 +127,7 @@ export const beslemeSaati = {
       adresVar,
       soket: sonSoket,
       sonTikYasiMs: yas,
+      akisYasiMs: this.akisYasiMs(simdi),
       baglanmaSuresiMs: baglanmaBaslangici === null ? null : simdi - baglanmaBaslangici,
     });
     return { hal, fiyat: t?.fiyat ?? null, yasMs: yas };
@@ -100,6 +135,7 @@ export const beslemeSaati = {
   /** Testler: saati sıfırla. */
   sifirla() {
     sonTik.clear();
+    elleAkis = null;
     baglanmaBaslangici = null;
     sonSoket = 'kapali';
   },
@@ -110,7 +146,7 @@ export type BeslemeOkumasi = { hal: BeslemeHali; fiyat: number | null; yasMs: nu
 /**
  * Yaprakların ortak okuması. Yeniden çizim: bu sembolden yeni tik geldiğinde
  * (depo kare başına bir kez yayınlar) ve saniyede bir hâl denetimi — LIVE
- * → OFFLINE geçişi tik gelmeden de görünür.
+ * → LAST TRADE / OFFLINE geçişi tik gelmeden de görünür.
  */
 export function useBesleme(sembol: string, adresVar: boolean): BeslemeOkumasi {
   const [okuma, setOkuma] = useState<BeslemeOkumasi>(() => beslemeSaati.oku(sembol, adresVar));

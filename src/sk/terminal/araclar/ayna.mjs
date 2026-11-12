@@ -6,7 +6,8 @@
  * de evinden SABİT bir commit'ten okunur (salt okunur `git show`):
  *
  *   1. Dil   — iOS `Localizable.strings` › `sk.terminal.*` · `sk.rozet.*` ·
- *              `sk.zaman.*`  →  `dil/{en,tr}.json` (düz tablo, kabuk gibi).
+ *              `sk.zaman.*` + tek anahtarlar (`TEK_ANAHTARLAR`)  →  `dil/{en,tr}.json`
+ *              (düz tablo, kabuk gibi).
  *   2. ⓘ     — Server `src/content/sk/info{,-tr}/{terminal,perps,token}`
  *              →  `bilgi/icerik{,-tr}/` (bayt bayt; sha256 manifestte).
  *   3. Kural — Server `sk-piyasa/perps.rules.ts`  →  `kural/perps.rules.ts`
@@ -56,13 +57,16 @@ const sha = s => createHash('sha256').update(s).digest('hex');
 
 // ── 1. Dil ─────────────────────────────────────────────────────────────
 const ONEKLER = ['sk.terminal.', 'sk.rozet.', 'sk.zaman.'];
+/** Önek dışı onaylı CH sözleri (iOS terminalin kullandığı): X135 LAST TRADE rozeti. */
+const TEK_ANAHTARLAR = ['terminal.price.lastKnown'];
+const alinir = k => ONEKLER.some(o => k.startsWith(o)) || TEK_ANAHTARLAR.includes(k);
 
 const dilTablosu = dil => {
   const yol = `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`;
   const metin = goster(KAYNAK.ios, yol);
   const tablo = {};
   for (const m of metin.matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
-    if (ONEKLER.some(o => m[1].startsWith(o))) {
+    if (alinir(m[1])) {
       tablo[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
     }
   }
@@ -72,7 +76,7 @@ const dilTablosu = dil => {
     sozluk = execFileSync('git', ['-C', KAYNAK.ios.repo, 'show', `${KAYNAK.ios.ref}:${cogulMetin.cogulYolu(yol)}`], { stdio: ['ignore', 'pipe', 'ignore'] });
   } catch {}
   for (const [k, v] of Object.entries(cogulMetin.cogulMetinleri(sozluk))) {
-    if (ONEKLER.some(o => k.startsWith(o))) tablo[k] = v;
+    if (alinir(k)) tablo[k] = v;
   }
   return JSON.stringify(Object.fromEntries(Object.entries(tablo).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n';
 };

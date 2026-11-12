@@ -36,5 +36,12 @@ export const cevrimdisiSatiri = (nokta: GercekNokta | null, simdi: number): stri
     ? tTf('sk.terminal.grafik.sonGorulen', fiyatIkiHane(nokta.fiyat, seciliParaDili()), yasYazisi(simdi - nokta.zaman))
     : tT('sk.terminal.grafik.canliYok');
 
+/**
+ * LAST TRADE katmanı (X135; iOS `SKGrafikCanlilikKatmani` `.sonIslem` → `SKGrafikSonNokta.baslikSatiri`): bağlantı
+ * canlı, bu sembolde işlem yok — OFFLINE sözü yok, grafik solmaz: "last seen $X · N ago". Nokta yoksa satır yok.
+ */
+export const sonIslemSatiri = (nokta: GercekNokta | null, simdi: number): string | null =>
+  nokta ? tTf('sk.terminal.sonGorulenOnce', fiyatIkiHane(nokta.fiyat, seciliParaDili()), yasYazisi(simdi - nokta.zaman)) : null;
+
 /** OFFLINE'da eski verinin solukluğu (iOS 258: son değer etiketi örtüyle aynı solukluk). */
 export const SOLUK_OPAKLIK = 0.4;
