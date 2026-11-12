@@ -1,5 +1,6 @@
 /**
- * X114-D4-5 · düşen vuruş beyanı oyun ekranında (iOS `lfaOutboxDrops` → `realizePop`, 20.40).
+ * X114-D4-5 → D4-6 (Blok 568) · düşen vuruş beyanı oyun ekranında merkez pop'la
+ * (iOS `lfaOutboxDrops` → `realizePop` .subtle .loss rdlSolukAcik, 20.40).
  */
 import React from 'react';
 import ReactTestRenderer, { act } from 'react-test-renderer';
@@ -14,7 +15,8 @@ jest.mock('../../../kabuk/dil', () => {
 import { lfaSoketKopru } from '../../../../store/LFA/lfaSoket';
 import { useLFAStore } from '../../../../store/LFA/LFAStore';
 import { LfaOyunEkrani } from '../LfaOyunEkrani';
-import { DUSEN_TUTUS_MS } from '../DusenVurusSatiri';
+import { VARSAYILAN_SURE_SN } from '../kaplama/patlama';
+import { rdl } from '../../../tema';
 // Blok 563: ekranın lento şeridi mod kartını (gezinme kancası) taşır; testte gezinme kabı yok.
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
@@ -65,16 +67,19 @@ const senaryo = (vurus: number) => {
   for (let i = 0; i < vurus; i++) useLFAStore.getState().sendNormal();
   act(() => { jest.advanceTimersByTime(26_000); });
   act(() => { s.ac(); });
-  const metin = () => r.root.findAll(n => n.props.testID === 'lfa-dusen-vurus-metin' && typeof n.props.children === 'string')[0]?.props.children ?? null;
-  return { r, birak, metin };
+  const metin = () => r.root.findAll(n => n.props.testID === 'lfa-patlama-metin' && typeof n.props.children === 'string')[0]?.props.children ?? null;
+  const stil = () => Object.assign({}, ...[r.root.findAll(n => n.props.testID === 'lfa-patlama-metin')[0].props.style].flat(4));
+  return { r, birak, metin, stil };
 };
 
-test('EN: çoğul ve tekil; soluk, dokunuşu delmez; 2,4 sn sonra solar', () => {
+test('EN: çoğul ve tekil; subtle (28 pt), soluk, dokunuşu delmez; 1,4 sn sonra söner', () => {
   const a = senaryo(3);
   expect(a.metin()).toBe("3 taps didn't count — the line was down too long.");
-  const kap = a.r.root.findAll(n => n.props.testID === 'lfa-dusen-vurus' && n.props.pointerEvents === 'none');
+  expect(a.stil()).toMatchObject({ fontSize: 28, color: rdl().soluk });
+  const kap = a.r.root.findAll(n => n.props.testID === 'lfa-patlama' && n.props.pointerEvents === 'none');
   expect(kap.length).toBeGreaterThan(0);
-  expect(DUSEN_TUTUS_MS).toBe(2400);
+  act(() => { jest.advanceTimersByTime(VARSAYILAN_SURE_SN * 1000); });
+  expect(a.metin()).toBeNull();
   act(() => a.r.unmount());
   a.birak();
   const b = senaryo(1);
@@ -91,7 +96,7 @@ test('TR: iOS baytı', () => {
   a.birak();
 });
 
-test('kayıp yoksa satır yok', () => {
+test('kayıp yoksa pop yok', () => {
   const s = soket();
   const birak = lfaSoketKopru(s.ws, tepki);
   let r!: ReactTestRenderer.ReactTestRenderer;
@@ -99,7 +104,9 @@ test('kayıp yoksa satır yok', () => {
   useLFAStore.getState().sendNormal();
   act(() => { jest.advanceTimersByTime(1000); });
   act(() => { s.ac(); });
-  expect(r.root.findAll(n => n.props.testID === 'lfa-dusen-vurus')).toHaveLength(0);
+  // Vuruşun kendi «+1» pop'u 1,4 sn'de söner; düşen vuruş beyanı doğmaz.
+  act(() => { jest.advanceTimersByTime(1400); });
+  expect(r.root.findAll(n => n.props.testID === 'lfa-patlama')).toHaveLength(0);
   act(() => r.unmount());
   birak();
 });

@@ -18,7 +18,7 @@
  * Kök hiçbir store alanına abone değildir; kombo ve pencereler yapraklarda okunur.
  */
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import { useTema } from '../../tema';
 import { DokunmaYuzeyi } from './DokunmaYuzeyi';
 import { KomboBlogu } from './KomboBlogu';
@@ -32,14 +32,18 @@ import { LentoSeridi } from './LentoSeridi';
 import { ApsGostergesi } from './ApsGostergesi';
 import { SkorBalonu } from './SkorBalonu';
 import { DojoRitueli, UstaMantrasi } from './kaplama/Toren';
+import { Patlama } from './kaplama/PatlamaKatmani';
+import { SARSINTI_DONUSUMU } from './kaplama/sarsinti';
 import { useOyunYerlesimi } from './yerlesim';
 
 export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
   const r = useTema().renk;
   return (
-    <View
+    // Blok 568: dünya sarsıntısı kökün dönüşümü (iOS `MainTabView.traumaShake()`); yerel sürücü, kök yeniden
+    // çizilmez; `onLayout` dönüşümsüz yerleşimi verir.
+    <Animated.View
       testID="lfa-oyun-ekrani"
-      style={[styles.kok, { backgroundColor: r.zemin }]}
+      style={[styles.kok, { backgroundColor: r.zemin, transform: SARSINTI_DONUSUMU }]}
       onLayout={e => {
         const { width, height } = e.nativeEvent.layout;
         useOyunYerlesimi.getState().odaOlc({ w: width, h: height });
@@ -71,7 +75,9 @@ export const LfaOyunEkrani: React.FC<{ altPay?: number }> = ({ altPay }) => {
       {/* D4-6 törenler: dokunuşa kapalı bindirme, en üstte (iOS zIndex 49 / 50). */}
       <DojoRitueli />
       <UstaMantrasi />
-    </View>
+      {/* Blok 568: «+N» patlamaları ve kademe bannerı — merkez tek yuva (iOS `RealizePopHost`). */}
+      <Patlama />
+    </Animated.View>
   );
 };
 
