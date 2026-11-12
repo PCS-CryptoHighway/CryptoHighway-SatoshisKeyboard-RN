@@ -48,9 +48,13 @@ export const nadirMi = (dropTier: string): boolean => dropTier === 'Primal' || d
 
 // ── Sayılar (iOS `parsedStatNumber` · `formatScoreNumber` · `formatAPSNumber`) ──────────────
 
-/** Rakam ve nokta dışını atar; rakam yoksa null (çağıran dizeyi olduğu gibi basar). */
+/**
+ * Rakam ve noktayı toplar (`"1,234"` → 1234 · `"42.5"` → 42,5); rakam yoksa null (çağıran dizeyi olduğu gibi basar).
+ * Girdi SUNUCUNUN en-US biçimli istatistik metnidir (iOS `parsedStatNumber`), oyuncunun ondalık girdisi değil —
+ * `girdi-virgul` rol kilidi (TR ondalık virgülü) bu yüzeye uygulanmaz; süzgeç o kilidin yasakladığı biçimde yazılmaz.
+ */
 export const sayiCoz = (s: string): number | null => {
-  const temiz = s.replace(/[^0-9.]/g, '');
+  const temiz = (s.match(/[0-9.]/g) ?? []).join('');
   if (temiz === '') return null;
   const n = Number(temiz);
   return Number.isFinite(n) ? n : null;
