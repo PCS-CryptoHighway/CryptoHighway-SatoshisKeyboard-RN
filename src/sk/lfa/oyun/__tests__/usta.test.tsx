@@ -22,6 +22,12 @@ import { AURA_KUTU, CEKIRDEK_R, ETEK_R, GOVDE_R, NEFES, OdaAurasi, SOK_CAP, SOK_
 import { useOyunYerlesimi, selectLfaFazi } from '../yerlesim';
 import { KOC_KUTU_BOYU, kocUstPay } from '../koc/kocPayi';
 import { LfaOyunEkrani } from '../LfaOyunEkrani';
+// Blok 563: ekranın lento şeridi mod kartını (gezinme kancası) taşır; testte gezinme kabı yok.
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useNavigation: () => ({ navigate: jest.fn(), dispatch: jest.fn() }),
+}));
+
 
 const IOS = kardesKaynak('IOS');
 const iosVar = spawnSync('git', ['-C', IOS.kok, 'rev-parse', '--git-dir']).status === 0;
@@ -149,7 +155,14 @@ describe('A-5 katman kuralı: her karede yol çizimi yok', () => {
     readdirSync(join(kok, d)).filter(f => /\.tsx?$/.test(f)).map(f => [`${d}/${f}`, readFileSync(join(kok, d, f), 'utf8')] as const),
   );
   it('usta/ ve oda/ kaynakları bulundu', () => {
-    expect(kaynaklar.map(k => k[0]).sort()).toEqual(['oda/OdaAurasi.tsx', 'usta/Usta.tsx', 'usta/olcu.ts']);
+    expect(kaynaklar.map(k => k[0]).sort()).toEqual([
+      'oda/Amblem.tsx',
+      'oda/OdaAurasi.tsx',
+      'oda/OdaDunyasi.tsx',
+      'oda/dunya.ts',
+      'usta/Usta.tsx',
+      'usta/olcu.ts',
+    ]);
   });
   it.each(kaynaklar)('%s: animatedProps / kare geri çağrısı / JS saati / durum yok', (_ad, src) => {
     const kod = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
