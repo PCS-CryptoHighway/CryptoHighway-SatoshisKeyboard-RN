@@ -39,6 +39,9 @@ export const EK = [
   'sk.m3.piyasa.bilet.longAc', 'sk.m3.piyasa.bilet.shortAc', 'sk.m3.piyasa.emir.al', 'sk.m3.piyasa.emir.sat',
   'sk.m3.piyasa.grafik.giris', 'sk.paket.hata.hesap', 'sk.pil.dojo', 'sk.rozet.sanal', 'sk.terminal.k.size',
   'sk.terminal.long', 'sk.terminal.short', 'sk.terminal.sl', 'sk.terminal.tp', 'tme.day.open', 'tme.day.toGo',
+  // R-B (Blok 573): Train grafiğinin yükleme/canlılık satırı (iOS `SKGrafikCanlilikKatmani` + `SKTerminalHatasi.metinAnahtari`).
+  'errors.backend.rateLimited', 'errors.http.badRequest', 'sk.terminal.grafik.bekliyor', 'sk.terminal.grafik.canliYok',
+  'sk.terminal.grafik.cizimYok', 'sk.terminal.hata.ag', 'sk.terminal.hata.kaynak', 'sk.terminal.kapali',
 ];
 
 const oku = (yol, zorunlu) => {
