@@ -12,6 +12,13 @@ import { AZAMI_PARMAK, KAYDIRMA_ESIGI, ParmakIzci, dokunusTuru } from '../dokunm
 import { LfaOyunEkrani } from '../LfaOyunEkrani';
 import { KABUK_DISI_ALT_PAY, kisaBedel } from '../AksiyonRayi';
 import { RAKAM_PUNTO, RAKAM_YERI, rakamPuntosu } from '../KomboBlogu';
+import { oyunT } from '../dil';
+// Blok 563: ekranın lento şeridi mod kartını (gezinme kancası) taşır; testte gezinme kabı yok.
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useNavigation: () => ({ navigate: jest.fn(), dispatch: jest.fn() }),
+}));
+
 
 const kok = join(__dirname, '..', '..', '..', '..', '..');
 const oku = (y: string) => readFileSync(join(kok, y), 'utf8');
@@ -32,11 +39,15 @@ beforeEach(() => {
   });
 });
 
+const acik: ReactTestRenderer.ReactTestRenderer[] = [];
 const ciz = (altPay?: number) => {
   let r!: ReactTestRenderer.ReactTestRenderer;
   act(() => { r = ReactTestRenderer.create(<LfaOyunEkrani altPay={altPay} />); });
+  acik.push(r);
   return r;
 };
+// APS göstergesinin 5 Hz okuması ekranla yaşar: her test kendi ekranını söker.
+afterEach(() => acik.splice(0).forEach(r => act(() => r.unmount())));
 const bul = (r: ReactTestRenderer.ReactTestRenderer, id: string) =>
   r.root.findAll(n => n.props.testID === id && typeof n.type !== 'string')[0] ?? r.root.findAll(n => n.props.testID === id)[0];
 const metin = (r: ReactTestRenderer.ReactTestRenderer) =>
@@ -74,11 +85,23 @@ describe('dokunma sınıflaması (iOS MultiTouchTapView: 4 parmak, ≥ 30 = kayd
 });
 
 describe('kombo bloğu', () => {
-  it('Sıfır Yasası: 0 boş ama yer ayrılmış; kademe sessiz', () => {
+  it('Sıfır Yasası: 0 boş ama yer ayrılmış; boşta «◇ BEGIN THE WORK ◇» kutunun ORTASINDA, basamak yok', () => {
     const r = ciz();
     expect(bul(r, 'lfa-oyun-kombo-rakam').props.children).toBe('');
     expect(RAKAM_YERI).toBe(86);
-    expect(r.root.findAll(n => n.props.testID === 'lfa-oyun-kademe').length).toBe(0);
+    // iOS X60-E C15: boştaki etiket sayı kutusunun içinde (hale + halkaların merkezi), basamak rozeti yok.
+    const bosta = r.root.findAll(n => n.props.testID === 'lfa-oyun-bosta' && typeof n.type === 'string');
+    expect(bosta).toHaveLength(1);
+    expect(metin(r)).toContain(oyunT('lfa.tier.idle'));
+    expect(r.root.findAll(n => n.props.testID === 'lfa-oyun-kademe-basamak')).toHaveLength(0);
+  });
+  it('oyunda kademe satırı sayı kutusunun 6 pt ALTINA bindirilir (yerleşime girmez, hero zıplamaz)', () => {
+    const r = ciz();
+    act(() => useLFAStore.setState({ rawCombo: '3' }));
+    let ust = r.root.findAll(n => n.props.testID === 'lfa-oyun-kademe' && typeof n.type === 'string')[0].parent!;
+    while (!(typeof ust.type === 'string' && ust.props.style?.position)) ust = ust.parent!;
+    expect(ust.props.style).toEqual(expect.objectContaining({ position: 'absolute', top: RAKAM_YERI + 6 }));
+    expect(r.root.findAll(n => n.props.testID === 'lfa-oyun-bosta')).toHaveLength(0);
   });
   it('kombo sunucu/iyimser değerden; kademe iOS ComboTier merdiveni', () => {
     const r = ciz();
