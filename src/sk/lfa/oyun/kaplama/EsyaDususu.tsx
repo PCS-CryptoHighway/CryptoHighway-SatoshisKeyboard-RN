@@ -10,7 +10,7 @@
  * `basic` toast'ı bileşende var; Omegatsu host'u onu hiç açmaz (iOS `DropType.from` `.basic` döndürmez).
  *
  * Bilinen farklar: ses yok (`AmbienceManager.duck` dahil) · karaltı `colorMultiply` yerine ikonun üstünde koyu katman,
- * aksan kenar ışığı yok · dikiş `plusLighter` yerine düz opaklık · kart gölgesi ve toast `ultraThinMaterial`ı yok ·
+ * aksan kenar ışığı yok · dikiş `plusLighter` yerine düz opaklık · toast `ultraThinMaterial`ı yok (gölgeler `boxShadow`) ·
  * çizgi çizimi (trim) JS sürücüsünde tek atış (SVG `strokeDashoffset`) · yerel piksel sanatı yok → sunucu `imageUrl`,
  * yoksa iOS'un yedek glifi.
  */
@@ -31,6 +31,7 @@ import type { EsyaKademesi } from '../../../ekranlar/defterler/sicil/envanter';
 import { TierCercevesi } from '../../../ekranlar/defterler/kanit/TierCercevesi';
 import { fx } from '../../../fx/fx';
 import { oyunT } from '../dil';
+import { iosGolgesi } from './sonuc';
 import { durust, useHareketKapisi, PANEL_YAYI, type HareketKapisi } from '../hareket';
 import {
   KART_TURLERI, OLCU, PARCACIK, ZAMAN, acilisHaptigi, beklentiSuresi, dikisBasamaklari, dikisHaptigi, parcacikSayisi,
@@ -272,7 +273,10 @@ const Kart: React.FC<EsyaDususuProps & { tur: KartTuru }> = ({ tur, ad, imageUrl
 
         <Pressable testID="lfa-drop-kart" onPress={kapat} accessibilityRole="button" accessibilityLabel={ad} style={styles.kartKap}>
           <View
-            style={[styles.kart, { backgroundColor: r.derinlik }]}
+            style={[
+              styles.kart,
+              { backgroundColor: r.derinlik, boxShadow: [iosGolgesi(renkDizesi(hex(aksan), OLCU.kart.golge), OLCU.kart.golgeYaricap, OLCU.kart.golgeY)] },
+            ]}
             onLayout={ev => setKartBoyu({ w: ev.nativeEvent.layout.width, h: ev.nativeEvent.layout.height })}
           >
             {/* Dış çizgi — aksan degrade 0,55 → 0,10, saat yönünde çizilir (iOS `trim`). */}
@@ -437,7 +441,13 @@ const Toast: React.FC<EsyaDususuProps> = ({ ad, imageUrl, kapandi }) => {
           testID="lfa-drop-toast"
           onPress={kapat}
           accessibilityRole="button"
-          style={[styles.toast, { backgroundColor: renkDizesi(hex(r.derinlik), T.zemin), borderColor: renkDizesi(hex(r.brandAmber), T.cizgi) }]}
+          style={[
+            styles.toast,
+            {
+              backgroundColor: renkDizesi(hex(r.derinlik), T.zemin), borderColor: renkDizesi(hex(r.brandAmber), T.cizgi),
+              boxShadow: [iosGolgesi(r.golge(T.golge), T.golgeYaricap, T.golgeY)],
+            },
+          ]}
         >
           {imageUrl ? (
             <Animated.Image source={{ uri: imageUrl }} style={{ width: T.ikon, height: T.ikon }} resizeMode="contain" />

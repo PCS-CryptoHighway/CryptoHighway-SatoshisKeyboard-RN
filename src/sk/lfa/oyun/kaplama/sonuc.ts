@@ -241,3 +241,11 @@ export const KART = {
   genislik: 320, kose: 16, cizgi: 0.7, yanPay: 24, sacTeliGenislik: 180, sacTeli: 1.5, nokta: 6,
   muhurGenislik: 120, haleCap: 420, haleBlur: 40,
 } as const;
+
+/**
+ * iOS SwiftUI `.shadow(color:radius:y:)` → RN `boxShadow` (Android'de New Architecture ile çizilir). SwiftUI/CALayer
+ * yarıçapı CSS bulanıklığının yarısıdır (`blurRadius = 2 × radius`, Figma ↔ iOS dışa aktarım kuralı).
+ */
+export const iosGolgesi = (renk: string, yaricap: number, y: number) => ({ offsetX: 0, offsetY: y, blurRadius: 2 * yaricap, color: renk });
+/** iOS sonuç kartı: `tierAccent.opacity(0.18)` r40 y8 + `rdlGolge(0.5)` r20 y4 (X127 gölge rolü). */
+export const KART_GOLGELERI = { kademe: { alfa: 0.18, yaricap: 40, y: 8 }, golge: { alfa: 0.5, yaricap: 20, y: 4 } } as const;

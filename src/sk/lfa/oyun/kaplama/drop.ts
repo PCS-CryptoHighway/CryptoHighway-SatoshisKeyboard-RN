@@ -149,7 +149,7 @@ export const parcaciklarUret = (n: number, rastgele: () => number = Math.random)
 export const OLCU = {
   isin: { genislik: 2, boy: 140 },
   hale: { cap: 200 },
-  kart: { aralik: 16, dikeyPay: 24, yatayPay: 32, kose: 16, cizgi: 0.7, cizgiUst: 0.55, cizgiAlt: 0.1, enCok: 260, golge: 0.2 },
+  kart: { aralik: 16, dikeyPay: 24, yatayPay: 32, kose: 16, cizgi: 0.7, cizgiUst: 0.55, cizgiAlt: 0.1, enCok: 260, golge: 0.2, golgeYaricap: 12, golgeY: 4 },
   sacTeli: { boy: 1.5, enCok: 120 },
   etiket: { nokta: 5, punto: 10, aralik: 6, harfAraligi: 2 },
   ikon: { pay: 6, glif: 26, primalGlif: 36 },
@@ -158,5 +158,5 @@ export const OLCU = {
   set: { nokta: 4, aralik: 4, bosOpaklik: 0.16, sayiOpaklik: 0.55 },
   kopru: { chevron: 7, aralik: 4 },
   tas: { boy: 5, ic: 7 },
-  toast: { ust: 64, ikon: 18, glif: 13, ad: 12, etiket: 11, yatayPay: 12, dikeyPay: 8, aralik: 8, zemin: 0.55, cizgi: 0.2 },
+  toast: { ust: 64, ikon: 18, glif: 13, ad: 12, etiket: 11, yatayPay: 12, dikeyPay: 8, aralik: 8, zemin: 0.55, cizgi: 0.2, golge: 0.3, golgeYaricap: 8, golgeY: 2 },
 } as const;

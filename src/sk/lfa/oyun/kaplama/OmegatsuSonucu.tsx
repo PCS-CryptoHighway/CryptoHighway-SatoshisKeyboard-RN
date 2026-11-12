@@ -15,7 +15,7 @@
  *   (`dropPopupBayragi`, iOS `CelebrationExclusion.dropPopupActive`) kapanış ANINDA yanar, kart kapanınca söner.
  * Bilinen farklar: ses yok · TME adlandırma şeridi yok ·
  *   kazanılmış mantralar yok (havuz 14) · zincir sayısı yalnız sunucu yükünden (`signalVM` yedeği yok) · kademe çizgisi
- *   degrade yerine üst opaklıkla düz · gölgeler ve `blur` yok (hale radyal degrade) · streak hatırlatıcısı ve
+ *   degrade yerine üst opaklıkla düz · hale `blur` yerine radyal degrade (kart gölgeleri `boxShadow`, Blok 569) · streak hatırlatıcısı ve
  *   `userVM`/`marketplaceVM` tazelemeleri yok · kart oyun ekranının üstünde (iOS'ta uygulama kökünde; rota D4-7).
  */
 import React, { useEffect, useRef, useState } from 'react';
@@ -53,8 +53,8 @@ import { queryClient } from '../../../../providers/QueryProvider';
 import { useAuthStore } from '../../../../store/authStore';
 import type { LFADropInfo } from '../../../../store/LFA/lfaSoket';
 import {
-  ILK_SERI_ANAHTARI, KART, MESAJ_INDEKS_ANAHTARI, MUGETSU_ESIGI, MUGETSU_FLAS, REKOR_ANAHTARI, SON_ZINCIR,
-  ZAMANLAMA, apsMetni, bonusVarMi, cerceveSiddeti, esyaAdi, gunMetni, isiSayaci, kademeRengi, kutlamaHaptigi, rekorDegerlendir,
+  ILK_SERI_ANAHTARI, KART, KART_GOLGELERI, MESAJ_INDEKS_ANAHTARI, MUGETSU_ESIGI, MUGETSU_FLAS, REKOR_ANAHTARI, SON_ZINCIR,
+  ZAMANLAMA, apsMetni, bonusVarMi, cerceveSiddeti, esyaAdi, gunMetni, iosGolgesi, isiSayaci, kademeRengi, kutlamaHaptigi, rekorDegerlendir,
   sayiCoz, siralamaSebebi, skorMetni, sonrakiMesaj, unvanBandi, unvanRengi, zincirSayisi,
 } from './sonuc';
 
@@ -394,6 +394,13 @@ const SonucKarti: React.FC<{ sonuc: LFAOmegatsuResult; bitti: () => void; dropDu
             style={[
               styles.kart,
               { backgroundColor: r.derinlik, borderColor: renkDizesi(tierRengi.slice(1, 7), cerceveSiddeti(sonuc.dropTier)), maxWidth: KART.genislik },
+              // iOS iki gölge: kademe aksanı + X127 gölge rolü (`rdlGolge` → `golge`).
+              {
+                boxShadow: [
+                  iosGolgesi(renkDizesi(tierRengi.slice(1, 7), KART_GOLGELERI.kademe.alfa), KART_GOLGELERI.kademe.yaricap, KART_GOLGELERI.kademe.y),
+                  iosGolgesi(r.golge(KART_GOLGELERI.golge.alfa), KART_GOLGELERI.golge.yaricap, KART_GOLGELERI.golge.y),
+                ],
+              },
               { opacity: kartOpaklik, transform: [{ scale: kartOlcek }] },
             ]}
           >
