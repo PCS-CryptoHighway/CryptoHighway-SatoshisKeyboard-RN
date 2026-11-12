@@ -46,11 +46,19 @@ const SignalKoku: React.FC = () => {
   return <TerminalScreen />;
 };
 
+/**
+ * Blok 567 · Classic kökleri `altPay` almaz: sahne kapsülün arkasına uzandığı için pay
+ * onlara kap olarak BİR KEZ verilir (önceki sahne payının aynısı; çift pay yok).
+ */
+const ClassicKok: React.FC<{ altPay: number; children: React.ReactNode }> = ({ altPay, children }) => (
+  <View testID="sk-classic-kok" style={[styles.classic, { paddingBottom: altPay }]}>{children}</View>
+);
+
 export const SkDunyaKoku: React.FC<Props> = ({ dunya, pilDegeri, altPay }) => {
-  if (dunya === 'train' && pilDegeri === 'dojo') return <LFAScreen />;
+  if (dunya === 'train' && pilDegeri === 'dojo') return <ClassicKok altPay={altPay}><LFAScreen /></ClassicKok>;
   if (dunya === 'train' && pilDegeri === 'lessons') return <TrainKoku altPay={altPay} />;
-  if (dunya === 'signal' && pilDegeri === 'signals') return <SignalKoku />;
-  if (dunya === 'pro') return <ProScreen />;
+  if (dunya === 'signal' && pilDegeri === 'signals') return <ClassicKok altPay={altPay}><SignalKoku /></ClassicKok>;
+  if (dunya === 'pro') return <ClassicKok altPay={altPay}><ProScreen /></ClassicKok>;
   if (dunya === 'keyboard' && pilDegeri === 'legend') return <SkLegendKoku dunya={dunya} altPay={altPay} />;
   if (dunya === 'keyboard' && pilDegeri === 'workshop') return <SkEnvanterKoku dunya={dunya} altPay={altPay} />;
   if (dunya === 'terminal') return <SkTerminalKoku mod={pilDegeri === 'ranked' ? 'ranked' : 'fun'} altPay={altPay} />;
@@ -127,6 +135,7 @@ export const SkBekleyenDunya: React.FC<Props> = ({ dunya, pilDegeri, altPay }) =
 };
 
 const styles = StyleSheet.create({
+  classic: { flex: 1 },
   govde: { flexGrow: 1 },
   legend: { padding: 12 },
   orta: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, minHeight: 320 },

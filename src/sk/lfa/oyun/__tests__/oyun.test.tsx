@@ -173,9 +173,11 @@ describe('SK alt payı (X97 #1 eşi: iOS ortuPayi)', () => {
     expect(KABUK_DISI_ALT_PAY).toBe(40);
   });
   it('SkKabuk altPay formülü = iOS ortuPayi (yükseklik + max(alt güvenli − 12, 8) + üst pay)', () => {
-    expect(oku('src/sk/kabuk/SkKabuk.tsx')).toMatch(
-      /altPay = Math\.max\(insets\.bottom \+ KAPSUL\.insetAlt, KAPSUL\.insetUst\) \+ KAPSUL\.yukseklik \+ KAPSUL\.insetUst/,
+    // Blok 567: formül tek kaynakta (`kapsulOrtuPayi`); kabuk onu okur.
+    expect(oku('src/sk/kabuk/SkAltNavigator.tsx')).toMatch(
+      /kapsulOrtuPayi = \(altGuvenliAlan: number\) =>\s*Math\.max\(altGuvenliAlan \+ KAPSUL\.insetAlt, KAPSUL\.insetUst\) \+ KAPSUL\.yukseklik \+ KAPSUL\.insetUst/,
     );
+    expect(oku('src/sk/kabuk/SkKabuk.tsx')).toMatch(/altPay = useKapsulOrtuPayi\(\)/);
   });
 });
 
@@ -197,6 +199,6 @@ describe('sıcak yol ve sınırlar', () => {
   });
   it('rota bağlı değil, Classic/Mini/Laser dokunulmadı (D4-7 en son)', () => {
     expect(oku('src/sk/kabuk/yol.ts')).toMatch(/lfaPlay:\s*\{ rota: 'LFAMiniScreen' \}/);
-    expect(oku('src/sk/kabuk/SkDunyaKoku.tsx')).toMatch(/pilDegeri === 'dojo'\) return <LFAScreen \/>/);
+    expect(oku('src/sk/kabuk/SkDunyaKoku.tsx')).toMatch(/pilDegeri === 'dojo'\) return <ClassicKok altPay=\{altPay\}><LFAScreen \/><\/ClassicKok>/);
   });
 });

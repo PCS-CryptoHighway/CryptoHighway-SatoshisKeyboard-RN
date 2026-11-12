@@ -9,7 +9,8 @@
  *
  * ═══ CAM CHROME — İÇERİKLE KAYAR (hüküm 37) ═══
  * Üst çubuk + ray CAM (`BlurView` + `rdlCam` = M0 `.chrome` zemin %62 +
- * bulanıklık); içerikle 1:1 yukarı kayar, tepeye dönünce geri gelir — solma,
+ * bulanıklık; kırpan kapta, yalnız çubuk boyunda — Blok 567); içerikle 1:1
+ * yukarı kayar, tepeye dönünce geri gelir — solma,
  * gizlenme YOK. Durum çubuğu şeridi SABİT, malzemesiz: %55 → 0 gradyan.
  * Ofset dünya başına paylaşılan değer (`kaydirma.ts`); kaydırması olmayan
  * kökte 0 kalır ⇒ çubuk sabit, cam yine cam (KAYIP YOK — iOS 17.6 dalı).
@@ -29,7 +30,7 @@ import { SkRaySatiri, RAY_YUKSEKLIGI } from './SkRaySatiri';
 import { SkDunyaKoku } from './SkDunyaKoku';
 import { SkBosKok } from './SkBosKok';
 import { cipIcerideAcilir } from './SkRaySatiri';
-import { KAPSUL } from './SkAltNavigator';
+import { useKapsulOrtuPayi } from './SkAltNavigator';
 import { ray, type SkDunyaAdi } from './sozlesme';
 import { kapilariTazele } from './kapi';
 
@@ -50,7 +51,7 @@ export const SkKabuk: React.FC<Props> = ({ dunya, kokeDon }) => {
   const rayCipi = useSkDurum(s => s.rayCipi[dunya]);
   const ofset = SkKaydirma.ustOfset(dunya);
   const cubukBoyu = insets.top + UST_BAR_YUKSEKLIGI + RAY_YUKSEKLIGI;
-  const altPay = Math.max(insets.bottom + KAPSUL.insetAlt, KAPSUL.insetUst) + KAPSUL.yukseklik + KAPSUL.insetUst;
+  const altPay = useKapsulOrtuPayi();
 
   const kayma = useAnimatedStyle(() => ({
     transform: [{ translateY: -Math.min(ofset.value, cubukBoyu) }],
@@ -73,8 +74,10 @@ export const SkKabuk: React.FC<Props> = ({ dunya, kokeDon }) => {
         )}
       </View>
       <AnimatedView style={[styles.cam, { paddingTop: insets.top }, kayma]} animatedProps={dokunus}>
-        <BlurView blurType="dark" blurAmount={16} style={StyleSheet.absoluteFill} />
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: r.cam }]} />
+        <View testID="sk-cam-zemin" pointerEvents="none" style={styles.camZemin}>
+          <BlurView blurType="dark" blurAmount={16} style={StyleSheet.absoluteFill} />
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: r.cam }]} />
+        </View>
         <SkUstBar dunya={dunya} />
         <SkRaySatiri dunya={dunya} etkinCip={etkinCip} kokeDon={kokeDon} />
       </AnimatedView>
@@ -93,5 +96,9 @@ const styles = StyleSheet.create({
   // X124-r: ray hapları bandın 7 dp altına taşar (dokunma 44, görünen 37); cam kırparsa
   // taşan dokunuş Android'de hiç gelmez. Bulanıklık ve renk katmanı kendi `absoluteFill`inde kalır.
   cam: { position: 'absolute', left: 0, right: 0, top: 0, overflow: 'visible' },
+  // Blok 567: Android `BlurView` örtü rengini `drawColor` ile çizer — kırpılmamış kapta
+  // bu, çubuğun değil BÜTÜN içeriğin üstüne düşer (beyaz → #666464). Cam katmanı kendi
+  // kırpan kabında: yalnız çubuk + ray boyunu örter (iOS `SKCamZemin` `.background`).
+  camZemin: { ...StyleSheet.absoluteFillObject, overflow: 'hidden' },
   saat: { position: 'absolute', left: 0, right: 0, top: 0 },
 });

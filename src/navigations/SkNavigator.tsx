@@ -29,7 +29,6 @@ import { StyleSheet, View } from 'react-native';
 import { createBottomTabNavigator, type BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import GlobalHeader from '../components/GlobalHeader';
 import UnityGameLayer from '../components/UnityGameLayer';
 import ActivityScreen from '../screens/ActivityScreen';
@@ -53,7 +52,7 @@ import LfaEquipmentScreen from '../screens/LfaEquipmentScreen';
 import { SkUyanisEkrani } from '../sk/uyanis/ekran/SkUyanisEkrani';
 import { uyanisProbuKabukta } from '../sk/uyanis/esik/probe';
 import { SkKabuk } from '../sk/kabuk/SkKabuk';
-import { SkAltNavigator, KAPSUL, dunyaRotasi } from '../sk/kabuk/SkAltNavigator';
+import { SkAltNavigator, dunyaRotasi, useKapsulOrtuPayi } from '../sk/kabuk/SkAltNavigator';
 import { SkCekmece } from '../sk/kabuk/SkCekmece';
 import { SkDenemeToreni } from '../sk/deneme/SkDenemeToreni';
 import { SkBosKokEkrani } from '../sk/kabuk/SkBosKok';
@@ -121,17 +120,23 @@ const DunyaKoku: React.FC<{ dunya: SkDunyaAdi }> = ({ dunya }) => {
 
 const dunyaYigini = (dunya: SkDunyaAdi) => {
   const Kok = () => <DunyaKoku dunya={dunya} />;
-  const DunyaYigini = () => (
-    <Yigin.Navigator
-      initialRouteName={SK_KOK_ROTASI}
-      screenOptions={{ headerShown: false, contentStyle: { backgroundColor: rdl().zemin } }}
-    >
-      <Yigin.Screen name={SK_KOK_ROTASI} component={Kok} />
-      {yiginEkranlari().map(e => (
-        <Yigin.Screen key={e.ad} name={e.ad} component={e.component} options={e.options} />
-      ))}
-    </Yigin.Navigator>
-  );
+  const DunyaYigini = () => {
+    // Blok 567 · alt pay BİR KEZ: kök kapsülün arkasına uzanır ve payı kendi kaydırma
+    // içeriğinde verir (iOS `SKAltKapsul` `safeAreaInset`); itilen ekran payı burada alır.
+    const altPay = useKapsulOrtuPayi();
+    const zemin = rdl().zemin;
+    return (
+      <Yigin.Navigator
+        initialRouteName={SK_KOK_ROTASI}
+        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: zemin, paddingBottom: altPay } }}
+      >
+        <Yigin.Screen name={SK_KOK_ROTASI} component={Kok} options={{ contentStyle: { backgroundColor: zemin } }} />
+        {yiginEkranlari().map(e => (
+          <Yigin.Screen key={e.ad} name={e.ad} component={e.component} options={e.options} />
+        ))}
+      </Yigin.Navigator>
+    );
+  };
   DunyaYigini.displayName = `SkDunyaYigini(${dunya})`;
   return DunyaYigini;
 };
@@ -143,14 +148,11 @@ const YIGINLAR = Object.fromEntries(SK_DUNYALAR.map(d => [d.ad, dunyaYigini(d.ad
 
 export default function SkNavigator() {
   const r = rdl();
-  const insets = useSafeAreaInsets();
   const yukle = useSkDurum(s => s.yukle);
   const acilisDunyasi = useSkDurum.getState().dunya;
   useEffect(() => {
     yukle();
   }, [yukle]);
-  // İtilen CH ekranları kapsülün altında kalmasın: sahne payı (iOS `SKAltKapsul` 57 pt).
-  const altPay = Math.max(insets.bottom + KAPSUL.insetAlt, KAPSUL.insetUst) + KAPSUL.yukseklik + KAPSUL.insetUst;
 
   return (
     <View testID="sk-kok" style={[styles.kok, { backgroundColor: r.zemin }]}>
@@ -162,7 +164,8 @@ export default function SkNavigator() {
           headerShown: false,
           lazy: true,
           freezeOnBlur: true,
-          sceneStyle: { backgroundColor: r.zemin, paddingBottom: altPay },
+          // Sahne kapsülün ARKASINA uzanır (Blok 567): pay kökte içerikte, itilen ekranda yığında.
+          sceneStyle: { backgroundColor: r.zemin },
         }}
       >
         {SK_DUNYALAR.map(d => (

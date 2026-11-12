@@ -75,6 +75,7 @@ import { OLCU } from '../../src/sk/kabuk/tema';
 import { SkBakiyeSeridi } from '../../src/sk/kabuk/SkUstBar';
 import { bosKok, YOL_TABANI } from '../../src/sk/kabuk/yol';
 import { useQuestDurumu } from '../../src/store/questStore';
+import { kapsulOrtuPayi } from '../../src/sk/kabuk/SkAltNavigator';
 
 let son: ReactTestRenderer.ReactTestRenderer | undefined;
 const SES_12 = '12 day streak';
@@ -146,6 +147,64 @@ test('X124-r: ray bandı 37 dp tek sabit, dokunma payı bandın altına 7 dp ta�
   // Emülatör ölçümü: kırpan kap varsa taşan dokunuş Android'de hiç gelmez (pay içi y+10 px geçti, y+30 px geçmedi).
   expect(stil(satir!).overflow).toBe('visible');
   expect(kabuk).toMatch(/cam: \{[^}]*overflow: 'visible'/);
+});
+
+// ── Blok 567: SK kabuğu camı + alt pay (emülatör: içerik %64 kararıyordu, ray iOS'tan ~80 dp yukarıda) ──
+type Dugum = ReactTestRenderer.ReactTestInstance;
+const duz = (n: Dugum, ad = 'style') => Object.assign({}, ...[n.props[ad]].flat(5).filter(Boolean)) as Record<string, unknown>;
+/** Düğümün kendisi ve atalarındaki host `paddingBottom` toplamı (kaydırma içeriği hariç). */
+const ataPayi = (n: Dugum) => {
+  let t = 0;
+  for (let p: Dugum | null = n; p; p = p.parent) if (typeof p.type === 'string') t += Number(duz(p).paddingBottom ?? 0);
+  return t;
+};
+
+test('Blok 567 A: her BlurView kırpan kapta — Android örtüsü (`drawColor`) yalnız çubuğu/kapsülü örter', async () => {
+  const r = await kur();
+  const zemin = bul(r, 'sk-cam-zemin')[0];
+  expect(duz(zemin)).toMatchObject({ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, overflow: 'hidden' });
+  // Cam kabının kendisi taşar (X124-r dokunuşu); kırpan yalnız bulanıklık katmanı.
+  let kap = zemin.parent;
+  while (kap && (typeof kap.type !== 'string' || kap.props.testID === 'sk-cam-zemin')) kap = kap.parent;
+  expect(duz(kap!).overflow).toBe('visible');
+  const bulaniklar = r.root.findAll(n => n.type === ('BlurView' as unknown));
+  expect(bulaniklar.length).toBe(2); // üst cam + alt kapsül
+  // Kırpan, BlurView'ın EN YAKIN host kabı olmalı (üstteki gezgin kapları ekranın tamamıdır).
+  for (const b of bulaniklar) {
+    let kap = b.parent;
+    while (kap && typeof kap.type !== 'string') kap = kap.parent;
+    expect(duz(kap!).overflow).toBe('hidden');
+  }
+});
+
+test('Blok 567 B: alt pay BİR KEZ — SK kökü kapsülün arkasına uzanır, payı kaydırma içeriği verir', async () => {
+  expect(kapsulOrtuPayi(0)).toBe(8 + 61 + 8);
+  expect(kapsulOrtuPayi(34)).toBe(34 - 12 + 61 + 8);
+  const pay = kapsulOrtuPayi(0);
+  const r = await kur();
+  expect(ataPayi(bul(r, 'sk-kabuk-terminal')[0])).toBe(0);
+  await bas(r, 'sk-sekme-keyboard');
+  await bas(r, 'sk-pil-keyboard-legend');
+  const legend = bul(r, 'sk-legend-koku')[0];
+  expect(ataPayi(legend)).toBe(0);
+  expect(duz(legend, 'contentContainerStyle').paddingBottom).toBe(12 + pay);
+});
+
+test('Blok 567 B: Classic kökü (Dōjō, Signals, Pro) ve itilen ekran payı kaptan bir kez alır', async () => {
+  const pay = kapsulOrtuPayi(0);
+  const r = await kur();
+  await bas(r, 'sk-sekme-train');
+  await bas(r, 'sk-pil-train-dojo');
+  expect(ataPayi(bul(r, 'ch-lfa')[0])).toBe(pay);
+  await bas(r, 'sk-sekme-signal');
+  expect(ataPayi(bul(r, 'ch-terminal')[0])).toBe(pay);
+  await bas(r, 'sk-sekme-pro');
+  expect(ataPayi(bul(r, 'ch-pro')[0])).toBe(pay);
+  await bas(r, 'sk-sekme-terminal');
+  await bas(r, 'sk-cekmece-ac');
+  await bas(r, 'sk-cekmece-LFK');
+  await act(async () => { await new Promise(res => setTimeout(res, 250)); });
+  expect(ataPayi(bul(r, 'sk-bos-kok-lfk')[0])).toBe(pay);
 });
 
 test('X82 R1+R7: ray yüksekliği çizimle aynı, pil · çip · üst bar hedefi 44 dp', async () => {

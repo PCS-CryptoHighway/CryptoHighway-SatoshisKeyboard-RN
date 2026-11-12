@@ -33,8 +33,8 @@ import { DEFTER_YAZI } from './stil';
 
 /**
  * iOS `AltSeritAcikligi.pay` (96) yüzen sekme şeridini aşmak içindir. RN'de
- * itilen ekran zaten kapsülün ÜSTÜNDE biter: `SkNavigator` sahneye `altPay`
- * verir. İkinci kez eklemek boşluğu ikiye katlardı → yalnız gövde payı (12).
+ * itilen ekran zaten kapsülün ÜSTÜNDE biter: `SkNavigator` itilen ekranın
+ * yığın kabına `altPay` verir (Blok 567; kök payı kendi içeriğinde verir). İkinci kez eklemek boşluğu ikiye katlardı → yalnız gövde payı (12).
  */
 const GOVDE_ALT_PAYI = 12;
 

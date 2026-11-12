@@ -39,6 +39,15 @@ import { SK_DUNYALAR, dunyaEtiketi, sekmeDilAnahtari, type SkDunyaAdi, type SkMo
 export const KAPSUL = { yukseklik: 61, altKenar: 22, yanKenar: 22, insetUst: 8, insetAlt: -12 } as const;
 export const dunyaRotasi = (d: SkDunyaAdi) => `sk-${d}`;
 
+/**
+ * Kapsülün örttüğü yükseklik (iOS `SKAltNavigator.ortuPayi`): alt pay + kapsül + üst nefes.
+ * Blok 567 · tek kaynak: kök içeriği kapsülün ARKASINA kadar uzanır ve bu payı kaydırma
+ * içeriğinde BİR KEZ verir; itilen ekranlarda payı yığın verir (`SkNavigator`).
+ */
+export const kapsulOrtuPayi = (altGuvenliAlan: number) =>
+  Math.max(altGuvenliAlan + KAPSUL.insetAlt, KAPSUL.insetUst) + KAPSUL.yukseklik + KAPSUL.insetUst;
+export const useKapsulOrtuPayi = () => kapsulOrtuPayi(useSafeAreaInsets().bottom);
+
 /** iOS `SKKokKabuk.tabRengi` — Classic `currentTabTint`in üç dalı, SK rolleriyle. */
 export const tabRengi = (d: SkDunyaAdi, proCoin: string, r: Rdl): string => {
   switch (d) {
