@@ -32,6 +32,8 @@ DESEN = [
 # (dosya, desen, adet, gerekçe) — iOS kapanışının «siyah kalır» sınıfları; adet tam tutar (mandal)
 SIYAH_KALIR = [
     ("src/sk/paket/SkSandik.tsx", "rgba", 1, "PERDE: sandık açılış töreni, α 0,9 (iOS perde 7 satır siyah)"),
+    ("src/sk/lfa/oyun/kaplama/OmegatsuSonucu.tsx", "hex", 1,
+     "PERDE: Omegatsu sonuç sahnesi karartması, opaklık animasyonla 0,45 (iOS `LFAOmegatsuResultHost` `Color.black`; X95 notu Ek 12)"),
     ("src/sk/ekranlar/lonca/ikon.tsx", "hex", 1, "İKON: SVG iç dolgusunun varsayılanı; çağıran rengi verir (iOS illüstrasyon dokunulmaz)"),
     ("src/sk/ekranlar/rehber/ikon.tsx", "hex", 1, "MASKE: SVG maskesinde siyah = delik (iOS maske 4 satır dokunulmaz)"),
     ("src/sk/lfa/klasikKatalog.ts", "hex", 1, "KİMLİK: OMEGATSU_MASTER katalog rengi (veri, iOS kart tanımı dokunulmaz)"),
