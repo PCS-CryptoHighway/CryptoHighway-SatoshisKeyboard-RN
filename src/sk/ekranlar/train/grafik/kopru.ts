@@ -13,7 +13,10 @@ import { logFiyat } from './sunum';
 /** iOS `SKFiyatCizgisi` (+ `eksenEtiketi`, varsayılan açık). */
 export type TrainCizgisi = FiyatCizgisi & { eksenEtiketi?: boolean };
 
-/** iOS `SKTrainBandi`: iki fiyat arasında dolgu (b1). */
+/**
+ * iOS `SKTrainBandi`: iki fiyat arasında dolgu (b1). Web `Band` (main 0bd49ee `chart/layers.ts`), alan alan:
+ * ust↔top · alt↔bottom · renk↔color · dolguOpakligi↔opacity · etiket↔label · sonMumSayisi↔lastCandles · baslangicSn↔startSec.
+ */
 export type TrainBandi = {
   id: string;
   ust: number;
@@ -29,7 +32,7 @@ export type TrainBandi = {
   baslangicSn?: number | null;
 };
 
-/** iOS `SKTrainNoktasi`: değme noktası (b3), zaman bir mumun açılışı (UTC sn). */
+/** iOS `SKTrainNoktasi`: değme noktası (b3), zaman bir mumun açılışı (UTC sn). Web `Point`: zamanSn↔timeSec · fiyat↔price · renk↔color. */
 export type TrainNoktasi = {
   id: string;
   zamanSn: number;
@@ -37,7 +40,10 @@ export type TrainNoktasi = {
   renk: string;
 };
 
-/** iOS `SKTrainDikeyi`: zaman çizgisi (+ karar noktası) (b6). */
+/**
+ * iOS `SKTrainDikeyi`: zaman çizgisi (+ karar noktası) (b6). Web `Vertical`: zamanSn↔timeSec · renk↔color ·
+ * noktaFiyati↔pointPrice; `aralikSn` iOS'taki gibi çağıranda (web grafiğin aralığından okur).
+ */
 export type TrainDikeyi = {
   id: string;
   zamanSn: number;
@@ -46,7 +52,7 @@ export type TrainDikeyi = {
   noktaFiyati?: number | null;
 };
 
-/** iOS `SKTrainIsareti`: olay mumunun fitil ucunda ▲/▼ (b4). */
+/** iOS `SKTrainIsareti`: olay mumunun fitil ucunda ▲/▼ (b4). Web `Marker`: zamanSn↔timeSec · yukari↔up · renk↔color. */
 export type TrainIsareti = {
   id: string;
   zamanSn: number;
@@ -54,6 +60,7 @@ export type TrainIsareti = {
   renk: string;
 };
 
+/** Web `LayerData`: bantlar↔bands · noktalar↔points · dikeyler↔verticals · isaretler↔markers. */
 export type Katmanlar = {
   bantlar: TrainBandi[];
   noktalar: TrainNoktasi[];

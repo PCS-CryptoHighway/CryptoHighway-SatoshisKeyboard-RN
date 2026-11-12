@@ -13,8 +13,8 @@
  *  B  BİLEŞEN: kuruluş sırası · 40 mum isteği · `IV` yoksa istek yok · 503/401/429 notları ve geri çekilme ·
  *     tik güncelle/yeni mum + yeniden istek · OFFLINE satırı EN+TR + soluk örtü · çevirici · odak dışı besleme yok.
  *
- * SPIKE (R4, 2026-11-13 · AVD sk_spike_a5, taze açılış): köprü turu ve sayfa içi yerleşim süresi
- * `D4-kare/573/spike.tsv` — sonuç DURUM.md 573 satırında; katman kararı ölçümle: WebView içi.
+ * SPIKE (R4, 2026-11-13): sayfa içi yerleşim süresi gerçek LWC 4.0.0 ile `D4-kare/573/spike-tarayici.tsv` (masaüstü
+ * Chrome; 5 katman p99 0,3 ms · 40 katman p99 0,6 ms); köprü turu ve Android WebView süresi emülatörde — DURUM.md 573.
  */
 import React from 'react';
 import { spawnSync } from 'child_process';
