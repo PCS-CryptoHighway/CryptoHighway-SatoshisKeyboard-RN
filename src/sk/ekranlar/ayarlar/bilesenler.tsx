@@ -65,7 +65,7 @@ const useStil = temaStili(t => ({
   bolumSatiri: { flexDirection: 'row', alignItems: 'center', paddingTop: 12, paddingBottom: 4 },
   anahtarSatiri: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   anahtarMetni: { flex: 1, gap: 2 },
-  perde: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'center', paddingHorizontal: 20 },
+  perde: { flex: 1, backgroundColor: t.renk.ortu(0.55), justifyContent: 'center', paddingHorizontal: 20 },
   uyariKarti: { ...t.rol.kart, gap: 12, borderColor: t.renk.vurguCerceve },
   dugmeSatiri: { flexDirection: 'row', gap: 8, paddingTop: 4 },
   dugme: { flex: 1, minHeight: t.olcu.hedef, alignItems: 'center', justifyContent: 'center', borderRadius: t.olcu.dugmeKosesi },
@@ -78,7 +78,8 @@ const useStil = temaStili(t => ({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 999,
-    backgroundColor: 'rgba(0,0,0,0.55)',
+    // X127-3: kayıt teyidi kapsülü = çukur (iOS `NotificationsSettingsView` `rdlCukur(0.55)`).
+    backgroundColor: t.renk.cukur(0.55),
   },
 }));
 

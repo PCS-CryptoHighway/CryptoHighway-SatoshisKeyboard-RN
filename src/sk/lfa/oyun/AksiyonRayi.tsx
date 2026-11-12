@@ -34,7 +34,7 @@ import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, RadialGradient, Rect,
 import { useLFAStore } from '../../../store/LFA/LFAStore';
 import { LFA_SABITLERI } from '../../../store/LFA/lfaSabitleri';
 import { ONEGETSU_P1X_BEDELI } from '../../../components/LFA/LfaSoketKoprusu';
-import { useTema, renkDizesi, type Tema } from '../../tema';
+import { cukurTarifi, golgeTarifi, useTema, renkDizesi, type Tema } from '../../tema';
 import { karisim } from '../../tema/roller';
 import { SkYazi } from '../../kabuk/SkYazi';
 import { fx } from '../../fx/fx';
@@ -200,6 +200,10 @@ export const AksiyonRayi: React.FC<{ altPay?: number }> = ({ altPay }) => {
 /** V20 ray plakası: dolgu + üstten alta kenar degradesi + oturma gölgesi. Dokunuşa kapalı. */
 const Plaka: React.FC = () => {
   const [b, setB] = useState<{ w: number; h: number } | null>(null);
+  // X127 (iOS `LFAPlayView` ray plakası): oturma gölgesi + kenarın alt yüzü `rdlGolge(0.45)`, plaka `rdlCukur(0.22)`.
+  const ad = useTema().ad;
+  const golge = golgeTarifi(ad, 0.45);
+  const cukur = cukurTarifi(ad, 0.22);
   const r = RAY.plakaKosesi;
   return (
     <View
@@ -217,8 +221,8 @@ const Plaka: React.FC = () => {
           <Svg width={b.w} height={18 + 2 * 14} style={[styles.golge, { top: b.h - 14 }]}>
             <Defs>
               <RadialGradient id="ray-golge" cx="50%" cy="50%" rx="50%" ry="50%">
-                <Stop offset="0" stopColor="#000000" stopOpacity={0.45} />
-                <Stop offset="1" stopColor="#000000" stopOpacity={0} />
+                <Stop offset="0" stopColor={`#${golge.hex}`} stopOpacity={golge.alfa} />
+                <Stop offset="1" stopColor={`#${golge.hex}`} stopOpacity={0} />
               </RadialGradient>
             </Defs>
             <Ellipse cx={b.w / 2} cy={(18 + 28) / 2} rx={b.w / 2} ry={(18 + 28) / 2} fill="url(#ray-golge)" />
@@ -228,10 +232,10 @@ const Plaka: React.FC = () => {
               <LinearGradient id="ray-kenar" x1="0" y1="0" x2="0" y2="1">
                 <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.35} />
                 <Stop offset="0.5" stopColor="#FFFFFF" stopOpacity={0} />
-                <Stop offset="1" stopColor="#000000" stopOpacity={0.45} />
+                <Stop offset="1" stopColor={`#${golge.hex}`} stopOpacity={golge.alfa} />
               </LinearGradient>
             </Defs>
-            <Rect x={0} y={0} width={b.w} height={b.h} rx={r} ry={r} fill="#000000" fillOpacity={0.22} />
+            <Rect x={0} y={0} width={b.w} height={b.h} rx={r} ry={r} fill={`#${cukur.hex}`} fillOpacity={cukur.alfa} />
             <Rect x={0.5} y={0.5} width={b.w - 1} height={b.h - 1} rx={r - 0.5} ry={r - 0.5} fill="none" stroke="url(#ray-kenar)" strokeWidth={1} />
           </Svg>
         </>

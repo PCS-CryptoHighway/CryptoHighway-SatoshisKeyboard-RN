@@ -131,11 +131,11 @@ export const SkCekmece: React.FC = () => {
   if (!acik) return null;
   return (
     <View testID="sk-cekmece" style={StyleSheet.absoluteFill} pointerEvents="box-none">
-      <Animated.View style={[StyleSheet.absoluteFill, styles.perde, perdeStili]}>
+      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: r.ortu(0.4) }, perdeStili]}>
         <Pressable accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill} onPress={kapat} />
       </Animated.View>
       <GestureDetector gesture={jest}>
-        <Animated.View style={[styles.pane, { backgroundColor: r.zemin, paddingTop: insets.top }, paneStili]}>
+        <Animated.View style={[styles.pane, { backgroundColor: r.ortuPaneli, paddingTop: insets.top }, paneStili]}>
           <View style={styles.baslik}>
             <Avatar size={32} />
             <View style={styles.baslikMetin}>
@@ -189,7 +189,6 @@ export const SkCekmece: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  perde: { backgroundColor: 'rgba(0,0,0,0.4)' },
   pane: { position: 'absolute', left: 0, top: 0, bottom: 0, width: Math.min(CEKMECE_GENISLIGI, Dimensions.get('window').width * 0.86) },
   baslik: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 12 },
   baslikMetin: { flex: 1, gap: 2 },

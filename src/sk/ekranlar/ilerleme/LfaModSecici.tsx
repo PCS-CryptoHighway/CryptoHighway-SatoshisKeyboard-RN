@@ -104,7 +104,8 @@ export const LfaModKarti: React.FC<{ simdiki: LfaModu; kabuk?: LfaModKabugu; sag
                       style={[
                         stiller.secenek,
                         {
-                          backgroundColor: alfa('#000000', secili ? 0.4 : 0.2),
+                          // X127-3: mod satırı gömük zemin (iOS `LFAPairSelectCard` `rdlCukur(0.4 / 0.2)`).
+                          backgroundColor: tema.renk.cukur(secili ? 0.4 : 0.2),
                           borderColor: alfa(vurgu, secili ? 0.4 : 0),
                         },
                       ]}

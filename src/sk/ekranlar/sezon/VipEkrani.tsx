@@ -135,9 +135,9 @@ const Taht: React.FC<{ d: VipDurumu; vurgu: string; r: SezonRenkleri; kivilcim: 
       <SezonYazi rol="satir" renk={vurgu} style={s.ust8}>
         {sT('vip.card.membership', 'VIP MEMBERSHIP')}
       </SezonYazi>
-      {/* Taşa oyulmuş ad — alt-ofset koyu katman + üst ana katman. */}
+      {/* Taşa oyulmuş ad — alt-ofset kazıma katmanı (X127-5: iOS `VIPStatusView` `rdlKazima(0.55)`) + üst ana katman. */}
       <View>
-        <SezonYazi renk="rgba(0,0,0,0.55)" boy={20} agirlik="700" style={s.oyma}>
+        <SezonYazi renk={r.kazima(0.55)} boy={20} agirlik="700" style={s.oyma}>
           {d.tierName ?? 'Standard'}
         </SezonYazi>
         <SezonYazi renk={r.metin} boy={20} agirlik="700" testID="vip-kademe-adi">

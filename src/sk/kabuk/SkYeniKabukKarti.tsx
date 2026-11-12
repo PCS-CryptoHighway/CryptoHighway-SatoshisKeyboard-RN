@@ -65,8 +65,8 @@ export const SkYeniKabukKarti: React.FC = () => {
     SkKabukKarti.yanitla(m);
   };
   return (
-    <View testID="sk-yeni-kabuk-karti" style={styles.perde} accessibilityViewIsModal>
-      <View style={[styles.kart, { backgroundColor: r.zemin, borderColor: r.cizgi }]}>
+    <View testID="sk-yeni-kabuk-karti" style={[styles.perde, { backgroundColor: r.ortu(0.55) }]} accessibilityViewIsModal>
+      <View style={[styles.kart, { backgroundColor: r.ortuPaneli, borderColor: r.cizgi }]}>
         <SkYazi rol="etiket" renk={r.soluk} tekSatir>{skT('sk.kabuk.kart.etiket', 'NEW IN 2.0')}</SkYazi>
         <SkYazi rol="kartBasligi" renk={r.metin} tekSatir style={styles.baslik}>
           {skT('sk.kabuk.kart.baslik', "Satoshi's Keyboard is here")}
@@ -88,7 +88,7 @@ export const SkYeniKabukKarti: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  perde: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+  perde: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
   kart: { alignSelf: 'stretch', padding: OLCU.kartIcBosluk, borderRadius: OLCU.kartKosesi, borderWidth: 1, gap: 12 },
   baslik: {},
   govde: {},

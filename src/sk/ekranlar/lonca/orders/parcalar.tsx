@@ -14,7 +14,7 @@
 import React, { useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { HAREKET, useTema } from '../../../tema';
+import { HAREKET, golgeTarifi, useTema } from '../../../tema';
 import { his } from '../../../kabuk/his';
 import { lonca } from '../dil';
 import { DOKTRINLER, KIMLIK_AKSANI, alfa, doktrin } from '../kimlik';
@@ -65,7 +65,8 @@ export const OrderHero: React.FC<{
       />
       <Belir v={metin} dy={8} style={styles.heroMetin}>
         {/* Doktrin sözünün arkasında yumuşak karartma: yıldız parçacığı satıra düşmesin (iOS görsel tur 2026-08). */}
-        <RadyalLeke cap={260} renk="#000000" opaklik={0.38} />
+        {/* X127-4: gölge rolü (iOS `OrderHubView` `rdlGolge(0.38)`). */}
+        <RadyalLeke cap={260} renk={`#${golgeTarifi(t.ad, 0.38).hex}`} opaklik={golgeTarifi(t.ad, 0.38).alfa} />
         <Animated.View style={{ transform: [{ scale: ikon.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }) }] }}>
           <LoncaIkon ad={benimOrder ? 'flame.fill' : 'person.3.fill'} boy={20} renk={aksan} />
         </Animated.View>

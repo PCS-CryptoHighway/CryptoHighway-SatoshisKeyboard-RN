@@ -129,7 +129,7 @@ export const SkEsik: React.FC = () => {
       </View>
 
       <Modal visible={sayfa != null} transparent animationType="slide" onRequestClose={() => setSayfa(null)}>
-        <Pressable style={s.arka} onPress={() => setSayfa(null)} accessibilityElementsHidden />
+        <Pressable style={[s.arka, dinamik({ backgroundColor: c.ortu(0.45) })]} onPress={() => setSayfa(null)} accessibilityElementsHidden />
         <View style={[s.sheet, { backgroundColor: c.kart }]}>
           <View style={s.sheetBaslik}>
             <UYazi rol="kartBasligi" renk={c.metin} tekSatir>{ut(sayfa === 'renkler' ? 'esik.renkler' : 'esik.yazi')}</UYazi>
@@ -194,7 +194,7 @@ const s = StyleSheet.create({
   ornek: { flexDirection: 'row', gap: 4 },
   kare: { width: 14, height: 14, borderRadius: 4, borderWidth: 1 },
   devam: { marginTop: 16, height: 44, borderRadius: OLCU.dugmeKosesi, alignItems: 'center', justifyContent: 'center' },
-  arka: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)' },
+  arka: { flex: 1 },
   sheet: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32, maxHeight: '60%' },
   sheetBaslik: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   hedef: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },

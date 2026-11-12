@@ -26,7 +26,7 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import LinearGradient from 'react-native-linear-gradient';
 import { useLFAStore } from '../../../../store/LFA/LFAStore';
-import { useTema } from '../../../tema';
+import { golgeTarifi, useTema } from '../../../tema';
 import { HAREKET_IOS } from '../../../tema/tokens';
 import { useEfektAyarlari } from '../../../ekranlar/ayarlar/efekt';
 import { renk as rehberRenk } from '../../../ekranlar/rehber/renk';
@@ -160,6 +160,8 @@ const Parcaciklar: React.FC<{ oda: OdaBoyu; aksan: string; e: number; i: number;
 
 const Vinyet: React.FC<{ oda: OdaBoyu; i: number }> = ({ oda, i }) => {
   const v = vinyet(i);
+  // X127-4: vinyet gölge rolü (iOS `FocusChamberEnvironment` `rdlGolge(0,58 − 0,18·i …)`); koyu temada α aynen.
+  const g = golgeTarifi(useTema().ad, v.alfa);
   const bit = Math.max(oda.w, oda.h) * v.bitisOrani;
   const bas = Math.min(oda.w, oda.h) * v.basOrani;
   const s = bas / bit;
@@ -169,7 +171,7 @@ const Vinyet: React.FC<{ oda: OdaBoyu; i: number }> = ({ oda, i }) => {
       <KucukRadyal
         id="dunya-vinyet"
         r={bit}
-        duraklar={[[0, '#000000', 0], [s, '#000000', 0], [s + (1 - s) / 2, '#000000', 0], [1, '#000000', v.alfa]]}
+        duraklar={[[0, `#${g.hex}`, 0], [s, `#${g.hex}`, 0], [s + (1 - s) / 2, `#${g.hex}`, 0], [1, `#${g.hex}`, g.alfa]]}
       />
     </View>
   );

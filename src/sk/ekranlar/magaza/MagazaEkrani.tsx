@@ -117,7 +117,7 @@ export const MagazaEkrani: React.FC = () => {
       </ScrollView>
 
       {/* Dipnot SEKMEYE GÖRE ayrışır (iOS 2026-09-14): tek seferlik ürüne "aylık yenilenir" denmez. */}
-      <View style={[styles.dipnot, { paddingBottom: 8 + insets.bottom }]}>
+      <View style={[styles.dipnot, { paddingBottom: 8 + insets.bottom, backgroundColor: r.golge(0.45) }]}>
         <MYazi testID="magaza-dipnot" renk={r.solukIkincil} inter={[10, 'regular']} ortala>
           {mT(sekme === 'subscriptions' ? 'purchase.legal.autorenew' : 'purchase.legal.onetime')}
         </MYazi>
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   sekmeler: { flexDirection: 'row', marginHorizontal: 16, marginTop: 12, padding: 4, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.06)' },
   sekme: { flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 999 },
   icerik: { paddingHorizontal: 16 },
-  dipnot: { paddingHorizontal: 24, paddingTop: 8, gap: 4, backgroundColor: 'rgba(0,0,0,0.45)' },
+  dipnot: { paddingHorizontal: 24, paddingTop: 8, gap: 4 },
   yasal: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
   vip: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, marginTop: 8, padding: 12, borderRadius: 12, borderWidth: 1 },
   vipTac: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },

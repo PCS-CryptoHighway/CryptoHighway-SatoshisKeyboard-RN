@@ -61,7 +61,7 @@ const useStil = temaStili(t => ({
   girdi: { ...t.yazi.satirMetni, color: t.renk.metin, flex: 1, maxHeight: 64, padding: 0 },
   gonder: { minHeight: OLCU.hedef - 12, justifyContent: 'center' },
   gonderYazi: { ...t.yazi.dugme },
-  perde: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' },
+  perde: { flex: 1, justifyContent: 'flex-end', backgroundColor: t.renk.ortu(0.4) },
   sayfa: {
     minHeight: 300,
     gap: 12,

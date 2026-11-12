@@ -297,7 +297,7 @@ const ParaPrimeri: React.FC<{ acik: boolean; onKapat: () => void; onGold: () => 
   const navigation = useNavigation();
   return (
     <Modal visible={acik} transparent animationType="slide" onRequestClose={onKapat}>
-      <View style={styles.perde}>
+      <View style={[styles.perde, { backgroundColor: r.ortu(0.5) }]}>
         <View testID="magaza-para-primeri" style={[styles.sayfa, { backgroundColor: r.zemin, borderColor: r.cizgi }]}>
           <View style={styles.satirArasi}>
             <MYazi renk={r.metin} inter={[20, 'bold']}>{mT('currency.rule.title')}</MYazi>
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   enIyi: { position: 'absolute', top: -7, right: 10, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   h2o: { gap: 12, padding: 12, borderRadius: 12, borderWidth: 1 },
   neDir: { gap: 8, paddingTop: 16 },
-  perde: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.5)' },
+  perde: { flex: 1, justifyContent: 'flex-end' },
   sayfa: { gap: 12, padding: 16, paddingBottom: 32, borderTopLeftRadius: 16, borderTopRightRadius: 16, borderWidth: 1 },
   bilgiKarti: { gap: 4, padding: 12, borderRadius: 12, borderWidth: 1 },
 });

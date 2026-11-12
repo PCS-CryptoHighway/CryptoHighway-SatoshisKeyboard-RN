@@ -86,7 +86,8 @@ export const LfaModBasligi: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
                       style={({ pressed }) => [
                         stil.satir,
                         {
-                          backgroundColor: renk('siyah', t, secili ? 0.4 : 0.2),
+                          // X127-3: mod satırı gömük zemin (iOS `LFAPairSelectCard` `rdlCukur(0.4 / 0.2)`).
+                          backgroundColor: t.renk.cukur(secili ? 0.4 : 0.2),
                           borderColor: renk('brandCyan', t, secili ? 0.4 : 0),
                           opacity: pressed ? 0.85 : 1,
                         },

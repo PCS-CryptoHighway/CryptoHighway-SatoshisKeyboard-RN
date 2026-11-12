@@ -76,7 +76,7 @@ export const SkHesapBaglaSheet: React.FC<Props> = ({ acik, kapat, baglandi }) =>
 
   return (
     <Modal visible={acik} transparent animationType="slide" onRequestClose={() => !bekliyor && kapat()}>
-      <Pressable style={s.arka} onPress={() => !bekliyor && kapat()} accessibilityElementsHidden />
+      <Pressable style={[s.arka, { backgroundColor: renk.ortu(0.45) }]} onPress={() => !bekliyor && kapat()} accessibilityElementsHidden />
       <View testID="sk-hesap-bagla" style={[s.sheet, { backgroundColor: renk.zemin, borderColor: renk.cizgi }]}>
         <View style={[s.tutamak, { backgroundColor: renk.soluk }]} />
         <Text style={[t.yazi.kartBasligi, { color: renk.metin }]} numberOfLines={1}>{ut('uyanis.cuzdan.baslik')}</Text>
@@ -107,7 +107,7 @@ export const SkHesapBaglaSheet: React.FC<Props> = ({ acik, kapat, baglandi }) =>
 };
 
 const s = StyleSheet.create({
-  arka: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)' },
+  arka: { flex: 1 },
   sheet: { padding: 16, paddingBottom: 32, gap: 12, borderTopWidth: 1 },
   tutamak: { alignSelf: 'center', width: 36, height: 5, borderRadius: 3, opacity: 0.5 },
   aralik: { gap: 12 },

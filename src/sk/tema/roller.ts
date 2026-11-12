@@ -91,6 +91,35 @@ export const tusGolgesiHex = (tema: SkTemaAdi): string =>
 
 export type HexAlfa = { hex: string; alfa: number };
 
+// ── X127 siyah rolleri (iOS `Color.swift` · `X95-SIYAH-ROL-NOTU` kapanışı) ──
+// Pro dalı varlık kataloğunun `colorBlack`'i, α çağrıdan — bugünkü piksel (`kartZemini` emsali).
+// Öteki temalar palet alanı: koyularda bugünkü siyah, Simple/Focus'ta açık değer.
+// ⚠ PERDE (tam ekran tören, α ≥ 0,85 ya da opak) ve sabit renkli yazının KONTURU bu roller
+//   DEĞİLDİR, siyah kalır (iOS `ortu_rol_guard` · `kazima_rol_guard`).
+const COLOR_BLACK = '000000';
+
+/** `rdlOrtu` — sayfa/çekmece/modal arkasını örten renk; α çağrı yerinde. */
+export const ortuTarifi = (tema: SkTemaAdi, alfa: number): HexAlfa => ({
+  hex: tema === 'pro' ? COLOR_BLACK : PALETLER[tema].ortu,
+  alfa,
+});
+
+/** `rdlCukur(α)` — kart içi gömük zemin; açık temada palet `girdi` opak, α yok sayılır. */
+export const cukurTarifi = (tema: SkTemaAdi, alfa: number): HexAlfa =>
+  tema !== 'pro' && PALETLER[tema].cukurOpak ? { hex: PALETLER[tema].girdi, alfa: 1 } : { hex: COLOR_BLACK, alfa };
+
+/** `rdlGolge(α)` — gölge, vinyet, kabartma kenarı; Pro dışında α × palet `golgeOrani`. */
+export const golgeTarifi = (tema: SkTemaAdi, alfa: number): HexAlfa => ({
+  hex: COLOR_BLACK,
+  alfa: tema === 'pro' ? alfa : alfa * PALETLER[tema].golgeOrani,
+});
+
+/** `rdlKazima(α)` — oyma yazının alt katmanı, temalı glif halesi. */
+export const kazimaTarifi = (tema: SkTemaAdi, alfa: number): HexAlfa => ({
+  hex: tema === 'pro' ? COLOR_BLACK : PALETLER[tema].kazima,
+  alfa,
+});
+
 /**
  * Çözülmüş renk rolleri — iOS'un ekrana koyduğu değer, hex + alfa.
  * Pro dalı BUGÜNKÜ KAYNAĞI okur (iOS `Color.swift` kuralı); öteki sekiz tema paletten.
@@ -128,6 +157,10 @@ export const renkTarifi = (tema: SkTemaAdi) => {
     vurguCerceve: d(p.vurgu, ALFA.vurguCerceve),
     /** `rdlAltinMetin`: açık temada amber, koyuda kimlik altını. */
     altinMetin: d(acikMi(tema) ? p.amber : KIMLIK_RENKLERI.brandGold),
+    /** `rdlOrtuPaneli` — örtünün ÜSTÜNDEKİ opak panel: açıkta palet `kart`, öteki temalarda `rdlZemin`. */
+    ortuPaneli: acikMi(tema) ? d(p.kart) : d(pro ? PRO_KAYNAKLARI.zemin : p.zemin),
+    /** `rdlVurguUstuMetin` — vurgu dolgusunun yazısı: Pro `colorBlack`, öteki temalar `inkOnAccent`. */
+    vurguUstuMetin: d(pro ? COLOR_BLACK : p.vurguUstu),
   };
 };
 export type RenkTarifi = ReturnType<typeof renkTarifi>;

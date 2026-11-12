@@ -279,7 +279,8 @@ const RozetKarti: React.FC<{ b: Basarim; giris: Animated.Value }> = ({ b, giris 
       testID={`basarim-${b.id}${b.acik ? '-acik' : yakin ? '-yakin' : '-kilitli'}`}
       style={[
         stiller.kart,
-        { backgroundColor: alfa('#000000', 0.25), borderColor: alfa(renkHex, cizgiAlfa * 0.6), opacity: giris },
+        // X127-3: kart zemini çukur (iOS `AchievementsView` `rdlCukur(0.25)`).
+        { backgroundColor: tema.renk.cukur(0.25), borderColor: alfa(renkHex, cizgiAlfa * 0.6), opacity: giris },
         { transform: [{ scale: giris.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) }] },
       ]}
     >

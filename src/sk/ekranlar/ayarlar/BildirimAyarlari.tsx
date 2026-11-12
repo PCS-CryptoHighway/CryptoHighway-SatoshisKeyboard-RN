@@ -532,7 +532,7 @@ const RizaKarti: React.FC<{
   const t = useTema();
   return (
     <Modal visible={gorunur} animationType="slide" onRequestClose={kapat} transparent>
-      <View style={stil.sayfaPerde}>
+      <View style={[stil.sayfaPerde, { backgroundColor: t.renk.ortu(0.55) }]}>
         <View testID="ayar-riza-karti" style={[stil.sayfa, { backgroundColor: t.renk.zemin, borderColor: t.renk.cizgi }]}>
           <View style={stil.sayfaBaslik}>
             <Yazi rol="bolum" style={stil.esnek}>{aT('consent.marketing.title')}</Yazi>
@@ -570,7 +570,7 @@ const stil = StyleSheet.create({
   soluk: { opacity: 0.5 },
   konular: { gap: 12 },
   esnek: { flex: 1 },
-  sayfaPerde: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.55)' },
+  sayfaPerde: { flex: 1, justifyContent: 'flex-end' },
   sayfa: { padding: 20, gap: 16, borderTopLeftRadius: 16, borderTopRightRadius: 16, borderWidth: 1 },
   sayfaBaslik: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   rizaDugme: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },

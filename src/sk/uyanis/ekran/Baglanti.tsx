@@ -124,7 +124,7 @@ const CuzdanSheet: React.FC<{ akis: UyanisAkisi; acik: boolean; kapat: () => voi
   );
   return (
     <Modal visible={acik} transparent animationType="slide" onRequestClose={() => (sayfa ? setSayfa(null) : !bekleniyor && kapat())}>
-      <Pressable style={s.arka} onPress={() => !bekleniyor && kapat()} accessibilityElementsHidden />
+      <Pressable style={[s.arka, dinamik({ backgroundColor: c.ortu(0.45) })]} onPress={() => !bekleniyor && kapat()} accessibilityElementsHidden />
       <View style={[s.sheet, { backgroundColor: c.zemin, borderColor: c.cizgi }]} testID="sk-cuzdan-sheet">
         <View style={[s.tutamak, { backgroundColor: c.soluk }]} />
         <View style={s.baslik}>
@@ -219,7 +219,7 @@ const s = StyleSheet.create({
   orta: { textAlign: 'center' },
   bagla: { minHeight: OLCU.hedef, paddingHorizontal: 20, borderRadius: OLCU.dugmeKosesi, alignItems: 'center', justifyContent: 'center' },
   bilgi: { width: OLCU.bilgiCapi, height: OLCU.bilgiCapi, borderRadius: OLCU.bilgiCapi / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  arka: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)' },
+  arka: { flex: 1 },
   sheet: { padding: 16, paddingBottom: 32, gap: 16, borderTopWidth: 1, minHeight: '50%' },
   tutamak: { alignSelf: 'center', width: 36, height: 5, borderRadius: 3, opacity: 0.5 },
   baslik: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

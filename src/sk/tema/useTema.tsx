@@ -29,9 +29,14 @@ import {
   renkDizesi,
   renkSemasi,
   renkTarifi,
+  ortuTarifi,
+  cukurTarifi,
+  golgeTarifi,
+  kazimaTarifi,
   rolAilesi,
   yay,
   yaziPreseti,
+  type HexAlfa,
   type OlcuTarifi,
   type RenkTarifi,
   type SkPalet,
@@ -45,8 +50,9 @@ import { simdikiEtkinTema, simdikiYaziSecimi, temaKaydiniOku, useSkTemaDurumu } 
 
 // ── Renkler (iOS `Color.rdl*` adlarıyla; A-10 kabuğunun `rdl()` biçimi) ──
 
-const renkleriKur = (tarif: RenkTarifi) => {
+const renkleriKur = (tarif: RenkTarifi, tema: SkTemaAdi) => {
   const s = (r: keyof RenkTarifi) => renkDizesi(tarif[r].hex, tarif[r].alfa);
+  const h = ({ hex, alfa }: HexAlfa) => renkDizesi(hex, alfa);
   return {
     zemin: s('zemin'),
     kart: s('kart'),
@@ -76,6 +82,13 @@ const renkleriKur = (tarif: RenkTarifi) => {
     vurgu10: s('vurgu10'),
     vurguCerceve: s('vurguCerceve'),
     altinMetin: s('altinMetin'),
+    /** X127 siyah rolleri (iOS `rdlOrtu` · `rdlCukur` · `rdlGolge` · `rdlKazima`): α çağrı yerinde. */
+    ortu: (alfa: number) => h(ortuTarifi(tema, alfa)),
+    cukur: (alfa: number) => h(cukurTarifi(tema, alfa)),
+    golge: (alfa: number) => h(golgeTarifi(tema, alfa)),
+    kazima: (alfa: number) => h(kazimaTarifi(tema, alfa)),
+    ortuPaneli: s('ortuPaneli'),
+    vurguUstuMetin: s('vurguUstuMetin'),
     /** Seçili kapsül tuşu zemini `tint %13` (0x21 = 33/255) — `SKAltNavigator`. `#RRGGBB` alır. */
     tint13: (renk: string) => renk + '21',
     /** Kanon adları: `brandCyan` bugün paletin vurgusudur. */
@@ -202,7 +215,7 @@ export const temaKur = (ad: SkTemaAdi, yaziSecimi: SkYaziSecimi | null = null): 
   const var_ = onbellek.get(anahtar);
   if (var_) return var_;
   const tarif = renkTarifi(ad);
-  const renk = renkleriKur(tarif);
+  const renk = renkleriKur(tarif, ad);
   const olcu = olcuTarifi(ad);
   const preset = yaziPreseti(ad, yaziSecimi);
   const yazi = Object.fromEntries(
