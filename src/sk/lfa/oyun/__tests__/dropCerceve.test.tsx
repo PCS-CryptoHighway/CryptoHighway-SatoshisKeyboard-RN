@@ -18,9 +18,9 @@ const cerceve = () =>
 kosulluBlok(iosVar, 'IOS')('iOS `TierFrameSize`', () => {
   it('dim · cornerRadius · gemSize: small 40/8/6 · large 60/10/9 · hero 100/12/11; taç ve toplam boy', () => {
     const k = cerceve();
-    expect(k).toMatch(/var dim: CGFloat \{\s*switch self \{\s*case \.small:  return 40\s*case \.medium: return 44\s*case \.large:  return 60\s*case \.hero:   return 100/);
-    expect(k).toMatch(/var cornerRadius: CGFloat \{\s*switch self \{\s*case \.small:  return 8\s*case \.medium: return 8\s*case \.large:  return 10\s*case \.hero:   return 12/);
-    expect(k).toMatch(/var gemSize: CGFloat \{\s*switch self \{\s*case \.small:  return 6\s*case \.medium: return 7\s*case \.large:  return 9\s*case \.hero:   return 11/);
+    expect(k).toMatch(/var dim: CGFloat \{\s*switch self \{\s*case \.small: {2}return 40\s*case \.medium: return 44\s*case \.large: {2}return 60\s*case \.hero: {3}return 100/);
+    expect(k).toMatch(/var cornerRadius: CGFloat \{\s*switch self \{\s*case \.small: {2}return 8\s*case \.medium: return 8\s*case \.large: {2}return 10\s*case \.hero: {3}return 12/);
+    expect(k).toMatch(/var gemSize: CGFloat \{\s*switch self \{\s*case \.small: {2}return 6\s*case \.medium: return 7\s*case \.large: {2}return 9\s*case \.hero: {3}return 11/);
     expect(k).toMatch(/if tier == \.primalAncient && size != \.small \{\s*return size\.dim \+ size\.gemSize \* 2 \+ 4/);
     expect(k).toMatch(/if tier == \.primalAncient \{\s*PrimalBorderOverlay\(size: size\)\s*if size != \.small \{\s*crownIcon/);
     expect(k).toMatch(/Image\(systemName: "crown\.fill"\)\s*\.font\(\.system\(size: size\.gemSize \* 2\)\)[\s\S]{0,200}colors: \[Color\.brandGold, Color\.tierAncient\][\s\S]{0,300}\.offset\(y: -\(size\.dim \/ 2 \+ size\.gemSize \* 0\.5\)\)/);

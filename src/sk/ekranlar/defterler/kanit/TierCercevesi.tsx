@@ -140,8 +140,8 @@ export const TierCercevesi: React.FC<CerceveProps> = ({ tier, motif = null, sayd
  */
 const Tac: React.FC<{ cx: number; cy: number; boy: number; ust: string; alt: string }> = ({ cx, cy, boy, ust, alt }) => {
   const s = boy / 24;
-  const x = (v: number) => (cx - boy / 2 + v * s).toFixed(2);
-  const y = (v: number) => (cy - boy / 2 + v * s).toFixed(2);
+  const x = (v: number) => Math.round((cx - boy / 2 + v * s) * 100) / 100;
+  const y = (v: number) => Math.round((cy - boy / 2 + v * s) * 100) / 100;
   return (
     <>
       <Defs>
