@@ -82,12 +82,16 @@ const durumlar = govde =>
     deger: m[3].trim(),
   }));
 
-/** `ad: değer` argümanları (dize, sayı, `.vaka`, `nil`). */
+/**
+ * `ad: değer` argümanları (dize, sayı, `.vaka`, `nil`, Bool). Bool: X127-3 `cukurOpak`
+ * (RN ayna 25d54998) — ayrıştırıcı tanımasaydı alan aynadan SESSİZCE düşerdi.
+ */
 const argumanlar = metin => {
   const o = {};
-  for (const m of metin.matchAll(/(\w+)\s*:\s*("[^"]*"|-?\d+(?:\.\d+)?|\.\w+|nil)/g)) {
+  for (const m of metin.matchAll(/(\w+)\s*:\s*("[^"]*"|-?\d+(?:\.\d+)?|\.\w+|nil|true|false)/g)) {
     const v = m[2];
-    o[m[1]] = v.startsWith('"') ? v.slice(1, -1) : v === 'nil' ? null : v.startsWith('.') ? v.slice(1) : Number(v);
+    o[m[1]] =
+      v.startsWith('"') ? v.slice(1, -1) : v === 'nil' ? null : v === 'true' || v === 'false' ? v === 'true' : v.startsWith('.') ? v.slice(1) : Number(v);
   }
   return o;
 };

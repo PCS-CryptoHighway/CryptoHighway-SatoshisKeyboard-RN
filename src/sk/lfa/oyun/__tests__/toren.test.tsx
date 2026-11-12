@@ -59,7 +59,7 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-kosulluBlok(iosVar, 'IOS')('iOS kaynağı (fb49bd8e)', () => {
+kosulluBlok(iosVar, 'IOS')('iOS kaynağı (25d54998)', () => {
   const k = () => iosOku('View/Main/Game/LFAPlayView.swift');
   it('ritüel: 1,2 / 1,0 sn deneme, 60 sn bütçe, %22 köprü, 2,4 sn, −150, ölçek 1,08, yay 0,32 / 0,75', () => {
     const s = k();

@@ -1,5 +1,5 @@
 {
-  "kaynak": "Server origin/sk @ 07838f36",
+  "kaynak": "Server e9c40d31 @ e9c40d31",
   "restOneki": "/chat",
   "rest": [
     "DELETE /chat/blocks/{}",

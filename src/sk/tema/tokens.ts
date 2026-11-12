@@ -59,13 +59,21 @@ export const LANSMAN_SECICISI: readonly SkTemaAdi[] = ['default', 'simple', 'foc
 /** iOS `SKTema.acikTemaKapisiYesil` — M1-E ölçümü açar, elle çevrilmez. */
 export const ACIK_TEMA_KAPISI_YESIL = false;
 
-// ── Palet (14 renk rolü, dize) ───────────────────────────────────────────
+// ── Palet (14 renk rolü + X127 örtü · çukur · gölge · kazıma) ──────────────
 
 /** iOS `SKPalet`. Hex `#`siz, büyük harf; opaklıklar ayrı alan. */
 export type SkPalet = {
   zemin: string;
   kart: string;
   kartOpaklik: number;
+  /** X127-2 örtü: sayfa/çekmece/modal arkasını örten renk; α çağrı yerinde (iOS `Color.rdlOrtu`). */
+  ortu: string;
+  /** X127-3 çukur: kart içi gömük zemin opak mı (açık temalarda `girdi` opak; iOS `cukurOpak`). */
+  cukurOpak: boolean;
+  /** X127-4 gölge, vinyet, kabartma kenarı α çarpanı (koyu 1 · açık 0,27; iOS `Color.rdlGolge`). */
+  golgeOrani: number;
+  /** X127-5 kazıma: oyma yazı ve glif halesinin alt katmanı (iOS `Color.rdlKazima`). */
+  kazima: string;
   girdi: string;
   cizgi: string;
   cizgiOpaklik: number;
@@ -85,52 +93,63 @@ export type SkPalet = {
 export const PALETLER: Record<SkTemaAdi, SkPalet> = {
   // Default · cryptohighway.app (site.shell.ts :root + M0 :root). h.47 açık: kazanç = vurgu.
   default: {
-    zemin: '031822', kart: '0A2230', kartOpaklik: 1, girdi: '062330', cizgi: '2DD4A8', cizgiOpaklik: 0.25,
+    zemin: '031822', kart: '0A2230', kartOpaklik: 1, ortu: '000000', cukurOpak: false, golgeOrani: 1, kazima: '000000',
+    girdi: '062330', cizgi: '2DD4A8', cizgiOpaklik: 0.25,
     metin: 'DBE7EE', soluk: '7D95A3', vurgu: '2DD4A8', kazanc: '2DD4A8', veri: '53EAFD', zarar: 'FF7A6B',
     amber: 'FFC24B', kor: 'FF8A3D', menekse: 'A78BFA', vurguUstu: '03231A',
   },
   // Simple (KARAR v7: kazanç mint #0F9D6E; h.48 kapandı). K32 (iOS 9ff0b1d4, RN X40 aynası): zarar #D6453D → #C23A33 (AA).
+  // X127-3 (iOS 8b108eae, RN ayna 25d54998): soluk #707070 → #6A6A6A (AA çukurda 4,54; #707070 4,16 idi).
   simple: {
-    zemin: 'FFFFFF', kart: 'F4F4F5', kartOpaklik: 1, girdi: 'EBEBED', cizgi: '000000', cizgiOpaklik: 0.14,
-    metin: '111111', soluk: '707070', vurgu: '111111', kazanc: '0F9D6E', veri: '0F9D6E', zarar: 'C23A33',
+    zemin: 'FFFFFF', kart: 'F4F4F5', kartOpaklik: 1, ortu: 'FFFFFF', cukurOpak: true, golgeOrani: 0.27, kazima: 'FFFFFF',
+    girdi: 'EBEBED', cizgi: '000000', cizgiOpaklik: 0.14,
+    metin: '111111', soluk: '6A6A6A', vurgu: '111111', kazanc: '0F9D6E', veri: '0F9D6E', zarar: 'C23A33',
     amber: '4A4A4A', kor: '1F1F1F', menekse: '3A3A3A', vurguUstu: 'FFFFFF',
   },
   // Focus (tasarım gereği renksiz: siyah ▲, gri ▼). K32 (iOS 9ff0b1d4, RN X40 aynası): zarar #8D8D8D → #5A5A5A (AA, soluktan koyu).
+  // X127-3 (RN ayna 25d54998): soluk #707070 → #6A6A6A; zarar #5A5A5A → #555555 (K32 oranı: gri zarar ≤ 0,7 × soluk).
   focus: {
-    zemin: 'FFFFFF', kart: 'F4F4F5', kartOpaklik: 1, girdi: 'EBEBED', cizgi: '000000', cizgiOpaklik: 0.14,
-    metin: '111111', soluk: '707070', vurgu: '111111', kazanc: '2B2B2B', veri: '2B2B2B', zarar: '5A5A5A',
+    zemin: 'FFFFFF', kart: 'F4F4F5', kartOpaklik: 1, ortu: 'FFFFFF', cukurOpak: true, golgeOrani: 0.27, kazima: 'FFFFFF',
+    girdi: 'EBEBED', cizgi: '000000', cizgiOpaklik: 0.14,
+    metin: '111111', soluk: '6A6A6A', vurgu: '111111', kazanc: '2B2B2B', veri: '2B2B2B', zarar: '555555',
     amber: '4A4A4A', kor: '1F1F1F', menekse: '3A3A3A', vurguUstu: 'FFFFFF',
   },
   // Pro = bugünkü CH (asset kataloğu + Color.swift kanonu). Classic bu temayla çizilir.
   pro: {
-    zemin: '121212', kart: '000000', kartOpaklik: 0.2, girdi: '2E2E2E', cizgi: '2DD4A8', cizgiOpaklik: 0.18,
+    zemin: '121212', kart: '000000', kartOpaklik: 0.2, ortu: '000000', cukurOpak: false, golgeOrani: 1, kazima: '000000',
+    girdi: '2E2E2E', cizgi: '2DD4A8', cizgiOpaklik: 0.18,
     metin: 'FFFFFF', soluk: '94A3B8', vurgu: '2DD4A8', kazanc: '10B981', veri: '53EAFD', zarar: 'EF4444',
     amber: 'F59E0B', kor: 'F97316', menekse: '8B5CF6', vurguUstu: '020E14',
   },
   // V · local SK (forge).
   v: {
-    zemin: '0A0806', kart: '120E09', kartOpaklik: 1, girdi: '0F0B07', cizgi: 'FFB000', cizgiOpaklik: 0.14,
+    zemin: '0A0806', kart: '120E09', kartOpaklik: 1, ortu: '000000', cukurOpak: false, golgeOrani: 1, kazima: '000000',
+    girdi: '0F0B07', cizgi: 'FFB000', cizgiOpaklik: 0.14,
     metin: 'FFB000', soluk: 'B57A00', vurgu: 'FFB000', kazanc: 'FFB000', veri: '8CC6D9', zarar: 'FF5A1F',
     amber: 'FFD166', kor: 'FF5A1F', menekse: 'C9A0FF', vurguUstu: '1A1200',
   },
   highway: {
-    zemin: '02121A', kart: '062230', kartOpaklik: 1, girdi: '041A25', cizgi: 'FFC24B', cizgiOpaklik: 0.22,
+    zemin: '02121A', kart: '062230', kartOpaklik: 1, ortu: '000000', cukurOpak: false, golgeOrani: 1, kazima: '000000',
+    girdi: '041A25', cizgi: 'FFC24B', cizgiOpaklik: 0.22,
     metin: 'E6F1F5', soluk: '7FA0AD', vurgu: '2DD4A8', kazanc: '2DD4A8', veri: '53EAFD', zarar: 'FF7A6B',
     amber: 'FFC24B', kor: 'FF8A3D', menekse: 'A78BFA', vurguUstu: '03231A',
   },
   // Phosphor (CRT).
   phosphor: {
-    zemin: '020A05', kart: '06140B', kartOpaklik: 1, girdi: '04100A', cizgi: '33FF66', cizgiOpaklik: 0.25,
+    zemin: '020A05', kart: '06140B', kartOpaklik: 1, ortu: '000000', cukurOpak: false, golgeOrani: 1, kazima: '000000',
+    girdi: '04100A', cizgi: '33FF66', cizgiOpaklik: 0.25,
     metin: 'D9FFE0', soluk: '5F9E70', vurgu: '33FF66', kazanc: '33FF66', veri: '7DFFD0', zarar: 'FF6B4A',
     amber: 'B8FF5A', kor: 'FFB347', menekse: '9DFFB0', vurguUstu: '02150A',
   },
   dojo: {
-    zemin: '070B1A', kart: '0F1530', kartOpaklik: 1, girdi: '0B1026', cizgi: 'DAB2FF', cizgiOpaklik: 0.22,
+    zemin: '070B1A', kart: '0F1530', kartOpaklik: 1, ortu: '000000', cukurOpak: false, golgeOrani: 1, kazima: '000000',
+    girdi: '0B1026', cizgi: 'DAB2FF', cizgiOpaklik: 0.22,
     metin: 'E8ECFF', soluk: '8B93B8', vurgu: '53EAFD', kazanc: '53EAFD', veri: 'DAB2FF', zarar: 'FF5D8F',
     amber: 'DAB2FF', kor: 'FF8A3D', menekse: 'DAB2FF', vurguUstu: '06131A',
   },
   ledger: {
-    zemin: '0B0B0D', kart: '141417', kartOpaklik: 1, girdi: '0F0F12', cizgi: 'FFC24B', cizgiOpaklik: 0.25,
+    zemin: '0B0B0D', kart: '141417', kartOpaklik: 1, ortu: '000000', cukurOpak: false, golgeOrani: 1, kazima: '000000',
+    girdi: '0F0F12', cizgi: 'FFC24B', cizgiOpaklik: 0.25,
     metin: 'EFE9DC', soluk: '8C877A', vurgu: 'FFC24B', kazanc: 'FFC24B', veri: '9AD1FF', zarar: 'FF6B6B',
     amber: 'F0E6C8', kor: 'FF9F43', menekse: 'C7B4FF', vurguUstu: '2A1E00',
   },

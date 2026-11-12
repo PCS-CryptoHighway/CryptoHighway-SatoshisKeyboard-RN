@@ -2,7 +2,8 @@
  * Blok 563 · LFA oyun ekranı iOS görsel eşliği.
  * Odanın dünyası ve halkaları · boştaki «BEGIN THE WORK» · APS · ray plakası ve simgeler · usta/oda
  * parlaklığı (dünya zemini) · lento şeridi («LFA Core») — her sayı iOS kaynağından çivilenir
- * (`IOS-560-d44` @ fb49bd8e; kardeş depo yoksa iOS bölümü ⚪ atlanır, RN sayıları yine sınanır).
+ * (RN ayna 25d54998'den beri iOS sk 25d54998, önce `IOS-560-d44` @ fb49bd8e; kardeş depo yoksa iOS bölümü
+ * ⚪ atlanır, RN sayıları yine sınanır).
  */
 import React from 'react';
 import { spawnSync } from 'child_process';
@@ -76,7 +77,7 @@ afterEach(() => {
 
 // ── iOS kaynağı: her sayı koddan ───────────────────────────────────────────────────────────────
 
-kosulluBlok(iosVar, 'IOS')('iOS kaynağı (fb49bd8e) — RN sayıları buradan', () => {
+kosulluBlok(iosVar, 'IOS')('iOS kaynağı (25d54998) — RN sayıları buradan', () => {
   const oda = () => iosOku('Components/LFAGame/FocusChamberEnvironment.swift');
   const play = () => iosOku('View/Main/Game/LFAPlayView.swift');
   const kart = () => iosOku('Components/LFAGame/LFAPairSelectCard.swift');
@@ -109,7 +110,8 @@ kosulluBlok(iosVar, 'IOS')('iOS kaynağı (fb49bd8e) — RN sayıları buradan',
     expect(k).toMatch(/cfg\.accent\.opacity\(\(0\.10 \+ 0\.22 \* energy\) \* \(0\.7 \+ 0\.3 \* breath\)\)/);
     expect(k).toMatch(/endRadius: max\(w, h\) \* \(0\.5 \+ 0\.14 \* energy \+ 0\.06 \* breath\)/);
     expect(k).toMatch(/cfg\.accent\.opacity\(0\.05 \+ 0\.10 \* intensity\), \.clear, cfg\.accent\.opacity\(0\.04 \+ 0\.08 \* intensity\)/);
-    expect(k).toMatch(/Color\.black\.opacity\(0\.58 - 0\.18 \* intensity/);
+    // X127-4 (iOS c4ad5a38): siyah → `rdlGolge(α)`; koyu temada gölge oranı 1 → piksel aynı (RN yalnız koyu dalı çizer).
+    expect(k).toMatch(/Color\.rdlGolge\(0\.58 - 0\.18 \* intensity/);
     expect(k).toMatch(/startRadius: min\(w, h\) \* \(0\.22 \+ 0\.06 \* intensity/);
     expect(k).toMatch(/endRadius: max\(w, h\) \* \(0\.78 - 0\.13 \* bossDilate\)/);
     expect(k).toMatch(/\.fill\(Color\.brandCyan\.opacity\(0\.06\)\)\s*\.frame\(height: 0\.5\)\s*\.position\(x: w \* 0\.5, y: h \* 0\.76\)/);
@@ -150,8 +152,9 @@ kosulluBlok(iosVar, 'IOS')('iOS kaynağı (fb49bd8e) — RN sayıları buradan',
     const k = play();
     expect(k).toMatch(/static let rayHapGenislik: CGFloat = 94\s*static let rayHapAraligi: CGFloat = 8\s*static let rayPlakaKenari: CGFloat = 16\s*static let rayAltYaziIcBosluk: CGFloat = 8/);
     expect(k).toMatch(/static let rayIkonKutusu: CGFloat = 26/);
-    expect(k).toMatch(/RoundedRectangle\(cornerRadius: normalize\(32\), style: \.continuous\)\s*\.fill\(\.black\.opacity\(0\.22\)\)/);
-    expect(k).toMatch(/colors: \[\.white\.opacity\(0\.35\), \.clear, \.black\.opacity\(0\.45\)\]/);
+    // X127-3/4 (iOS 8b108eae · c4ad5a38): `rdlCukur(α)` · `rdlGolge(α)`; koyu temada çukur opak değil, gölge oranı 1 → piksel aynı.
+    expect(k).toMatch(/RoundedRectangle\(cornerRadius: normalize\(32\), style: \.continuous\)\s*\.fill\(Color\.rdlCukur\(0\.22\)\)/);
+    expect(k).toMatch(/colors: \[\.white\.opacity\(0\.35\), \.clear, Color\.rdlGolge\(0\.45\)\]/);
     expect(k).toMatch(/Image\(systemName: "bolt\.trianglebadge\.exclamationmark\.fill"\)/);
     expect(k).toMatch(/Image\(systemName: lfaStore\.canOmegatsu \? "scope" : "circle\.dashed"\)/);
     expect(k).toMatch(/if lfaStore\.canOmegatsu \{ return \.right \}\s*if lfaStore\.canUltimate \{ return \.left \}\s*return \.center/);

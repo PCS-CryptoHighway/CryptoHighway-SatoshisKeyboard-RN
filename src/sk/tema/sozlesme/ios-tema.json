@@ -39,6 +39,10 @@
       "zemin": "031822",
       "kart": "0A2230",
       "kartOpaklik": 1,
+      "ortu": "000000",
+      "cukurOpak": false,
+      "golgeOrani": 1,
+      "kazima": "000000",
       "girdi": "062330",
       "cizgi": "2DD4A8",
       "cizgiOpaklik": 0.25,
@@ -57,11 +61,15 @@
       "zemin": "FFFFFF",
       "kart": "F4F4F5",
       "kartOpaklik": 1,
+      "ortu": "FFFFFF",
+      "cukurOpak": true,
+      "golgeOrani": 0.27,
+      "kazima": "FFFFFF",
       "girdi": "EBEBED",
       "cizgi": "000000",
       "cizgiOpaklik": 0.14,
       "metin": "111111",
-      "soluk": "707070",
+      "soluk": "6A6A6A",
       "vurgu": "111111",
       "kazanc": "0F9D6E",
       "veri": "0F9D6E",
@@ -75,15 +83,19 @@
       "zemin": "FFFFFF",
       "kart": "F4F4F5",
       "kartOpaklik": 1,
+      "ortu": "FFFFFF",
+      "cukurOpak": true,
+      "golgeOrani": 0.27,
+      "kazima": "FFFFFF",
       "girdi": "EBEBED",
       "cizgi": "000000",
       "cizgiOpaklik": 0.14,
       "metin": "111111",
-      "soluk": "707070",
+      "soluk": "6A6A6A",
       "vurgu": "111111",
       "kazanc": "2B2B2B",
       "veri": "2B2B2B",
-      "zarar": "5A5A5A",
+      "zarar": "555555",
       "amber": "4A4A4A",
       "kor": "1F1F1F",
       "menekse": "3A3A3A",
@@ -93,6 +105,10 @@
       "zemin": "121212",
       "kart": "000000",
       "kartOpaklik": 0.2,
+      "ortu": "000000",
+      "cukurOpak": false,
+      "golgeOrani": 1,
+      "kazima": "000000",
       "girdi": "2E2E2E",
       "cizgi": "2DD4A8",
       "cizgiOpaklik": 0.18,
@@ -111,6 +127,10 @@
       "zemin": "0A0806",
       "kart": "120E09",
       "kartOpaklik": 1,
+      "ortu": "000000",
+      "cukurOpak": false,
+      "golgeOrani": 1,
+      "kazima": "000000",
       "girdi": "0F0B07",
       "cizgi": "FFB000",
       "cizgiOpaklik": 0.14,
@@ -129,6 +149,10 @@
       "zemin": "02121A",
       "kart": "062230",
       "kartOpaklik": 1,
+      "ortu": "000000",
+      "cukurOpak": false,
+      "golgeOrani": 1,
+      "kazima": "000000",
       "girdi": "041A25",
       "cizgi": "FFC24B",
       "cizgiOpaklik": 0.22,
@@ -147,6 +171,10 @@
       "zemin": "020A05",
       "kart": "06140B",
       "kartOpaklik": 1,
+      "ortu": "000000",
+      "cukurOpak": false,
+      "golgeOrani": 1,
+      "kazima": "000000",
       "girdi": "04100A",
       "cizgi": "33FF66",
       "cizgiOpaklik": 0.25,
@@ -165,6 +193,10 @@
       "zemin": "070B1A",
       "kart": "0F1530",
       "kartOpaklik": 1,
+      "ortu": "000000",
+      "cukurOpak": false,
+      "golgeOrani": 1,
+      "kazima": "000000",
       "girdi": "0B1026",
       "cizgi": "DAB2FF",
       "cizgiOpaklik": 0.22,
@@ -183,6 +215,10 @@
       "zemin": "0B0B0D",
       "kart": "141417",
       "kartOpaklik": 1,
+      "ortu": "000000",
+      "cukurOpak": false,
+      "golgeOrani": 1,
+      "kazima": "000000",
       "girdi": "0F0F12",
       "cizgi": "FFC24B",
       "cizgiOpaklik": 0.25,
@@ -771,7 +807,7 @@
         "alfa": 1
       },
       "rdlSoluk": {
-        "hex": "707070",
+        "hex": "6A6A6A",
         "alfa": 1
       },
       "rdlVurgu": {
@@ -807,7 +843,7 @@
         "alfa": 1
       },
       "rdlSolukIkincil": {
-        "hex": "707070",
+        "hex": "6A6A6A",
         "alfa": 1
       },
       "rdlMetinYumusak": {
@@ -837,7 +873,7 @@
         "alfa": 1
       },
       "rdlSoluk": {
-        "hex": "707070",
+        "hex": "6A6A6A",
         "alfa": 1
       },
       "rdlVurgu": {
@@ -853,7 +889,7 @@
         "alfa": 1
       },
       "rdlZarar": {
-        "hex": "5A5A5A",
+        "hex": "555555",
         "alfa": 1
       },
       "rdlAmber": {
@@ -873,7 +909,7 @@
         "alfa": 1
       },
       "rdlSolukIkincil": {
-        "hex": "707070",
+        "hex": "6A6A6A",
         "alfa": 1
       },
       "rdlMetinYumusak": {

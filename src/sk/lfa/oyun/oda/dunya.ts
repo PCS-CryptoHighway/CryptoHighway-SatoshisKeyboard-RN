@@ -1,5 +1,6 @@
 /**
- * Odanın dünyası — sayılar TEK KAYNAK (X114 Blok 563; iOS `FocusChamberEnvironment.swift` @ fb49bd8e).
+ * Odanın dünyası — sayılar TEK KAYNAK (X114 Blok 563; iOS `FocusChamberEnvironment.swift` @ fb49bd8e;
+ * RN ayna 25d54998: X127 `rdlGolge` yazımı, koyu dalda sayılar aynı).
  *
  * LFA Play iOS'ta `neutralWorld: true` geçer: kuşanmasız oyuncu da `WorldConfig.neutral` odasında
  * yaşar (motif `.chamber` = yalnız CryptoHighway amblemi). Saf: RN'siz, test edilir.

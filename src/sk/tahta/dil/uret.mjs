@@ -36,8 +36,8 @@ const MASA = resolve(KOK, '..');
 /** Sabit kaynaklar — değişirse bilerek değişir (DURUM satırıyla). */
 export const KAYNAK = {
   // Pin'li kaynak; kök + ref dilim env'iyle ezilebilir (`tahta_serit.py` ile aynı adlar, Blok 162).
-  server: { repo: process.env.SK_TAHTA_SERVER_KOK ? resolve(KOK, process.env.SK_TAHTA_SERVER_KOK) : resolve(MASA, 'Server'), ref: process.env.SK_TAHTA_SERVER_REF || 'a2c60f4d' },
-  ios: { repo: process.env.SK_TAHTA_IOS_KOK ? resolve(KOK, process.env.SK_TAHTA_IOS_KOK) : resolve(MASA, 'IOS'), ref: process.env.SK_TAHTA_IOS_REF || 'fb49bd8e' },
+  server: { repo: process.env.SK_TAHTA_SERVER_KOK ? resolve(KOK, process.env.SK_TAHTA_SERVER_KOK) : resolve(MASA, 'Server'), ref: process.env.SK_TAHTA_SERVER_REF || 'e9c40d31' },
+  ios: { repo: process.env.SK_TAHTA_IOS_KOK ? resolve(KOK, process.env.SK_TAHTA_IOS_KOK) : resolve(MASA, 'IOS'), ref: process.env.SK_TAHTA_IOS_REF || '25d54998' },
 };
 /**
  * iOS GECİKMESİ (Blok 133, kendiliğinden kapanır): Server 127 iki TR satırını değiştirdi, iOS aynası
