@@ -5,6 +5,8 @@
  * (`sendDash`, ağır titreşim), değilse Normal (`sendNormal`, orta titreşim). Durum yok:
  * parmak izi bir ref'te tutulur, dokunuş ekranı yeniden çizdirmez (iOS `LFATapScratch`).
  * Yüzey en altta durur; ray ve öteki dokunulan öğeler ondan sonra çizilir.
+ * Her vuruş (Blok 563): APS damgası (iOS `recordTap`) ve halkaların yön çevirip içine girmesi
+ * (iOS `triggerPump` → `.chwWarpPulse`) — ikisi de React durumu yazmaz.
  */
 import React, { useRef } from 'react';
 import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
@@ -14,6 +16,8 @@ import { skT } from '../../kabuk/dil';
 import { ParmakIzci } from './dokunma';
 import { kocDokunus } from './koc/KocKatmani';
 import { odaDokunus } from './oda/OdaAurasi';
+import { amblemDokunus } from './oda/Amblem';
+import { apsKaydet } from './aps';
 
 export const DokunmaYuzeyi: React.FC = () => {
   const izci = useRef(new ParmakIzci()).current;
@@ -29,11 +33,15 @@ export const DokunmaYuzeyi: React.FC = () => {
         useLFAStore.getState().sendDash();
         kocDokunus();
         odaDokunus();
+        apsKaydet();
+        amblemDokunus(true);
       } else if (tur === 'dokunus') {
         fx.his('medium');
         useLFAStore.getState().sendNormal();
         kocDokunus();
         odaDokunus();
+        apsKaydet();
+        amblemDokunus(true);
       }
     }
   };
