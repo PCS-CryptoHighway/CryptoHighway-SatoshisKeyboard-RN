@@ -9,10 +9,12 @@
  * · Sensei: kuşanılan hat `useSecimler.yururluk` (iOS `identityAmbienceLine`), son zincir günü
  *   `lfaLastChainStreak` (açılışta bir kez okunur), önceki zirve iOS `lfaPeakCombo` — RN'de yazarı
  *   yok (D4-6), 0.
- * · Konum: `kocUstPay` (X107); usta (D4-4) gelene dek 20.
+ * · Konum: `kocUstPay` (X107) — ustanın koni sonu (`usta/olcu › koniSonuY`, fazın ölçeğiyle) + 4,
+ *   en çok sayı bloğunun tepesi − 28. Oyun alanının tepesi kök koordinatında 0 (koç katmanı kökün
+ *   tepesinde). Faz değişince satır yerine panel yayıyla kayar (iOS `.animation(honest(panel))`).
  */
 import React, { useEffect, useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useLFAStore, selectCombo } from '../../../../store/LFA/LFAStore';
 import { useSecimler } from '../../../ekranlar/salon/secimler';
@@ -22,6 +24,9 @@ import { KOC } from './havuz';
 import { KocMotoru, gercekKocOrtami, type KocAni, type KocOrtami } from './motor';
 import { KocSatiri } from './KocSatiri';
 import { kocUstPay } from './kocPayi';
+import { selectLfaFazi, useOyunYerlesimi } from '../yerlesim';
+import { FAZ_OLCEGI, LENTO_PAYI, koniSonuY } from '../usta/olcu';
+import { PANEL_YAYI, durust, useHareketKapisi } from '../hareket';
 
 let aktifMotor: KocMotoru | null = null;
 
@@ -71,10 +76,26 @@ export const KocKatmani: React.FC<{ ortam?: KocOrtami }> = ({ ortam = gercekKocO
     };
   }, [motor]);
 
+  const faz = useLFAStore(selectLfaFazi);
+  const oda = useOyunYerlesimi(s => s.oda);
+  const komboUstY = useOyunYerlesimi(s => s.komboUstY);
+  const pay = kocUstPay({
+    koniSonuY: oda ? koniSonuY(LENTO_PAYI, oda, FAZ_OLCEGI[faz]) : undefined,
+    oyunUstY: oda ? 0 : undefined,
+    komboUstY: komboUstY ?? undefined,
+  });
+  const { az, hareket } = useHareketKapisi();
+  const y = useRef(new Animated.Value(pay)).current;
+  useEffect(() => {
+    const a = durust(y, pay, { az, hareket }, () => Animated.spring(y, { toValue: pay, ...PANEL_YAYI, useNativeDriver: true }));
+    a?.start();
+    return () => a?.stop();
+  }, [pay, az, hareket, y]);
+
   return (
-    <View testID="lfa-koc" pointerEvents="none" style={[styles.katman, { paddingTop: kocUstPay({}) }]}>
+    <Animated.View testID="lfa-koc" pointerEvents="none" style={[styles.katman, { transform: [{ translateY: y }] }]}>
       <KocSatiri motor={motor} />
-    </View>
+    </Animated.View>
   );
 };
 

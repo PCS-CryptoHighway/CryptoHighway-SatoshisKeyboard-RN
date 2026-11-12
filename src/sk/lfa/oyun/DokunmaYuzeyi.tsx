@@ -13,6 +13,7 @@ import { fx } from '../../fx/fx';
 import { skT } from '../../kabuk/dil';
 import { ParmakIzci } from './dokunma';
 import { kocDokunus } from './koc/KocKatmani';
+import { odaDokunus } from './oda/OdaAurasi';
 
 export const DokunmaYuzeyi: React.FC = () => {
   const izci = useRef(new ParmakIzci()).current;
@@ -27,10 +28,12 @@ export const DokunmaYuzeyi: React.FC = () => {
         fx.his('heavy');
         useLFAStore.getState().sendDash();
         kocDokunus();
+        odaDokunus();
       } else if (tur === 'dokunus') {
         fx.his('medium');
         useLFAStore.getState().sendNormal();
         kocDokunus();
+        odaDokunus();
       }
     }
   };

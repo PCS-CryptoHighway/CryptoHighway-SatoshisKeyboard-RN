@@ -364,7 +364,8 @@ describe('ekran: koç katmanı, hale, dokunuş', () => {
     const r = ciz();
     const k = bul(r, 'lfa-koc').find(n => typeof n.type === 'string')!;
     expect(k.props.pointerEvents).toBe('none');
-    expect(stil(k).paddingTop).toBe(20);
+    // D4-4: pay artık dönüşüm (faz değişince yayla kayar); oda boyu ölçülmeden 20 (ölçüsüz dal).
+    expect(stil(k).transform).toEqual([{ translateY: 20 }]);
     expect(metin(r)).toBeNull();
     act(() => { jest.advanceTimersByTime(1000); });
     expect(metin(r)).toBe('ask. how?');

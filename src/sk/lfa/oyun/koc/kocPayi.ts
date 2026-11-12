@@ -2,9 +2,9 @@
  * X107 — koç satırının oyun alanı tepesinden uzaklığı (iOS `LFAPlayView.coachUstPay` L1984–1993).
  *
  * Ustanın ışık konisinin bittiği yerin 4 pt altı, en çok sayı bloğunun tepesine kadar (kutu boyu
- * düşülür), en az 0. Usta ölçülmediyse eski sabit 20. RN'de usta D4-4'te gelir (A-5); o güne dek
- * `koniSonuY` verilmez ve satır 20'de durur — iOS'un ölçüsüz dalıyla aynı. D4-4 yalnız
- * `koniSonuY`'yi (iOS `ReaderFigure.koniSonuY` + `ReaderPresence.olcek`) bağlar, formül değişmez.
+ * düşülür), en az 0. Usta ölçülmediyse (oda boyu henüz yok) eski sabit 20 — iOS'un ölçüsüz dalı.
+ * D4-4: `KocKatmani` `koniSonuY`'yi `usta/olcu` (iOS `ReaderFigure.koniSonuY` + `ReaderPresence.olcek`)
+ * ile bağlar; formül değişmedi.
  */
 export const KOC_TABAN_PAY = 20;
 /** Koç kutusunun sabit boyu (iOS `coachKutuBoyu`): metin girip çıkarken düzen titremez. */

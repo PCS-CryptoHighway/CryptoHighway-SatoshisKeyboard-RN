@@ -7,6 +7,7 @@
  * - Kademe satırı: iOS `ComboTier` merdiveni (`rehber/icerik.ts › KOMBO_BASAMAKLARI`, iOS'ta
  *   da kasıtlı EN) + «n/10» basamağı; idle'da sessiz. Renk basamağın kendi parıltısı.
  * - Yalnız bu yaprak kombo'ya abone: dokunuşta ekran kökü yeniden çizilmez (iOS sıcak yol kuralı).
+ * - Arkasında odanın aurası (D4-4, `oda/OdaAurasi`); memo, kombo saydıkça yeniden çizilmez.
  */
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -17,6 +18,8 @@ import { SkYazi } from '../../kabuk/SkYazi';
 import { KOMBO_BASAMAKLARI, basamakEtiketi, komboBasamagi } from '../../ekranlar/rehber/icerik';
 import { renk } from '../../ekranlar/rehber/renk';
 import { KOMBO_HALE_YARICAP, OkunurlukHalesi } from './koc/OkunurlukHalesi';
+import { OdaAurasi } from './oda/OdaAurasi';
+import { useOyunYerlesimi } from './yerlesim';
 
 export const RAKAM_PUNTO = 80;
 export const RAKAM_YERI = 86;
@@ -39,8 +42,16 @@ export const KomboBlogu: React.FC = () => {
   const tanim = basamak > 0 ? KOMBO_BASAMAKLARI[basamak - 1] : null;
 
   return (
-    <View testID="lfa-oyun-kombo" pointerEvents="none" style={styles.kutu}>
+    <View
+      testID="lfa-oyun-kombo"
+      pointerEvents="none"
+      style={styles.kutu}
+      // X107 — koç satırının tavanı: sayı bloğunun tepesi (kök koordinatı; yalnız yerleşimde yazılır).
+      onLayout={e => useOyunYerlesimi.getState().komboOlc(e.nativeEvent.layout.y)}
+    >
       <View style={styles.rakamYeri}>
+        {/* D4-4: odanın aurası sayının arkasında — «sayı bir ışık kaynağı». Memo: dokunuşta çizilmez. */}
+        <OdaAurasi />
         <Text
           testID="lfa-oyun-kombo-rakam"
           style={[styles.rakam, { color: r.vurgu, fontSize: rakamPuntosu(kombo) }]}
