@@ -110,7 +110,7 @@ it('sonuç yokken boş; gelince kart: kademe etiketi, başlık, TRY AGAIN, kolon
   // Sayım 0,35'te başlar, 0,7 sn sürer; sonunda tam değer.
   ilerle(1100);
   await bekle();
-  expect(metin(r, 'lfa-sonuc-skor')).toBe('1,000,000');
+  expect(metin(r, 'lfa-sonuc-skor')).toBe('1000000'); // iOS karesiyle aynı: en_US_POSIX gruplamaz
   expect(metin(r, 'lfa-sonuc-aps')).toBe('14');
 });
 

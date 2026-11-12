@@ -32,7 +32,7 @@ kosulluBlok(iosVar, 'IOS')('iOS kaynağı — RN sayıları buradan', () => {
     expect(CERCEVE_ALT_OPAKLIK).toBe(0.08);
     expect(SABIT.celikArduvaz).toBe('64748B');
   });
-  it('sayılar: rakam+nokta süzgeci, en_US_POSIX gruplama, APS tam sayı; gün birimi; eşya adı', () => {
+  it('sayılar: rakam+nokta süzgeci, en_US_POSIX (gruplamasız), APS tam sayı; gün birimi; eşya adı', () => {
     const k = host();
     expect(k).toMatch(/let cleaned = s\.filter \{ \$0\.isNumber \|\| \$0 == "\." \}\s*guard !cleaned\.isEmpty else \{ return nil \}/);
     expect(k).toMatch(/nf\.locale = Locale\(identifier: "en_US_POSIX"\)/);
@@ -148,8 +148,9 @@ it('nadir kademe; sayı çözümü ve biçimleri; gün; eşya adı; zincir sayı
   expect(sayiCoz('42.5')).toBe(42.5);
   expect(sayiCoz('—')).toBeNull();
   expect(sayiCoz('')).toBeNull();
-  expect(skorMetni(1_000_000)).toBe('1,000,000');
-  expect(skorMetni(999.6)).toBe('1,000');
+  // iOS en_US_POSIX biçimleyicisi gruplamaz (ICU `0.######`; iOS karesi «1000000»).
+  expect(skorMetni(1_000_000)).toBe('1000000');
+  expect(skorMetni(999.6)).toBe('1000');
   expect(skorMetni(12)).toBe('12');
   expect(apsMetni(14.4)).toBe('14');
   expect(gunMetni(3, 'en')).toBe('3d');

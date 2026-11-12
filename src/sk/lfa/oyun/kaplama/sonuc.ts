@@ -8,7 +8,6 @@
  * Bilinen farklar (RN'de yok): kazanılmış mantralar (`MantraVault.earnedTexts`, RN'de yazar yok → havuz 14 satır) ·
  * TME adlandırma şeridi · streak hatırlatıcı bildirimi · `signalVM` zincir sayısı yedeği (yalnız sunucu yükü).
  */
-import { grupla } from '../../../para/sanalDolar';
 import { HAT_RENGI, type KimlikHatti } from '../../../ekranlar/salon/kimlik';
 import { kademeBilgisi } from '../../../ekranlar/defterler/sicil/envanter';
 import type { LFAOmegatsuResult } from '../../../../store/LFA/lfaSoket';
@@ -59,8 +58,12 @@ export const sayiCoz = (s: string): number | null => {
   const n = Number(temiz);
   return Number.isFinite(n) ? n : null;
 };
-/** Binlik virgül, ondalık yok — `en_US_POSIX` (kartın geri kalanı EN; iOS dilden bağımsız). */
-export const skorMetni = (v: number): string => grupla(String(Math.round(v)), ',');
+/**
+ * Tam sayı, GRUPLAMASIZ. iOS `formatScoreNumber` `NumberFormatter(.decimal, en_US_POSIX)` kullanır; yorumu «binlik virgül»
+ * der ama en_US_POSIX'in ICU deseni `0.######`tır — cihazda «1000000» basar (Blok 568 iOS karesi `ios-sonuc-{en,tr}.png`,
+ * `stageProbeResult` displayScore "1,000,000" → 1000000). Eşlik gerçek çıktıyladır, yorumla değil.
+ */
+export const skorMetni = (v: number): string => String(Math.round(v));
 /** Düz tam sayı. */
 export const apsMetni = (v: number): string => String(Math.round(v));
 
