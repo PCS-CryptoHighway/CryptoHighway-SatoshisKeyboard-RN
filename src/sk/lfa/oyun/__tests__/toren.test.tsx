@@ -102,6 +102,7 @@ describe('zirve hafızası (saf)', () => {
     expect(zirveAc(150, 200).gosterildi).toBe(true);
     const d = zirveAc(150, 10);
     expect(zirveAdim(d, 120, false)).toBe(false);
+    expect(zirveAdim(d, 150, false)).toBe(false); // rekora EŞİT: geçmedi (iOS `v > senseiRememberedPeak`)
     expect(zirveAdim(d, 151, true)).toBe(false); // koç konuşuyor
     expect(zirveAdim(d, 152, false)).toBe(true);
     expect(zirveAdim(d, 300, false)).toBe(false); // bir kez

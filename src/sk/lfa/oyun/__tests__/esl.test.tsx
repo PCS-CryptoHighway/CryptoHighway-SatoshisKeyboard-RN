@@ -405,6 +405,18 @@ describe('ekranda: dünya, halkalar, etiket, APS, ray, lento', () => {
     expect(bul(r, 'lfa-oyun-aps-sayi')[0].props.children).toBe('0');
   });
 
+  it('3 · yüzey vuruşu (Normal ve Dash) APS damgası bırakır', () => {
+    const r = ciz(<LfaOyunEkrani />);
+    const y = r.root.findAll(n => n.props.testID === 'lfa-oyun-yuzey' && n.props.onTouchStart)[0];
+    const olay = (id: number, dy: number) => ({ nativeEvent: { changedTouches: [{ identifier: id, pageX: 100, pageY: 100 + dy }] } });
+    const t0 = Date.now();
+    act(() => {
+      y.props.onTouchStart(olay(1, 0)); y.props.onTouchEnd(olay(1, 0));
+      y.props.onTouchStart(olay(2, 0)); y.props.onTouchEnd(olay(2, 40));
+    });
+    expect(apsSay(t0 + 10)).toBe(2);
+  });
+
   it('3 · her vuruş APS damgası bırakır: yüzey, TAP, ULTI, ONE', () => {
     act(() => useLFAStore.setState({ canUltimate: true }));
     const r = ciz(<AksiyonRayi />);
