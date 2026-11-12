@@ -9,15 +9,17 @@
  *   · `firstLaunchDisclaimerBlocking` → yasal uyarı katmanı açık
  *   · LFA'da ASLA (oyun bölünmez) → oynanan LFA rotası
  *   · `trialCeremonyActive` (Blok 279) → deneme sineması açık (`deneme/torenBayragi.ts`)
+ *   · `dropPopupActive` (Blok 569) → LFA eşya düşüşü kartı (`lfa/oyun/kaplama/dropBayragi.ts`)
  * Ölçüldü, RN'de YOK (kapı boş geçer, uydurma bayrak yazılmaz): Omegatsu modalı,
  * coachmark spotlight, Welcome Carousel, FounderPeak, SetCompletion, IdentityReveal,
- * drop popup, doctrine investiture, wallet milestone, pack reveal, Dojo kartları,
+ * doctrine investiture, wallet milestone, pack reveal, Dojo kartları,
  * streak guard, para yüzeyi.
  */
 import { useTorenKuyrugu } from '../ilerleme/durum';
 import { useSkDurum } from '../../kabuk/durum';
 import { useYasal } from '../../uyanis/yasal/yasal';
 import { denemeToreniBayragi } from '../../deneme/torenBayragi';
+import { dropPopupBayragi } from '../../lfa/oyun/kaplama/dropBayragi';
 
 /** LFA OYUN rotaları (Classic sekmesi `LFA` + iki oyun ekranı; SK'de itilen `LFA`). */
 export const LFA_ROTALARI: readonly string[] = ['LFA', 'LFAMiniScreen', 'LFALaserScreen'];
@@ -29,4 +31,5 @@ export const otomatikSessiz = (): boolean =>
   useTorenKuyrugu.getState().kuyruk.length === 0 &&
   !useSkDurum.getState().cekmeceAcik &&
   !useYasal.getState().acik &&
-  !denemeToreniBayragi.aktif();
+  !denemeToreniBayragi.aktif() &&
+  !dropPopupBayragi.aktif();

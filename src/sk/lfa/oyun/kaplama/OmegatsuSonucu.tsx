@@ -11,7 +11,9 @@
  *   oda açık satırı. Çıkış `reveal` 0,22, ölçek 0,96; `omegatsuResult` kapanışta sıfırlanır (bekleyen pop 0,30 sonra).
  * Yan etkiler (iOS `UserDefaults`): `lfaTryAgainMessageIndex` +1 · `lfaAllTimeBestScore` (sessiz tohum) ·
  *   `firstStreakEverShown` · `lfaLastChainTs` / `lfaLastChainStreak` (streak > 0) · `lfaPeakCombo` mührü (koç kaydı).
- * Bilinen farklar: ses yok · `ItemDropPopup` (kapanıştan 0,18 sn sonra) bu blokta değil · TME adlandırma şeridi yok ·
+ * Drop varsa kapanıştan 0,18 sn sonra eşya düşüşü kartı (`EsyaDususu`, iOS `ItemDropPopup`; Blok 569) açılır; bayrağı
+ *   (`dropPopupBayragi`, iOS `CelebrationExclusion.dropPopupActive`) kapanış ANINDA yanar, kart kapanınca söner.
+ * Bilinen farklar: ses yok · TME adlandırma şeridi yok ·
  *   kazanılmış mantralar yok (havuz 14) · zincir sayısı yalnız sunucu yükünden (`signalVM` yedeği yok) · kademe çizgisi
  *   degrade yerine üst opaklıkla düz · gölgeler ve `blur` yok (hale radyal degrade) · streak hatırlatıcısı ve
  *   `userVM`/`marketplaceVM` tazelemeleri yok · kart oyun ekranının üstünde (iOS'ta uygulama kökünde; rota D4-7).
@@ -36,7 +38,7 @@ import { p1xMetni, seciliParaDili } from '../../../para/sanalDolar';
 import { renkDizesi, useTema } from '../../../tema';
 import { HAREKET_IOS } from '../../../tema/tokens';
 import { yay as yayDonustur } from '../../../tema/roller';
-import { efektDegerleri } from '../../../ekranlar/ayarlar/efekt';
+import { efektDegerleri, efektTuketicisiKaydet } from '../../../ekranlar/ayarlar/efekt';
 import { skDil } from '../../../kabuk/dil';
 import { fx } from '../../../fx/fx';
 import { oyunT, oyunTf } from '../dil';
@@ -44,6 +46,12 @@ import { durust, useHareketKapisi, type HareketKapisi } from '../hareket';
 import { ZIRVE_ANAHTARI, zirveMuhru } from './zirve';
 import { TRAVMA } from './patlama';
 import { sars } from './sarsinti';
+import { EsyaDususu } from './EsyaDususu';
+import { dropPopupBayragi } from './dropBayragi';
+import { dropTuru } from './drop';
+import { queryClient } from '../../../../providers/QueryProvider';
+import { useAuthStore } from '../../../../store/authStore';
+import type { LFADropInfo } from '../../../../store/LFA/lfaSoket';
 import {
   ILK_SERI_ANAHTARI, KART, MESAJ_INDEKS_ANAHTARI, MUGETSU_ESIGI, MUGETSU_FLAS, REKOR_ANAHTARI, SON_ZINCIR,
   ZAMANLAMA, apsMetni, bonusVarMi, cerceveSiddeti, esyaAdi, gunMetni, isiSayaci, kademeRengi, kutlamaHaptigi, rekorDegerlendir,
@@ -60,15 +68,81 @@ const AD_RENGI: Record<EsyaKademesi, 'colorTextDark' | 'brandBlue' | 'kademeAnci
 
 // ── Host (iOS `ceremonyEngaged` kapısı: sonuç yokken gövde boş) ───────────────────────────
 
+/**
+ * iOS `ownedCodes`: kullanıcının eşya listesinden `quantity > 0` kodları — host'un ZATEN elindeki değer, düz küme
+ * («bu drop öncesi» alt sınır). RN'de liste react-query önbelleğinde (`['user-items', uid, …]`); hiç okunmadıysa `null`.
+ */
+const sahipKodlari = (): ReadonlySet<string> | null => {
+  const uid = useAuthStore.getState().user?.uid;
+  if (!uid) return null;
+  const listeler = queryClient
+    .getQueriesData<Array<{ itemCode?: string | null; quantity: number }>>({ queryKey: ['user-items', uid] })
+    .map(([, veri]) => veri)
+    .filter((veri): veri is Array<{ itemCode?: string | null; quantity: number }> => Array.isArray(veri));
+  if (listeler.length === 0) return null;
+  return new Set(listeler.flat().filter(e => e.quantity > 0 && e.itemCode).map(e => e.itemCode as string));
+};
+
 export const OmegatsuSonucu: React.FC = () => {
   const sonuc = useLFAStore(s => s.omegatsuResult);
   const [gosterilen, setGosterilen] = useState<{ id: number; sonuc: LFAOmegatsuResult } | null>(null);
+  const [dusus, setDusus] = useState<{ id: number; drop: LFADropInfo; sahip: ReadonlySet<string> | null } | null>(null);
   const sayac = useRef(0);
+  const dropZamani = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     if (sonuc) setGosterilen({ id: ++sayac.current, sonuc });
   }, [sonuc]);
-  if (!gosterilen) return null;
-  return <SonucKarti key={gosterilen.id} sonuc={gosterilen.sonuc} bitti={() => setGosterilen(g => (g?.id === gosterilen.id ? null : g))} />;
+  useEffect(() => {
+    // Eşya düşüşü kartı «celebrations» (beklenti/karaltı) ve «intensity» (dikiş, hale nefesi) kanallarını OKUR:
+    // Ayarlar paneli satırları kilitsiz gösterir (A-15 sözü).
+    efektTuketicisiKaydet('celebrations');
+    efektTuketicisiKaydet('intensity');
+    return () => {
+      if (dropZamani.current) clearTimeout(dropZamani.current);
+      dropPopupBayragi.sondur();
+    };
+  }, []);
+  /** iOS `completeDismiss` drop dalı: bayrak ANINDA, 0,18 sn sonra `selectionChange` + kart. */
+  const dropDustu = (drop: LFADropInfo) => {
+    dropPopupBayragi.yak();
+    const sahip = sahipKodlari();
+    if (dropZamani.current) clearTimeout(dropZamani.current);
+    dropZamani.current = setTimeout(() => {
+      dropZamani.current = null;
+      fx.his('secim');
+      setDusus({ id: ++sayac.current, drop, sahip });
+    }, ZAMANLAMA.dropPopupSn * 1000);
+  };
+  /** iOS `onDismiss`: `.dismiss` + `light` (ses yok), bayrak söner. */
+  const dususKapandi = (id: number) => {
+    fx.his('light');
+    setDusus(d => (d?.id === id ? null : d));
+    dropPopupBayragi.sondur();
+  };
+  return (
+    <>
+      {gosterilen ? (
+        <SonucKarti
+          key={gosterilen.id}
+          sonuc={gosterilen.sonuc}
+          dropDustu={dropDustu}
+          bitti={() => setGosterilen(g => (g?.id === gosterilen.id ? null : g))}
+        />
+      ) : null}
+      {dusus ? (
+        <EsyaDususu
+          key={dusus.id}
+          tur={dropTuru(kademeBilgisi(dusus.drop.level).tier)}
+          ad={dusus.drop.itemName}
+          itemCode={dusus.drop.itemCode}
+          imageUrl={dusus.drop.imageUrl || null}
+          kademe={kademeBilgisi(dusus.drop.level).tier}
+          sahip={dusus.sahip}
+          kapandi={() => dususKapandi(dusus.id)}
+        />
+      ) : null}
+    </>
+  );
 };
 
 // ── Sayım (iOS `CountingText`: kare kare biçimlenir) ───────────────────────────────────────
@@ -101,7 +175,7 @@ const Sayim: React.FC<{ hedef: number; bicim: (v: number) => string; kapi: Harek
 
 // ── Kart ───────────────────────────────────────────────────────────────────────────────────
 
-const SonucKarti: React.FC<{ sonuc: LFAOmegatsuResult; bitti: () => void }> = ({ sonuc, bitti }) => {
+const SonucKarti: React.FC<{ sonuc: LFAOmegatsuResult; bitti: () => void; dropDustu: (drop: LFADropInfo) => void }> = ({ sonuc, bitti, dropDustu }) => {
   const tema = useTema();
   const r = tema.renk;
   const hat = useSecimler(s => s.yururluk) as KimlikHatti | null;
@@ -267,6 +341,7 @@ const SonucKarti: React.FC<{ sonuc: LFAOmegatsuResult; bitti: () => void }> = ({
     fx.his('light');
     // iOS `completeDismiss`: sonuç hemen sıfırlanır (kapı `dismissLinger` ile çıkış süresince açık kalır).
     useLFAStore.getState().clearOmegatsuResult();
+    if (sonuc.drop) dropDustu(sonuc.drop);
     const k = kapi.current;
     const cik = (v: Animated.Value, to: number) =>
       durust(v, to, k, () => Animated.timing(v, { toValue: to, duration: sn(ZAMANLAMA.cikisSn), easing: Easing.out(Easing.ease), useNativeDriver: true }));

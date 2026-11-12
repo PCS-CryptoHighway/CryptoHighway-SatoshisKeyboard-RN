@@ -383,7 +383,9 @@ TUM = {
     "src/sk/lfa/oyun/AksiyonRayi.tsx": {"heavy": 2, "medium": 1, "success": 1},
     "src/sk/lfa/oyun/DokunmaYuzeyi.tsx": {"heavy": 1, "medium": 1},
     "src/sk/lfa/oyun/kaplama/PatlamaKatmani.tsx": {"dinamik": 1},
-    "src/sk/lfa/oyun/kaplama/OmegatsuSonucu.tsx": {"dinamik": 1, "light": 2, "success": 1},  # Blok 568 sonuç: `kutlamaHaptigi` merdiveni (dinamik) · kolon tıkları + kapanış .light · MUGETSU .successPop
+    "src/sk/lfa/oyun/kaplama/OmegatsuSonucu.tsx": {"dinamik": 1, "light": 3, "secim": 1, "success": 1},  # Blok 568 sonuç: `kutlamaHaptigi` merdiveni (dinamik) · kolon tıkları + kapanış .light · MUGETSU .successPop  # Blok 569 drop host: 0,18 `.combo`+`.selectionChange` · `onDismiss` `.dismiss`+`.light` (LFAOmegatsuResultHost)
+    "src/sk/lfa/oyun/kaplama/EsyaDususu.tsx": {"dinamik": 3, "light": 2},  # Blok 569 ItemDropPopup: `acilisHaptigi` (kart + toast) ve `dikisHaptigi` merdivenleri (dinamik) · `dismissNow` `.light` (kart + toast)
+    "src/sk/lfa/oyun/kaplama/drop.ts": {"heavy": 3, "secim": 1, "success": 3},  # Blok 569 `acilisHaptigi` tablosu — ItemDropPopup startAnimation: basic `.selectionChange` · normal/paragon `.successPop` · ancient `.heavy` + 1,2 `.successPop` · primal `.heavy` + 0,7 `.heavy` + 1,4 `.successPop`
     "src/sk/lfa/oyun/kaplama/sonuc.ts": {"heavy": 3, "light": 2, "medium": 1, "secim": 1, "success": 3},  # Blok 568 `kutlamaHaptigi` tablosu — LFAOmegatsuResultHost playTierCelebration + 0,50 selectionChange / 0,85 light  # Blok 568 kademe ilanı `fx.his(ilan.his)` — tür `kademeIlani` (patlama.ts: success · heavy · medium; TierAnnouncerWatcher)
     "src/sk/lfa/oyun/LentoSeridi.tsx": {"light": 1},
     "src/sk/lfa/oyun/kaplama/Toren.tsx": {"medium": 1},  # D4-6 Dōjō ritüeli  # Blok 563 📖 el kitabı (iOS RDLInfoButton hapticFeedback())

@@ -43,20 +43,22 @@ export const useHareketKapisi = () => {
 export type HareketKapisi = { az: boolean; hareket: boolean };
 
 /**
- * iOS `RDLMotion.honest(asıl)`: «motion» kapalı → animasyonsuz, değer anında oturur (null döner);
+ * iOS `RDLMotion.honest(asıl, travel:)`: «motion» kapalı → animasyonsuz, değer anında oturur (null döner);
  * Reduce Motion → 0,12 sn easeInOut; değilse asıl animasyon. Hepsi yerel sürücüde.
+ * `yolAlir = false` (iOS `travel: false`, yalnız opaklık/renk): Reduce Motion asıl animasyonu değiştirmez.
  */
 export const durust = (
   v: Animated.Value,
   to: number,
   k: HareketKapisi,
   asil: () => Animated.CompositeAnimation,
+  yolAlir = true,
 ): Animated.CompositeAnimation | null => {
   if (!k.hareket) {
     v.setValue(to);
     return null;
   }
-  if (k.az) {
+  if (k.az && yolAlir) {
     return Animated.timing(v, { toValue: to, duration: DURUST_SURE * 1000, easing: Easing.inOut(Easing.ease), useNativeDriver: true });
   }
   return asil();

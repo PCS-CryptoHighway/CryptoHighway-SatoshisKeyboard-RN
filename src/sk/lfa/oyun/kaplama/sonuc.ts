@@ -216,7 +216,7 @@ export const ZAMANLAMA = {
   surpurme: { sureSn: 0.9, sifirSn: 0.85 },
   /** DAY ONE kapsülü: yay 0,5/0,6, 2,6 sn sonra 0,3 sn easeOut. */
   ilkSeri: { yay: { response: 0.5, dampingFraction: 0.6 }, sureSn: 2.6, cikisSn: 0.3 },
-  /** Kapanıştan 0,18 sn sonra drop popup'ı (bu blokta yok). */
+  /** Kapanıştan 0,18 sn sonra eşya düşüşü kartı (Blok 569, `EsyaDususu`). */
   dropPopupSn: 0.18,
   /** Arka karartma. */
   karartma: 0.45,
