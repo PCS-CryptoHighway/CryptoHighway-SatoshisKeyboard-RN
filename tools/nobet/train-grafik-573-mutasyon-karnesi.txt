@@ -1,0 +1,47 @@
+# RN Blok 573 · R-B Train grafiği — elle mutasyon karnesi (2026-11-13)
+# Koşum: SK_IOS_KOK=<proje>/IOS-ayna-25d5 SK_IOS_REF=25d54998 python3 tools/nobet/train_grafik_573_mutasyon.py
+# Sınav: src/sk/ekranlar/train/__tests__/grafik.test.tsx · kırmızı = TUTTU
+
+## Tur 1 (9ec14b56): 31/37 — 3 çapa (prettier biçimi), M25 · M30 · M37 kaçtı
+## Tur 2 (çapa onarımı + B4 pencere sınavı + B5 OFFLINE ortalama rengi):
+M1 mumSayisi 39 TUTTU
+M2 zaman payı 30 TUTTU
+M3 tik hacmi sıfırlanır TUTTU
+M4 yeni mum floor yerine ceil TUTTU
+M5 konum en az 1 yok TUTTU
+M6 mum fitil denetimi yok TUTTU
+M7 OFFLINE renk ters TUTTU
+M8 ay aralığı kabul TUTTU
+M9 geri çekilme tavanı 60 TUTTU
+M10 4xx kalıcı değil TUTTU
+M11 503 ulaşılamadı TUTTU
+M12 isaretY tek tur TUTTU
+M13 sayfa: kırpma yok TUTTU
+M14 sayfa: eksen genişliği düşülmez TUTTU
+M15 sayfa: bant başlangıcı x1 TUTTU
+M16 sayfa: bar önceliği yok TUTTU
+M17 sayfa: fiyat ekseni sürüklemesi açık TUTTU
+M18 sayfa: log eksen yok TUTTU
+M19 sayfa: hacim rengi ters TUTTU
+M20 sayfa: ölçek kapsamı yok TUTTU
+M21 sayfa: dikey kesir yok TUTTU
+M22 sayfa: ölçek her seferinde TUTTU
+M23 sayfa: eksen etiketi hep açık TUTTU
+M24 sayfa: işaret etiket kaçışı yok TUTTU
+M25 KATMAN_JS kirp sınırı KAÇTI
+M26 köprü: </ kaçışı yok TUTTU
+M27 çevirici: alan sınırı yok TUTTU
+M28 çevirici: sıfır fiyat kabul TUTTU
+M29 bileşen: IV yokken istek TUTTU
+M30 bileşen: tik kısılmaz TUTTU
+M31 bileşen: yeni mumda yeniden istek yok TUTTU
+M32 bileşen: perp spot tik alır TUTTU
+M33 bileşen: soluk örtü yok TUTTU
+M34 bileşen: 40 yerine sabit 50 TUTTU
+M35 bileşen: boş yanıt mumları siler KAÇTI
+M36 bileşen: cizimYok satırı yok TUTTU
+M37 bileşen: ortalama rengi OFFLINE amber kalır TUTTU
+== 35/37 tuttu
+
+## M35 sonrası: B9 eklendi (boş yanıt son mumları silmez) → M35 elle yeniden: TUTTU → 36/37
+## Eşdeğer (gerekçeli): M25 KATMAN_JS kirp'te '!(h>0)' koşulu — alt = min(h, …) ≤ h ve üst = max(0, …) ≥ 0; h ≤ 0 iken alt > üst hiç tutmaz, sonuç iki hâlde de null. iOS Swift'te de aynı fazlalık var (birebir).

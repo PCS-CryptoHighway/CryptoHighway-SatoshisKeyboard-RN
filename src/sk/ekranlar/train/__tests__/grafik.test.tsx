@@ -1409,6 +1409,26 @@ describe('B · TrainGrafigi bileşeni', () => {
       close: 112,
       hacim: 5,
     });
+    // Pencere başına TEK uygulama (iOS `throttle(0.25, latest: true)`): 50 ms arayla iki tik, ilk pencere kapanınca
+    // gelen üçüncü tik yeni pencereyi açar → 330 ms'de yalnız bir yazım, 580 ms'de iki.
+    enjekte = [];
+    act(() => {
+      fiyatDeposu.fiyatlariAl({ prices: { BTCUSDT: 114 } });
+    });
+    await bekle(50);
+    act(() => {
+      fiyatDeposu.fiyatlariAl({ prices: { BTCUSDT: 115 } });
+    });
+    await bekle(220);
+    act(() => {
+      fiyatDeposu.fiyatlariAl({ prices: { BTCUSDT: 116 } });
+    });
+    await bekle(60);
+    expect(komutlar()).toStrictEqual(['guncelle']);
+    expect(arguman(enjekte[0])[0]).toMatchObject({ close: 115 });
+    await bekle(250);
+    expect(komutlar()).toStrictEqual(['guncelle', 'guncelle']);
+    expect(arguman(enjekte[1])[0]).toMatchObject({ close: 116 });
     enjekte = [];
     jest.setSystemTime(SAAT + IV * 1000);
     act(() => {
@@ -1450,8 +1470,16 @@ describe('B · TrainGrafigi bileşeni', () => {
     expect(StyleSheet.flatten(soluk[0].props.style).backgroundColor).toMatch(
       /,0\.4\)$|,0\.40*\d*\)$/,
     );
-    const renk = arguman(enjekte.filter(j => j.includes('.renk(')).at(-1)!)[0];
+    const renkler = enjekte
+      .filter(j => j.includes('.renk('))
+      .map(j => arguman(j)[0]);
+    const [canli, renk] = [renkler[0], renkler.at(-1)];
+    expect(canli.yukselen).not.toBe(canli.dusen);
+    expect(canli.ortalama).not.toBe(canli.yukselen);
     expect(renk.yukselen).toBe(renk.dusen);
+    expect(renk.yukselen).not.toBe(canli.yukselen);
+    // iOS: OFFLINE'da ortalama çizgisi de soluk (`ortalamaHex: cevrimdisi ? renk.yukselen : SKTemaHex.amber`).
+    expect(renk.ortalama).toBe(renk.yukselen);
     act(() => r.unmount());
     dil('tr');
     ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
@@ -1563,6 +1591,24 @@ describe('B · TrainGrafigi bileşeni', () => {
     await act(async () => coz([]));
     expect(satir()).toBe(DIL_TABLOSU.en['sk.terminal.hata.kaynak']);
     await bekle(1_000);
+    expect(mockKlines).toHaveBeenCalledTimes(2);
+    expect(satir()).toBeNull();
+  });
+
+  it('B9 aynı piyasanın boş yanıtı son görülen mumları silmez (iOS: soluk durur, satır yok)', async () => {
+    mockKlines.mockResolvedValueOnce(sunucuMumlari()).mockResolvedValue([]);
+    fiyatDeposu.baglantiDegisti(true);
+    ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
+    await bekle();
+    sayfaHazir();
+    await bekle();
+    expect(satir()).toBeNull();
+    // Yeni aralık → yeni mum + geçmiş yeniden istenir; sunucu boş döner.
+    jest.setSystemTime(SAAT + IV * 1000);
+    act(() => {
+      fiyatDeposu.fiyatlariAl({ prices: { BTCUSDT: 113 } });
+    });
+    await bekle(300);
     expect(mockKlines).toHaveBeenCalledTimes(2);
     expect(satir()).toBeNull();
   });
