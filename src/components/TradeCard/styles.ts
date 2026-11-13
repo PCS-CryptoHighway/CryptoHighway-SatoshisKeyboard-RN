@@ -31,6 +31,11 @@ export default StyleSheet.create({
     width: '33.33%',
     alignItems: 'flex-end',
   },
+  /** X165 · K3: bayat PnL'in yaş satırı («son görülen · N sn»). */
+  yasText: {
+    fontSize: moderateScale(10),
+    fontFamily: 'Inter-Medium',
+  },
   bodyContainer: {
     paddingHorizontal: horizontalScale(10),
     paddingVertical: verticalScale(6),

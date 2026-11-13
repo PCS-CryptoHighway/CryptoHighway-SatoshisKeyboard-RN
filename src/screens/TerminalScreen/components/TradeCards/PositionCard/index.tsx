@@ -21,7 +21,7 @@ const PositionCard = ({ id }: PositionCardProps) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'tradeCards' });
   const r = useRenk();
   const S = useStyles();
-  const { position, formatted, isProfit, isLoading } = usePositionCard(id);
+  const { position, formatted, isProfit, yas, isLoading } = usePositionCard(id);
   const { mutate: closePosition } = useClosePosition();
 
   const handleShare = useCallback(() => {
@@ -88,6 +88,7 @@ const PositionCard = ({ id }: PositionCardProps) => {
             pnlUsd={formatted.pnlUsd}
             pnlPercent={formatted.pnlPercent}
             isProfit={isProfit}
+            yas={yas}
           />
         }
       />

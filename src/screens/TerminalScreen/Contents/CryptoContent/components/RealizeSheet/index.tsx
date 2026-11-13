@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { BAYAT_GORUNURLUK, yasSatiri } from '../../../../../../services/market/pnlYasi';
 import { useUnrealizedPnl } from '../../../../../../hook/useUnrealizedPnl';
 import {
   useMarketFeed,
@@ -46,7 +47,7 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
   const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
-  const { unrealizedPnlUsd } = useUnrealizedPnl();
+  const { unrealizedPnlUsd, yas } = useUnrealizedPnl();
   const { data: positionsData } = useMarketFeed('positions');
   const { closeAll, isClosing } = useCloseAllPositions();
 
@@ -61,6 +62,8 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
 
   const pnl = parseFloat(unrealizedPnlUsd) || 0;
   const pnlColor = getPnlColor(pnl, r);
+  // X165 · KARAR 153 K3: SK_1 toplamı > 5 sn eskiyse soluk + «son görülen · N sn».
+  const satir = yasSatiri(yas);
   const handleRealize = useCallback(() => {
     closeAll();
     // Give optimistic UI time to clear, then dismiss sheet
@@ -100,9 +103,19 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
               <View style={styles.divider} />
               <View style={styles.infoRow}>
                 <Text style={styles.infoLabel}>{t('realizeSheet.unrealizedPnl')}</Text>
-                <Text style={[styles.infoValue, { color: pnlColor }]}>
-                  {formatPnl(pnl)}
-                </Text>
+                <View style={styles.degerSutunu}>
+                  <Text
+                    style={[styles.infoValue, { color: pnlColor }, satir ? styles.bayat : null]}
+                    testID={satir ? 'pnl-bayat' : undefined}
+                  >
+                    {formatPnl(pnl)}
+                  </Text>
+                  {satir ? (
+                    <Text style={styles.yas} numberOfLines={1} testID="pnl-yas">
+                      {satir}
+                    </Text>
+                  ) : null}
+                </View>
               </View>
             </View>
 
@@ -199,6 +212,18 @@ const useStyles = ekranStili(r => ({
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
     color: r('metin', K.white),
+  },
+  degerSutunu: {
+    alignItems: 'flex-end',
+  },
+  bayat: {
+    opacity: BAYAT_GORUNURLUK,
+  },
+  yas: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(10),
+    color: r('soluk', K.aFFFFFF_50),
+    marginTop: verticalScale(2),
   },
   divider: {
     height: 1,

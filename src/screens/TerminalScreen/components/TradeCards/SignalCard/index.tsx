@@ -14,7 +14,7 @@ type SignalCardProps = {
 
 const SignalCard = ({ position }: SignalCardProps) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'tradeCards' });
-  const { formatted, isProfit } = useSignalCard(position);
+  const { formatted, isProfit, yas } = useSignalCard(position);
 
   const handleShare = useCallback(() => {
     if (!formatted) return;
@@ -49,6 +49,7 @@ const SignalCard = ({ position }: SignalCardProps) => {
             pnlUsd={formatted.pnlUsd}
             pnlPercent={formatted.pnlPercent}
             isProfit={isProfit}
+            yas={yas}
           />
         }
       />

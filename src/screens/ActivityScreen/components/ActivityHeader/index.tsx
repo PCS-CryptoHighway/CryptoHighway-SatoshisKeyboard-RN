@@ -14,6 +14,7 @@ import CurrencyCard from '../../../../components/SubHeader/CurrencyCard';
 import { useWallet } from '../../../../hook/profile/profile.hook';
 import { useUserItem } from '../../../../hook/inventory/inventory.hook';
 import { ITEM_CODES } from '../../../../constants/items';
+import { yasSatiri } from '../../../../services/market/pnlYasi';
 import { useUnrealizedPnl } from '../../../../hook/useUnrealizedPnl';
 import { formatNumberShort } from '../../../../utils/price';
 import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../../../sk/sifir/yokluk';
@@ -103,7 +104,7 @@ const CurrencyIndicator = () => {
   const { navigateTo } = useAppNavigation();
   const { data: wallet, isLoading: isWalletLoading } = useWallet();
   const { data: goldItem, isLoading: isGoldLoading } = useUserItem(ITEM_CODES.GOLD);
-  const { projectedUsd, unrealizedPnlUsd, hasPositions } = useUnrealizedPnl();
+  const { projectedUsd, unrealizedPnlUsd, hasPositions, yas } = useUnrealizedPnl();
 
   const formatBalance = (value?: string | null) => {
     if (!value) return '-';
@@ -150,7 +151,8 @@ const CurrencyIndicator = () => {
         number={projectedText}
         currencyColor={r('solukIkincil', K.white40)}
         numberColor={upnlColor}
-      />
+        yasSatiri={yasSatiri(yas)}
+        />
       <CurrencyCard
         style={styles.currencyCardCompact}
         currency="USD"

@@ -19,6 +19,10 @@ export interface IPosition {
   /** Sunucunun kabul ettiği TP/SL aralığı (yalnız `/active-intel`). */
   tpSlBand?: ITpSlBand | null;
   signalLocked?: boolean;
+  /** Satırın kural sürümü (`SK_1` / `CH_13`; eski sunucuda yok). SK_1 satırının PnL'i Server'ındır (455). */
+  rulesVersion?: string;
+  /** X165 · KARAR 153 K1: SK_1 açık satırda PnL'in fiyat anı (ISO, add-only); CH_13'te yok. */
+  pnlAsOf?: string;
 }
 
 export interface ITpSlBand {

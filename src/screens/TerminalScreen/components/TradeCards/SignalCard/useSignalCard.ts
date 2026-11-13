@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { IPosition } from '../../../../../services/market/market.types';
-import { useCalculatedPnL } from '../../../../../hook/useCalculatedPnl';
+import { useSatirPnl } from '../../../../../hook/market/useSatirPnl';
 import { useLiveTicker } from '../../../../../hook/useLiveTicker';
 import { formatSmartPrice } from '../../../../../utils/formatter';
 import { p1xKisa, p1xIsaretli } from '../../../../../sk/para/sanalDolar';
@@ -10,14 +10,18 @@ export function useSignalCard(position: IPosition) {
   const { price: currentPrice, formattedPrice: formattedCurrentPrice } =
     useLiveTicker(position.symbol);
 
-  const { pnl, pnlPercent, isProfit } = useCalculatedPnL(
-    position.symbol,
-    Number(position.entryPrice),
-    1,
-    'LONG',
-    Number(position.sizeUsd),
-    position.pnlUsd,
-  );
+  // X165: SK_1 satırı Server'ın değeri + yaşı (tek ev `useSatirPnl`); öteki satır bugünkü yol.
+  const { pnl, pnlPercent, isProfit, yas } = useSatirPnl({
+    positionId: position.id,
+    symbol: position.symbol,
+    entryPrice: Number(position.entryPrice),
+    leverage: 1,
+    side: 'LONG',
+    sizeUsd: Number(position.sizeUsd),
+    pnlUsd: position.pnlUsd,
+    rulesVersion: position.rulesVersion,
+    pnlAsOf: position.pnlAsOf,
+  });
 
   const dil = seciliParaDili();
   // Teminat, boyut ve PnL P1X defteridir (Server `activeMission.controller.ts:46-48`; 100 P1X = $1)
@@ -47,5 +51,6 @@ export function useSignalCard(position: IPosition) {
   return {
     formatted,
     isProfit,
+    yas,
   };
 }

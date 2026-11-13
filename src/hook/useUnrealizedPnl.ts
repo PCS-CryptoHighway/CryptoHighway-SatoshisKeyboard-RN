@@ -5,6 +5,7 @@ import {
   EquityData,
   DEFAULT_EQUITY,
 } from '../services/market/pnl.registry';
+import { useYas } from './market/useYas';
 
 export const useUnrealizedPnl = () => {
   const [registryData, setRegistryData] = useState<EquityData>(DEFAULT_EQUITY);
@@ -65,10 +66,15 @@ export const useUnrealizedPnl = () => {
         ...registryData,
         unrealizedPnlUsd: '0',
         projectedUsd: '-',
+        asOf: undefined,
       };
     }
     return registryData;
   }, [hasPositions, registryData]);
 
-  return { ...finalData, hasPositions };
+  // X165 · KARAR 153 K3: SK_1 gözcüsünün `asOf`u varsa yaş; CH_13 yayınında yok → sayı aynen.
+  // `equityUpdate` kullanıcının TOPLAMIDIR: istemci `rulesVersion`a göre seçmez, toplamaz (KARAR 153 Ek).
+  const yas = useYas(finalData.asOf);
+
+  return { ...finalData, hasPositions, yas };
 };

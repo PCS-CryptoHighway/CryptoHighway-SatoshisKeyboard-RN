@@ -1,22 +1,39 @@
 export type PnlData = {
   pnl: number;
   positionId: string;
+  /** X165 · KARAR 153: fiyatın anı (ms, Server `asOf`); yoksa yaş bilinmez (K3: sayı aynen). */
+  asOf?: number;
 };
 
 type Listener = (data: PnlData) => void;
 
 const registry = new Map<string, Set<Listener>>();
+/**
+ * Pozisyon başına son canlı değer (X165 · K4/X159). Kart yayından SONRA kurulsa da (liste kaydırma, sekme)
+ * canlıyı kaybetmez; REST yanıtı ondan yeniyse `canliSecim` REST'i seçer. Anahtar pozisyon kimliğidir (tekil):
+ * başka hesabın satırına geçemez.
+ */
+const sonDeger = new Map<string, PnlData>();
 
-export const emitPnlUpdate = (positionId: string, rawPnl: string | number) => {
+export const emitPnlUpdate = (
+  positionId: string,
+  rawPnl: string | number,
+  asOf?: number,
+) => {
+  const pnlValue = typeof rawPnl === 'string' ? parseFloat(rawPnl) : rawPnl;
+  if (isNaN(pnlValue)) return;
+
+  const data: PnlData =
+    asOf === undefined ? { positionId, pnl: pnlValue } : { positionId, pnl: pnlValue, asOf };
+  sonDeger.set(positionId, data);
+
   const listeners = registry.get(positionId);
   if (!listeners || listeners.size === 0) return;
-
-  const pnlValue = typeof rawPnl === 'string' ? parseFloat(rawPnl) : rawPnl;
-
-  if (!isNaN(pnlValue)) {
-    listeners.forEach(listener => listener({ positionId, pnl: pnlValue }));
-  }
+  listeners.forEach(listener => listener(data));
 };
+
+/** Bu pozisyonun son canlı değeri (yoksa `undefined`). */
+export const sonCanliPnl = (positionId: string): PnlData | undefined => sonDeger.get(positionId);
 
 export const subscribePnl = (positionId: string, listener: Listener) => {
   if (!registry.has(positionId)) {
@@ -40,6 +57,8 @@ export type EquityData = {
   balanceUsd: string;
   projectedUsd: string;
   unrealizedPnlUsd: string;
+  /** X165 · KARAR 153: SK_1 gözcüsünün yayınında fiyatın anı (ms); CH_13 worker yayınında yok. */
+  asOf?: number;
 };
 
 export const DEFAULT_EQUITY: EquityData = {

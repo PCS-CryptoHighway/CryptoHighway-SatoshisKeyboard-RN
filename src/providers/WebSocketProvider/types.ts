@@ -15,13 +15,19 @@ export interface OnlineCountPayload {
   count: number;
 }
 
+/**
+ * Server `pnlUpdate` yükü (`terminal.gozcu.ts` `Sk1PnlPayload` · CH_13 worker). Alan adı `pcs` (P1X, 2 hane dize);
+ * `asOf`/`rulesVersion` yalnız SK_1 gözcüsünde (add-only, KARAR 153 K2). Çivi: `__tests__/x165Sozlesme.test.ts`.
+ */
 export interface PnlUpdatePayload {
   positionId: string;
   userId: string;
-  pnl: string | number;
+  pcs: string;
+  asOf?: string;
+  rulesVersion?: string;
 }
 
-/** Server `activeMission.worker.ts` equity yükü — değerler P1X defteri (100 P1X = $1). */
+/** Server `equity.projected.ts` `EquityPayload` — değerler P1X defteri (100 P1X = $1). */
 export interface EquityUpdatePayload {
   userId: string;
   balanceP1x: string;
@@ -29,6 +35,10 @@ export interface EquityUpdatePayload {
   baseEnergy: string;
   pendingCraftP1x: string;
   projectedP1x: string;
+  /** Fiyatın anı (ISO) — yalnız SK_1 gözcü yayınında. */
+  asOf?: string;
+  /** Yalnız gözcü yayınında ('SK_1'); istemci buna göre SEÇMEZ, toplamaz (KARAR 153 Ek). */
+  rulesVersion?: string;
 }
 
 export interface MarketPriceUpdatePayload {

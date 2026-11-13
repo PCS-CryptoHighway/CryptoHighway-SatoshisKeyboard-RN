@@ -15,6 +15,10 @@ export interface IPositionTradeCardProps extends IBaseTradeCardProps {
   entryPrice: string;
   liqudationPrice: string;
   pnlSnapshot: string;
+  /** X165: satırın kural sürümü; SK_1 PnL'i Server'ındır (455). */
+  rulesVersion?: string;
+  /** X165 · KARAR 153 K1: SK_1 PnL'inin fiyat anı (ISO). */
+  pnlAsOf?: string;
   source: 'SIGNAL' | 'MANUAL';
   tpPrice?: string;
   slPrice?: string;

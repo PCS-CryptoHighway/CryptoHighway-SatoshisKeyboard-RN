@@ -5,6 +5,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { BAYAT_GORUNURLUK, yasSatiri } from '../../../../../../services/market/pnlYasi';
 import { useUnrealizedPnl } from '../../../../../../hook/useUnrealizedPnl';
 import { useMarketFeed } from '../../../../../../hook/market/market.hook';
 import { IPosition } from '../../../../../../services/market/market.types';
@@ -48,7 +49,7 @@ const UPnlBar = ({ onPress }: UPnlBarProps) => {
   const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
-  const { unrealizedPnlUsd, hasPositions } = useUnrealizedPnl();
+  const { unrealizedPnlUsd, hasPositions, yas } = useUnrealizedPnl();
   const { data: positionsData } = useMarketFeed('positions');
 
   // Get open positions count
@@ -66,6 +67,8 @@ const UPnlBar = ({ onPress }: UPnlBarProps) => {
   const pnl = parseFloat(unrealizedPnlUsd) || 0;
   const pnlColor = getPnlColor(pnl, r);
   const bgColor = getBgColor(pnl, r);
+  // X165 · KARAR 153 K3: SK_1 toplamı > 5 sn eskiyse soluk + «son görülen · N sn».
+  const satir = yasSatiri(yas);
 
   return (
     <Pressable
@@ -73,9 +76,17 @@ const UPnlBar = ({ onPress }: UPnlBarProps) => {
       onPress={onPress}
     >
       <Text style={styles.label}>uPNL</Text>
-      <Text style={[styles.value, { color: pnlColor }]}>
+      <Text
+        style={[styles.value, { color: pnlColor }, satir ? styles.bayat : null]}
+        testID={satir ? 'pnl-bayat' : undefined}
+      >
         {formatPnl(pnl)}
       </Text>
+      {satir ? (
+        <Text style={styles.yas} numberOfLines={1} testID="pnl-yas">
+          {satir}
+        </Text>
+      ) : null}
       <View style={styles.spacer} />
       <Text style={styles.openCount}>
         {t('upnlBar.openCount', { count: openCount })}
@@ -106,6 +117,15 @@ const useStyles = ekranStili(r => ({
   value: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
+    marginLeft: horizontalScale(8),
+  },
+  bayat: {
+    opacity: BAYAT_GORUNURLUK,
+  },
+  yas: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(10),
+    color: r('soluk', K.aFFFFFF_50),
     marginLeft: horizontalScale(8),
   },
   spacer: {

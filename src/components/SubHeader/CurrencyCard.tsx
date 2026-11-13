@@ -7,6 +7,7 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { kurEtiketi } from '../../sk/para/kurAdi';
+import { BAYAT_GORUNURLUK } from '../../services/market/pnlYasi';
 
 type CurrencyCardProps = {
   currency: string;
@@ -14,6 +15,11 @@ type CurrencyCardProps = {
   style?: StyleProp<ViewStyle>;
   currencyColor?: string;
   numberColor?: string;
+  /**
+   * X165 · KARAR 153 K3: bayat değerin yaş satırı («son görülen · N sn»). Dar hücrede etiket satırının yerini alır
+   * (SK pazar listesinin aynı rolü, RN `SkPazarListesi` / iOS `SKPazarListesi`), değer soluk.
+   */
+  yasSatiri?: string | null;
 };
 
 const CurrencyCard: React.FC<CurrencyCardProps> = ({
@@ -22,6 +28,7 @@ const CurrencyCard: React.FC<CurrencyCardProps> = ({
   style,
   currencyColor,
   numberColor,
+  yasSatiri,
 }) => {
   const { theme } = useTheme();
   return (
@@ -38,13 +45,15 @@ const CurrencyCard: React.FC<CurrencyCardProps> = ({
           { color: currencyColor ?? theme.colors.text.muted2 },
         ]}
       >
-        {kurEtiketi(currency)}
+        {yasSatiri ?? kurEtiketi(currency)}
       </Text>
       <Text
         style={[
           styles.text,
           { color: numberColor ?? theme.colors.text.muted2 },
+          yasSatiri ? styles.bayat : null,
         ]}
+        testID={yasSatiri ? 'pnl-bayat' : undefined}
       >
         {number}
       </Text>
@@ -66,5 +75,8 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
+  },
+  bayat: {
+    opacity: BAYAT_GORUNURLUK,
   },
 });

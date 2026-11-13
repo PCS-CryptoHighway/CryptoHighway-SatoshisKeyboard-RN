@@ -21,7 +21,8 @@ import { formatSmartPrice } from '../../utils/formatter';
 // Size, Net Value ve PnL P1X defteridir (Server `activeMission.controller.ts:46-48`; 100 P1X = $1)
 // → `p1xKisa`; fiyatlar gerçek $ (aynen).
 import { p1xKisa } from '../../sk/para/sanalDolar';
-import { useCalculatedPnL } from '../../hook/useCalculatedPnl';
+import { useSatirPnl } from '../../hook/market/useSatirPnl';
+import { BAYAT_GORUNURLUK, yasSatiri } from '../../services/market/pnlYasi';
 import { kaldiracTamMetni, seciliParaDili } from '../../sk/sayi/sayi';
 
 const PositionCard: React.FC<IPositionTradeCardProps> = ({
@@ -34,6 +35,8 @@ const PositionCard: React.FC<IPositionTradeCardProps> = ({
   entryPrice,
   liqudationPrice,
   pnlSnapshot,
+  rulesVersion,
+  pnlAsOf,
   source,
   tpPrice,
   slPrice,
@@ -63,6 +66,8 @@ const PositionCard: React.FC<IPositionTradeCardProps> = ({
       <PositionCardSummaryBody
         positionId={positionId}
         pnlSnapshot={pnlSnapshot}
+        rulesVersion={rulesVersion}
+        pnlAsOf={pnlAsOf}
         symbol={symbol}
         entryPrice={entryPrice}
         leverage={leverage}
@@ -81,6 +86,8 @@ const PositionCard: React.FC<IPositionTradeCardProps> = ({
           liqudationPrice={liqudationPrice}
           positionId={positionId}
           pnlSnapshot={pnlSnapshot}
+          rulesVersion={rulesVersion}
+          pnlAsOf={pnlAsOf}
           symbol={symbol}
           side={side}
           source={source}
@@ -173,6 +180,8 @@ const PositionCardSummaryBody = React.memo(
   ({
     positionId,
     pnlSnapshot,
+    rulesVersion,
+    pnlAsOf,
     leverage,
     side,
     size,
@@ -184,6 +193,8 @@ const PositionCardSummaryBody = React.memo(
   }: {
     positionId: string;
     pnlSnapshot: string;
+    rulesVersion?: string;
+    pnlAsOf?: string;
     symbol: string;
     entryPrice: string;
     leverage: number;
@@ -196,17 +207,23 @@ const PositionCardSummaryBody = React.memo(
     const { theme } = useTheme();
     const setSelectedCoin = useCoinStore(state => state.setSelectedCoin);
     const { mutate: closePosition } = useClosePosition();
-    const { pnl, formattedPercent, isProfit } = useCalculatedPnL(
+    // X165: SK_1 satırı Server'ın değeri + yaşı (tek ev `useSatirPnl`); CH_13 bugünkü yol.
+    const { pnl, formattedPercent, isProfit, yas } = useSatirPnl({
+      positionId,
       symbol,
-      parseFloat(entryPrice),
+      entryPrice: parseFloat(entryPrice),
       leverage,
       side,
-      parseFloat(size),
-      pnlSnapshot,
-    );
+      sizeUsd: parseFloat(size),
+      pnlUsd: pnlSnapshot,
+      rulesVersion,
+      pnlAsOf,
+    });
     const pnlColor = isProfit ? theme.colors.tradeBuy : theme.colors.tradeSell;
     const sign = isProfit ? '+' : '-';
     const displayPnl = sign + p1xKisa(Math.abs(pnl), seciliParaDili());
+    const satir = yasSatiri(yas);
+    const soluk = satir ? { opacity: BAYAT_GORUNURLUK } : null;
     return (
       <View style={[styles.headerRow]}>
         <Pressable
@@ -217,7 +234,7 @@ const PositionCardSummaryBody = React.memo(
             }
           }}
         >
-          <Text style={[styles.headerText, { color: pnlColor }]}>
+          <Text style={[styles.headerText, { color: pnlColor }, soluk]}>
             {formattedPercent}
           </Text>
         </Pressable>
@@ -239,9 +256,21 @@ const PositionCardSummaryBody = React.memo(
             }
           }}
         >
-          <Text style={[styles.headerText, { color: pnlColor }]}>
+          <Text
+            style={[styles.headerText, { color: pnlColor }, soluk]}
+            testID={satir ? 'pnl-bayat' : undefined}
+          >
             {displayPnl}
           </Text>
+          {satir ? (
+            <Text
+              style={[styles.yasText, { color: theme.colors.text.muted2 }]}
+              numberOfLines={1}
+              testID="pnl-yas"
+            >
+              {satir}
+            </Text>
+          ) : null}
         </Pressable>
       </View>
     );
@@ -256,6 +285,8 @@ const PositionCardBody = React.memo(
     liqudationPrice,
     positionId,
     pnlSnapshot,
+    rulesVersion,
+    pnlAsOf,
     symbol,
     side,
     source,
@@ -269,6 +300,8 @@ const PositionCardBody = React.memo(
     liqudationPrice: string;
     positionId: string;
     pnlSnapshot: string;
+    rulesVersion?: string;
+    pnlAsOf?: string;
     symbol: string;
     side: 'LONG' | 'SHORT';
     source: 'SIGNAL' | 'MANUAL';
@@ -278,14 +311,17 @@ const PositionCardBody = React.memo(
   }) => {
     const { theme } = useTheme();
     const { t } = useTranslation();
-    const { isProfit } = useCalculatedPnL(
+    const { isProfit } = useSatirPnl({
+      positionId,
       symbol,
-      parseFloat(entryPrice),
+      entryPrice: parseFloat(entryPrice),
       leverage,
       side,
-      parseFloat(size),
-      pnlSnapshot,
-    );
+      sizeUsd: parseFloat(size),
+      pnlUsd: pnlSnapshot,
+      rulesVersion,
+      pnlAsOf,
+    });
     const { formattedPrice: currentPrice } = useLiveTicker(symbol);
     return (
       <View style={styles.bodyContainer}>

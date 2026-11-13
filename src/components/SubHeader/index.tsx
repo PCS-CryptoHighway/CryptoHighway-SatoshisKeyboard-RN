@@ -18,6 +18,7 @@ import { useUserItem } from '../../hook/inventory/inventory.hook';
 import { ITEM_CODES } from '../../constants/items';
 import { usePresence } from '../../hook/usePresence';
 import { useCurrentSignal } from '../../hook/signal.hook';
+import { yasSatiri } from '../../services/market/pnlYasi';
 import { useUnrealizedPnl } from '../../hook/useUnrealizedPnl';
 import { formatNumberShort } from '../../utils/price';
 import { horizontalScale, verticalScale, dokunmaPayi } from '../../utils/metrics';
@@ -52,7 +53,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({
   const { data: goldItem, isLoading: isGoldLoading } = useUserItem(
     ITEM_CODES.GOLD,
   );
-  const { projectedUsd, unrealizedPnlUsd, hasPositions } = useUnrealizedPnl();
+  const { projectedUsd, unrealizedPnlUsd, hasPositions, yas } = useUnrealizedPnl();
 
   // --- FORMATTERS & HELPERS ---
   const formatBalance = (value?: string | null) => {
@@ -171,6 +172,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({
           currency="uPNL"
           number={projectedText}
           numberColor={upnlColor} // Hesaplanan renk
+          yasSatiri={yasSatiri(yas)}
         />
         <CurrencyCard currency="USD" number={usdText} />
       </TouchableOpacity>}
