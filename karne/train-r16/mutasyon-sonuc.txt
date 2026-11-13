@@ -1,0 +1,43 @@
+taban yeşil
+S1 ok ters: TUTTU
+S2 kat tek hane: TUTTU
+S3 kip çağrı önce okuma: TUTTU
+S4 izleme null bekleme: TUTTU
+S5 sekme M kıstırma yok: TUTTU
+S6 sekme kayıt mum gibi: TUTTU
+S7 ölçü rolü amber: TUTTU
+S8 hacim eşitlikte tik: TUTTU
+S9 gövde oran yüzdesiz: TUTTU
+S10 son itkiler eski üstte: TUTTU
+S11 son itkiler 4: TUTTU
+S12 çağrısız itki metin: TUTTU
+S13 sayaç yuvarlama aşağı: TUTTU
+S14 seçimsiz talimat: TUTTU
+S15 kapalı void sebebi geçer: TUTTU
+S16 ıska veri: TUTTU
+S17 tuş seçimden önce yol: TUTTU
+S18 okunan mum +1 yok: TUTTU
+S19 kap seçimsiz void: TUTTU
+S20 aralık sırası sabit: TUTTU
+S21 SEÇİLMEDİ isabet yazar: TUTTU
+S22 n 0 sayım yazar: TUTTU
+S23 kapalı sebep nodata dipnotu: TUTTU
+S24 pay aralık dışı kabul: TUTTU
+S25 KARARSIZ payı: TUTTU
+S26 kare5 kazandı şartı yok: TUTTU
+S27 isabet rengi hep kazanç: TUTTU
+S28 bekleme cümleyle de: TUTTU
+V1 gövde secim: TUTTU
+V2 409 tek satır yok: TUTTU
+V4 grafik işareti yön ters: TUTTU
+V5 aralık çizgisi düz: TUTTU
+V6 okuma düştü sayılmaz: TUTTU
+V7 donmuş kart yok: TUTTU
+V8 ret rengi hep soluk: TUTTU
+V9 yön rozeti ters: TUTTU
+R1 önizleme biten seferde de: TUTTU
+R2 tur yeri ilk turdan: TUTTU
+R3 ✓ işareti yok: TUTTU
+R4 gold çipi yok: TUTTU
+K1 karne bölümü yok: TUTTU
+41/41
