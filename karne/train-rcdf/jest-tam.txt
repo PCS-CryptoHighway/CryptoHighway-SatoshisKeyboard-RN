@@ -1,4 +1,4 @@
- 8:19  up 12:13, 5 users, load averages: 176.74 206.08 159.03
-Test Suites: 1 skipped, 236 passed, 236 of 237 total
-Tests:       13 skipped, 3900 passed, 3913 total
- 8:20  up 12:14, 5 users, load averages: 178.76 203.65 161.18
+ 8:46  up 12:40, 5 users, load averages: 25.87 33.97 73.23
+Test Suites: 1 skipped, 237 passed, 237 of 238 total
+Tests:       13 skipped, 3924 passed, 3937 total
+ 8:47  up 12:41, 5 users, load averages: 70.43 44.57 74.89
