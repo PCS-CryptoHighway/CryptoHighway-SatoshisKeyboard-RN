@@ -23,7 +23,7 @@ import {
   type AcikSinyal, type DersDetay, type DersKarti, type HamNesne, type Sefer, type TrainHome, type TrainKalip,
   type Tur, type YollarCevabi,
 } from './tipler';
-import { t } from './dil';
+import { t, tf } from './dil';
 import { sayiMetni, seciliParaDili } from '../../sayi/sayi';
 import { gecikme } from './grafik/sunum';
 import {
@@ -210,9 +210,10 @@ const metinVeya = (anahtar: string, yedek: string): string => {
  */
 export const hataMetni = (h: TrainHatasi): string => {
   if ((h.tur === 'bolgeReddi' || h.tur === 'kabulRetReddi') && h.neden === 'FIYATA_YAKIN') {
-    if (h.esik === undefined) return metinVeya(...GENEL_400);
-    const [anahtar, yedek] = hataAnahtari(h);
-    return metinVeya(anahtar, yedek).replace('%@', sayiMetni(h.esik, seciliParaDili(), { min: 0, max: 2 }));
+    const [anahtar] = hataAnahtari(h);
+    // Eşik ya da katalog satırı yoksa genel 400 satırı (boş yer yok, uydurma söz yok); tutucu `tf`in konumlu kapısından.
+    if (h.esik === undefined || t(anahtar) === anahtar) return metinVeya(...GENEL_400);
+    return tf(anahtar, sayiMetni(h.esik, seciliParaDili(), { min: 0, max: 2 }));
   }
   return metinVeya(...hataAnahtari(h));
 };
@@ -315,7 +316,8 @@ export const onizlemeOku = <T>(seferId: string, coz: (v: unknown) => T | null, s
     .filter((x): x is [string, string | number] => x[1] !== undefined && x[1] !== '')
     .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)
     .join('&');
-  return istek(() => apiClient.get(`/sk/train/sefer/${encodeURIComponent(seferId)}/onizleme${q ? `?${q}` : ''}`), coz);
+  const id = encodeURIComponent(seferId);
+  return istek(() => (q ? apiClient.get(`/sk/train/sefer/${id}/onizleme?${q}`) : apiClient.get(`/sk/train/sefer/${id}/onizleme`)), coz);
 };
 
 /** Önizleme döngüsünü bitiren hatalar (iOS kalıp döngüleri): modül kapalı · hesap · kayıt yok · sefer kapalı. */

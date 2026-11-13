@@ -33,7 +33,7 @@ M = [
     ('H5 tanınmayan 4xx OFFLINE der', T + 'servis.ts', "  if (status >= 400 && status <= 499) return { tur: 'istekReddi' };\n", '', 'jest ' + SOZ),
     ('H6 429 sınırlı değil', T + 'servis.ts', "  if (status === 429) return { tur: 'sinirli' };\n", '', 'jest ' + SOZ),
     ('H7 dersle P17 eşiği okumaz', T + 'servis.ts', "esik: h.neden === 'FIYATA_YAKIN' ? esik : undefined };", 'esik: undefined };', 'jest ' + SOZ),
-    ('H8 eşiksiz FIYATA_YAKIN %@ ile yazılır', T + 'servis.ts', '    if (h.esik === undefined) return metinVeya(...GENEL_400);\n', '', 'jest ' + SOZ),
+    ('H8 eşiksiz FIYATA_YAKIN %@ ile yazılır', T + 'servis.ts', 'if (h.esik === undefined || t(anahtar) === anahtar)', 'if (t(anahtar) === anahtar)', 'jest ' + SOZ),
     # R-A · önizleme
     ('O1 önizleme sorgusu boş değeri gönderir', T + 'servis.ts', "x[1] !== undefined && x[1] !== ''", 'x[1] !== undefined', 'jest ' + SOZ),
     ('O2 kalıcı hata döngüyü bitirmez', T + 'servis.ts', "      if (ONIZLEME_KALICI.has(s.hata.tur)) return;\n", '', 'jest ' + SOZ),
