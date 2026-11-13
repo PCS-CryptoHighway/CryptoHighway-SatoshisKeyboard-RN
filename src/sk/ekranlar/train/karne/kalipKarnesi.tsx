@@ -12,13 +12,14 @@ import { SkYuzeyDurumu } from '../../../ekran/SkYuzey';
 import { guncelleSozu, oynanirMi } from '../bicim';
 import type { HamNesne, Sefer } from '../tipler';
 import type { KarneDersi } from './TrainKarne';
+import { P01Karnesi } from '../kalip/tpSlTur/P01Parcalar';
 
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
 /** iOS `SKKalipKarnesi.varMi` listesi, aynı sıra. `null` = bölüm henüz yazılmadı (kalıp dilimi doldurur). */
 export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipKarnesiProps> | null>> = {
   P17: null,
-  P01: null,
+  P01: P01Karnesi,
   P02: null,
   P03: null,
   P05: null,

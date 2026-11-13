@@ -25,7 +25,7 @@ import { SkYazi } from '../../kabuk/SkYazi';
 import { rdl } from '../../kabuk/tema';
 import { fx } from '../../fx/fx';
 import { t } from './dil';
-import { dersBilgiKimligi, guncelleSozu, oynanirMi, sureMetni, turAdi } from './bicim';
+import { dersBilgiKimligi, dersOynanirMi, guncelleSozu, sureMetni, turAdi } from './bicim';
 import {
   dersOku, durumMetni, hataMetni, kararReddiMi, kararVer as kararGonder, kokDurumu, onizlemeOku, seferAc as seferAcIstegi,
   seferOku, turAc as turAcIstegi, yeniAnahtar, type KokDurumu, type OnizlemeSorgusu, type TrainHatasi,
@@ -319,7 +319,7 @@ export const DersOynatici: React.FC = () => {
               {sefer.durum === 'ACIK' ? <KalipGorunumu baglam={baglam(ders, sefer)} /> : null}
               {sefer.durum !== 'ACIK' || kapanan ? <TrainKarne sefer={sefer} tur={kapanan} ders={ders} /> : null}
               {sefer.durum !== 'ACIK' ? (
-                <SkAksiyonTusu testID="train-yeni-sefer" etiket={oynanirMi(ders.kalip) ? t('sk.train.eylem.yeniSefer') : guncelleSozu()} bicim="birincil" acik={oynanirMi(ders.kalip) && !calisiyor} basildi={seferiGetir} />
+                <SkAksiyonTusu testID="train-yeni-sefer" etiket={dersOynanirMi(ders) ? t('sk.train.eylem.yeniSefer') : guncelleSozu()} bicim="birincil" acik={dersOynanirMi(ders) && !calisiyor} basildi={seferiGetir} />
               ) : null}
               {/* iOS `SKDersOynatici`: defter kartı para kalıplarında + P16/P17 (olay satırları); süreler ders sabitinden (ROUND_MS · FLAG_MS). */}
               {defterGosterilirMi(ders.kalip) ? <TrainDefter turlar={sefer.turlar} {...dersSureleri(ders.sabitler)} /> : null}
@@ -328,9 +328,9 @@ export const DersOynatici: React.FC = () => {
             <View style={styles.dikey}>
               <SkAksiyonTusu
                 testID="train-basla"
-                etiket={oynanirMi(ders.kalip) ? t('sk.train.eylem.basla') : guncelleSozu()}
+                etiket={dersOynanirMi(ders) ? t('sk.train.eylem.basla') : guncelleSozu()}
                 bicim="birincil"
-                acik={oynanirMi(ders.kalip) && ders.oyuncuDurumu !== 'kilitli' && !calisiyor}
+                acik={dersOynanirMi(ders) && ders.oyuncuDurumu !== 'kilitli' && !calisiyor}
                 basildi={seferiGetir}
               />
               {ders.oyuncuDurumu === 'kilitli' ? <SkYuzeyDurumu metin={ders.kosul ?? t('sk.train.hata.LESSON_LOCKED')} /> : null}

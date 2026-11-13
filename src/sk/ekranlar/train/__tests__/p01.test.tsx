@@ -31,7 +31,9 @@ import { kipSec, P12_YASAK_ADLAR, RN_OYNANAN_KIPLER, tpSlOynanirMi } from '../ka
 import { KalipP01, p01Beklemesi, p01Cizgileri } from '../kalip/tpSlTur/P01';
 import { onizlemeEtiketle } from '../tipler/tp-sl-tur';
 import { onizlemeRitmi, type Sonuc, type TrainHatasi } from '../servis';
-import type { KalipBaglami } from '../kalip/kayit';
+import { KALIP_KAYDI, KalipIskeleti, type KalipBaglami } from '../kalip/kayit';
+import { dersOynanirMi } from '../bicim';
+import { KALIP_KARNELERI } from '../karne/kalipKarnesi';
 import type { DersDetay, Sefer, Tur } from '../tipler';
 
 const D = path.resolve(__dirname, '..');
@@ -297,6 +299,17 @@ describe('P5 görünüm', () => {
     expect(metin(r)).toContain(tr['sk.train.p01.rr']);
     (i18next as { language: string }).language = 'en';
     await act(async () => { r.unmount(); });
+  });
+});
+
+describe('P7 kayıt satırları', () => {
+  olcumlu(serverVar, 'Server')('tp-sl-tur kayıtlı; ders düzeyinde yalnız P01 oynanır (START), P02 aynen; P01 karne bölümü bağlı', () => {
+    expect(KALIP_KAYDI['tp-sl-tur']).not.toBe(KalipIskeleti);
+    const d = (id: string, kalip: string) => ({ kalip, sabitler: dersSabitleri(id) });
+    expect(['P01', 'P05', 'P11', 'P12'].map(id => dersOynanirMi(d(id, 'tp-sl-tur')))).toEqual([true, false, false, false]);
+    expect(dersOynanirMi(d('P02', 'sinyal-seferi'))).toBe(true);
+    expect(dersOynanirMi({ kalip: 'cagri', sabitler: {} })).toBe(false);
+    expect(KALIP_KARNELERI.P01).toBe(S.P01Karnesi);
   });
 });
 
