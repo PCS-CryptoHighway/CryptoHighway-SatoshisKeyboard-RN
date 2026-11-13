@@ -23,6 +23,7 @@ import { cumleMetni } from '../../karne/OgretmenCumlesi';
 import type { HamNesne } from '../../tipler';
 import { karneOku } from '../../tipler/akis';
 import * as A from './sunum';
+import * as SecimKaydi from './secimKaydi';
 
 const dil = () => seciliParaDili();
 const tam = (n: number) => sayiMetni(n, dil(), { min: 0, max: 0 });
@@ -154,8 +155,10 @@ export const P18PiyasaTablosu: React.FC<{ sor: () => Promise<Sonuc<A.Onizleme>>;
 // ── Karne (kare 5) ───────────────────────────────────────────────────────
 
 /** P18 karne bölümü (`KALIP_KARNELERI.P18`; iOS `SKP18Karnesi`). Şekil tutmazsa tek soluk «—». */
-export const P18Karnesi: React.FC<{ karne: HamNesne; seferAcik: boolean }> = ({ karne, seferAcik }) => {
+export const P18Karnesi: React.FC<{ karne: HamNesne; seferAcik: boolean; seferId?: string }> = ({ karne, seferAcik, seferId }) => {
   const renk = useRenk();
+  // X210: sefer bitince oyuncu kalıbı değil karneyi görür → SIRADAKİ seçim kaydı burada da silinir.
+  React.useEffect(() => { if (seferId) SecimKaydi.temizle(seferId, seferAcik).catch(() => undefined); }, [seferId, seferAcik]);
   const k = karneOku(karne);
   const d = dil();
   const metin = (m: string, id?: string) => <SkYazi testID={id} rol="satirMetni" renk={renk('soluk')}>{m}</SkYazi>;

@@ -39,6 +39,7 @@ import { geriSayimRolu } from './tpSlTur/ortak';
 import type { KalipBaglami } from './kayit';
 import * as A from './akis/sunum';
 import { P18FarkSeridi, P18PiyasaTablosu } from './akis/P18Parcalar';
+import * as SecimKaydi from './akis/secimKaydi';
 
 const dil = () => seciliParaDili();
 const tam = (n: number) => sayiMetni(n, dil(), { min: 0, max: 0 });
@@ -73,6 +74,8 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   const [yeniden, setYeniden] = React.useState(0);
   const [kapananW, setKapananW] = React.useState<number | null>(null);
   const [secili, setSecili] = React.useState<string | null>(null);
+  /** X210: bu seferin SIRADAKİ kaydı okunana dek kendiliğinden kart açılmaz (iOS ilk karttan önce eşzamanlı okur). */
+  const [kayitOkundu, setKayitOkundu] = React.useState(false);
   const [pencere, setPencere] = React.useState(0);
   const [simdi, setSimdi] = React.useState(Date.now());
   const yasiyor = React.useRef(true);
@@ -102,6 +105,18 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
     denenen.current = new Set(); denemeler.current = new Map();
     setKapananW(null); setSecili(null);
   }, [sefer.id]);
+  // X210: açılışta (ve sefer değişince) bu seferin kayıtlı SIRADAKİ seçimi; sefer kapanmışsa kayıt silinir.
+  React.useEffect(() => {
+    let canli = true;
+    setKayitOkundu(false);
+    SecimKaydi.temizle(sefer.id, seferAcik).catch(() => undefined);
+    SecimKaydi.oku(sefer.id, seferAcik, syms).then(s => {
+      if (!canli) return;
+      if (s) setSecili(s);
+      setKayitOkundu(true);
+    }).catch(() => { if (canli) setKayitOkundu(true); });
+    return () => { canli = false; };
+  }, [sefer.id, seferAcik]); // eslint-disable-line react-hooks/exhaustive-deps -- semboller dersin sabiti
   // Pencere saati: pencere dönünce açma kapısı yeniden bakar (bir sonraki pencere başına uyur; en çok 60 sn).
   React.useEffect(() => {
     if (winMs === null || !(winMs > 0)) return undefined;
@@ -124,7 +139,7 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   }, [bitis]);
 
   // Kendiliğinden kart (iOS `kendiligindenKart`): kapı effect'in KENDİ anahtarından okunur; istek temizlikle kesilmez.
-  const anahtar = JSON.stringify([sefer.id, seferAcik, okumaDustu, etkin !== null, kartlarW, pencere, acmaSembolu, yeniden]);
+  const anahtar = JSON.stringify([sefer.id, seferAcik, okumaDustu, etkin !== null, kartlarW, pencere, acmaSembolu, yeniden, kayitOkundu]);
   const turAcRef = React.useRef(baglam.turAc);
   turAcRef.current = baglam.turAc;
   const yenidenSorRef = React.useRef(baglam.yenidenSor);
@@ -132,7 +147,7 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   React.useEffect(() => {
     const sym = acmaSembolu;
     const govde = sym ? A.kartGovdesi(sym) : null;
-    if (!govde || mesgulRef.current || !A.kartAcilir({ seferAcik, okumaDustu, etkinVar: etkin !== null, kartlarW, pencere, denenen: denenen.current })) return undefined;
+    if (!kayitOkundu || !govde || mesgulRef.current || !A.kartAcilir({ seferAcik, okumaDustu, etkinVar: etkin !== null, kartlarW, pencere, denenen: denenen.current })) return undefined;
     const w = pencere;
     denenen.current.add(w);
     mesgulRef.current = true;
@@ -200,7 +215,7 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
               key={s} testID={`p18-sembol-${A.kisa(s)}`} metin={A.kisa(s)}
               secili={A.cipHali(s, etkin?.sym ?? null, secili, syms[0] ?? null) === 'secili'}
               siradaki={A.cipHali(s, etkin?.sym ?? null, secili, syms[0] ?? null) === 'siradaki' ? t('sk.train.p18.siradaki') : undefined}
-              sec={() => setSecili(A.cipDokunusu(s))}
+              sec={() => { const x = A.cipDokunusu(s); setSecili(x); if (seferAcik) SecimKaydi.yaz(sefer.id, x); }}
             />
           ))}
         </View>

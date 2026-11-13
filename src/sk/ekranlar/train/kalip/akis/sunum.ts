@@ -153,22 +153,47 @@ export const defterSozu = (k: Pick<DefterSatiri, 'durum' | 'secim' | 'isabet' | 
 /** VOID dipnotu (nedenine göre; neden yoksa genel VOID satırı). */
 export const voidDipnotu = (n: string | null | undefined): string =>
   t(n === 'nodata' ? 'sk.train.p18.void.nodata' : n === 'offline' ? 'sk.train.p18.void.offline' : 'sk.train.durum.void');
-/**
- * «Bands: flat < 0.3 units · no push < 10%» — ders sabitleri `P_FLAT` (aralık birimi) · `D_FLAT` (pay). Katalog satırı iOS
- * `String(format:)` kaçışıyla `%%` taşır; RN `tf` kaçışı çözmüyor (katalogdaki TEK `%%` satırı bu) → burada `%`.
- */
+/** «Bands: flat < 0.3 units · no push < 10%» — ders sabitleri `P_FLAT` (aralık birimi) · `D_FLAT` (pay); `%%` kaçışını `tf` çözer (X206). */
 export const bantSozu = (pFlat: number | null, dFlat: number | null, dil: SayiDili): string | null =>
   pFlat === null || dFlat === null ? null
-    : tf('sk.train.p18.bant', sayiMetni(pFlat, dil, { min: 0, max: 2 }), sayiMetni(oranYuzdesi(dFlat), dil, { min: 0, max: 1 })).split('%%').join('%');
+    : tf('sk.train.p18.bant', sayiMetni(pFlat, dil, { min: 0, max: 2 }), sayiMetni(oranYuzdesi(dFlat), dil, { min: 0, max: 1 }));
 /** Nöbetin oluşan dakikasındaki birikimli fark; yoksa (delik / bütçe kapalı) «—». */
 export const olusanSozu = (n: SeritNoktasi | null | undefined, dil: SayiDili): string => {
   const v = n?.birikimli;
   return v == null ? TIRE : `${v > 0 ? '+' : ''}${sayiMetni(v, dil, { min: 0, max: 2 })}`;
 };
-/** Kilit sonrası ölçü satırları (sunucunun `ol`u). X196: BOUGHT / SOLD iki taraf sabit 2 hane. */
+/** X211 (iOS 0bcd01ce · pilot P18-T095 `pcS(dX*100,0)`): DELTA · SHARE SABİT 0 hane — «−13%» ile «−10.6%» yan yana gelmez. */
+export const FARK_HANESI = 0;
+/** Fark payı (`dX`, 0…1 kesir) yüzde, işaretli, sabit `FARK_HANESI`: 0.106 → EN `+11%` · TR `+%11`; sıfıra yuvarlanan işaretsiz. */
+export const farkPayi = (dX: number, dil: SayiDili): string =>
+  sonlu(dX) ? yuzdeEki(sayiMetni(oranYuzdesi(dX), dil, { min: FARK_HANESI, max: FARK_HANESI }, true), dil) : TIRE;
+
+// ── X210 (iOS 4a783bda · KARAR 155 b ruhu): SIRADAKİ seçimi sefer sürdükçe yeniden açılışta korunur; TEK yuva `"<seferId>|<sembol>"`. ──
+export const SECIM_ANAHTARI = 'SKKalipAkis.siradakiSecim';
+export const secimKaydi = (seferId: string, sembol: string): string => `${seferId}|${sembol}`;
+const ayir = (k: string): { sefer: string; sembol: string } | null => {
+  const i = k.lastIndexOf('|');
+  if (i < 0) return null;
+  const sefer = k.slice(0, i);
+  const sembol = k.slice(i + 1);
+  return sefer && sembol ? { sefer, sembol } : null;
+};
+/** Açılışta geri okunan seçim: yalnız AYNI sefer açıkken ve sembol dersin `SYMS`indense; yoksa `null` (bugünkü davranış). */
+export const kayitliSecim = (kayit: string | null | undefined, seferId: string, seferAcik: boolean, semboller: readonly string[]): string | null => {
+  const k = kayit ? ayir(kayit) : null;
+  return seferAcik && k && k.sefer === seferId && semboller.includes(k.sembol) ? k.sembol : null;
+};
+/** Kayıt silinir mi: bu seferin kaydıysa ve sefer artık açık değilse; okunamayan kayıt da temizlenir; başka seferinkine dokunulmaz. */
+export const secimKaydiSilinir = (kayit: string | null | undefined, seferId: string, seferAcik: boolean): boolean => {
+  if (!kayit) return false;
+  const k = ayir(kayit);
+  return k === null || (!seferAcik && k.sefer === seferId);
+};
+
+/** Kilit sonrası ölçü satırları (sunucunun `ol`u). X196: BOUGHT / SOLD iki taraf sabit 2 hane · X211 fark 0 hane. */
 export const olcuSatirlari = (o: AkisOlcu, dil: SayiDili): { fiyat: string; fark: string; alinanSatilan: string; atr: string } => ({
   fiyat: `${o.pX > 0 ? '+' : ''}${iki(o.pX, dil)}`,
-  fark: sonlu(o.dX) ? yuzdeEki(sayiMetni(oranYuzdesi(o.dX), dil, { min: 0, max: 1 }, true), dil) : TIRE,
+  fark: farkPayi(o.dX, dil),
   alinanSatilan: `${iki(o.alinan, dil)} / ${iki(o.satilan, dil)}`,
   atr: sonlu(o.atr) ? `$${iki(o.atr, dil)}` : TIRE,
 });

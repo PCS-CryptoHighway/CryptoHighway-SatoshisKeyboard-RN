@@ -18,10 +18,11 @@ const dil = (): 'en' | 'tr' => (skDil() === 'tr' ? 'tr' : 'en');
 
 export const t = (anahtar: string): string => TABLO[dil()][anahtar] ?? TABLO.en[anahtar] ?? anahtar;
 
-/** iOS `String(format:)`: `%@` · `%d` · konumlu `%N$@`. */
+/** iOS `String(format:)`: `%@` · `%d` · konumlu `%N$@` · kaçış `%%` → `%` (X206). */
 export const tf = (anahtar: string, ...degerler: Array<string | number>): string => {
   let sira = 0;
-  return sayiEkiDuzelt(t(anahtar), degerler, skDil()).replace(/%(?:(\d+)\$)?[d@]/g, (m, konum: string | undefined) => {
+  return sayiEkiDuzelt(t(anahtar), degerler, skDil()).replace(/%%|%(?:(\d+)\$)?[d@]/g, (m, konum: string | undefined) => {
+    if (m === '%%') return '%';
     const i = konum ? Number(konum) - 1 : sira++;
     return i < degerler.length ? String(degerler[i]) : m;
   });

@@ -37,7 +37,7 @@ const P09Bolumu: React.FC<KalipKarnesiProps> = p => <P09Karnesi {...p} />;
 /** R-9 (iOS `SKP02Karnesi`): eğri dersin `TOTAL` ekseniyle (iOS `SKP02Sunum.toplam`). */
 const P02Bolumu: React.FC<KalipKarnesiProps> = p => <P02Karnesi karne={p.karne} toplam={toplam(p.ders.sabitler ?? {})} />;
 const P11Bolumu: React.FC<KalipKarnesiProps> = p => <P11Karnesi {...p} />;
-const P18Bolumu: React.FC<KalipKarnesiProps> = p => <P18Karnesi karne={p.karne} seferAcik={p.sefer.durum === 'ACIK'} />;
+const P18Bolumu: React.FC<KalipKarnesiProps> = p => <P18Karnesi karne={p.karne} seferAcik={p.sefer.durum === 'ACIK'} seferId={p.sefer.id} />;
 
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
