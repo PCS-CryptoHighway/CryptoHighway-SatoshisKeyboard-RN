@@ -13,7 +13,6 @@ import { SkAksiyonTusu, SkParaCipi, SkRozet, SkSanalDolarRozeti, SkYuzeyDurumu, 
 import { SkYazi } from '../../kabuk/SkYazi';
 import { rdl } from '../../kabuk/tema';
 import type { SkRol } from '../../ekran/tema';
-import { fiyatDolar, seciliParaDili } from '../../sayi/sayi';
 import { t, tf } from './dil';
 import {
   aralik, dersBilgiKimligi, kalanSure, para, pnl, pnlRolu, seferDurumRolu, seferDurumSozu, sureMetni,
@@ -23,7 +22,7 @@ import {
 } from './bicim';
 import { hataMetni, kararReddiMi, type TrainHatasi } from './servis';
 import { fx } from '../../fx/fx';
-import type { DersKarti, Dolum, HamNesne, Sefer, Tur } from './tipler';
+import type { DersKarti, HamNesne, Sefer, Tur } from './tipler';
 
 const renk = (rol: SkRol): string => (rdl() as unknown as Record<string, string>)[rol];
 
@@ -189,50 +188,9 @@ export const TrainKarne: React.FC<{ sefer: Sefer; tur: Tur | null }> = ({ sefer,
   );
 };
 
-// ── Defter ───────────────────────────────────────────────────────────────
+// ── Defter — R-C: saf sunum `defter/sunum.ts`, çizim `defter/TrainDefter.tsx` (iOS SKDefterSunum · SKDefter) ──
 
-const DolumSatiri: React.FC<{ d: Dolum }> = ({ d }) => {
-  const dil = seciliParaDili();
-  const f = Number(d.fiyat);
-  return (
-    <View style={styles.satir}>
-      <SkYazi rol="satirMetni" renk={renk(d.yon === 'BUY' ? 'veri' : 'zarar')} tekSatir>
-        {t(d.yon === 'BUY' ? 'sk.m3.piyasa.emir.al' : 'sk.m3.piyasa.emir.sat')}
-      </SkYazi>
-      <SkYazi rol="satirMetni" renk={renk('metin')} tekSatir>
-        {`${Number.isFinite(f) ? fiyatDolar(f, dil) : d.fiyat} × ${dil === 'tr' ? d.adet.replace('.', ',') : d.adet}`}
-      </SkYazi>
-      <View style={styles.esnek} />
-      <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{tf('sk.train.etiket.ucret', para(d.ucretP1x))}</SkYazi>
-    </View>
-  );
-};
-
-/** Seferin akan defteri (KARAR 2), en yeni tur üstte; dolumlar satırın kanıtı. */
-export const TrainDefter: React.FC<{ turlar: Tur[] }> = ({ turlar }) => {
-  const sirali = [...turlar].sort((a, b) => b.sira - a.sira);
-  return (
-    <SkYuzeyKarti testID="train-defter" baslik={t('sk.train.etiket.defter')} bilgi="train.lesson">
-      {sirali.length === 0 ? (
-        <SkYuzeyDurumu metin={t('sk.m3.durum.bos')} />
-      ) : (
-        sirali.map((tur, i) => (
-          <View key={tur.id} style={styles.defterTuru}>
-            <View style={styles.satir}>
-              <SkYazi rol="satirMetni" renk={renk('metin')} tekSatir>{`${t('sk.train.etiket.tur')} ${tur.sira}`}</SkYazi>
-              <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{`${tur.sembol} · ${aralik(tur.aralik)}`}</SkYazi>
-              <View style={styles.esnek} />
-              {tur.netP1x !== null ? <SkYazi rol="satirMetni" renk={renk(pnlRolu(tur.netP1x))} tekSatir>{pnl(tur.netP1x)}</SkYazi> : null}
-              <SkRozet metin={turDurumSozu(tur.durum)} rol={turDurumRolu(tur.durum)} />
-            </View>
-            {tur.dolumlar.map((d, j) => <DolumSatiri key={j} d={d} />)}
-            {i < sirali.length - 1 ? <View style={[styles.cizgi, { backgroundColor: renk('cizgi') }]} /> : null}
-          </View>
-        ))
-      )}
-    </SkYuzeyKarti>
-  );
-};
+export { TrainDefter } from './defter/TrainDefter';
 
 /** Ekran altı tek satır — kök, liste, oynatıcı aynı rol (TI-K rol süpürmesi). */
 export const TrainSanalSatiri: React.FC = () => <SkYuzeyDurumu metin={t('sk.train.kok.apple')} />;

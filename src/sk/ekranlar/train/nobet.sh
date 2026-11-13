@@ -43,8 +43,9 @@ fi
 if out=$(say "/sk/train" | grep -v "^$D/servis.ts:") && [ -n "$out" ]; then
   echo "🔴 '/sk/train' yalnız servis.ts'te yaşar"; echo "$out" | cut -d: -f1,2; kirmizi=1
 fi
-HESAP=$(git ls-files -co --exclude-standard -- "$D/kalip/*.tsx" "$D/bilesen.tsx" "$D/DersOynatici.tsx")
-if [ -n "$HESAP" ] && out=$(grep -nE '\* ?100\b|/ ?100\b|P1x ?[-+*/] ?[a-zA-Z0-9]' $HESAP | grep -vE '^\S+:[0-9]+:\s*(\*|//)') && [ -n "$out" ]; then
+# R-C/R-D/R-F: defter · karne · parçalar da taranır; tek adlı istisna `oranYuzdesi` (fonlama ORANI → yüzde birimi, para değil).
+HESAP=$(git ls-files -co --exclude-standard -- "$D/kalip/*.tsx" "$D/bilesen.tsx" "$D/DersOynatici.tsx" "$D/defter/*.ts" "$D/defter/*.tsx" "$D/karne/*.ts" "$D/karne/*.tsx" "$D/parcalar/*.ts" "$D/parcalar/*.tsx")
+if [ -n "$HESAP" ] && out=$(grep -nE '\* ?100\b|/ ?100\b|P1x ?[-+*/] ?[a-zA-Z0-9]' $HESAP | grep -vE '^\S+:[0-9]+:\s*(\*|//)' | grep -v 'const oranYuzdesi = (oran: number): number => oran \* 100;') && [ -n "$out" ]; then
   echo "🔴 hesap yok: para işlemi istemcide"; echo "$out" | cut -d: -f1,2; kirmizi=1
 fi
 

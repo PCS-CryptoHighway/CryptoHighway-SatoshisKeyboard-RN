@@ -44,6 +44,8 @@ export const EK = [
   'sk.terminal.grafik.cizimYok', 'sk.terminal.hata.ag', 'sk.terminal.hata.kaynak', 'sk.terminal.kapali',
   // R-A: şeridin okuma düşüşü satırı dokunulur (iOS `SKTurDurumu` a11y ipucu `common.retry`).
   'common.retry',
+  // R-C (defter saf sunumu): iOS `SKDefterSunum` P08 likide rozeti + BAŞA BAŞ HAREKETİ kotasyonu.
+  'sk.m3.piyasa.pozisyon.likide', 'sk.terminal.karne.basaBas',
 ];
 
 const oku = (yol, zorunlu) => {
