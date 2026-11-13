@@ -22,6 +22,7 @@
  * fiyat(id, y) · ping(n). Sayfa → RN: hazir · olcek · fiyat · pong · olcum · hata.
  */
 import { BASAMAK_JS, EKSEN_JS } from '../../../sayi/sayi';
+import { GIZLE_JS, GIZLE_PAYI } from '../../../sayi/eksenGizle';
 import { GRAFIK_TABANI } from '../../../terminal/grafik/grafikSayfasi';
 
 export { GRAFIK_TABANI };
@@ -78,9 +79,12 @@ var STIL=${CIZGI_STILI};
 var KAPSAM=${OLCEK_JS};
 var EKSEN=${EKSEN_JS};
 var BASAMAK=${BASAMAK_JS};
+var GZ=(${GIZLE_JS})(),GPAY=${GIZLE_PAYI};
 var chart=null,seri=null,hacimSeri=null,hacimCizgi=null,a=null,hane=2,ayr=[',','.'];
 var cizgiler={},olcekBetigi=null,mumlar=[],katman={bantlar:[],noktalar:[],dikeyler:[],isaretler:[]},renk=null,sonOlcek='',bekliyor=false;
-var fiyatBicim=function(p){return EKSEN(p,hane,ayr[0],ayr[1]);};
+// X221 (iOS X102 + X208): etiketin arkasına düşen yuvarlak eksen sayısı boş; merkezler = etiketli çizgiler + canlı fiyat.
+var gz=GZ.bos,yazilanCanli=null,olcBekliyor=false;
+var fiyatBicim=function(p){return GZ.gizli(p,gz)?'':EKSEN(p,hane,ayr[0],ayr[1]);};
 var fiyatBicimi=function(){return {type:'custom',formatter:fiyatBicim,minMove:Math.pow(10,-hane)};};
 var iki=function(n){return (n<10?'0':'')+n;};
 var saat=function(d){return iki(d.getHours())+':'+iki(d.getMinutes());};
@@ -95,11 +99,18 @@ var anaSeri=function(){return seri;};
 var mumVerisi=function(m){return a.seri==='cizgi'?{time:m.acilis,value:m.close}:{time:m.acilis,open:m.open,high:m.high,low:m.low,close:m.close};};
 var hacimRengi=function(v){var h=a.hacim;return K.hacimYuksek(v,h.ortalama)?renk.hacimYuksek:renk.hacimDusuk;};
 var hacimVerisi=function(m){return {time:m.acilis,value:m.hacim,color:hacimRengi(m.hacim)};};
+var gizleOlc=function(){
+  olcBekliyor=false;if(!seri)return;
+  var m=[],id,n=mumlar.length;for(id in cizgiler){if(cizgiler[id].etiket)m.push(cizgiler[id].fiyat);}
+  yazilanCanli=n?mumlar[n-1].close:null;if(yazilanCanli!==null)m.push(yazilanCanli);
+  var g=GZ.olc(seri,m,GPAY);if(!GZ.ayni(g,gz)){gz=g;seri.applyOptions({priceFormat:fiyatBicimi()});}};
+// Ölçek setData'dan sonraki karede oturur; ölçüm ondan sonraki karede (iOS: bir runloop turu ertelenir).
+var gizleyiPlanla=function(){if(olcBekliyor)return;olcBekliyor=true;requestAnimationFrame(function(){requestAnimationFrame(gizleOlc);});};
 var haneKur=function(f){if(typeof f!=='number'||!isFinite(f))return;var h=BASAMAK(f);if(h===hane)return;hane=h;if(seri)seri.applyOptions({priceFormat:fiyatBicimi()});};
 
 var kur=function(ayar){
   a=ayar;renk=ayar.renk;ayr=a.yerel==='tr-TR'?['.',',']:[',','.'];
-  if(chart)chart.remove();chart=null;seri=null;hacimSeri=null;hacimCizgi=null;cizgiler={};olcekBetigi=null;sonOlcek='';
+  if(chart)chart.remove();chart=null;seri=null;hacimSeri=null;hacimCizgi=null;cizgiler={};olcekBetigi=null;sonOlcek='';gz=GZ.bos;yazilanCanli=null;
   chart=LC.createChart(kap,{width:kap.clientWidth,height:kap.clientHeight,
     layout:{background:{type:'solid',color:'transparent'},textColor:a.yazi,fontFamily:a.yaziTipi,fontSize:a.yaziBoyu},
     grid:{vertLines:{color:a.izgara},horzLines:{color:a.izgara}},
@@ -135,6 +146,7 @@ var veri=function(d){
   if(hacimSeri){hacimSeri.setData(d.map(hacimVerisi));hacimCizgisiKur();}
   chart.timeScale().fitContent();
   planla();
+  gizleyiPlanla();
 };
 
 var guncelle=function(m){
@@ -144,6 +156,8 @@ var guncelle=function(m){
   seri.update(mumVerisi(m));
   if(hacimSeri)hacimSeri.update(hacimVerisi(m));
   planla();
+  // X208: canlı merkez yalnız gizli yuvarlak sayı kümesi değişince yeniden ölçülür — her tikte değil.
+  if(gz.r>0&&GZ.yenidenYaz(yazilanCanli,m.close,gz.r)){yazilanCanli=m.close;gizleyiPlanla();}
 };
 
 var renkYaz=function(r){
@@ -174,9 +188,10 @@ var cizgileriYaz=function(liste){
     var anahtar=JSON.stringify(v);
     if(cizgiler[c.id]){if(cizgiler[c.id].anahtar!==anahtar){cizgiler[c.id].cizgi.applyOptions(v);cizgiler[c.id].anahtar=anahtar;}}
     else cizgiler[c.id]={cizgi:seri.createPriceLine(v),anahtar:anahtar,fiyat:c.fiyat};
-    cizgiler[c.id].fiyat=c.fiyat;}
+    cizgiler[c.id].fiyat=c.fiyat;cizgiler[c.id].etiket=v.axisLabelVisible;}
   olcekKapsa(liste.map(function(x){return x.fiyat;}));
   planla();
+  gizleyiPlanla();
 };
 
 function planla(){if(bekliyor)return;bekliyor=true;requestAnimationFrame(function(){bekliyor=false;yerlestir();});}

@@ -1757,6 +1757,55 @@ describe('B · TrainGrafigi bileşeni', () => {
     // Yanıt 40 mum (39 önbellek anında oluşan) → kaynak mum 38: close 108,80, kapanış 10:00; şimdi 10:22:31 → 22 dk.
     expect(satir()).toBe('OFFLINE · last seen $108.80 · 22m ago');
   });
+
+  it('B16 X212 sembol değişince ESKİ seri yanıt beklenmeden BİR KEZ boşalır (iOS 19269ea1); yeni yanıt tam set', async () => {
+    mockKlines.mockResolvedValue(sunucuMumlari());
+    ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
+    await bekle();
+    sayfaHazir();
+    await bekle();
+    expect(komutlar()).toContain('veri');
+    enjekte = [];
+    let cevapla: (v: unknown) => void = () => {};
+    mockKlines.mockReturnValue(new Promise(res => (cevapla = res)));
+    act(() => r.update(<TrainGrafigi sembol="ETH" aralik="15m" />));
+    await bekle();
+    const bosalt = enjekte
+      .filter(j => j.includes('.veri('))
+      .map(j => arguman(j)[0]);
+    expect(bosalt).toStrictEqual([[]]);
+    // Yanıt gelene dek yeniden boşaltma yok (her turda değil).
+    enjekte = [];
+    await bekle(500);
+    expect(enjekte.filter(j => j.includes('.veri('))).toHaveLength(0);
+    await act(async () => {
+      cevapla(sunucuMumlari());
+      await Promise.resolve();
+    });
+    await bekle();
+    const [yeni] = arguman(
+      enjekte[enjekte.findIndex(j => j.includes('.veri('))],
+    );
+    expect(yeni).toHaveLength(40);
+  });
+
+  it('B17 X212 ilk yüklemede (sayfada veri yokken) boşaltma yazılmaz', async () => {
+    let cevapla: (v: unknown) => void = () => {};
+    mockKlines.mockReturnValue(new Promise(res => (cevapla = res)));
+    ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
+    await bekle();
+    sayfaHazir();
+    await bekle();
+    expect(enjekte.filter(j => j.includes('.veri('))).toHaveLength(0);
+    await act(async () => {
+      cevapla(sunucuMumlari());
+      await Promise.resolve();
+    });
+    await bekle();
+    expect(
+      arguman(enjekte[enjekte.findIndex(j => j.includes('.veri('))])[0],
+    ).toHaveLength(40);
+  });
 });
 
 kosulluBlok(iosVar, 'IOS')(

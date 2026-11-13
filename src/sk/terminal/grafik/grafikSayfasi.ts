@@ -18,6 +18,7 @@
  * başına sabit: `fiyatBasamagi(son kapanış)`; `$` yok (eksen ölçektir).
  */
 import { BASAMAK_JS, EKSEN_JS } from '../../sayi/sayi';
+import { GIZLE_JS, GIZLE_PAYI } from '../../sayi/eksenGizle';
 
 export const GRAFIK_TABANI = 'file:///android_asset/charts/';
 
@@ -42,11 +43,19 @@ var STIL={duz:0,noktali:1,kesik:2};
 var EKSEN = ${EKSEN_JS};
 var BASAMAK = ${BASAMAK_JS};
 var hane=2,ayr=[',','.'];
-var fiyatBicim=function(p){return EKSEN(p,hane,ayr[0],ayr[1]);};
-var haneKur=function(f){if(typeof f!=='number'||!isFinite(f))return;var h=BASAMAK(f);if(h===hane&&seri)return;hane=h;if(seri)seri.applyOptions({priceFormat:{type:'custom',formatter:fiyatBicim,minMove:Math.pow(10,-hane)}});};
+// X221 (iOS X102 + X208): etiketin arkasına düşen yuvarlak eksen sayısı boş; merkezler = çizgiler + canlı fiyat.
+var GZ=(${GIZLE_JS})(),GPAY=${GIZLE_PAYI},gz=GZ.bos,yazilanCanli=null,olcBekliyor=false,sonKapanis=null,cizgiFiyatlari=[];
+var fiyatBicim=function(p){return GZ.gizli(p,gz)?'':EKSEN(p,hane,ayr[0],ayr[1]);};
+var fiyatBicimi=function(){return {type:'custom',formatter:fiyatBicim,minMove:Math.pow(10,-hane)};};
+var gizleOlc=function(){
+  olcBekliyor=false;if(!seri)return;
+  var m=cizgiFiyatlari.slice();yazilanCanli=sonKapanis;if(sonKapanis!==null)m.push(sonKapanis);
+  var g=GZ.olc(seri,m,GPAY);if(!GZ.ayni(g,gz)){gz=g;seri.applyOptions({priceFormat:fiyatBicimi()});}};
+var gizleyiPlanla=function(){if(olcBekliyor)return;olcBekliyor=true;requestAnimationFrame(function(){requestAnimationFrame(gizleOlc);});};
+var haneKur=function(f){if(typeof f!=='number'||!isFinite(f))return;var h=BASAMAK(f);if(h===hane&&seri)return;hane=h;if(seri)seri.applyOptions({priceFormat:fiyatBicimi()});};
 var zaman=function(t){var d=new Date(t*1000);return d.toLocaleTimeString(a&&a.yerel||'en-US',{hour:'2-digit',minute:'2-digit',hour12:false});};
 var kur=function(ayar){
-  a=ayar;if(chart)chart.remove();cizgiler=[];ayr=a.yerel==='tr-TR'?['.',',']:[',','.'];
+  a=ayar;if(chart)chart.remove();cizgiler=[];cizgiFiyatlari=[];gz=GZ.bos;yazilanCanli=null;sonKapanis=null;ayr=a.yerel==='tr-TR'?['.',',']:[',','.'];
   chart=LC.createChart(kap,{width:kap.clientWidth,height:kap.clientHeight,
     layout:{background:{type:'solid',color:a.arkaPlan},textColor:a.yazi,fontFamily:a.yaziTipi,fontSize:a.yaziBoyu},
     grid:{vertLines:{color:a.izgara,style:1},horzLines:{color:a.izgara,style:1}},
@@ -57,15 +66,19 @@ var kur=function(ayar){
     handleScroll:{horzTouchDrag:true,vertTouchDrag:false,pressedMouseMove:true,mouseWheel:false},
     handleScale:{pinch:true,axisPressedMouseMove:true,mouseWheel:false}});
   seri=chart.addCandlestickSeries({upColor:a.artis,downColor:a.dusus,borderUpColor:a.artis,borderDownColor:a.dusus,wickUpColor:a.artis,wickDownColor:a.dusus,
-    priceFormat:{type:'custom',formatter:fiyatBicim,minMove:Math.pow(10,-hane)}});
+    priceFormat:fiyatBicimi()});
 };
 new ResizeObserver(function(e){if(!chart||!e.length)return;var r=e[0].contentRect;chart.applyOptions({width:r.width,height:r.height});}).observe(kap);
 window.skGrafik={
   kur:kur,
-  veri:function(d){if(!seri)return;if(d.length)haneKur(d[d.length-1].close);seri.setData(d);var n=d.length;if(n>60)chart.timeScale().setVisibleLogicalRange({from:n-60,to:n+4});else chart.timeScale().fitContent();},
-  guncelle:function(m){if(seri)seri.update(m);},
+  veri:function(d){if(!seri)return;if(d.length)haneKur(d[d.length-1].close);seri.setData(d);var n=d.length;if(n>60)chart.timeScale().setVisibleLogicalRange({from:n-60,to:n+4});else chart.timeScale().fitContent();
+    sonKapanis=n?d[n-1].close:null;gizleyiPlanla();},
+  // X208: canlı merkez yalnız gizli yuvarlak sayı kümesi değişince yeniden ölçülür — her tikte değil.
+  guncelle:function(m){if(!seri)return;seri.update(m);sonKapanis=m.close;
+    if(gz.r>0&&GZ.yenidenYaz(yazilanCanli,m.close,gz.r)){yazilanCanli=m.close;gizleyiPlanla();}},
   cizgiler:function(liste){if(!seri)return;for(var i=0;i<cizgiler.length;i++)seri.removePriceLine(cizgiler[i]);cizgiler=[];
-    for(var j=0;j<liste.length;j++){var c=liste[j];cizgiler.push(seri.createPriceLine({price:c.fiyat,color:c.renk,lineWidth:1,lineStyle:STIL[c.stil]||0,axisLabelVisible:true,title:c.baslik}));}}
+    for(var j=0;j<liste.length;j++){var c=liste[j];cizgiler.push(seri.createPriceLine({price:c.fiyat,color:c.renk,lineWidth:1,lineStyle:STIL[c.stil]||0,axisLabelVisible:true,title:c.baslik}));}
+    cizgiFiyatlari=liste.map(function(c){return c.fiyat;});gizleyiPlanla();}
 };
 gonder({type:'hazir',surum:LC.version()});
 })();

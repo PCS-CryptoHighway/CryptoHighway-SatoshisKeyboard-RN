@@ -277,13 +277,30 @@ export const TrainGrafigi: React.FC<Props> = ({
   );
 
   // ── Sayfaya yazım (iOS `updateUIView` kuralı) ─────────────────────────────
+  /**
+   * X212 (iOS 19269ea1): yeni anahtarın mumu yokken sayfadaki ESKİ seri BİR KEZ boşaltılır — «Grafik yükleniyor…»
+   * altında başka coinin mumu, son değer etiketi ve eksen sayısı olmaz. Sayfada veri yoksa yazılmaz (her turda değil).
+   */
+  const seriyiBosalt = useCallback(() => {
+    if (yazili.current.n === 0) return;
+    calistir(komut('veri', []));
+    yazili.current = { n: 0, ilk: null, son: null };
+  }, [calistir]);
+
   /** Pencere kaydı ya da sayı değişimi → tam set; yalnız son mum değiştiyse `update`. */
   const veriYaz = useCallback(
     (tam: boolean) => {
-      if (!hazir || yukluAnahtar.current !== anahtar) return;
+      if (!hazir) return;
+      // X212: anahtar değişti, yeni mumlar henüz yok → eski seri boşaltılır (05-07: yeni ölçek yeni veriyle kurulur).
+      if (yukluAnahtar.current !== anahtar) {
+        seriyiBosalt();
+        return;
+      }
       const m = mumlar.current;
-      // iOS: anahtar değişip mumlar henüz boşken setData atlanır (eski ölçek yeni sembole yapışmaz).
-      if (!m.length) return;
+      if (!m.length) {
+        seriyiBosalt();
+        return;
+      }
       const y = yazili.current;
       const son = m[m.length - 1];
       if (tam || m.length !== y.n || m[0].acilis !== y.ilk) {
@@ -300,7 +317,7 @@ export const TrainGrafigi: React.FC<Props> = ({
       }
       yazili.current = { n: m.length, ilk: m[0].acilis, son };
     },
-    [hazir, anahtar, calistir],
+    [hazir, anahtar, calistir, seriyiBosalt],
   );
   /**
    * Yükleme döngüsü uzun yaşar (bağımlılığı anahtar|etkin|uyandırma); yanıt geldiğinde EN SON `veriYaz`ı çağırır.
@@ -415,7 +432,8 @@ export const TrainGrafigi: React.FC<Props> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [anahtar, etkin, uyandirma]);
 
-  // Hazır olunca (yükleme önce bittiyse) son seti yaz.
+  // Hazır olunca (yükleme önce bittiyse) son seti yaz. X212: `veriYaz` anahtara bağlı → anahtar değişir değişmez (yanıt
+  // beklenmeden) burada da koşar ve eski seriyi boşaltır.
   useEffect(() => {
     if (hazir && etkin) veriYaz(true);
   }, [hazir, sayfa, etkin, veriYaz]);
