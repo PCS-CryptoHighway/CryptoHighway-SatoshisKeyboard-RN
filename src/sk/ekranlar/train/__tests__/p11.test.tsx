@@ -17,7 +17,7 @@
  *   K7 doktrin: P11 dosyalarında ders adı, istek yolu, para hesabı, literal renk, `toUpperCase` yok.
  */
 import React from 'react';
-import { spawnSync } from 'child_process';
+import { spawnSync as spawnSyncHam, type SpawnSyncOptions } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -46,6 +46,13 @@ import type { KalipBaglami } from '../kalip/kayit';
 import type { P11OnizlemeDto } from '../sozlesme/sunucu';
 import type { DersDetay, HamNesne, Sefer, Tur } from '../tipler';
 
+/** Her alt süreç (git · python) süre sınırlı: takılırsa öldürülür ve sınav kırmızı biter — kilit rehin kalmaz (11-13 20:4x olayı). */
+const ALT_SUREC_SINIRI_MS = 120_000;
+const spawnSync = (k: string, a: readonly string[], o: SpawnSyncOptions = {}) => {
+  const r = spawnSyncHam(k, a, { stdio: o.input === undefined ? ['ignore', 'pipe', 'pipe'] : 'pipe', ...o, timeout: ALT_SUREC_SINIRI_MS, killSignal: 'SIGKILL' });
+  if (r.error && (r.error as NodeJS.ErrnoException).code === 'ETIMEDOUT') throw new Error(`alt süreç ${ALT_SUREC_SINIRI_MS} ms'de bitmedi: ${k} ${a.slice(0, 3).join(' ')}`);
+  return r as ReturnType<typeof spawnSyncHam> & { stdout: string; stderr: string };
+};
 const D = path.resolve(__dirname, '..');
 const KOK = path.resolve(D, '../../../..');
 const IOS = kardesKaynak('IOS');
