@@ -1,0 +1,43 @@
+/**
+ * TRAIN · kalıp karnesi anahtarı (R-D) — iOS `SKKalipKarnesi` (`varMi` + `switch dersId`).
+ *
+ * Dersin kendi karne sayıları pilot sırasıyla, sunucunun karnesinden (`karne ?? araKarne`). Anahtar iOS'un bölüm
+ * çizdiği derslerin listesidir (P04'ün bölümü tur kısmında, burada değil); her kalıp dilimi YALNIZ kendi girdisini
+ * doldurur (TRAIN-ESLIK K1 · K2). Girdisi henüz yazılmamış ders: bu build o dersi oynayamıyorsa dürüst satır
+ * (`sk.train.kart.guncelle`, Onay 217 — ders kartının kapalı tuşuyla aynı söz); oynanabiliyorsa (P02, kendi dilimine
+ * dek) ortak karne yeter, bölüm çizilmez.
+ */
+import React from 'react';
+import { SkYuzeyDurumu } from '../../../ekran/SkYuzey';
+import { guncelleSozu, oynanirMi } from '../bicim';
+import type { HamNesne, Sefer } from '../tipler';
+import type { KarneDersi } from './TrainKarne';
+
+export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
+
+/** iOS `SKKalipKarnesi.varMi` listesi, aynı sıra. `null` = bölüm henüz yazılmadı (kalıp dilimi doldurur). */
+export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipKarnesiProps> | null>> = {
+  P17: null,
+  P01: null,
+  P02: null,
+  P03: null,
+  P05: null,
+  P06: null,
+  P07: null,
+  P08: null,
+  P09: null,
+  P10: null,
+  P11: null,
+  P12: null,
+  P14: null,
+  P15: null,
+  P16: null,
+  P18: null,
+};
+export const kalipKarnesiVarMi = (dersId: string): boolean => Object.prototype.hasOwnProperty.call(KALIP_KARNELERI, dersId);
+
+export const KalipKarnesi: React.FC<KalipKarnesiProps> = props => {
+  const Bolum = kalipKarnesiVarMi(props.ders.id) ? KALIP_KARNELERI[props.ders.id] : null;
+  if (Bolum) return <Bolum {...props} />;
+  return oynanirMi(props.ders.kalip) ? null : <SkYuzeyDurumu testID="train-kalip-karnesi-yok" metin={guncelleSozu()} />;
+};

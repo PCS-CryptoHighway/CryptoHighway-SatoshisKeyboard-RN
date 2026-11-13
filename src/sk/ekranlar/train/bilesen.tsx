@@ -9,20 +9,21 @@ import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import i18next from 'i18next';
 import { OLCU } from '../../kabuk/tema';
-import { SkAksiyonTusu, SkParaCipi, SkRozet, SkSanalDolarRozeti, SkYuzeyDurumu, SkYuzeyKarti } from '../../ekran/SkYuzey';
+import { SkAksiyonTusu, SkRozet, SkYuzeyDurumu, SkYuzeyKarti } from '../../ekran/SkYuzey';
 import { SkYazi } from '../../kabuk/SkYazi';
 import { rdl } from '../../kabuk/tema';
 import type { SkRol } from '../../ekran/tema';
 import { t, tf } from './dil';
 import {
-  aralik, dersBilgiKimligi, kalanSure, para, pnl, pnlRolu, seferDurumRolu, seferDurumSozu, sureMetni,
+  dersBilgiKimligi, kalanSure, seferDurumRolu, seferDurumSozu, sureMetni,
   turAdi, turDurumRolu, turDurumSozu,
   guncelleSozu,
   oynanirMi,
 } from './bicim';
 import { hataMetni, kararReddiMi, type TrainHatasi } from './servis';
 import { fx } from '../../fx/fx';
-import type { DersKarti, HamNesne, Sefer, Tur } from './tipler';
+import type { DersKarti, Sefer, Tur } from './tipler';
+import { turEtiketi } from './defter/sunum';
 
 const renk = (rol: SkRol): string => (rdl() as unknown as Record<string, string>)[rol];
 
@@ -93,7 +94,8 @@ export const TrainTurDurumu: React.FC<{
     <SkYuzeyKarti yogun testID="train-tur-durumu">
       <View style={styles.satir}>
         <SkYazi rol="satirMetni" renk={renk('metin')} tekSatir>{sayac}</SkYazi>
-        {tur ? <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{`${tur.sembol} · ${aralik(tur.aralik)}`}</SkYazi> : null}
+        {/* iOS X133-b: şerit sayacının yanı defter başlığıyla TEK kaynak (`turEtiketi`: kısa ad, okunur aralık). */}
+        {tur && turEtiketi(tur.kalip, tur.sembol, tur.aralik) ? <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{turEtiketi(tur.kalip, tur.sembol, tur.aralik)}</SkYazi> : null}
         <View style={styles.esnek} />
         {Number.isFinite(bitis) ? <GeriSayim bitis={bitis} doldu={sureDoldu} /> : null}
         <SkRozet metin={rozetMetni} rol={rozetRolu} />
@@ -132,61 +134,9 @@ export const GeriSayim: React.FC<{ bitis: number; doldu?: () => void; rol?: 'sat
   );
 };
 
-// ── Karne: brüt → ücret → net ────────────────────────────────────────────
+// ── Karne — R-D: `karne/TrainKarne.tsx` (iOS SKKarne · SKOgretmenCumlesi · SKKalipKarnesi) ──
 
-const p1xAlani = (o: HamNesne | null | undefined, ad: string): number | null => {
-  const v = o?.[ad];
-  return typeof v === 'number' && Number.isInteger(v) ? v : null;
-};
-
-const KarneSatiri: React.FC<{ etiket: string; deger?: string; rol?: SkRol; buyuk?: boolean }> = ({ etiket, deger, rol = 'metin', buyuk }) => (
-  <View style={styles.satir}>
-    <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{etiket}</SkYazi>
-    <View style={styles.esnek} />
-    {deger !== undefined ? <SkYazi rol={buyuk ? 'buyukDeger' : 'satirMetni'} renk={renk(rol)} tekSatir>{deger}</SkYazi> : null}
-  </View>
-);
-
-/**
- * İki katman, tek kart: son kapanan turun brüt (sunucu verdiyse) → ücret →
- * [funding] → net; altında sefer (KARAR 39: başlangıç 0 → bakiye satırı yok,
- * bakiye = NET). Brüt, net + ücretten GERİ TÜRETİLMEZ. Ödül yalnız `odul.gold`.
- */
-export const TrainKarne: React.FC<{ sefer: Sefer; tur: Tur | null }> = ({ sefer, tur }) => {
-  const brut = p1xAlani(tur?.sonuc, 'brutP1x');
-  const funding = tur?.sonuc?.funding as HamNesne | undefined;
-  const fNet = p1xAlani(funding, 'netP1x');
-  const netYok = sefer.baslangicP1x === 0;
-  const puan = sefer.karne?.puan;
-  return (
-    <SkYuzeyKarti testID="train-karne" baslik={t('sk.train.etiket.karne')} bilgi="train.lesson" rozet={<SkSanalDolarRozeti />}>
-      {tur && tur.netP1x !== null ? (
-        <>
-          {brut !== null ? <KarneSatiri etiket={t('sk.train.etiket.brut')} deger={pnl(brut)} rol={pnlRolu(brut)} /> : null}
-          <KarneSatiri etiket={tf('sk.train.etiket.ucret', para(tur.ucretP1x))} />
-          {fNet !== null ? <KarneSatiri etiket={t('sk.train.etiket.funding')} deger={pnl(fNet)} rol={pnlRolu(fNet)} /> : null}
-          <KarneSatiri etiket={t('sk.train.etiket.net')} deger={pnl(tur.netP1x)} rol={pnlRolu(tur.netP1x)} buyuk />
-          <View style={[styles.cizgi, { backgroundColor: renk('cizgi') }]} />
-        </>
-      ) : null}
-      <KarneSatiri
-        etiket={netYok ? `${t('sk.train.etiket.sefer')} · ${t('sk.train.etiket.net')}` : t('sk.train.etiket.sefer')}
-        deger={netYok ? pnl(sefer.bakiyeP1x) : para(sefer.bakiyeP1x)}
-        rol={netYok ? pnlRolu(sefer.bakiyeP1x) : 'metin'}
-        buyuk
-      />
-      {typeof puan === 'number' && Number.isFinite(puan) ? (
-        <KarneSatiri etiket={t('sk.train.etiket.karne')} deger={String(Math.round(puan))} />
-      ) : null}
-      {typeof sefer.odul?.gold === 'number' ? (
-        <View style={styles.satir}>
-          <View style={styles.esnek} />
-          <SkParaCipi deger={`+${sefer.odul.gold}`} birim="gold" />
-        </View>
-      ) : null}
-    </SkYuzeyKarti>
-  );
-};
+export { TrainKarne } from './karne/TrainKarne';
 
 // ── Defter — R-C: saf sunum `defter/sunum.ts`, çizim `defter/TrainDefter.tsx` (iOS SKDefterSunum · SKDefter) ──
 
