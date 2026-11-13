@@ -509,6 +509,13 @@ describe('T4 görünüm', () => {
     await kaydir(ret.r, 1);
     await bas(ret.r, 'p10-kilitle');
     expect(metin(ret.r)).toContain(EN['sk.train.p10.kilit.BEKLEYEN_VAR']);
+    // TUR_DOLU P04 adıyla gelir (`sinifla`), ikili dersinde P10 satırına çevrilir (`dersle`).
+    const dolu2 = await kur({ turAc: async () => ({ tur: 'bolgeReddi', neden: 'TUR_DOLU' }) });
+    await sec(dolu2.r, 'p10-a', 'BTC');
+    await sec(dolu2.r, 'p10-b', 'ETH');
+    await kaydir(dolu2.r, 1);
+    await bas(dolu2.r, 'p10-kilitle');
+    expect(metin(dolu2.r)).toContain(EN['sk.train.p10.kilit.TUR_DOLU']);
     const kapali = await kur({ turAc: async () => ({ tur: 'seferKapali' }) });
     await sec(kapali.r, 'p10-a', 'BTC');
     await sec(kapali.r, 'p10-b', 'ETH');
@@ -629,6 +636,13 @@ describe('T6 kayıt', () => {
     expect(KALIP_KAYDI.ikili).toBe(KalipIkili);
     expect(KALIP_KARNELERI.P10).not.toBeNull();
     expect(oynanirMi('ikili')).toBe(false);
+  });
+  it('oynatıcı kancaları (iOS SKDersOynatici :519 · :534 · :547): şerit ROUND sabiti · sefer sürerken karne · NEXT ROUND', () => {
+    const s = fs.readFileSync(path.join(D, 'DersOynatici.tsx'), 'utf8');
+    expect(s).toContain("ikiliTurBoyu={ders.kalip === 'ikili' ? ikiliTurBoyu(ders.sabitler) : undefined}");
+    expect(s).toContain("sefer.durum !== 'ACIK' || kapanan || (ders.kalip === 'ikili' && ikiliTahminVar(sefer.araKarne)) ? <TrainKarne");
+    expect(s).toContain("t(ders.kalip === 'ikili' ? 'sk.train.p10.sonrakiTur' : 'sk.train.eylem.yeniSefer')");
+    expect(EN['sk.train.p10.sonrakiTur']).toBe('NEXT ROUND');
   });
 });
 
