@@ -16,6 +16,9 @@ Ne taranır — OYUNCU DİZESİ, kod adı değil:
 İstisnalar (gerekçeli, dar):
   · `__tests__/`, `*.test.*` — test kendi yasak sözünü anar.
   · `src/services/__contract__/` — sunucu sözleşme defteri (inşaatçı notu, ekrana düşmez).
+  · `src/sk/ekranlar/train/sozlesme/sunucu.ts` — Server `train.schema.ts`ten ÜRETİLMİŞ tel sözleşmesi (R-P): yalnız
+    tip, şema adı ve Server'ın tel değerleri (`CANLI_BAYAT` gibi `details.neden` kodları); oyuncu metni katalogdan
+    gelir, bu dosyadan ekrana dize düşmez (Server'ın kendi şeması da aynı kodu taşır). Elle yazım yok (`--dogrula`).
   · ⓘ `urun` · `kararRef` alanları — inşaatçı notu; `SkBilgiKatalog.ts` ve
     `terminal/bilgi/katalog.ts` tipte taşımaz (Server nöbetiyle aynı istisna).
 
@@ -78,7 +81,8 @@ GERCEK_BAKIYE = re.compile(
 
 
 def disarida(yol):
-    return "__tests__/" in yol or ".test." in yol or yol.startswith("src/services/__contract__/")
+    return ("__tests__/" in yol or ".test." in yol or yol.startswith("src/services/__contract__/")
+            or yol == "src/sk/ekranlar/train/sozlesme/sunucu.ts")
 
 
 def json_dizeleri(o, yol, out):

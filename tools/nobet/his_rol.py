@@ -431,7 +431,8 @@ TUM = {
     "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx": {"medium": 1},
     # Blok 519 · Train — iOS origin/sk 541e291f `SK/Train/*` birebir (successPop → success · warning → uyari · selectionChange → secim)
     "src/sk/ekranlar/train/TrainKoku.tsx": {"light": 3},  # SKTrainKoku cipeGit · pratikTusu · yardimSatiri hapticFeedback(.light)
-    "src/sk/ekranlar/train/DersListesi.tsx": {"light": 1},  # SKDersListesi süzgeç SFXManager.haptic(.light)
+    "src/sk/ekranlar/train/DersListesi.tsx": {"light": 1},
+    "src/sk/ekranlar/train/bilesen.tsx": {"light": 1},  # R-A şeridin okuma düşüşü satırı (SKTurDurumu yenidenSor: SKTrainRolSunum.cal(.karar) = playEnhanced(.action, haptic: .light))  # SKDersListesi süzgeç SFXManager.haptic(.light)
     "src/sk/ekranlar/train/DersOynatici.tsx": {"light": 2, "medium": 1, "success": 1, "uyari": 2},  # action .light · tradeOpen .medium · win .successPop · loss/error .warning · dismiss .light
     "src/sk/ekranlar/train/kalip/KalipSinyal.tsx": {"light": 1, "medium": 1, "secim": 2, "success": 1},  # kaçırma dismiss .light · giriş action .medium · kesme .selectionChange · kabul tradeOpen .successPop
     "src/sk/ekranlar/ilerleme/LfaModSecici.tsx": {"secim": 1},
