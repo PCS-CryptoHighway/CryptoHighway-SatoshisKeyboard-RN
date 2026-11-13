@@ -1,6 +1,6 @@
 /**
  * R-18 · P18 `akis` (TRAIN-ESLIK dalga 2, yayın kapısındaki ders) — iOS `SKKalipAkis` + `SKP18Parcalari` + `SKP18Karnesi` +
- * `SKP18PiyasaTablosu` ikizine (X195 dalı `sk-x195`, ref `SK_IOS_X195_REF` ya da 046485ac) ve Server'a çivili.
+ * `SKP18PiyasaTablosu` ikizine (iOS `sk` dd9a09f9; ref `SK_IOS_X195_REF` ile ezilebilir) ve Server'a çivili.
  *   T1 kapı = iOS probe'u `sk_p18_akis_probe.swift` (ritim · pencere başı · kendiliğinden kart kapısı · idem kapsamı · şerit ekseni ·
  *      X194 geri çekilme 2·4·8 · X195 şerit süzgeci + «This window») elle aktarıldı; P18-SAF, probe, parçalar, kalıp, karne, tablo,
  *      iki fikstür sha ile çivili. X194: RN `yinelenirMi` kümesi = iOS `SKTrainHatasi.yinelenir` − `istemde` (RN'de iptal hata üretmez).
@@ -46,8 +46,8 @@ import { dersCoz, seferCoz, type HamNesne, type Sefer } from '../tipler';
 const D = path.resolve(__dirname, '..');
 const IOS = kardesKaynak('IOS');
 const SERVER = kardesKaynak('Server');
-/** X195 · X196 · X200 inene dek iOS ikizi `sk-x195` dalında; inince orkestra `SK_IOS_X195_REF`i inen sha'ya çeker. */
-const X195 = { kok: IOS.kok, ref: process.env.SK_IOS_X195_REF ?? '7ab19c90' }; // sk-x195 X195 + X196 (046485ac) · X200 (407f9ae8) · sk-x211 X211 (0bcd01ce) + X210 (4a783bda)
+/** iOS ikizi indi: varsayılan ref = iOS `sk`ya inen sha dd9a09f9 (7ab19c90'ın yeniden tabanlanmış kopyası; okunan 10 dosya bayt bayt aynı). */
+const X195 = { kok: IOS.kok, ref: process.env.SK_IOS_X195_REF ?? 'dd9a09f9' }; // sk-x195 X195 + X196 (046485ac) · X200 (407f9ae8) · sk-x211 X211 (0bcd01ce) + X210 (4a783bda)
 const git = (k: { kok: string; ref: string }, yol: string): string | null => {
   const r = spawnSync('git', ['-C', k.kok, 'show', `${k.ref}:${yol}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   return r.status === 0 ? r.stdout : null;
