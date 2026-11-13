@@ -389,6 +389,15 @@ describe('I4 görünüm', () => {
     expect(yazilar(r, 'p16-karne-piyasa-rozet')[0]).toBe('—');
     expect(say(r, 'p16-karne-bos')).toBe(0);
     await act(async () => { r.unmount(); });
+    // KARAR 148: itki parasız (ortak gold çipi çizilmez) → gold P16 bölümünde, yalnız sunucu verdiyse.
+    const altinli = { ...(V.seferler['karne-biten'] as Sefer), odul: { gold: 25 } } as Sefer;
+    let g!: ReactTestRenderer.ReactTestRenderer;
+    await act(async () => { g = ReactTestRenderer.create(<P16Karnesi ders={dersOf()} sefer={altinli} karne={altinli.karne as HamNesne} />); });
+    expect(say(g, 'p16-karne-gold')).toBe(1);
+    await act(async () => { g.unmount(); });
+    const altinsiz = await karneKur('karne-biten', null);
+    expect(say(altinsiz.r, 'p16-karne-gold')).toBe(0);
+    await act(async () => { altinsiz.r.unmount(); });
   });
 });
 

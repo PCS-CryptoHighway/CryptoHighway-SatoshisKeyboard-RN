@@ -6,7 +6,7 @@
  */
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { SkRozet } from '../../../../ekran/SkYuzey';
+import { SkParaCipi, SkRozet } from '../../../../ekran/SkYuzey';
 import { SkYazi } from '../../../../kabuk/SkYazi';
 import { renkCozucu, useSkTemaAdi, type SkRol } from '../../../../ekran/tema';
 import { t } from '../../dil';
@@ -227,6 +227,13 @@ export const P16Karnesi: React.FC<KalipKarnesiProps & { onizlemeOku?: typeof oni
         </View>
         <SkYazi rol="satirMetni" renk={renk('metin')} tekSatir>{k5.turKarnesiBaslik}</SkYazi>
         {k5.karne.map((s, i) => <KotasyonSatiri key={i} testID="p16-karne-tur-satiri" s={s} />)}
+        {/* KARAR 148: ödül kazanılan ve kaybedilen turda aynı — yalnız sunucunun gerçek gold'u (itki parasız: ortak çip çizilmez). */}
+        {typeof sefer.odul?.gold === 'number' ? (
+          <View testID="p16-karne-gold" style={styles.satir}>
+            <View style={styles.esnek} />
+            <SkParaCipi deger={`+${sefer.odul.gold}`} birim="gold" />
+          </View>
+        ) : null}
         {k5.bos !== null ? <SkYazi testID="p16-karne-bos" rol="satirMetni" renk={renk('soluk')}>{k5.bos}</SkYazi> : null}
         {b ? <KarakterSatiri metin={b.metin} ikinci={b.ikinci} /> : null}
       </View>

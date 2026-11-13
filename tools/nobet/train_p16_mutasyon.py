@@ -54,6 +54,7 @@ M = [
     ('R1 önizleme biten seferde de', R, "    if (!acik) return;\n    let iptal", "    let iptal"),
     ('R2 tur yeri ilk turdan', R, "for (const x of [...sefer.turlar].reverse()) {", "for (const x of [...sefer.turlar]) {"),
     ('R3 ✓ işareti yok', R, "{tik ? <SkYazi testID={testID ? `${testID}-tik` : undefined}", "{false ? <SkYazi testID={testID ? `${testID}-tik` : undefined}"),
+    ('R4 gold çipi yok', R, "{typeof sefer.odul?.gold === 'number' ? (", "{false ? ("),
     ('K1 karne bölümü yok', T + 'karne/kalipKarnesi.tsx', "  P16: P16Bolumu,", "  P16: null,"),
 ]
 
