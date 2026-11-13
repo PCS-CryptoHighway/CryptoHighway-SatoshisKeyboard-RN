@@ -1,0 +1,7 @@
+# X197 onaylı satırlar — lisans sayfası köken etiketleri. Onay 279 (ONAY-279-ONERI-2026-11-13.md: öneri + bağımsız okuma; orkestra bf459be8 2026-11-13 17:5x, KARAR 16).
+# bundled → GÖMÜLÜ · notice → TELİF BİLDİRİMİ (okuma DÜZELT: çıplak «bildirim» üründe push rolünde) · npm · Maven teknik ad, kalır (KARAR 121 a·d).
+# Sütunlar: tablo · anahtar · onay · sha256[:12] değer. Kayıt defteridir; değerler __tests__/acik-kaynak L'de ve tools/nobet/lisans_etiket_x197.py E4/E5'te çivili.
+src/localization/locales/en.json	openSourceLicenses.kind.bundled	onay 279 (EN = üreteç baytı)	4c4164b5039c
+src/localization/locales/tr.json	openSourceLicenses.kind.bundled	onay 279	1065d5938b48
+src/localization/locales/en.json	openSourceLicenses.kind.notice	onay 279 (EN = üreteç baytı)	9368a7d21e01
+src/localization/locales/tr.json	openSourceLicenses.kind.notice	onay 279 (okuma DÜZELT → B)	495b2d6122ab

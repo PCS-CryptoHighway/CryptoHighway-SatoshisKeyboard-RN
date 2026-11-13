@@ -8,7 +8,7 @@ import path from 'path';
 import React from 'react';
 import ReactTestRenderer, { act } from 'react-test-renderer';
 
-const mockDil: { kod: 'en' | 'tr' } = { kod: 'en' };
+const mockDil: { kod: string } = { kod: 'en' };
 jest.mock('react-i18next', () => {
   const kaynak = {
     en: jest.requireActual('../../src/localization/locales/en.json'),
@@ -16,8 +16,9 @@ jest.mock('react-i18next', () => {
   };
   return {
     useTranslation: () => ({
+      i18n: { language: mockDil.kod },
       t: (k: string) => {
-        let cur: unknown = kaynak[mockDil.kod];
+        let cur: unknown = kaynak[mockDil.kod.split('-')[0] as 'en' | 'tr'];
         for (const p of k.split('.')) cur = (cur as Record<string, unknown> | undefined)?.[p];
         return typeof cur === 'string' ? cur : k;
       },
@@ -26,7 +27,9 @@ jest.mock('react-i18next', () => {
 });
 
 import OpenSourceLicensesScreen, {
+  KOKEN_ETIKETLERI,
   LISANS_SAYFASI,
+  etiketBetigi,
   istekKarari,
   renkBetigi,
 } from '../../src/screens/Legal/OpenSourceLicensesScreen';
@@ -86,6 +89,81 @@ describe('X151 açık kaynak lisansları', () => {
     expect(b).toContain("s.setProperty('--zemin',\"#000\");");
     expect(b).toContain(`s.setProperty('--metin',${JSON.stringify("a'b\"c")});`);
     expect(b.endsWith('true;')).toBe(true);
+  });
+
+  // X197 · Onay 279 — sahte DOM: üretilmiş sayfanın GERÇEK köken etiketleri + bilinmeyen bir tür.
+  type Ogeler = { textContent: string; attr: Record<string, string>; setAttribute: (k: string, v: string) => void }[];
+  const etiketleriKos = (betik: string, hazir = false): Ogeler => {
+    const oge = (x: string) => ({ textContent: x, attr: {} as Record<string, string>, setAttribute(k: string, v: string) { this.attr[k] = v; } });
+    const ogeler: Ogeler = [...oku(HTML).matchAll(/<span class="t">([^<]*)<\/span>/g)].map(m => oge(m[1]));
+    ogeler.push(oge('yeni-tur'));
+    // Gövde ayrıştırılmadan (readyState 'loading') sorgu boş döner — Android `BeforeContentLoaded` gerçeği.
+    let yuklendi = hazir;
+    const bekleyen: (() => void)[] = [];
+    const document = {
+      readyState: hazir ? 'complete' : 'loading',
+      documentElement: { style: { setProperty: () => {} } },
+      querySelectorAll: (q: string) => (q === '.t' && yuklendi ? ogeler : []),
+      addEventListener: (o: string, f: () => void) => { if (o === 'DOMContentLoaded') bekleyen.push(f); },
+    };
+    // eslint-disable-next-line no-new-func
+    new Function('document', betik)(document);
+    yuklendi = true;
+    bekleyen.forEach(f => f());
+    return ogeler;
+  };
+  // CSS `text-transform:uppercase` öğenin lang'ıyla (yoksa sayfanın lang="en"si) büyütür.
+  const ekranda = (o: Ogeler[number]) => o.textContent.toLocaleUpperCase(o.attr.lang || 'en');
+  const sayi = (o: Ogeler, x: string) => o.filter(e => e.textContent === x).length;
+
+  it('L · köken etiketleri (X197, Onay 279): TR yüklemede çevrilir + lang="tr"; teknik ad, bilinmeyen tür ve EN sayfa aynen', () => {
+    const html = oku(HTML);
+    const kaynakSayisi = (x: string) => html.split(`<span class="t">${x}</span>`).length - 1;
+    expect(kaynakSayisi('bundled')).toBeGreaterThan(0);
+    expect(kaynakSayisi('notice')).toBeGreaterThan(0);
+    // Onaylı baytlar (tools/i18n/x197_onayli.txt).
+    const tr = jest.requireActual('../../src/localization/locales/tr.json').openSourceLicenses.kind;
+    const en = jest.requireActual('../../src/localization/locales/en.json').openSourceLicenses.kind;
+    expect(tr).toEqual({ bundled: 'GÖMÜLÜ', notice: 'TELİF BİLDİRİMİ' });
+    expect(en).toEqual({ bundled: 'bundled', notice: 'notice' });
+    expect([...KOKEN_ETIKETLERI]).toEqual(Object.keys(tr));
+
+    for (const kod of ['tr', 'tr-TR']) {
+      mockDil.kod = kod;
+      const betik = ciz().r.root.findByProps({ testID: 'lisans-sayfasi' }).props.injectedJavaScriptBeforeContentLoaded as string;
+      expect(betik.endsWith('true;')).toBe(true);
+      const o = etiketleriKos(betik);
+      expect(sayi(o, 'GÖMÜLÜ')).toBe(kaynakSayisi('bundled'));
+      expect(sayi(o, 'TELİF BİLDİRİMİ')).toBe(kaynakSayisi('notice'));
+      expect(sayi(o, 'bundled') + sayi(o, 'notice')).toBe(0);
+      for (const e of o.filter(x => ['GÖMÜLÜ', 'TELİF BİLDİRİMİ'].includes(x.textContent))) expect(e.attr).toEqual({ lang: 'tr' });
+      // Teknik ad (KARAR 121 a·d) ve sözlükte olmayan tür AYNEN, lang'sız.
+      expect(sayi(o, 'npm')).toBe(kaynakSayisi('npm'));
+      expect(sayi(o, 'Maven')).toBe(kaynakSayisi('Maven'));
+      expect(o.find(e => e.textContent === 'yeni-tur')!.attr).toEqual({});
+      // Ekranda TR büyük harf: noktasız BILDIRIM / TIPI 0.
+      const gorunen = o.map(ekranda);
+      expect(gorunen.filter(x => /BILDIRIM|TIPI/.test(x))).toEqual([]);
+      expect(gorunen).toContain('TELİF BİLDİRİMİ');
+    }
+
+    // EN: DOM'a dokunulmaz → sayfa bayt bayt aynı.
+    mockDil.kod = 'en';
+    const enBetik = ciz().r.root.findByProps({ testID: 'lisans-sayfasi' }).props.injectedJavaScriptBeforeContentLoaded as string;
+    const kaynak = etiketleriKos('true;').map(e => e.textContent);
+    const enO = etiketleriKos(enBetik);
+    expect(enO.map(e => e.textContent)).toEqual(kaynak);
+    expect(enO.filter(e => Object.keys(e.attr).length)).toEqual([]);
+  });
+
+  it('M · etiket betiği: DOM hazırsa hemen, değilse DOMContentLoaded\'da; değer kaçışlı; kaynağa eşit değer dokunulmaz', () => {
+    const b = etiketBetigi('tr', { bundled: "a'b\"c</script>", notice: 'notice' });
+    expect(b).toContain(JSON.stringify({ bundled: "a'b\"c</script>", notice: 'notice' }));
+    expect(b.endsWith('true;')).toBe(true);
+    const hemen = etiketleriKos(etiketBetigi('tr', { bundled: 'GÖMÜLÜ' }), true);
+    expect(sayi(hemen, 'GÖMÜLÜ')).toBeGreaterThan(0);
+    const ayni = etiketleriKos(etiketBetigi('tr', { notice: 'notice' }));
+    expect(ayni.filter(e => e.textContent === 'notice' && Object.keys(e.attr).length)).toEqual([]);
   });
 
   it('E · geri düğmesi yığından çıkar', () => {

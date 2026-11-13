@@ -1365,7 +1365,11 @@
     ]
   },
   "openSourceLicenses": {
-    "intro": "Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif hakkı bildirimi aşağıda yer alır."
+    "intro": "Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif hakkı bildirimi aşağıda yer alır.",
+    "kind": {
+      "bundled": "GÖMÜLÜ",
+      "notice": "TELİF BİLDİRİMİ"
+    }
   },
   "privacyPolicy": {
     "screenTitle": "Gizlilik Politikası",
