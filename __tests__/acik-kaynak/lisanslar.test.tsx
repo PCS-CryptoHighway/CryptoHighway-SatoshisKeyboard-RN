@@ -54,11 +54,11 @@ describe('X151 açık kaynak lisansları', () => {
   it('A · başlık ve giriş cümlesi uygulamanın dilinde (EN + TR)', () => {
     const en = metinler(ciz().r);
     expect(en).toContain('Open Source Licenses');
-    expect(en).toContain("This app includes open-source software. Each component's license and copyright notice is listed below.");
+    expect(en).toContain("This app includes open-source software. Each component's license and copyright notice are listed below.");
     mockDil.kod = 'tr';
     const tr = metinler(ciz().r);
     expect(tr).toContain('Açık Kaynak Lisansları');
-    expect(tr).toContain('Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif bildirimi aşağıda yer alır.');
+    expect(tr).toContain('Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif hakkı bildirimi aşağıda yer alır.');
   });
 
   it('B · sayfa yerel üretilmiş varlıktan; yalnız file:// ve tema renkleri önceden yazılır', () => {
@@ -111,6 +111,27 @@ describe('X151 açık kaynak lisansları', () => {
     expect(satirlar[i + 1]).toEqual({ ad: 'LICENSES', hedef: { tur: 'yol', yol: 'openSourceLicenses' } });
     const { YOL_TABANI } = jest.requireActual('../../src/sk/kabuk/yol');
     expect(YOL_TABANI.openSourceLicenses).toEqual({ rota: 'OpenSourceLicenses' });
+  });
+
+  it('I · üreteç: Apache gövdesi çapaya döner, APPENDIX şablon cümlesi sızmaz, doldurulmuş telif kalır; akış sözcük kaybetmez', () => {
+    const { execFileSync } = jest.requireActual('child_process');
+    const apache = oku('tools/lisans/sabit/metin/Apache-2.0.txt');
+    const ornek = `NOTICE line kept\n\n${apache.replace('Copyright [yyyy] [name of copyright owner]', 'Copyright 2021 Example Corp.')}\nTrailing note kept\n`;
+    const girinti = 'Para one line\nwraps here.\n\n   same indent\n   flows too\n\n  mixed\n      indent stays\n\n- item one\n- item two\n';
+    const betik = `import(${JSON.stringify(path.join(KOK, 'tools/lisans/uret.mjs'))}).then(m => {
+      const fs = require('fs'); const [o, g] = JSON.parse(fs.readFileSync(0, 'utf8'));
+      process.stdout.write(JSON.stringify({ p: m.parcala(o), a: m.akit(g) }));
+    });`;
+    const { p, a } = JSON.parse(execFileSync('node', ['-e', betik], { input: JSON.stringify([ornek, girinti]), encoding: 'utf8' }));
+    const metin = p.filter((x: { metin?: string }) => x.metin).map((x: { metin: string }) => x.metin).join('');
+    expect(p.filter((x: { ortak?: string }) => x.ortak)).toEqual([{ ortak: 'Apache-2.0' }]);
+    expect(metin).toContain('NOTICE line kept');
+    expect(metin).toContain('Copyright 2021 Example Corp.');
+    expect(metin).toContain('Trailing note kept');
+    expect(metin).not.toMatch(/printed page|TERMS AND CONDITIONS|\[yyyy\]/);
+    expect(a).toBe('Para one line wraps here.\n\n   same indent flows too\n\n  mixed\n      indent stays\n\n- item one\n- item two\n');
+    // Üretilmiş sayfada şablon cümlesi yalnız ortak Apache bölümünde (1 kez).
+    expect(oku(HTML).split('printed page').length - 1).toBe(1);
   });
 
   it('G · üretilmiş varlık: kayıttaki her bileşen sayfada, dış kaynak ve betik yok', () => {

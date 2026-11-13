@@ -1,0 +1,8 @@
+# X151 onaylı satırlar — açık kaynak lisansları sayfası başlık + giriş. Onay 278 (DENETIM-TR-ONAY-278.md): 3/5 ONAY · 2 DÜZELT (bayt verildi).
+# Sütunlar: tablo · anahtar · onay · sha256[:12] değer. Kayıt defteridir; değerler __tests__/acik-kaynak A'da çivili.
+src/localization/locales/en.json	settingsScreen.legal.licenses	onay 278	2e6abab7cf7b
+src/localization/locales/tr.json	settingsScreen.legal.licenses	onay 278	669722a7e908
+src/localization/locales/en.json	openSourceLicenses.intro	onay 278 (DÜZELT birebir)	6c012a2ddb4b
+src/localization/locales/tr.json	openSourceLicenses.intro	onay 278 (DÜZELT birebir)	bb562de7474e
+src/sk/kabuk/dil/en.json	sk.cekmece.licenses	onay 278 (Server ayna)	9a5d43105b15
+src/sk/kabuk/dil/tr.json	sk.cekmece.licenses	onay 278 (Server ayna)	40b6738f5de0

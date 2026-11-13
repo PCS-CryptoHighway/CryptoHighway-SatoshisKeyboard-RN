@@ -1,0 +1,16 @@
+# X151 acik_kaynak mutasyon karnesi — python3 tools/nobet/acik_kaynak_mutasyon.py (2026-11-13, taban 97822f21 + çalışma ağacı)
+ÖLDÜ     M1 sayfa baytı elle değişir · 🔴 nobet
+ÖLDÜ     M2 yeni üretim bağımlılığı (liste bayat) · 🔴 nobet
+ÖLDÜ     M3 sabit lisans metni değişir · 🔴 nobet
+ÖLDÜ     M4 Gradle dosyası değişir (Maven kümesi bayat) · 🔴 nobet
+ÖLDÜ     M5 kurulu paket sürümü listeden sapar · 🔴 nobet
+ÖLDÜ     M6 APPENDIX şablon cümlesi sızar (eski süzgeç) · 🔴 jest, nobet
+ÖLDÜ     M7 akış karışık girintili paragrafı da birleştirir · 🔴 jest, nobet
+ÖLDÜ     M8 http bağlantısı WebView'de açılır · 🔴 jest
+ÖLDÜ     M9 renk betiği true döndürmez · 🔴 jest
+ÖLDÜ     M10 Classic Ayarlar satırı düşer · 🔴 jest
+ÖLDÜ     M11 SK çekmece LICENSES satırı düşer · 🔴 jest
+ÖLDÜ     M12 sayfa yerel varlık yerine uzak adres · 🔴 jest
+ÖLDÜ     M13 onaylı TR giriş baytı sapar (Onay 278 DÜZELT geri) · 🔴 jest
+ÖLDÜ     M14 onaylanmış satır onaysız deftere geri döner · 🔴 sen
+14/14 öldü

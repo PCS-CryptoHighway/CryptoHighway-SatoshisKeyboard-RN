@@ -172,5 +172,6 @@
 # onaysiz_369.py ONAY_369_L4 beş satır (unvan_369 U12 ters kural). Blok 369 satırı 0; kalan 73 = Blok 364 cüzdan satırları (dokunulmadı).
 # X151 (2026-11-13, orkestra ba8dd763 «ilerle»; Onay 278): açık kaynak lisansları sayfası — başlık + tek giriş cümlesi.
 # Yazan X151 → onay başka göz (DENETIM-TR-ONAY-278). Lisans metinleri İngilizce kalır (çevrilmez).
-settingsScreen.legal.licenses	"Açık Kaynak Lisansları"
-openSourceLicenses.intro	"Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif bildirimi aşağıda yer alır."
+# Onay 278 (DENETIM-TR-ONAY-278.md, başka göz): 3/5 ONAY · 2 DÜZELT (bayt verildi) — RN 2 satır: başlık ONAY; giriş DÜZELT
+# («telif hakkı bildirimi»; EN «… are listed») birebir uygulandı → onaylı, ikisi de çıktı (onaysiz_x151.py BEKLENEN_X151 boş,
+# değerler __tests__/acik-kaynak A'da çivili; kayıt tools/i18n/x151_onayli.txt).

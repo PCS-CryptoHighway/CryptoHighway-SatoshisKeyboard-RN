@@ -1329,7 +1329,7 @@
     ]
   },
   "openSourceLicenses": {
-    "intro": "This app includes open-source software. Each component's license and copyright notice is listed below."
+    "intro": "This app includes open-source software. Each component's license and copyright notice are listed below."
   },
   "privacyPolicy": {
     "screenTitle": "Privacy Policy",

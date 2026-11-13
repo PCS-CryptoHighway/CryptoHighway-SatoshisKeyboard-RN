@@ -172,15 +172,15 @@ describe('rota kaydı (A-13 kancası)', () => {
     for (const e of rotalar.ekranlar) expect(e.ad.startsWith('SkSalon')).toBe(true);
   });
 
-  it('salon bindirilince taban 27/63 → 32/58 (fightArena zaten ekrandı; RN-7: +6 kabuk 2 boş kökü; birlesim-6: +dailyQuests +4 Train; sk-rn-sk-streak: +skStreak; Blok 147: +trueMind)', () => {
+  it('salon bindirilince taban 27/63 → 32/58 (fightArena zaten ekrandı; RN-7: +6 kabuk 2 boş kökü; birlesim-6: +dailyQuests +4 Train; sk-rn-sk-streak: +skStreak; Blok 147: +trueMind; X151: +openSourceLicenses taban ekranı → 28/63 → 33/58)', () => {
     const sayi = (t: Record<string, unknown>) => {
       const v = Object.values(t);
       const bos = v.filter(h => h && typeof h === 'object' && 'bos' in (h as object)).length;
       return [v.length - bos, bos];
     };
-    expect(sayi(YOL_TABANI)).toEqual([27, 63]);
+    expect(sayi(YOL_TABANI)).toEqual([28, 63]);
     // Blok 147: + trueMind (TRUE MIND çipi Activity kartına kayar; boş kökten çıktı).
-    expect(sayi(tabloyaBindir(YOL_TABANI, { salon: rotalar }))).toEqual([32, 58]);
+    expect(sayi(tabloyaBindir(YOL_TABANI, { salon: rotalar }))).toEqual([33, 58]);
   });
 });
 

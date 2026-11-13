@@ -250,7 +250,8 @@ export function parcala(t) {
     const ek = t.slice(bitis).match(APACHE_EK);
     let dolu = [];
     if (ek) {
-      dolu = ek[0].split('\n').filter((s) => /copyright/i.test(s) && !/[[{]yyyy[\]}]/i.test(s)).map((s) => s.trim());
+      // Yalnız «Copyright» ile BAŞLAYAN doldurulmuş satır: şablonun kendi cümlesi («…as the copyright notice…») sızmaz.
+      dolu = ek[0].split('\n').filter((s) => /^\s*copyright\b/i.test(s) && !/[[{]yyyy[\]}]/i.test(s)).map((s) => s.trim());
       bitis += ek[0].length;
     }
     if (m.index > i) cikti.push({ metin: t.slice(i, m.index) });
@@ -262,12 +263,34 @@ export function parcala(t) {
   return cikti.filter((p) => p.ortak || p.metin.trim());
 }
 
+/**
+ * Okuma için paragraf akışı: düz yazı paragrafındaki sabit satır kırılımı (72–80 sütun) boşluğa
+ * döner; girintili, madde imli, numaralı ya da çizgi satırı olan paragrafa DOKUNULMAZ. Sözcük,
+ * noktalama ve paragraf sırası aynen kalır — yalnız satır sonları.
+ */
+export function akit(t) {
+  const MADDE = /^\s*([-*•]|\d+[.)]|\([a-z0-9]+\))\s/i;
+  const CIZGI = /^\s*[-=_*~#]{3,}/;
+  return t.split(/(\n[ \t]*\n)/).map((p) => {
+    if (/^\n[ \t]*\n$/.test(p)) return p;
+    const s = p.split('\n');
+    const dolu = s.filter((x) => x.trim());
+    // Girinti: tüm satırlar AYNI girintideyse (Apache tanım paragrafları) girinti korunur, satırlar akar; karışık girinti aynen.
+    const girintiler = new Set(dolu.map((x) => x.match(/^[ \t]*/)[0]));
+    if (dolu.length < 2 || girintiler.size !== 1 || dolu.some((x) => MADDE.test(x) || CIZGI.test(x))) return p;
+    const [girinti] = [...girintiler];
+    return girinti + dolu.map((x) => x.trim()).join(' ');
+  }).join('');
+}
+
+const siraAnahtari = (ad) => ad.replace(/^[^a-z0-9]+/i, '').toLowerCase();
+
 /** Tek, kendine yeten sayfa. Renkleri uygulama `--zemin/--metin/--soluk/--cizgi/--vurgu` ile verir. */
 export function htmlUret(bilesenler, s) {
   const standart = Object.fromEntries(Object.entries(s.standartMetin).map(([k, v]) => [k, sabitMetin(v.metin)]));
   const standartSha = Object.fromEntries(Object.entries(standart).map(([k, v]) => [sha(bosluksuz(v)), k]));
   const kullanilan = new Set();
-  const sirali = [...bilesenler].sort((x, y) => x.ad.toLowerCase().localeCompare(y.ad.toLowerCase(), 'en') || x.surum.localeCompare(y.surum, 'en') || x.tur.localeCompare(y.tur, 'en'));
+  const sirali = [...bilesenler].sort((x, y) => siraAnahtari(x.ad).localeCompare(siraAnahtari(y.ad), 'en') || x.surum.localeCompare(y.surum, 'en') || x.tur.localeCompare(y.tur, 'en'));
   const satirlar = sirali.map((b) => {
     const parcalar = [];
     const ortak = new Set(b.ortak || []);
@@ -277,7 +300,7 @@ export function htmlUret(bilesenler, s) {
       const p = parcala(m);
       if (p.every((x) => x.ortak)) { for (const x of p) ortak.add(x.ortak); continue; }
       for (const x of p) if (x.ortak) kullanilan.add(x.ortak);
-      parcalar.push(`<pre>${p.map((x) => (x.ortak ? `<a href="#lisans-${kacis(x.ortak)}">${kacis(x.ortak)}</a>\n` : kacis(x.metin))).join('').trim()}</pre>`);
+      parcalar.push(`<pre>${p.map((x) => (x.ortak ? `<a href="#lisans-${kacis(x.ortak)}">${kacis(x.ortak)}</a>\n` : kacis(akit(x.metin)))).join('').trim()}</pre>`);
     }
     for (const o of [...ortak].sort()) { kullanilan.add(o); parcalar.push(`<p><a href="#lisans-${kacis(o)}">${kacis(o)}</a></p>`); }
     for (const u of b.sartlar || []) parcalar.push(`<p><a href="${kacis(u)}">${kacis(u)}</a></p>`);
@@ -288,7 +311,7 @@ export function htmlUret(bilesenler, s) {
     ust.push(`<span class="t">${TUR_ETIKETI[b.tur]}</span>`);
     return `<details><summary>${ust.join(' ')}</summary>${parcalar.join('')}</details>`;
   });
-  const ekler = [...kullanilan].sort().map((k) => `<section id="lisans-${kacis(k)}"><h2>${kacis(k)}</h2><pre>${kacis(standart[k].trim())}</pre></section>`);
+  const ekler = [...kullanilan].sort().map((k) => `<section id="lisans-${kacis(k)}"><h2>${kacis(k)}</h2><pre>${kacis(akit(standart[k]).trim())}</pre></section>`);
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -296,7 +319,7 @@ export function htmlUret(bilesenler, s) {
 html{background:var(--zemin)}body{margin:0;padding:0 16px 40px;background:var(--zemin);color:var(--metin);font:14px/1.45 -apple-system,system-ui,Roboto,sans-serif;-webkit-text-size-adjust:100%}
 details{border-bottom:1px solid var(--cizgi)}summary{list-style:none;padding:12px 0;cursor:pointer}summary::-webkit-details-marker{display:none}
 .ad{font-weight:600;word-break:break-word}.s,.t{color:var(--soluk);margin-left:6px;font-size:12px}.t{text-transform:uppercase;letter-spacing:.04em}
-pre{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--soluk);margin:0 0 12px}
+pre{white-space:pre-wrap;word-break:break-word;font:12px/1.5 -apple-system,system-ui,Roboto,sans-serif;color:var(--soluk);margin:0 0 12px}
 p{margin:0 0 12px;font-size:12px}.k{color:var(--soluk)}a{color:var(--vurgu);word-break:break-all}h2{font-size:15px;margin:28px 0 8px}
 </style></head><body>
 ${satirlar.join('\n')}

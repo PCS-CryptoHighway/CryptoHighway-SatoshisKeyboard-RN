@@ -5,13 +5,13 @@
     "yarnPaketSayisi": 547,
     "gradle": "895113670c86b1c152e05c595e8bd60e3ecb7c20fe957eb76347a22e6af34cec",
     "yamalar": "cbc370e5838bfd9e918f6c5534b861ff62d95e3db5d5cb488777c9a0b479cacf",
-    "sabit": "34e3a9186c690f1b97fc37286c167c02cc5f796aef6302b6dc72a7f1cc010488",
-    "uretec": "8d773df61b4ed37b74be9d86fec40b3f36066c45397cc225774382563480c574"
+    "sabit": "690d99aa9d1da280d0331bb19cd63e9dab6ae9f35916c0df3c5b4b2e739205f1",
+    "uretec": "f930ad514ce89fa54fb334a27409fbdf021b97cbdcc8e9dede324ec815cc496a"
   },
   "html": {
     "yol": "android/app/src/main/assets/lisanslar/lisanslar.html",
-    "sha256": "b841c3c27c9b77d2e5ef981b1a7f72d6807b1c05a32ae4702cb090a4065af4d0",
-    "bayt": 858124
+    "sha256": "474930bd9e6b5ad6e97d1ebbbd4388e52598c7eb902791630e5e8b5eae76a552",
+    "bayt": 848286
   },
   "sayim": {
     "gomulu": 13,

@@ -64,14 +64,14 @@ test('TR: sayfa TR aynasından, yoksa EN (kayıp yok)', () => {
   (i18next as { language: string }).language = 'en';
 });
 
-test('dil tablosu: EN↔TR 234/234 anahtar, 0 fark; skT varsayılana düşer; %d', () => {
+test('dil tablosu: EN↔TR 235/235 anahtar, 0 fark; skT varsayılana düşer; %d', () => {
   const e = Object.keys(en), t = Object.keys(tr);
   // 220 (A-10) + 3 Pro piyasa/birim (`sk.pil.paxg` · `sk.pil.key` · `sk.birim.p1x`) + 3 boş kök durumu (`sk.m3.durum.*`)
   // + 2 iOS TF 2009 K1 (`sk.m3.durum.soruluyor` · `sk.m3.durum.acik`, RN-8)
   // + 1 D-a çekmece satırı (`sk.cekmece.daily.quests`; `streak.quests` kalır, eksiltme yok).
   // + 3 deneme çipi (`sk.bar.trial` · `.aria` · `.ends`; iOS 267 kabuk aynası, birleşim 1022).
   // + 2 durum satırı (`sk.m3.durum.istekReddi` · `sk.m3.durum.sinirli`; iOS 2a9a72b2 kabuk aynası, RN X40).
-  expect(e).toHaveLength(234);
+  expect(e).toHaveLength(235); // X151: + sk.cekmece.licenses (Server adayı, Onay 278)
   expect(skT('sk.cekmece.daily.quests', 'X')).toBe('DAILY QUESTS');
   expect(skT('sk.cekmece.streak.quests', 'X')).toBe('STREAK & QUESTS');
   expect(skT('sk.m3.durum.offline', 'X')).toBe('OFFLINE · NOT CONNECTED');
