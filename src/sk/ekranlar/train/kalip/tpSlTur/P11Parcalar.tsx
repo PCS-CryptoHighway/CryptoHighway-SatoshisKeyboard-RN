@@ -315,8 +315,10 @@ export const P11MumSatiri: React.FC<{ araliklar: readonly string[]; secili: stri
   return (
     <View testID="p11-mum" style={styles.satir} accessibilityLabel={t('sk.train.p11.mum')}>
       <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{t('sk.train.p11.mum')}</SkYazi>
-      <SkSegmentSecici testID="p11-mum-secici" ogeler={araliklar.map(iv => ({ deger: iv, ad: p11MumAdi(iv) }))} secili={secili} acik={acik} sec={sec} />
-      <View style={styles.esnek} />
+      {/* Seçici kalan genişliği doldurur (iOS HStack: etiket · seçici · Spacer · TP = 2R); öğeler `flex: 1` olduğundan kutusuz taşar. */}
+      <View style={styles.esnek}>
+        <SkSegmentSecici testID="p11-mum-secici" ogeler={araliklar.map(iv => ({ deger: iv, ad: p11MumAdi(iv) }))} secili={secili} acik={acik} sec={sec} />
+      </View>
       <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{t('sk.train.p11.tp2r')}</SkYazi>
     </View>
   );
