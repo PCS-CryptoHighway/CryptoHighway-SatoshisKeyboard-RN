@@ -11,7 +11,8 @@
 ÖLDÜ     M11 betik sözlükte olmayan etiketi bozar · 🔴 jest
 ÖLDÜ     M12 betik gövdeyi beklemez (BeforeContentLoaded'da boş sorgu) · 🔴 jest
 ÖLDÜ     M13 ekran etiket betiğini enjekte etmez · 🔴 jest
+ÖLDÜ     M15 çevrilen etiket bölünebilir (nowrap düşer) · 🔴 nobet, jest
 ÖLDÜ     M14 dil kodu bölünmez (tr-TR sözlüğü bulunamaz) · 🔴 jest
 
-14/14 öldü
+15/15 öldü
 git status (mutasyon dosyaları): temiz
