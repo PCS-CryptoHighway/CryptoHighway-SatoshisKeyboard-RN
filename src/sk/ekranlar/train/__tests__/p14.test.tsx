@@ -170,6 +170,14 @@ describe('Y1 iOS kaynağı', () => {
     expect(artan(sira(ust, ['sk.train.ikiplan.ortUcret', 'sk.train.p14.karne.kalanNakit', 'sk.train.ikiplan.sonDeger', 'sk.train.ikiplan.brut', 'sk.train.ikiplan.net', 'sk.train.p14.karne.dolum']))).toBe(true);
     expect(artan(sira(kr.slice(kr.indexOf('private static func alt(')), ['sk.train.ikiplan.enKotu', 'sk.train.ikiplan.enIyi']))).toBe(true);
   });
+  it('şerit payı seçili başlangıcın sunucu payı (1 hane); 0 → «nothing»; tanınmayan «—»; PICK sütunu sunucunun seçiminden', () => {
+    dilde('en');
+    const g = { puan: 6.3, bolge: 'cheap', gun: 1000, pay: { gentle: 6.86, catch: 13.72 } } as P14OnizlemeDto['gosterge'];
+    expect([P.payMetni(g, 'gentle'), P.payMetni(g, 'catch'), P.payMetni(g, 'x'), P.payMetni(null, 'catch')])
+      .toEqual(['paced buys 6.9% of cash', 'paced buys 13.7% of cash', '—', '—']);
+    expect(P.payMetni({ ...g!, pay: { gentle: 0, catch: 4 } }, 'gentle')).toBe('paced buys nothing');
+    expect([P.secimSutunu('flat'), P.secimSutunu('paced'), P.secimSutunu('x')]).toEqual([0, 1, null]);
+  });
   olcumlu(iosVar, 'iOS')('sayaç evreleri = SKP14KosuSaf.sayac; OFFLINE adım satırı = cevrimdisiSatiri (an sunucunun)', () => {
     const ks = ios('kosu');
     expect(ks).toContain('if turBitisMs != nil { return .tamam }');
@@ -204,6 +212,8 @@ describe('Y1 iOS kaynağı', () => {
     expect(P.satirMetni({ ...a, puan: null, not: 'nogauge', pay: 0, kayit: true }, false)).toBe(`${hm} · ${piyasaFiyati(74.5)} · gauge — · paced: no gauge · record`);
     expect(P.satirMetni({ ...a, not: 'void' }, true)).toBe('VOID · no record');
     expect(P.satirMetni({ ...a, pay: 0 }, false)).toBe(`${hm} · ${piyasaFiyati(74.5)} · gauge 6%`);
+    // Not varsa pay yazılmaz (iOS `if let not … else if s.pay > 0`).
+    expect(P.satirMetni({ ...a, not: 'dry', pay: 5 }, false)).toBe(`${hm} · ${piyasaFiyati(74.5)} · gauge 6% · paced: cash gone`);
     expect([P.harcama(0), P.harcama(8333)]).toEqual(['—', para(8333)]);
     dilde('tr');
     expect(P.satirMetni({ ...a, not: 'dry', pay: 0 }, true)).toBe(`Adım 5 · ${hm} · ${piyasaFiyati(74.5)} · gösterge %6 · hızlı: nakit tükendi`);
@@ -378,6 +388,8 @@ describe('Y3 görünüm', () => {
     expect(say(r, 'p14-kurulum')).toBe(1);
     expect(segmentAltlari(r, 'p14-coin').length).toBe(3);
     expect(sorgular).toHaveLength(0);
+    await act(async () => { jest.advanceTimersByTime(ONIZLEME_ERTELEMESI_MS - 1); await Promise.resolve(); });
+    expect(sorgular).toHaveLength(0);
     expect(yazi(r, 'p14-kilit')).toBe('—');
     expect(yazi(r, 'p14-gosterge-deger')).toBe('gauge: —');
     expect(say(r, 'p14-gosterge-ibre')).toBe(0);
@@ -470,6 +482,7 @@ describe('Y3 görünüm', () => {
     expect(tablo.map(x => x[0])).toEqual(['AVG + FEE', 'SOL', 'CASH LEFT', 'VALUE', 'FILLS', 'FEE · 0.1%', 'NET P/L', 'WORST']);
     expect(tablo[2]).toEqual(['CASH LEFT', para(g.planlar.flat.kalanP1x), para(g.planlar.paced.kalanP1x)]);
     expect(tablo[3][1]).toBe(usd(g.planlar.flat.deger!));
+    expect(yazilar(r, 'p14-tablo')[0].startsWith('FLAT | PACED | PICK')).toBe(true);
     expect(say(r, 'p14-tablo-secim')).toBe(1);
     expect(yazilar(r, 'p14-tablo-secim')[0]).toBe('PICK');
     expect(yazi(r, 'p14-fark')).toMatch(/^\+\$/);
@@ -500,7 +513,33 @@ describe('Y3 görünüm', () => {
     jest.setSystemTime(g2.canli!.zamanMs);
     const b = await kur({ tur: turOf(g2), okumaHatasi: { tur: 'ulasilamadi' } as TrainHatasi });
     expect(yazi(b.r, 'p14-canli')).toBe('—');
+    // Sunucu değer/net verdi ama istemci son okumayı alamadı → canlı hücreler «—» (P06 d1 D2).
+    expect(g2.planlar.flat.deger).not.toBeNull();
+    const tb = tabloMetni(b.r, 'p14-tablo');
+    expect([tb[3][1], tb[3][2], tb[6][1], tb[6][2]]).toEqual(['—', '—', '—', '—']);
     await act(async () => { b.r.unmount(); });
+  });
+  olcumlu(fiksturVar, 'Server tsx fikstürü')('alım yapmayan adımın noktası yok · PICK HIZLI sütununda · besleme bağlanıyorken OFFLINE', async () => {
+    const g = sefer('eth-karisik-yumusak-30x1d').gorunur;
+    expect(g.adimlar.some(x => x.bP1x === 0)).toBe(true);
+    jest.setSystemTime(g.canli!.zamanMs);
+    const a = await kur({ tur: turOf(g) });
+    const gr = mockGrafik.p[mockGrafik.p.length - 1] as { noktalar: unknown[] };
+    expect(gr.noktalar).toHaveLength(g.adimlar.filter(x => x.bP1x > 0 && x.fiyat !== null).length);
+    await act(async () => { a.r.unmount(); });
+    const p = sefer('sol-ucuz-yetis-30x1d').gorunur;
+    expect(p.plan.secim).toBe('paced');
+    jest.setSystemTime(p.canli!.zamanMs);
+    const b = await kur({ tur: turOf(p) });
+    const sat = b.r.root.findAll(n => n.props.testID === 'p14-tablo-secim' && typeof n.type === 'string')[0];
+    const hucreler = sat.children.filter(c => typeof c !== 'string') as ReactTestRenderer.ReactTestInstance[];
+    expect(hucreler.map(c => c.findAll(x => (x.type as unknown) === 'Text').length)).toEqual([0, 0, 1]);
+    await act(async () => { b.r.unmount(); });
+    mockBesleme.hal = 'baglaniyor';
+    const c = await kur({});
+    await onizlemeGelsin();
+    expect(yazi(c.r, 'p14-kilit')).toBe(EN['sk.train.p14.kur.cevrimdisi']);
+    await act(async () => { c.r.unmount(); });
   });
   olcumlu(fiksturVar, 'Server tsx fikstürü')('TR: kurulum ve koşu sözleri katalogdan, sayılar TR biçiminde', async () => {
     dilde('tr');
