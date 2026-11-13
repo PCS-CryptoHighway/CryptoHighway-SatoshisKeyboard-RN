@@ -423,6 +423,8 @@ describe('T4 görünüm', () => {
     // Boş defter kapısı birinci listenin ilk coinini seçer; ikinci coin oyuncunun.
     await bas(r, 'p10-bos-kapi');
     expect(prop(r, 'p10-a', 'secili')).toBe('BTC');
+    // Kapı yalnız çift seçilmemişken (iOS `seferAcik && a == nil`).
+    expect(say(r, 'p10-bos-kapi')).toBe(0);
     expect(prop(r, 'p10-b', 'kapali')).toEqual(['BTC']);
     expect(sorgular).toHaveLength(0);
     await sec(r, 'p10-b', 'PAXG');

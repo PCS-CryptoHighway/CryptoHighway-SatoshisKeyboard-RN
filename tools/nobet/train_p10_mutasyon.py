@@ -53,7 +53,8 @@ M = [
     ('V1 kabulde sürgü kalır', V, '      if (h === null) setDokunuldu(false);\n', ''),
     ('V2 sefer kapalıda yeniden sorulmaz', V, "      if (h?.tur === 'seferKapali') baglam.yenidenSor();\n", ''),
     ('V3 kilitten sonra önizleme yok', V, '      setTik(x => x + 1);\n', ''),
-    ('V4 sunucu satırında kilit açık', V, 'const kilitAcik = sebep === null && oniz.sunucu === null && !mesgul;', 'const kilitAcik = sebep === null && !mesgul;'),
+    # İlk koşu (11-13 23:5x): «sunucu satırında kilit açık» EŞDEĞERDİ (sunucu satırı varken önizleme düşer → sebep ≠ null); gerçek değişikliğe çevrildi.
+    ('V4 meşgulken kilit açık', V, 'const kilitAcik = sebep === null && oniz.sunucu === null && !mesgul;', 'const kilitAcik = sebep === null && oniz.sunucu === null;'),
     ('V5 OFFLINE sürgü açık', V, 'acik={!mesgul && !cevrimdisi}', 'acik={!mesgul}'),
     ('V6 sayaç 0/ROUND yok', V, '(seferAcik && baglam.tur === null ? {', '(false ? {'),
     ('V7 başka çiftin serisi çizilir', V, 'o && o.a === a && o.b === b ? o.seri : null', 'o ? o.seri : null'),
