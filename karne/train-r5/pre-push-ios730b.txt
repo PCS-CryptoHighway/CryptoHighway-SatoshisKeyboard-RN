@@ -1,0 +1,280 @@
+ⓘ Server kökü: <ev>/Desktop/CryptoHighway-SatoshisKeyboard/Server-ayna-e9c4 (e9c40d31)
+── tools/nobet/ad_taramasi.py
+🟢 ad_taramasi: 0 isabet (2 sözcük, çalışma ağacı + index)
+── tools/nobet/gizli_deger.py
+🟢 gizli_deger: 0 isabet (8 desen, 1 gerekçeli istisna)
+── tools/nobet/cdn_yok.py
+🟢 cdn_yok: 0 isabet
+── tools/nobet/simulated_yok.py
+🟢 simulated_yok: 0 isabet
+── tools/nobet/kesme_tek.py
+🟢 kesme_tek: 108 tabloda kıvrık kesme 0 (KARAR 91) · açık istisna 0 (kaynak-aynası 0 · hukuki 0)
+── tools/nobet/hata_sen.py
+🟢 hata_sen: 71 TR hata satırında "siz" 0 (KARAR 92) · onaysız defter 0 satır bayt bayt · salon DURUŞ ODASI
+── tools/nobet/metin_sen.py
+🟢 metin_sen: 54 katalog · 6952 TR satırı · "siz" 0 (istisna: çoğul 4 · hukuki 0, ikisi de canlı) · defter 233 0 satır
+── tools/nobet/esya_rn.py
+🟢 esya_rn: 55 katalog · 6955 TR satırı · item/nesne/ürün 0 · takas yalnız barter (8 izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna 0 + hukuki 0, hepsi canlı · defter 255 0 satır · E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 (7389 EN yaprağı) · trade/trading/trader 0 (ayna 0 + hukuki 0) · alım-satım 0 · filtre İşlemler · CPC 0 (+636 tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen 17 anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey 8 · stat Limit 0 (14 etiket, ölü 1) · KARAR 105: Mugetsu Master/Karanlık Usta/ITM_/Atack 0 · bilgi başlığı 6 EN = TR · koddan ad 0 (1203 ts/tsx, ad işlevi 3) · yetim item_stats 2 + ad 1 (Reader) · CPS Master 0 → APS Master · mağaza aynası name · defter 272 0 satır · RefineMaster 0 + defter 299 0 satır · E7 drop 0 (düşüş 69 yaprak) · Unrealized/Realized/Gerçekleşm… PnL 0 · Açık/Sonuçlanmış PNL 3 · onay 43 çivi 2 · Dōjō kesmesiz 0 · EN dojo 0 · defter 320 0 satır · E8 gerçekleş 0 (adlı istisna 4) · onay 45 çivi 2 · defter 334 0 satır · E9 Merchant/Satışa Çıkar/Hasatı/kar 0 · ilan GOLD · onay 47 çivi 9 · defter 341 0 satır · E10 onay 48 çivi 4 · defter 343 0 satır · E11 onay 52 çivi 3 · E12 Realize All count = 1 «tüm»/all 0 · onay 57 çivi 2 + EN 2 · defter 354 0 satır
+── tools/nobet/kaldirac_soz.py
+🟢 kaldirac_soz: leverageWarning.line2 EN+TR = iOS 36b8fec8 `market.leverage.liveVirtual` · en.json acoount/succesful 0
+── tools/nobet/canli_dil.py
+🟢 canli_dil: 62993 oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · sanal $ satış iddiası 0 · gerçek bakiye 0 · SBT/TBT 0 · kur adı USD 0 · rol (KARAR 59 CPS/CPC/CPT · 60/64/65) 6910 EN/TR eş 0 isabet · KARAR 69 TR combo 0 (6952 TR dize, merdiven unvanı 2/2)
+── tools/nobet/kosullar_esitlik.py
+🟢 kosullar_esitlik: termsOfUse = Server /terms kaynağı (EN 15 · TR 15 bölüm) · android/ios çıktısı = Server · Server-ayna-e9c4@origin/sk
+── tools/nobet/yol_paritesi.py
+⚪ yol_paritesi: openapi.json yok (S-A1 üretir; SK_OPENAPI ile yol verilebilir)
+── tools/nobet/i18n_parite.py
+🟢 i18n_parite: 1215 anahtar, EN↔TR 0 fark
+── tools/nobet/sk_kabuk_sozlesme.py
+   sozlesme-cikar.mjs: 🔴 skDunya.json iOS ile uyuşmuyor — `node tools/sk-kabuk/sozlesme-cikar.mjs` koş
+   dil-cikar.mjs: 🔴 tr.json iOS ile uyuşmuyor
+🔴 sk_kabuk_sozlesme: 2 fark — üreticileri koş (tools/sk-kabuk/*.mjs)
+── src/sk/tema/sozlesme/nobet.sh
+🟢 eş: 9 tema · 16 renk rolü · 16 yazı rolü · Classic 76 renk
+🟢 sk_tema_sozlesme: iOS ↔ JSON birebir
+── tools/nobet/sk_uyanis_ayna.py
+🟢 sk_uyanis_ayna: iOS/Server ↔ RN birebir · dil 265/265 · yasal metin bayt bayt
+── tools/nobet/hex_yok.py
+🟢 hex_yok: 0 isabet · mutasyon 18/18
+── tools/nobet/sanal_dolar.py
+🟠 sanal_dolar: 460 kod · 132 JSON · Y1+Y2+Y5+Y6+Y7 0 (1339 dosya · Y6 572 · Y7 1143, geçit 92) · ayna P1X 8 (tavan 8) · vektör 🟢 ayna = Server (disk) · mutasyon 82/82
+── tools/nobet/lfa_ws.py
+🟢 lfa_ws: 1205 kod · L1+L3+L4 0 · gönderici 2 · L2 🟢 mesaj seti = Server · L5 🟢 kutu = iOS · mutasyon 33/33
+── tools/nobet/sayi_bicim.py
+🟢 sayi_bicim: en-US / elle gruplama / önde × / U+2212 / ekranda toFixed izin dışı 0 · 458 dosya · izinli 22 · mutasyon 15/15
+── tools/nobet/sifir_yasasi.py
+🟢 sifir_yasasi: ayna iOS ile aynı · 1155 dosya, literal 0 · tüketici 20
+── tools/nobet/okunamaz_sifir.py
+🟢 okunamaz_sifir: 1157 dosya · ihlal 0 · tüketici 13 · gerekçeli kapı 12
+── tools/nobet/tr_bicim.py
+🟢 tr_bicim: yapışık yüzde · cihaz yerelli büyük harf · stilde büyütme (KARAR 110 e) · ham seri sesi izin dışı 0 · 1205 dosya · izinli 4 · örnek 49/49
+── tools/nobet/ingilizce_soz.py
+  S5 iOS 730bf32d (730bf32d) = RN bayt bayt (sha256 6ed39f36501ad6cf)
+🟢 ingilizce_soz: liste Server + KARAR ile eşit, iOS ile bayt bayt aynı, İngilizce sözde noktalı İ 0 [katalog 51 = Server 51 · karar 58 · sha256 6ed39f36501ad6cf]
+── tools/nobet/tahta_sekme.py
+🟢 tahta_sekme: RN sekmeleri iOS ile aynı (4), ölü slug 0, i18n EN+TR tam, admin = oyuncu ∩ Server ödül (2) · ödülsüz tahta (Server dilimi): streak, mindleague
+── tools/nobet/sk_streak.py
+🟢 sk_streak: iki kapı · 4 uç · tutma cümlesi · M0 sırası 12 blok · 5 ⓘ · 38 anahtar EN+TR · gold · kapalı hâl · 28 gün/ilk hafta/tam liste sunucudan
+── tools/nobet/tr_yaratici.py
+🟢 tr_yaratici: creator → yaratıcı, kurucu yalnız founder · 51 dosya çifti · 6771 çift · 20 creator çifti
+── tools/nobet/tr_yatirilan.py
+🟢 tr_yatirilan: stake = yatırılan · Pazar tek ad · ⓘ emir adları TR · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 6952 TR · 7389 EN değeri · 1205 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+── tools/nobet/tr_sayi_eki.py
+🟢 tr_sayi_eki: ek okunuşa uyar · tablo 176 + çoğul · 18 TR şablonu (6 tablo) · 18 biçim kapısı · canlı şablon 18/18 birebir (iOS 176 + 3 çoğul ⊆ RN) · 16 çağrı kapıda, kapısız 0 (istisna 0) · events:soru tüketicisi 0 (kapı bekler) · kapılar `sayiEkiDuzelt`ten · jest 212 iddia
+── tools/nobet/quest_serit.py
+🟢 quest_serit: şerit Activity'de + çıpa, veri yalnız /quests/home + /quests/claim, sıfır iz, ZERO LAW, i18n 11×2 iOS aebde296 ile birebir, DAILY QUESTS kapılı yol, GO 3 metric
+── tools/nobet/cekmece_kapi.py
+🟢 cekmece_kapi: 9/9 kapı iOS 9c31896f aynası (tablo · uç/bayrak · okunmamış=kapalı · çekmece rolü · ray çipi rolü · dil · tazeleme)
+── tools/nobet/acik_kaynak.py
+🟢 acik_kaynak: 13 gömülü · 103 npm · 241 Maven · 108 AAR bildirimi
+── tools/nobet/sheet_dinamik_boy.py
+🟢 sheet_dinamik_boy: 4 dinamik dosya, hepsi kütüphane gövdesiyle
+── tools/nobet/toren_ses.py
+🟢 toren_ses: tek host · sunucu tetiği · iOS e1f33f22 metni EN+TR · A-5 adaptörü (ses+haptik ayara uyar) · şerit + host sesi birebir
+── tools/nobet/his_ayar.py
+🟢 his_ayar: Ayarlar › Feedback iOS 4f7550db birebir (yer · düğmeler · EN+TR) · haptik tek kapı (Classic dahil) · kabuk + alt navigatör rolleri iOS
+── tools/nobet/his_rol.py
+🟢 his_rol: haptik rolleri iOS 7ffed752 birebir (medium 33 onaylı · 103 iOS kaynak kuralı · 72 RN rol kuralı · 308 haptik / 130 dosya tür envanteri)
+── tools/nobet/tr_pano.py
+🟢 tr_pano: tahta yalnız oyun alanında · pano/tablo/skor tablosu/emir defteri çapaları · 54 TR dosyası · 6952 değer · 1205 kaynak · rol çapası 22 · oyun alanı istisnası 2
+── tools/nobet/odul_duvari.py
+🟢 odul_duvari: ödül duvarı rolü iOS eee94bd6 birebir (HighwayPass misafir kartı · görev · seri · günlük meydan okuma ×2 · Daily Return sahne CTA'sı; light his → bağlama · ikon · tek metin · › · basış 0.95)
+── tools/nobet/gunluk_donus.py
+🟢 gunluk_donus: Daily Return (a) iOS 5ffac2fa birebir (uçlar · DTO 7 yapı · yüklemler · Activity kartı · CTA + daily_return duvarı · claim kapısı/hissi · dil 52 anahtar × 2)
+── tools/nobet/gunluk_sahne.py
+🟢 gunluk_sahne: Daily Return (b) iOS ebcd7751 birebir (kök iki kabuk · sahne anatomisi · takvim 7×4 · sayaç · otomatik açılış · defter/taç · dil 33 sahne anahtarı · hatırlatıcı tek kapıdan)
+── tools/nobet/gunluk_hatirlatici.py
+🟢 gunluk_hatirlatici: Daily Return hatırlatıcı iOS a769d055 birebir (tek atış · pencere 10–21 · tavan +20 sa · ayar varsayılanı true, Android API < 33 kapalı (KARAR 86) · izin yalnız anahtar açılınca · react-native-notify-kit tek kapı) · streak 22 sa + D3 72 sa (lfa.streak.reminder, ayrı kimlik; Convergence sözü yalnız sunucudan)
+── tools/nobet/tahta_serit.py
+🟢 tahta_serit: BOARDS kökü iOS 25d54998 · Server e9c40d31 birebir (3 uç · DTO 6 yapı · ödül sunucudan · dürüst hâller · kesim satırı sayılardan · dil 58 anahtar × 2 · yol + 60 sn)
+── tools/nobet/paket_ad_oran.py
+🟢 paket_ad_oran: ad 2 · oran 9 = Server b59befa4 (EN+TR) · kart/onay/sandık/oran anahtardan · forge reddi yüzey yok (ölçüldü) · Legend gerekçesi yüzey yok (ölçüldü) · kopya 0
+── tools/nobet/tally_a11y.py
+🟢 tally_a11y: iOS 8 satır EN+TR bayt bayt · 9 çağrı RN'de · durum → etiket 3/3 · 8 düğüm etiketli · çekim ipucu ✓ · KARAR 87 hat: kap · özet önce · tekrar gizli ✓ · (e) özet 3 sayı · çoğul · kanal ipucu ✓ (IOS-ayna-730b @730bf32d)
+── tools/nobet/a11y_sabit_dize.py
+🟢 a11y_sabit_dize: 159 a11y prop · 147 literal · 111 anahtar EN+TR · sabit dize 0 (istisna 1) · yedekli kapı 11 · iOS sayaç 8/8 bayt bayt (IOS-ayna-730b @730bf32d)
+── tools/nobet/kahraman_karti.py
+🟢 kahraman_karti: kart Activity'de · 26 düz + 3 çoğul anahtar EN+TR birebir · 5 dokunuş SKYol'la eş · a11y relic + seri ✓ · istisna 1 (IOS-ayna-730b @730bf32d)
+── tools/nobet/truemind_ekipman.py
+🟢 truemind_ekipman: iki yüzey Activity'de iOS sırasıyla · 29 anahtar EN+TR birebir (TR ad çakışması 1) · 2 push SKYol'la eş (istisna 1) · ATTACK 2 rota · a11y tek cümle ✓ (IOS-ayna-730b @730bf32d)
+── tools/nobet/lfa_rozet_hali.py
+🟢 servis fırlatır · debug 0 · sınıflama 6/6 · söz 3 onaylı anahtar · EQUIPMENT 2 hâl satırı + "—" · iOS aynası var
+── tools/nobet/uyanis_tek_kaynak.py
+🟢 uyanis_tek_kaynak: uyanış literali 0 · katalog 4 EN+TR bayt bayt · kendi satırı handle ∥ YOU/SEN · pencere sunucudan · canlı sayacı çoğul ✓ (28 dosya; IOS-ayna-730b @730bf32d)
+── tools/nobet/extras_nav.py
+🟢 extras_nav: üç kart iOS sırasında · veri 3 kancadan · sıfır iz kapıları ✓ · 17 anahtar EN+TR bayt bayt · iOS sabit söz 1 · dokunuş 3 yol · modifier tr kapısı ✓ · ⓘ ch ✓ (IOS-ayna-730b @730bf32d)
+── tools/nobet/kardes_ref.py
+🟢 kardes_ref: 83 kardeş depo okuyucusu env'i dinliyor (62 yardımcıdan, 21 dilim pin'li env'iyle) · sabit `origin/sk` yalnız 2 yardımcıda · JS = Python kuralı
+── tools/nobet/details_acik.py
+🟢 details_acik: D1–D4 🟢 (Server 9a2ed6a2: oyuncuHatasi 3, sabit kod 2; RN kapı 2)
+── tools/nobet/cogul_okuyucu.py
+🟢 cogul_okuyucu: 42 iOS tablo okuyucusunun hepsi `.stringsdict` çoğullarını da açıyor (JS + Python yardımcı)
+── tools/nobet/klasik_katalog.py
+🟢 klasik_katalog: hayalet kod 0 · yetim 10 sembol okuyucusuz + 17 dil anahtarı (Reader) · yerel formül 0 · kozmetik ⊆ Server 8 kod · etiket translationKey · ad üretimi 0 · vektör = Server · game DTO level · tüketici 3 + harita ucu · rozet passiveName (3 okuyucu, sabit ad 0) · bilgi gövdesi ↔ künye 4 · künye ucu + minStats
+── tools/nobet/uretec_ios_kok.py
+🟢 uretec_ios_kok: 11 üreteç × K1–K7 + iki yardımcı + 6 sh + 2 py nöbet — kök --ios → SK_IOS_KOK → açık hata
+── tools/nobet/cuzdan_gecmisi.py
+⚪ cuzdan_gecmisi: web kökü yok (`SK_WEB_DIR` @ origin/w-laser-349) — etiket paritesi ölçülemedi; yüzey/sözleşme/Server kapsamı 🟢
+── tools/nobet/laser_etki.py
+🟢 laser_etki: LFA3Store eşya dalı 0 · zar 0 · 1.5 0 · momentum okuyucu 0 · yetim 5 sembol @deprecated + 1 dil (Reader) · persist 3 alan · yuvalar useEquippedLFAItems · renk getItemColor · Laser metni 66 değer: etki jetonu 0 · inkâr 0 · blueprint'siz ad 0 · Server MOMENTUM/CRITICAL blueprint'siz · defter 338 0 satır bayt bayt
+── tools/nobet/laser_hasat.py
+🟢 laser_hasat: oran/tavan literali 0 (3 dosya) · yeni dil 22 değer rakamsız · kaynak hook/tycoon · iki uç + sözleşme · OFFLINE rozeti · kart oyundan önce · EN 8 söz = iOS 730bf32d · Ultimate-yalnız iddiası 0 · kutlama claimed dalında · wallet tazelenir · ödül duvarı + bağlama · defter 340 0 satır · onay 51 çivi 15 · Laser TR «offline» 0 · storeBody eşya sunucuda (cihaz iddiası 0)
+── tools/nobet/deneme_vektor.py
+🟢 deneme_vektor: RN = iOS bayt bayt (e339b5112ea114d9, IOS-ayna-730b)
+── tools/nobet/unvan_369.py
+🟢 unvan_369: 5/5 unvan · İngilizce artık 0 · «·» 0 · EN söze ek 0 · çapa 2/2 · iOS IOS-ayna-730b @ 730bf32d bayt bayt · defter 0 bekliyor · onaylı 2 · relic eki 0 / 5270 TR yaprak (23 tablo) · çapa L3 3/3 iOS ile · L3 defter 0 bekliyor · tür sözü relik/KALINTI 0 / 6810 yaprak (ⓘ 1540; derece 5 · ayna bekler 0) · çapa L4 5/5 iOS ile · L4 defter 0 bekliyor
+── tools/nobet/ek_391.py
+ek_391 [RN] TR değer 7066 · serbest 741 · taban 59 (görülen 45) · çapa 82 · defter 0
+  not: tabanda 14 satır artık yok — dalga 2 ya da yeniden yazım; ek391_taban.txt'den çıkar:
+    src/sk/bilgi/icerik-tr/arena.icerik.tr.json sayfalar.arena.board.nedir royale
+    src/sk/bilgi/icerik-tr/arena.icerik.tr.json sayfalar.arena.elimination.nasil[2] royale
+    src/sk/bilgi/icerik-tr/arena.icerik.tr.json sayfalar.arena.page.prototip royale
+    src/sk/bilgi/icerik-tr/arena.icerik.tr.json sayfalar.arena.rewards.nasil[2] royale
+    src/sk/bilgi/icerik-tr/invite.icerik.tr.json sayfalar.invite.page.prototip strike
+    src/sk/bilgi/icerik-tr/strike.icerik.tr.json sayfalar.strike.leaderboard.nasil[0] strike
+    src/sk/bilgi/icerik-tr/strike.icerik.tr.json sayfalar.strike.leaderboard.prototip strike
+    src/sk/bilgi/icerik-tr/strike.icerik.tr.json sayfalar.strike.offer.nasil[3] strike
+    src/sk/bilgi/icerik-tr/strike.icerik.tr.json sayfalar.strike.result.nasil[0] strike
+    src/sk/bilgi/icerik-tr/strike.icerik.tr.json sayfalar.strike.result.prototip strike
+✅ ek_391: TR değer 7066 · dalga 1 ihlal 0 · kıvrık ’ 0 · yeni cins isim 0 · çapa 82/82 · defter 0
+── tools/nobet/soz_402.py
+✅ soz_402: scroll iki motor adıyla · teçhizat (DONANIM/kuşam/Kuşanım/kurulum/LOADOUT 0) · lfa.loadout.title · onaylı 13 · onaysız 0 (onay 92 2/2) [TR tablo 23 · TR değer 5270 · ⓘ yaprak 1540 · çapa TR 13 + EN 7 · Server 2 · onaylı 13 · onaysız 0]
+── tools/nobet/soz_428.py
+✅ soz_428: TR'de COMBO/UPGRADE/ENTRY·LIQ·TRAIL literali 0 · ikiz bayt · 59 d′ merdiven EN [KOMBO 4 dosya · YÜKSELT 1 · grafik 3 · onaylı 2 · onaysız 0]
+── tools/nobet/soz_431.py
+✅ soz_431: ⓘ düğmeyi ekrandaki adıyla anar (“YÜKSELT LASERS”) · UPGRADE 0 · düz " 0 (onay 99 2/2) [çapa TR 2 + EN 2 · onaylı 2 · onaysız 0]
+── tools/nobet/tirnak_461b.py
+✅ tirnak_461b: Laser ⓘ düz " 0 · düğme adı “ ” içinde [çapa EN 3 + TR 2 · onaylı 2 · onaysız 0]
+── tools/nobet/kalib_433.py
+🟢 kalib_433: onay 97 2/2 satır TR+EN sha · iOS ikizi bayt bayt · uç gövdesiz · 3 kod adıyla · kapı 3 hâl · çözücü kapalı düşer
+── tools/nobet/x127_siyah_rol.py
+🟢 x127_siyah_rol: sabit siyah 7 (hepsi SİYAH_KALIR) · rol çağrısı ortu 12 · cukur 4 · golge 3 · kazima 1 · ortuPaneli 2 · golgeTarifi 4 · cukurTarifi 1
+── src/sk/ekranlar/sefer/nobet.sh
+🟢 sefer/hunt dil tablosu iOS 730bf32d (730bf32d) ile birebir
+🟢 sk_sefer: dil iOS'la birebir · Server/iOS okunur · zamanlayıcı 0 · altın yalnız mühürde · literal renk 0 · satış ucu 0
+── src/sk/ekranlar/train/nobet.sh
+🟢 train dil tablosu iOS 730bf32d (730bf32d) ile birebir
+🟢 Train sözleşmesi Server ile birebir (origin/sk · 103 şema · 43 liste)
+  BIRLESTIR 8/8 · GORULEN 10/10 RN = iOS
+🟢 train_grafik_578 (iOS 730bf32d): gecmisBirlestir + sonGorulen RN = iOS (tablo + kaynak)
+🟢 sk_train: dil iOS'la birebir · sayımlar Server'la birebir · literal renk 0 · satış ucu 0 · message 0 · /sk/train tek evde · istemci para hesabı 0
+── src/sk/ekranlar/sosyal/sozlesme/nobet.sh
+🟢 sosyal sözleşmesi birebir (iOS 730bf32d · Server c0b17302)
+🟢 sk_sosyal_sozlesme: iOS + Server ↔ JSON birebir
+── src/sk/piyasa/sozlesme/nobet.sh
+🟢 kalabalik: sahte kalabalık izi 0 (18 dosya)
+🟢 sözleşme + dil kaynakla aynı (Server e9c40d31 · IOS 730bf32d)
+🟢 sk_piyasa: sahte kalabalık izi 0 · sözleşme + dil kaynakla aynı
+── src/sk/ekranlar/sezon/nobet.sh
+🟢 sezon dil tablosu iOS 730bf32d ile birebir
+🟢 sk_sezon_sozlesme: dil tablosu iOS ↔ JSON birebir
+── src/sk/ekranlar/rehber/dil/nobet.sh
+🟢 rehber dil tablosu iOS ile birebir (317 anahtar)
+🟢 sk_rehber_dil: iOS ↔ JSON birebir
+── src/sk/ekranlar/defterler/sozlesme/nobet.sh
+🟢 defterler dili: en 285 · tr 285 anahtar iOS ile birebir
+🟢 defterler yanıt aynası: 14 uç · 124 alan · 5 kademe — Server origin/sk @ c0b17302
+🟢 sk_defterler_sozlesme: dil iOS ile birebir · yanıt alanları Server'da
+── src/sk/ekranlar/ayarlar/nobet.sh
+🟢 ayarlar dili iOS ile aynı (156 anahtar × 2 dil)
+
+Test Suites: 9 passed, 9 total
+Tests:       141 passed, 141 total
+Snapshots:   0 total
+Time:        7.229 s, estimated 17 s
+🟢 sk_ayarlar: dil iOS ile birebir · REST yolları canlı Server'da · davranış testleri yeşil
+── src/sk/paket/nobet.sh
+🟢 dil/en.json = IOS 730bf32d Localizable.strings (63) + IOS 730bf32d SKPaket.strings (9) + Server b59befa4 ad/oran (11; iOS'ta eş 11) (72 anahtar)
+🟢 dil/tr.json = IOS 730bf32d Localizable.strings (63) + IOS 730bf32d SKPaket.strings (9) + Server b59befa4 ad/oran (11; iOS'ta eş 11) (72 anahtar)
+🟢 sk_paket_sozlesme: iOS ↔ dil tablosu birebir
+── src/sk/ekranlar/lonca/sozlesme/nobet.sh
+🟢 lonca sözleşmesi iOS + Server ile birebir
+🟢 sk_lonca_sozlesme: iOS + Server ↔ JSON birebir
+── src/sk/ekranlar/magaza/nobet.sh
+🟢 mağaza dil tablosu iOS ile birebir (195 anahtar)
+🟢 mağaza server aynası birebir
+🟢 sk_magaza_sozlesme: dil ↔ iOS · ayna ↔ Server birebir
+
+═══ NÖBET ÖZETİ (116 sn) ═══
+  🟢 ad_taramasi.py
+  🟢 gizli_deger.py
+  🟢 cdn_yok.py
+  🟢 simulated_yok.py
+  🟢 kesme_tek.py
+  🟢 hata_sen.py
+  🟢 metin_sen.py
+  🟢 esya_rn.py
+  🟢 kaldirac_soz.py
+  🟢 canli_dil.py
+  🟢 kosullar_esitlik.py
+  ⚪ yol_paritesi.py
+  🟢 i18n_parite.py
+  🔴 sk_kabuk_sozlesme.py
+  🟢 nobet.sh
+  🟢 sk_uyanis_ayna.py
+  🟢 hex_yok.py
+  🟠 sanal_dolar.py
+  🟢 lfa_ws.py
+  🟢 sayi_bicim.py
+  🟢 sifir_yasasi.py
+  🟢 okunamaz_sifir.py
+  🟢 tr_bicim.py
+  🟢 ingilizce_soz.py
+  🟢 tahta_sekme.py
+  🟢 sk_streak.py
+  🟢 tr_yaratici.py
+  🟢 tr_yatirilan.py
+  🟢 tr_sayi_eki.py
+  🟢 quest_serit.py
+  🟢 cekmece_kapi.py
+  🟢 acik_kaynak.py
+  🟢 sheet_dinamik_boy.py
+  🟢 toren_ses.py
+  🟢 his_ayar.py
+  🟢 his_rol.py
+  🟢 tr_pano.py
+  🟢 odul_duvari.py
+  🟢 gunluk_donus.py
+  🟢 gunluk_sahne.py
+  🟢 gunluk_hatirlatici.py
+  🟢 tahta_serit.py
+  🟢 paket_ad_oran.py
+  🟢 tally_a11y.py
+  🟢 a11y_sabit_dize.py
+  🟢 kahraman_karti.py
+  🟢 truemind_ekipman.py
+  🟢 lfa_rozet_hali.py
+  🟢 uyanis_tek_kaynak.py
+  🟢 extras_nav.py
+  🟢 kardes_ref.py
+  🟢 details_acik.py
+  🟢 cogul_okuyucu.py
+  🟢 klasik_katalog.py
+  🟢 uretec_ios_kok.py
+  ⚪ cuzdan_gecmisi.py
+  🟢 laser_etki.py
+  🟢 laser_hasat.py
+  🟢 deneme_vektor.py
+  🟢 unvan_369.py
+  🟢 ek_391.py
+  🟢 soz_402.py
+  🟢 soz_428.py
+  🟢 soz_431.py
+  🟢 tirnak_461b.py
+  🟢 kalib_433.py
+  🟢 x127_siyah_rol.py
+  🟢 nobet.sh
+  🟢 nobet.sh
+  🟢 nobet.sh
+  🟢 nobet.sh
+  🟢 nobet.sh
+  🟢 nobet.sh
+  🟢 nobet.sh
+  🟢 nobet.sh
+  🟢 nobet.sh
+  🟢 nobet.sh
+  🟢 nobet.sh
+  🟢 74 · 🔴 1 · 🟠 1 borç · ⚪ 2 ölçülemedi
+SONUÇ: 🔴 KIRMIZI
+🔴 pre-push: nöbet kırmızı — push REDDEDİLDİ.
+exit 1

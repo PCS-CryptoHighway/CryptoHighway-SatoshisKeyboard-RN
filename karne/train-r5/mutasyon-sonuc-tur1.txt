@@ -1,0 +1,40 @@
+taban yeşil
+S1 başlık önde eski kayıttan: TUTTU
+S2 berabere işaretli: TUTTU
+S3 ücret eksisiz: TUTTU
+S4 kaba eşiği 1000 dahil: KAÇTI
+S5 dip–tepe yüzdesi işaretli: TUTTU
+S6 SOL adet hanesi 5: TUTTU
+S7 ortalama piyasa hanesi: TUTTU
+S8 en iyi sıfır işaretli: TUTTU
+S9 bayat önizleme özeti: TUTTU
+S10 ücret eşitse de iki: TUTTU
+S11 kilit sırası seçim önce: TUTTU
+S12 önizleme OFFLINE yok: TUTTU
+S13 saat üstünde saniye: TUTTU
+S14 sıfırda ENDING yerine 00:00: TUTTU
+S15 canlı yokken değer kalır: TUTTU
+S16 net canlı kapısı yok: TUTTU
+S17 aralık uzun tekil/çoğul ters: TUTTU
+S18 hepsi şimdi rolü vurgu: TUTTU
+K1 P14 tek anahtarla: KAÇTI
+K2 bozuk parça listesi kabul: TUTTU
+K3 P14 oynanır: TUTTU
+V1 seçimsiz START: KAÇTI
+V2 erteleme yok: KAÇTI
+V3 arkada da sorar: TUTTU
+V4 okuma hatası canlı sayılır: TUTTU
+V5 LEAVE eylemi yanlış: TUTTU
+V6 koşu grafiği mum: TUTTU
+V7 parçalı ortalama düz: TUTTU
+V8 gövdede secim yok: TUTTU
+V9 kurulum grafiği sabit dışı: TUTTU
+V10 besleme son işlem canlı: TUTTU
+P1 PICK sütunu ters: TUTTU
+P2 karne çizgisi yok: TUTTU
+P3 not şablonsuz: TUTTU
+P4 ücret oranı okunmaz: TUTTU
+R1 kayıt iskelet: TUTTU
+R2 START kip sormaz: TUTTU
+R3 karne bölümü yok: TUTTU
+34/38
