@@ -333,6 +333,8 @@ export const onizlemeRitmi = <T>(o: {
   sor: () => Promise<Sonuc<T>>;
   yaz: (s: Sonuc<T>) => void;
   bekle: (veri: T) => number | null;
+  /** Kalıbın kendi hata beklemesi (ms; ör. iOS P01: 429 → 5 sn, öteki ≥ 5 sn); yoksa geri çekilme. Kalıcı hata yine durur. */
+  hataBekle?: (hata: TrainHatasi) => number;
   rastgele?: () => number;
 }): (() => void) => {
   let durdu = false;
@@ -346,7 +348,7 @@ export const onizlemeRitmi = <T>(o: {
     if (s.hata) {
       if (ONIZLEME_KALICI.has(s.hata.tur)) return;
       deneme += 1;
-      ms = gecikme(deneme, s.hata.tur === 'sinirli', (o.rastgele ?? Math.random)()) * 1000;
+      ms = o.hataBekle ? o.hataBekle(s.hata) : gecikme(deneme, s.hata.tur === 'sinirli', (o.rastgele ?? Math.random)()) * 1000;
     } else {
       deneme = 0;
       ms = o.bekle(s.veri);

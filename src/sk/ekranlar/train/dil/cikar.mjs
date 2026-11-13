@@ -46,6 +46,8 @@ export const EK = [
   'common.retry',
   // R-C (defter saf sunumu): iOS `SKDefterSunum` P08 likide rozeti + BAŞA BAŞ HAREKETİ kotasyonu.
   'sk.m3.piyasa.pozisyon.likide', 'sk.terminal.karne.basaBas',
+  // R-1 (P01 tuşu, iOS `SKP01Tusu.metin`): bağlantı hâlinin iki sözü.
+  'sk.rozet.baglaniyor', 'sk.rozet.cevrimdisi',
 ];
 
 const oku = (yol, zorunlu) => {

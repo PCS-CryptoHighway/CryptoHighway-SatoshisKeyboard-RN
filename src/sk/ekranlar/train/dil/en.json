@@ -25,6 +25,8 @@
   "sk.m3.piyasa.pozisyon.likide": "LIQUIDATED",
   "sk.paket.hata.hesap": "Connect your account with Apple or Google first.",
   "sk.pil.dojo": "DŌJŌ",
+  "sk.rozet.baglaniyor": "CONNECTING",
+  "sk.rozet.cevrimdisi": "OFFLINE",
   "sk.rozet.sanal": "VIRTUAL $",
   "sk.terminal.grafik.bekliyor": "Loading the chart…",
   "sk.terminal.grafik.canliYok": "OFFLINE · no live price",
