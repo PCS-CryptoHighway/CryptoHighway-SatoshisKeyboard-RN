@@ -229,9 +229,11 @@ describe('T3 Server', () => {
 // ── T4 · görünüm (iOS vitrin fikstürü) ────────────────────────────────────
 
 type Kurulum = { r: ReactTestRenderer.ReactTestRenderer; turAc: HamNesne[]; yeniden: () => number; sefer: Sefer };
-const kur = async (hal: string, o: { simdi?: number; okumaHatasi?: TrainHatasi | null; turAc?: (k: HamNesne) => Promise<TrainHatasi | null>; tr?: boolean; onizleme?: unknown } = {}): Promise<Kurulum> => {
+const kur = async (hal: string, o: { simdi?: number; okumaHatasi?: TrainHatasi | null; turAc?: (k: HamNesne) => Promise<TrainHatasi | null>; tr?: boolean; onizleme?: unknown; degistir?: (s: Record<string, any>) => void } = {}): Promise<Kurulum> => {
   const v = vitrin();
-  const sefer = seferCoz(v.seferler[hal])!;
+  const ham = JSON.parse(JSON.stringify(v.seferler[hal]));
+  o.degistir?.(ham);
+  const sefer = seferCoz(ham)!;
   const ders = dersCoz(o.tr ? v.dersler.tr : v.dersler.en)!;
   const turAc: HamNesne[] = [];
   let yeniden = 0;
@@ -242,7 +244,7 @@ const kur = async (hal: string, o: { simdi?: number; okumaHatasi?: TrainHatasi |
     gorunurDurum: sefer.turlar.at(-1)?.gorunurDurum ?? null, sunucuAcar: false,
     onizleme: (async (coz: (x: unknown) => unknown) => {
       if (o.onizleme === undefined) return new Promise(() => {});
-      const x = coz(o.onizleme);
+      const x = coz(typeof o.onizleme === 'function' ? (o.onizleme as () => unknown)() : o.onizleme);
       return x === null ? { hata: { tur: 'ulasilamadi' } } : { veri: x };
     }) as unknown as KalipBaglami['onizleme'],
   };
@@ -327,6 +329,17 @@ describe('T4 görünüm (iOS vitrin fikstürü)', () => {
     let k = await kur('cevrimdisi', { okumaHatasi: { tur: 'ulasilamadi' } });
     expect([say(k.r, 'p18-cevrimdisi'), k.turAc.length]).toEqual([1, 0]);
     await act(async () => { k.r.unmount(); });
+    k = await kur('kilitli', { simdi: v.T0 + 60_000, okumaHatasi: { tur: 'ulasilamadi' } });
+    expect([say(k.r, 'p18-cevrimdisi'), k.turAc.length]).toEqual([1, 0]); // etkin kart yokken de okuma düşmüşse açılmaz
+    await act(async () => { k.r.unmount(); });
+    // Etkin kart başka sembolde: grafik ve şerit kartın sembolünde (ETH), seçili sembolde değil.
+    k = await kur('pencere', { degistir: s => { s.turlar.at(-1).gorunurDurum.etkinKart.sym = 'ETHUSDT'; } });
+    expect((mockGrafik.p.at(-1) as { sembol: string }).sembol).toBe('ETH');
+    await act(async () => { k.r.unmount(); });
+    // Son kart etkin kartla aynı penceredeyse ikinci kez çizilmez.
+    k = await kur('cagri', { degistir: s => { const g = s.turlar.at(-1).gorunurDurum; g.son.W = g.etkinKart.W; } });
+    expect(say(k.r, 'p18-son')).toBe(0);
+    await act(async () => { k.r.unmount(); });
     dilde('tr');
     k = await kur('kilitli', { simdi: v.T0 + 60_000, tr: true, turAc: async () => ({ tur: 'kartAcik' }) });
     expect(metin(k.r)).toContain('520,40 / 351,30');
@@ -340,6 +353,15 @@ describe('T4 görünüm (iOS vitrin fikstürü)', () => {
     expect(k.r.root.findAll(n => n.props.testID === 'p18-piyasa-sayac' && n.props.metin !== undefined)[0].props.metin).toBe('2 WINDOWS · 3 COINS');
     expect(say(k.r, 'p18-piyasa-kesik')).toBe(1);
     await act(async () => { k.r.unmount(); });
+    // Kesiksiz cevapta KESİK satırı yok; sonraki okuma bozuksa eski sayım gösterilmez («—»).
+    const temiz = vaka('onizleme', 'dolu') as { piyasa: Array<Record<string, unknown>> };
+    let cagri = 0;
+    const s = await kur('pencere', { onizleme: () => (cagri++ === 0 ? { ...temiz, piyasa: temiz.piyasa.filter(x => x.kesik !== true) } : { bozuk: true }) });
+    expect(say(s.r, 'p18-piyasa-kesik')).toBe(0);
+    expect(s.r.root.findAll(x => x.props.testID === 'p18-piyasa-sayac' && x.props.metin !== undefined)[0].props.metin).toBe('2 WINDOWS · 3 COINS');
+    await ilerle(20 * 60_000);
+    expect(s.r.root.findAll(x => x.props.testID === 'p18-piyasa-sayac' && x.props.metin !== undefined)[0].props.metin).toBe('—');
+    await act(async () => { s.r.unmount(); });
     const b = await kur('pencere', { onizleme: { bozuk: true } });
     expect(b.r.root.findAll(n => n.props.testID === 'p18-piyasa-sayac' && n.props.metin !== undefined)[0].props.metin).toBe('—');
     await act(async () => { b.r.unmount(); });
