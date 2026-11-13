@@ -154,6 +154,14 @@ describe('K1 karne = iOS sk_p11_karne_guard kâhini', () => {
     expect([hs.defter.length, hs.defter.findIndex(d => d.acik) + 1]).toEqual([3, 3]);
     expect([S.acikSirasi(4, 4, 10), S.acikSirasi(null, 3, 10), S.acikSirasi(10, 10, 10), S.acikSirasi(9, 9, 10), S.acikSirasi(1e12, 0, null)]).toEqual([5, 4, null, 10, 1]);
     expect([S.acikGecen(0, 1e15), S.acikGecen(5000, 0), S.acikGecen(0, 12_900)]).toEqual([1_000_000_000, 0, 12]);
+    // açık satır sunucunun n'inden (VOID sıra harcar, satır harcamaz): n = 4 iken gelen kapanış 3 olsa da açık satır 5.
+    const n4 = S.kare4({ n: 4, turlar: [{ i: 1 }, { i: 2 }, { i: 3 }] }, { hedef: 10, acik: { iv: '1m', ucretOrani: null, girisMs: null }, ucretOrani: null, simdiMs: 0 });
+    expect(n4.defter.findIndex(d => d.acik) + 1).toBe(5);
+    // ortalama sayısız (n1m 0) «—»; bekleme yalnız sefer sürerken.
+    expect(S.kare4({ n: 2, ort1m: 0.5, n1m: 0, ort15m: 0.4, n15m: 2 }, { hedef: 10, acik: null, ucretOrani: null, simdiMs: 0 }).ort1m).toEqual(S.BOS_HUCRE);
+    expect(S.bekleme({ seferAcik: false, karne: {}, bitenTur: 3, hedef: 10 })).toBeNull();
+    expect(S.bekleme({ seferAcik: true, karne: { cumle: [{}] }, bitenTur: 3, hedef: 10 })).toBeNull();
+    expect(S.bekleme({ seferAcik: true, karne: {}, bitenTur: 3, hedef: null })).toBeNull();
   });
   it('X198 (bilinçli sapma): sente yuvarlanan ücret «$0.00» basar ve zarar rengi ALMAZ; gerçek ücret zarar', () => {
     dilde('en');
@@ -297,8 +305,8 @@ describe('K4 saf satırlar', () => {
       S.p11OnizlemeHali(FX.onizleme15m, FX.onizleme15m, null), S.p11OnizlemeHali(FX.onizlemeCanliYok, FX.onizlemeCanliYok, null),
       S.p11OnizlemeHali(FX.onizlemeAtrYok, FX.onizlemeAtrYok, null), S.p11OnizlemeHali(null, FX.onizlemeCanliYok, null),
       S.p11OnizlemeHali(null, FX.onizleme1m, null), S.p11OnizlemeHali(null, null, 'sinirli'), S.p11OnizlemeHali(null, null, 'hesapGerekli'),
-      S.p11OnizlemeHali(null, null, 'ulasilamadi'),
-    ]).toEqual(['canli', 'fiyatYok', 'bekleniyor', 'fiyatYok', 'bekleniyor', 'sinirli', 'kalici', 'ulasilamadi']);
+      S.p11OnizlemeHali(null, null, 'ulasilamadi'), S.p11OnizlemeHali({ ...FX.onizleme15m, atr: null }, null, null),
+    ]).toEqual(['canli', 'fiyatYok', 'bekleniyor', 'fiyatYok', 'bekleniyor', 'sinirli', 'kalici', 'ulasilamadi', 'bekleniyor']);
     const tur = (sira: number, durum: Tur['durum']) => ({ kalip: 'tp-sl-tur' as const, durum, sira });
     expect(S.sonVoid([tur(1, 'KAPANDI'), tur(2, 'VOID')])).toBe(2);
     expect(S.sonVoid([tur(2, 'VOID'), tur(3, 'KAPANDI')])).toBeNull();
@@ -437,7 +445,8 @@ describe('K5 görünüm', () => {
   });
   it('açık tur: bilet donuk, mum kilitli, stop adımı yok, çizgiler gorunurDurum\'dan, önizleme turun seçimiyle sürer; ROUND OPEN', async () => {
     const acik = { ...FX.acikTur, gorunurDurum: { ...(FX.acikTur.gorunurDurum as HamNesne), girisMs: Date.now() - 65_000 } } as Tur;
-    const { r, sorgular } = await kur({ sefer: seferOf({ turlar: [acik] }) });
+    // Sunucunun yankısı turun stop'u değil (slAtr 1): bilet donuk, «aynı ücret» yine ham cevaptan (iOS `p11Onizleme`).
+    const { r, sorgular } = await kur({ sefer: seferOf({ turlar: [acik] }), onizleme: async () => ({ veri: FX.onizleme1m }) });
     expect(sorgular[0]).toEqual({ iv: '1m', slAtr: 0.5 });
     expect(var_(r, 'p11-bilet')).toBe(true);
     expect(var_(r, 'p11-stop')).toBe(false);
