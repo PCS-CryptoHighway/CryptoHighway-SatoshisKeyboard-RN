@@ -10,6 +10,7 @@ Bu nöbet şunları kırmızıya bağlar:
   E3 ekranın çevirdiği etiket kümesi (`KOKEN_ETIKETLERI`) = sözlük anahtarları
   E4 EN değer kaynak baytına eşit (EN sayfa bayt bayt aynı kalır)
   E5 TR değer Onay 279 baytı; büyük harf TR kuralıyla (noktasız «BILDIRIM» / «TIPI» 0)
+  E6 çevrilen etiket bölünmez: betik `white-space:nowrap` yazar (411 px'te «TELİF | BİLDİRİMİ» 2 satırda bölünüyordu)
 """
 import json
 import os
@@ -73,6 +74,8 @@ def main():
             hata.append(f"E5 TR openSourceLicenses.kind.{k} = {v!r} TR büyük harf değil")
     if "setAttribute(\\'lang\\',d)" not in oku(EKRAN):
         hata.append("E5 ekran betiği çevrilen etikete lang yazmıyor (CSS büyütmesi dilin kuralıyla olmaz)")
+    if "e[i].style.whiteSpace=\\'nowrap\\';" not in oku(EKRAN):
+        hata.append("E6 ekran betiği çevrilen etiketi bölünmez yapmıyor (çok sözcüklü TR söz satır sonunda ikiye ayrılır)")
     if hata:
         bitir(1, "lisans_etiket_x197\n  " + "\n  ".join(hata))
     bitir(0, f"lisans_etiket_x197 · etiket {len(sayfa)} ({', '.join(sorted(sayfa))}) · çevrilen {len(sozluk)} · teknik ad {len(TEKNIK_AD & uretec)}")

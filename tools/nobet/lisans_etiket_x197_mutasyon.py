@@ -37,6 +37,7 @@ M = [
     ("M11 betik sözlükte olmayan etiketi bozar", EKRAN, "if(Object.prototype.hasOwnProperty.call(m,k)&&", "if(", ["jest"]),
     ("M12 betik gövdeyi beklemez (BeforeContentLoaded'da boş sorgu)", EKRAN, "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();", "f();", ["jest"]),
     ("M13 ekran etiket betiğini enjekte etmez", EKRAN, "      }) +\n      etiketBetigi(dil, Object.fromEntries(KOKEN_ETIKETLERI.map(k => [k, t(`openSourceLicenses.kind.${k}`)]))),", "      }),", ["jest"]),
+    ("M15 çevrilen etiket bölünebilir (nowrap düşer)", EKRAN, "e[i].style.whiteSpace=\\'nowrap\\';", "", ["nobet", "jest"]),
     ("M14 dil kodu bölünmez (tr-TR sözlüğü bulunamaz)", EKRAN, "(i18n?.language || 'en').split('-')[0]", "(i18n?.language || 'en')", ["jest"]),
 ]
 

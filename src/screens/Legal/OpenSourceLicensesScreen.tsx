@@ -38,14 +38,16 @@ export const renkBetigi = (renkler: Record<string, string>): string =>
  * yüklemede değişir ve `lang` alır — büyük harf o dilin kuralıyla (TR'de «BİLDİRİM», «BILDIRIM» değil;
  * KARAR 110 e). Karşılık kaynağa eşitse (EN) DOM'a dokunulmaz → EN sayfa bayt bayt aynı. Sözlükte
  * olmayan etiket (teknik ad npm · Maven; ya da yeni bir köken türü) AYNEN kalır; yeni tür
- * `lisans_etiket_x197` nöbetinde 🔴 verir.
+ * `lisans_etiket_x197` nöbetinde 🔴 verir. Çevrilen etiket bölünmez (`white-space:nowrap`): çok sözcüklü
+ * TR söz («TELİF BİLDİRİMİ») satır sonunda ikiye ayrılmaz, sığmazsa bütün olarak alt satıra iner
+ * (ölçüm: 411 px'te 108 satırın 2'sinde «TELİF | BİLDİRİMİ» bölünüyordu).
  */
 export const KOKEN_ETIKETLERI = ['bundled', 'notice'] as const;
 
 export const etiketBetigi = (dil: string, sozluk: Record<string, string>): string =>
   `(function(){var d=${JSON.stringify(dil)},m=${JSON.stringify(sozluk)};` +
   "function f(){var e=document.querySelectorAll('.t');for(var i=0;i<e.length;i++){var k=e[i].textContent;" +
-  'if(Object.prototype.hasOwnProperty.call(m,k)&&m[k]!==k){e[i].textContent=m[k];e[i].setAttribute(\'lang\',d);}}}' +
+  'if(Object.prototype.hasOwnProperty.call(m,k)&&m[k]!==k){e[i].textContent=m[k];e[i].setAttribute(\'lang\',d);e[i].style.whiteSpace=\'nowrap\';}}}' +
   "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();})();true;";
 
 /** Yerel sayfa ve içindeki çapa bağlantıları WebView'de kalır; http(s) sistem tarayıcısına gider. */

@@ -92,9 +92,9 @@ describe('X151 açık kaynak lisansları', () => {
   });
 
   // X197 · Onay 279 — sahte DOM: üretilmiş sayfanın GERÇEK köken etiketleri + bilinmeyen bir tür.
-  type Ogeler = { textContent: string; attr: Record<string, string>; setAttribute: (k: string, v: string) => void }[];
+  type Ogeler = { textContent: string; attr: Record<string, string>; style: Record<string, string>; setAttribute: (k: string, v: string) => void }[];
   const etiketleriKos = (betik: string, hazir = false): Ogeler => {
-    const oge = (x: string) => ({ textContent: x, attr: {} as Record<string, string>, setAttribute(k: string, v: string) { this.attr[k] = v; } });
+    const oge = (x: string) => ({ textContent: x, attr: {} as Record<string, string>, style: {} as Record<string, string>, setAttribute(k: string, v: string) { this.attr[k] = v; } });
     const ogeler: Ogeler = [...oku(HTML).matchAll(/<span class="t">([^<]*)<\/span>/g)].map(m => oge(m[1]));
     ogeler.push(oge('yeni-tur'));
     // Gövde ayrıştırılmadan (readyState 'loading') sorgu boş döner — Android `BeforeContentLoaded` gerçeği.
@@ -136,11 +136,16 @@ describe('X151 açık kaynak lisansları', () => {
       expect(sayi(o, 'GÖMÜLÜ')).toBe(kaynakSayisi('bundled'));
       expect(sayi(o, 'TELİF BİLDİRİMİ')).toBe(kaynakSayisi('notice'));
       expect(sayi(o, 'bundled') + sayi(o, 'notice')).toBe(0);
-      for (const e of o.filter(x => ['GÖMÜLÜ', 'TELİF BİLDİRİMİ'].includes(x.textContent))) expect(e.attr).toEqual({ lang: 'tr' });
+      // Çevrilen etiket bölünmez (ölçüm: 411 px'te «TELİF | BİLDİRİMİ» 2 satırda bölünüyordu): bütün olarak alta iner.
+      for (const e of o.filter(x => ['GÖMÜLÜ', 'TELİF BİLDİRİMİ'].includes(x.textContent))) {
+        expect(e.attr).toEqual({ lang: 'tr' });
+        expect(e.style).toEqual({ whiteSpace: 'nowrap' });
+      }
       // Teknik ad (KARAR 121 a·d) ve sözlükte olmayan tür AYNEN, lang'sız.
       expect(sayi(o, 'npm')).toBe(kaynakSayisi('npm'));
       expect(sayi(o, 'Maven')).toBe(kaynakSayisi('Maven'));
       expect(o.find(e => e.textContent === 'yeni-tur')!.attr).toEqual({});
+      expect(o.filter(e => !['GÖMÜLÜ', 'TELİF BİLDİRİMİ'].includes(e.textContent) && Object.keys(e.style).length)).toEqual([]);
       // Ekranda TR büyük harf: noktasız BILDIRIM / TIPI 0.
       const gorunen = o.map(ekranda);
       expect(gorunen.filter(x => /BILDIRIM|TIPI/.test(x))).toEqual([]);
@@ -153,7 +158,7 @@ describe('X151 açık kaynak lisansları', () => {
     const kaynak = etiketleriKos('true;').map(e => e.textContent);
     const enO = etiketleriKos(enBetik);
     expect(enO.map(e => e.textContent)).toEqual(kaynak);
-    expect(enO.filter(e => Object.keys(e.attr).length)).toEqual([]);
+    expect(enO.filter(e => Object.keys(e.attr).length || Object.keys(e.style).length)).toEqual([]);
   });
 
   it('M · etiket betiği: DOM hazırsa hemen, değilse DOMContentLoaded\'da; değer kaçışlı; kaynağa eşit değer dokunulmaz', () => {
