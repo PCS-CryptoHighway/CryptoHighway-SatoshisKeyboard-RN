@@ -6,12 +6,12 @@
     "gradle": "895113670c86b1c152e05c595e8bd60e3ecb7c20fe957eb76347a22e6af34cec",
     "yamalar": "cbc370e5838bfd9e918f6c5534b861ff62d95e3db5d5cb488777c9a0b479cacf",
     "sabit": "690d99aa9d1da280d0331bb19cd63e9dab6ae9f35916c0df3c5b4b2e739205f1",
-    "uretec": "8258fb490fd2b211b04e128f781a5e5b2941ddf278201ee10dddad9816a99856"
+    "uretec": "75fd81c3ea676c79c9a1c725a12cdda50853ed520b7d380b62d1ed339e89264e"
   },
   "html": {
     "yol": "android/app/src/main/assets/lisanslar/lisanslar.html",
-    "sha256": "ef1fc73fa5e3de2103e408adccd95be0133381d52d489f3035e86af8d5eb36bf",
-    "bayt": 940764
+    "sha256": "415d54f114171d7ec3ca661b81126f23076bf43251ae30491f653da2766fdd1c",
+    "bayt": 940128
   },
   "sayim": {
     "gomulu": 13,

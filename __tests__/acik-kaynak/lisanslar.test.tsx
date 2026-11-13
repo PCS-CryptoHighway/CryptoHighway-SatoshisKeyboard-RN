@@ -154,7 +154,7 @@ describe('X151 açık kaynak lisansları', () => {
     const r = uretec(girdi, '(m, g) => g.map((t) => { const b = m.bloklar(t); m.sozcukDenetimi(t, b); return b; })');
     expect(r[0]).toEqual([{ t: 'p', g: 0, i: 0, x: 'Para one line that is long enough to have been wrapped wraps here.' }]);
     expect(r[1]).toEqual([{ t: 'p', g: 0, i: 0, x: 'same indent that is long enough to have been wrapped flows too' }]);
-    expect(r[2]).toEqual([{ t: 'v', x: '  mixed indent first line that is long enough to have been wrapped\n      indent\n    stays' }]);
+    expect(r[2]).toEqual([{ t: 'v', x: 'mixed indent first line that is long enough to have been wrapped\n    indent\n  stays' }]);
     expect(r[3]).toEqual([{ t: 'm', g: 0, m: '-', x: 'item one' }, { t: 'm', g: 0, m: '-', x: 'item two' }]);
     expect(r[4]).toEqual([{ t: 'm', g: 0, m: '2.', x: 'Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide license.' }]);
     expect(r[5]).toEqual([
@@ -192,12 +192,14 @@ describe('X151 açık kaynak lisansları', () => {
     const apache = html.slice(html.indexOf('<section id="lisans-Apache-2.0">'));
     for (const n of [2, 3, 4, 5, 6, 7, 8, 9]) expect(apache).toMatch(new RegExp(`<div class="m"><span class="i">${n}\\.</span><span>[A-Z]`));
     expect(apache).toMatch(/<div class="m" style="margin-left:1\.5em"><span class="i">\(a\)<\/span>/);
-    // Apache bölümünde aynen kalan tek blok başlık (3 kısa satır); satır uzunluğu telefona sığar.
+    // Apache bölümünde aynen kalan tek blok başlık (3 kısa satır, ortak girintisi sökülmüş); telefona sığar.
     const pre = [...apache.slice(0, apache.indexOf('</section>')).matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/g)].map((m) => m[1]);
     expect(pre).toHaveLength(1);
     expect(Math.max(...pre[0].split('\n').map((x) => x.length))).toBeLessThanOrEqual(56);
     expect(html).toContain('.m{display:flex}.m .i{flex:none;min-width:2em;padding-right:.4em}');
     expect(html).toContain('.l pre.c{white-space:pre;overflow:hidden}');
+    // Aynen blok yeniden kırılmaz (taraklı satırın kendisi): blok kendi içinde yana kayar, sayfa kaymaz.
+    expect(html).toContain('.l pre{margin:0 0 8px;white-space:pre;word-break:normal;overflow-x:auto}');
   });
 
   it('G · üretilmiş varlık: kayıttaki her bileşen sayfada, dış kaynak ve betik yok', () => {
