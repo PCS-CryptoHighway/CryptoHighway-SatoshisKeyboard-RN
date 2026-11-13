@@ -79,6 +79,23 @@ export const seritNoktalari = (
 };
 /** X195: «This window» (oluşan dakika) satırı kart yokken ve kart PENCERE iken görünür. */
 export const buPencereGorunur = (etkinDurum: string | null | undefined): boolean => etkinDurum == null || etkinDurum === 'PENCERE';
+// X200 (KARAR 155 · pilot P18-T095 :956/:564): çip HER AN dokunulur; seçim bir sonraki kendiliğinden kartın sembolüdür. Grafik,
+// şerit ve «This window» etkin kart varken kartın sembolünde kalır; çağrı açılınca seçim geri çekilmez (KARAR 155 b).
+
+/** Çipin üç hâli: `secili` dolu (kart varken kartın sembolü; yokken oyuncunun seçimi) · `siradaki` çerçeve + NEXT · `bos`. */
+export type CipHali = 'bos' | 'secili' | 'siradaki';
+export const cipHali = (sembol: string, etkinSym: string | null, secili: string | null, ilk: string | null): CipHali => {
+  if (etkinSym === null) return sembol === (secili ?? ilk) ? 'secili' : 'bos';
+  if (sembol === etkinSym) return 'secili';
+  return secili !== null && secili === sembol && secili !== etkinSym ? 'siradaki' : 'bos';
+};
+/** Dokunuş seçimi her an yazar (eski kural yalnız kart yokken yazıyordu: kart her pencere açıldığından hep BTC). */
+export const cipDokunusu = (dokunulan: string): string => dokunulan;
+/** Grafiğin (ve şerit / «This window»ın) sembolü: etkin kartınki, yoksa oyuncunun seçimi, o da yoksa ilk sembol. */
+export const grafikSembolu = (etkinSym: string | null, secili: string | null, ilk: string | null): string | null => etkinSym ?? secili ?? ilk;
+/** Kendiliğinden kartın sembolü: oyuncunun seçimi; yoksa ilk sembol (etkin kart bunu değiştirmez). */
+export const acmaSembolu = (secili: string | null, ilk: string | null): string | null => secili ?? ilk;
+
 /** X193: P18 kartını ekran kendiliğinden açar (oyuncu basmadı) → oynatıcı basış ve kabul sesi çalmaz. */
 export const kartSessizMi = (kalip: string, karar: { islem?: unknown }): boolean => kalip === 'akis' && karar.islem === 'kart';
 /** CALL ölçeği (iOS `SKP16Sunum.sayacOrani` = `SKP03Sunum`): kalan sn yukarı yuvarlanır ÷ çağrı süresi, 0–1. */

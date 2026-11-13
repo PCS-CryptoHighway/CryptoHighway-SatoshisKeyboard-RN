@@ -44,8 +44,8 @@ import { dersCoz, seferCoz, type HamNesne, type Sefer } from '../tipler';
 const D = path.resolve(__dirname, '..');
 const IOS = kardesKaynak('IOS');
 const SERVER = kardesKaynak('Server');
-/** X195 inene dek iOS ikizi `sk-x195` dalında; inince orkestra `SK_IOS_X195_REF`i inen sha'ya çeker. */
-const X195 = { kok: IOS.kok, ref: process.env.SK_IOS_X195_REF ?? '046485ac' };
+/** X195 · X196 · X200 inene dek iOS ikizi `sk-x195` dalında; inince orkestra `SK_IOS_X195_REF`i inen sha'ya çeker. */
+const X195 = { kok: IOS.kok, ref: process.env.SK_IOS_X195_REF ?? '407f9ae8' }; // sk-x195: X195 + X196 (046485ac) + X200 (407f9ae8)
 const git = (k: { kok: string; ref: string }, yol: string): string | null => {
   const r = spawnSync('git', ['-C', k.kok, 'show', `${k.ref}:${yol}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   return r.status === 0 ? r.stdout : null;
@@ -75,7 +75,7 @@ describe('T1 kapı = iOS sk_p18_akis_probe (X195 dalı)', () => {
       t9probe: sha12(git(X195, 'tools/numbers/sk_p18_t9_probe.swift')!),
       t9: sha12(git(X195, 'tools/numbers/sk_p18_t9_fikstur.json')!),
       vitrin: sha12(git(X195, 'tools/numbers/sk_p18_vitrin_fikstur.json')!),
-    }).toEqual({ saf: 'ddae0b44339e', parca: 'f5e1f3f25914', kalip: 'c6ce1f096e3a', karne: 'fcdfa36309aa', tablo: '3416d4e396da', probe: '5635cce2a537', t9probe: '5ea5748a1c55', t9: '0cf79e6d9688', vitrin: 'fabbceb0b78e' });
+    }).toEqual({ saf: 'b3920c4f78f9', parca: '844ee3ac641a', kalip: '2f482bbb3a1c', karne: 'fcdfa36309aa', tablo: '3416d4e396da', probe: '003389662f61', t9probe: '5ea5748a1c55', t9: '0cf79e6d9688', vitrin: 'fabbceb0b78e' });
   });
 
   const win = 900_000;
@@ -145,6 +145,20 @@ describe('T1 kapı = iOS sk_p18_akis_probe (X195 dalı)', () => {
     expect(S({ W, durum: 'PENCERE', seri: [N(0, 1)] }, win, [...onceki, ...pencere], olusan)).toEqual([N(0, 1)]);
     expect([A.buPencereGorunur(null), A.buPencereGorunur('PENCERE'), ...['KAYIT', 'CAGRI', 'KILITLI', 'SECILMEDI', 'VOID', '·bilinmeyen·'].map(A.buPencereGorunur)])
       .toEqual([true, true, false, false, false, false, false, false]);
+  });
+
+  it('X200 (KARAR 155) çip: kart açıkken dokunuş sıradakini yazar · grafik değişmez · sıradaki kart seçilide · çağrıda seçim kalır', () => {
+    const [B, E, Sl] = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'];
+    const C = A.cipHali;
+    const secim = A.cipDokunusu(E);
+    expect(secim).toBe(E);
+    expect([A.grafikSembolu(B, secim, B), A.acmaSembolu(secim, B), A.acmaSembolu(null, B), A.grafikSembolu(null, secim, B), A.grafikSembolu(null, null, B)]).toEqual([B, E, B, E, B]);
+    expect([C(B, B, E, B), C(E, B, E, B), C(Sl, B, E, B)]).toEqual(['secili', 'siradaki', 'bos']);
+    expect([C(B, B, B, B), C(E, B, B, B), C(Sl, B, B, B)]).toEqual(['secili', 'bos', 'bos']);
+    expect([C(E, null, E, B), C(B, null, E, B), C(B, null, null, B), C(E, null, null, B)]).toEqual(['secili', 'bos', 'secili', 'bos']);
+    expect([B, E, Sl].some(x => C(x, B, null, B) === 'siradaki')).toBe(false);
+    expect([A.acmaSembolu(E, B), C(E, B, E, B)]).toEqual([E, 'siradaki']); // çağrı açılınca seçim değişmez
+    expect([EN['sk.train.p18.siradaki'], TR['sk.train.p18.siradaki']]).toEqual(['NEXT', 'SIRADAKİ']);
   });
 
   it('şerit geometrisi: delikte ve pencere başında yeni parça, dakika atlamasında kırık; bant ve sıfır çizgisi', () => {
@@ -321,6 +335,32 @@ describe('T4 görünüm (iOS vitrin fikstürü)', () => {
     await ilerle(30_000);
     expect(k.turAc).toHaveLength(1);
     expect(metin(k.r)).toContain(EN['sk.train.hata.KART_ACIK']);
+    await act(async () => { k.r.unmount(); });
+  });
+
+  olcumlu(iosVar, 'iOS X195')('X200: kart açıkken ETH dokunuşu NEXT rozeti, grafik kartta; çağrıda seçim kalır; sonraki kart ETH açılır', async () => {
+    const v = vitrin();
+    const cip = (r: ReactTestRenderer.ReactTestRenderer, x: string) => r.root.findAll(n => n.props.testID === `p18-sembol-${x}` && n.props.sec !== undefined)[0];
+    let k = await kur('pencere');
+    expect(cip(k.r, 'BTC').props.secili).toBe(true);
+    await act(async () => { cip(k.r, 'ETH').props.sec(); });
+    expect([cip(k.r, 'ETH').props.siradaki, cip(k.r, 'ETH').props.secili, cip(k.r, 'BTC').props.secili]).toEqual(['NEXT', false, true]);
+    expect((mockGrafik.p.at(-1) as { sembol: string }).sembol).toBe('BTC');
+    expect([say(k.r, 'p18-sembol-ETH-siradaki'), say(k.r, 'p18-sembol-SOL-siradaki')]).toEqual([1, 0]);
+    await act(async () => { k.r.unmount(); });
+    k = await kur('cagri');
+    await act(async () => { cip(k.r, 'SOL').props.sec(); });
+    expect(cip(k.r, 'SOL').props.siradaki).toBe('NEXT');
+    expect(['H', 'A', 'D', 'B'].map(o => say(k.r, `p18-tus-${o}`))).toEqual([1, 1, 1, 1]);
+    await act(async () => { k.r.unmount(); });
+    // Aynı ekran: pencerenin kartı BTC açıldı (kabul); oyuncu ETH'ye dokunur → bu pencere yeniden denenmez, SONRAKİ pencerenin
+    // kendiliğinden kartı ETH'de açılır.
+    k = await kur('kilitli', { simdi: v.T0 + 60_000 });
+    expect(k.turAc).toEqual([{ islem: 'kart', sym: 'BTCUSDT' }]);
+    await act(async () => { cip(k.r, 'ETH').props.sec(); });
+    expect(k.turAc).toHaveLength(1);
+    await ilerle(900_000);
+    expect(k.turAc).toEqual([{ islem: 'kart', sym: 'BTCUSDT' }, { islem: 'kart', sym: 'ETHUSDT' }]);
     await act(async () => { k.r.unmount(); });
   });
 

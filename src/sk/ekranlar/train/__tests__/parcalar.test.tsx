@@ -175,7 +175,10 @@ describe('F5 seçim rolü', () => {
     const cip = iosOku('CryptoHighway/SK/Bilesen/SKPiyasaParcalari.swift');
     const govde = cip.slice(cip.indexOf('struct SKSecimCipi'));
     expect(Number(/Color\.rdlVurgu\.opacity\(([\d.]+)\)/.exec(govde)?.[1])).toBe(SECIM.seciliZeminAlfa);
-    expect(/lineWidth: secili \? (\d) : (\d)/.exec(govde)?.slice(1).map(Number)).toEqual([SECIM.seciliKenar, SECIM.kenar]);
+    // X200 (iOS 407f9ae8): `lineWidth: secili ? 2 : siradaki != nil ? 1.5 : 1`; X200 öncesi `secili ? 2 : 1` (iki biçim de okunur).
+    const kenar = /lineWidth: secili \? (\d) : (?:siradaki != nil \? ([\d.]+) : )?(\d)/.exec(govde);
+    expect([Number(kenar?.[1]), Number(kenar?.[3])]).toEqual([SECIM.seciliKenar, SECIM.kenar]);
+    if (kenar?.[2] !== undefined) expect(Number(kenar[2])).toBe(SECIM.siradakiKenar);
   });
   it('segment: kilitli grup ve kapalı öğe 0,55 ve dokunulmaz; seçim çağırana; erişim adı yalnız ad', () => {
     expect(segmentHali(true, false)).toEqual({ dokunur: true, opaklik: 1 });

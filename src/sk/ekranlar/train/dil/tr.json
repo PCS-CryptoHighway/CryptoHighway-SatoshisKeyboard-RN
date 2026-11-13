@@ -997,6 +997,7 @@
   "sk.train.p18.sayac#one": "%1$@ PENCERE · 3 COIN",
   "sk.train.p18.sayac#other": "%1$@ PENCERE · 3 COIN",
   "sk.train.p18.secTalimat": "Birini seç. Sayılar seçimden sonra açılır; pozisyon yok, ücret yok.",
+  "sk.train.p18.siradaki": "SIRADAKİ",
   "sk.train.p18.sonPencereler": "SON PENCERELER",
   "sk.train.p18.sure.hatirlat": "Çağrılı pencere: %1$@/6. Yeni kart aç; yoksa bu tur %2$@ gün sonra Daily Streak vermeden kapanır.",
   "sk.train.p18.sure.kapandi": "Tur %1$@/6 çağrılı pencereyle kapandı: %2$@ gündür yeni kart yok. Daily Streak vermez.",

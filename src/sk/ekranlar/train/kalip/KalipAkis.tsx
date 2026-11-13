@@ -5,6 +5,8 @@
  * turu `ACIK` tutar; kartlar `gorunurDurum.kartlar` defterinde. İki eylem de `POST /sefer/:id/tur` (`baglam.turAc`): kart aç
  * `{islem:'kart', sym}` · seç `{islem:'sec', okuma}` (gövdeler `akis/sunum` tek kurucudan).
  *
+ * X200 (KARAR 155): sembol çipi HER AN dokunulur, seçim bir sonraki kendiliğinden kartın sembolüdür; kart varken farklı seçim
+ * çerçeve + «NEXT» (Onay 280 · KARAR 155); grafik / şerit / «This window» kartın sembolünde kalır; çağrıda seçim geri çekilmez.
  * KENDİLİĞİNDEN KART (pilot H:558-570 · d1 E2): ekran açık, sefer açık, etkin kart yok ve bu pencerenin kartı yokken görünüm
  * seçili sembole kartı kendisi açar; W'yi sunucu seçer. 409 `PENCERE_KULLANILDI` · `KART_ACIK` yinelenmez (tek soluk satır);
  * X194 / 566: geçici sonuç (`servis.yinelenirMi`) aynı pencerede 2 · 4 · 8 sn geri çekilerek en çok 4 deneme. İstek effect
@@ -83,8 +85,9 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   const iz = izleme(sefer);
   const syms = semboller(ders);
   const winMs = sabitSayi(ders, 'WIN_MS');
-  const grafikSembolu = etkin ? etkin.sym : secili ?? syms[0] ?? null;
-  const acmaSembolu = secili ?? syms[0] ?? null;
+  // X200 (KARAR 155): grafik etkin kartın sembolünde; kendiliğinden kart oyuncunun seçiminde açılır.
+  const grafikSembolu = A.grafikSembolu(etkin?.sym ?? null, secili, syms[0] ?? null);
+  const acmaSembolu = A.acmaSembolu(secili, syms[0] ?? null);
   const satir = izlemeSatiri(iz, grafikSembolu);
   const sayilan = (g?.kartlar ?? []).filter(k => k.durum === 'KILITLI').length;
   const okumaDustu = baglam.okumaHatasi !== null;
@@ -193,7 +196,12 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
       {seferAcik ? (
         <View style={styles.satir}>
           {syms.map(s => (
-            <SkSecimCipi key={s} testID={`p18-sembol-${A.kisa(s)}`} metin={A.kisa(s)} secili={s === grafikSembolu} sec={() => { if (!etkin) setSecili(s); }} />
+            <SkSecimCipi
+              key={s} testID={`p18-sembol-${A.kisa(s)}`} metin={A.kisa(s)}
+              secili={A.cipHali(s, etkin?.sym ?? null, secili, syms[0] ?? null) === 'secili'}
+              siradaki={A.cipHali(s, etkin?.sym ?? null, secili, syms[0] ?? null) === 'siradaki' ? t('sk.train.p18.siradaki') : undefined}
+              sec={() => setSecili(A.cipDokunusu(s))}
+            />
           ))}
         </View>
       ) : null}

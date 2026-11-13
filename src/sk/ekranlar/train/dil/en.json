@@ -997,6 +997,7 @@
   "sk.train.p18.sayac#one": "%1$@ WINDOW · 3 COINS",
   "sk.train.p18.sayac#other": "%1$@ WINDOWS · 3 COINS",
   "sk.train.p18.secTalimat": "Pick one. Numbers open after you lock; no positions, no fees.",
+  "sk.train.p18.siradaki": "NEXT",
   "sk.train.p18.sonPencereler": "LAST WINDOWS",
   "sk.train.p18.sure.hatirlat": "Called windows: %1$@/6. Open a new card, or this round closes in %2$@ days with no streak.",
   "sk.train.p18.sure.kapandi": "Round closed with %1$@/6 called windows: no new card for %2$@ days. No streak.",
