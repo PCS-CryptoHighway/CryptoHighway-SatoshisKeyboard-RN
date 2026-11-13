@@ -50,6 +50,7 @@ IZIN = {
     ("src/sk/ekranlar/ayarlar/GrafikAyarlari.tsx", "toFixed"): (1, "cihaz ölçeği @2.625x: teknik etiket (iOS @3x gibi)"),
     ("src/sk/ekranlar/defterler/ortak/metin.ts", "toFixed"): (1, "iosBicim %f yolu: defterler tablolarında %f yok (ölçüldü)"),
     ("src/sk/ekranlar/ayarlar/GrafikAyarlari.tsx", "u2212"): (1, "şiddet azaltma TUŞU glifi (sayı değil)"),
+    ("src/sk/ekranlar/train/parcalar/SkKaydirici.tsx", "u2212"): (1, "R-F adım TUŞU glifi (sayı değil; iOS SF `minus`, katSatiri)"),
 }
 
 

@@ -33,6 +33,9 @@ export const adimla = (l: number, yon: 1 | -1, min: number, max: number, adim: n
 // ── Kaydırıcı ────────────────────────────────────────────────────────────
 
 const RAY = 4;
+/** Adım tuşunun glifi (iOS SF `minus`/`plus`): sayı değil, tuş işareti — `sayi_bicim` izinli tek yer. */
+const EKSI = '−';
+const ARTI = '+';
 const TOPUZ = 20;
 
 export const SkKaydirici: React.FC<{
@@ -123,11 +126,11 @@ export const SkAdimSatiri: React.FC<{
       <SkYazi rol="etiket" renk={r('soluk', '')} tekSatir>{etiket}</SkYazi>
       <View style={styles.esnek} />
       <View style={styles.tus}>
-        <SkAksiyonTusu testID={testID ? `${testID}-eksi` : undefined} etiket="−" accessibilityLabel={`${etiket} −`} asgariYukseklik={44} acik={t.eksi} basildi={() => bas(sira - 1)} />
+        <SkAksiyonTusu testID={testID ? `${testID}-eksi` : undefined} etiket={EKSI} accessibilityLabel={`${etiket} ${EKSI}`} asgariYukseklik={44} acik={t.eksi} basildi={() => bas(sira - 1)} />
       </View>
       <SkYazi rol="buyukDeger" renk={degerRengi} mono tekSatir style={styles.deger}>{degerMetni}</SkYazi>
       <View style={styles.tus}>
-        <SkAksiyonTusu testID={testID ? `${testID}-arti` : undefined} etiket="+" accessibilityLabel={`${etiket} +`} asgariYukseklik={44} acik={t.arti} basildi={() => bas(sira + 1)} />
+        <SkAksiyonTusu testID={testID ? `${testID}-arti` : undefined} etiket={ARTI} accessibilityLabel={`${etiket} ${ARTI}`} asgariYukseklik={44} acik={t.arti} basildi={() => bas(sira + 1)} />
       </View>
     </View>
   );

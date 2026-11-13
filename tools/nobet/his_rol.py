@@ -435,6 +435,10 @@ TUM = {
     "src/sk/ekranlar/train/bilesen.tsx": {"light": 1},  # R-A şeridin okuma düşüşü satırı (SKTurDurumu yenidenSor: SKTrainRolSunum.cal(.karar) = playEnhanced(.action, haptic: .light))  # SKDersListesi süzgeç SFXManager.haptic(.light)
     "src/sk/ekranlar/train/DersOynatici.tsx": {"light": 2, "medium": 1, "success": 1, "uyari": 2},  # action .light · tradeOpen .medium · win .successPop · loss/error .warning · dismiss .light
     "src/sk/ekranlar/train/kalip/KalipSinyal.tsx": {"light": 1, "medium": 1, "secim": 2, "success": 1},  # kaçırma dismiss .light · giriş action .medium · kesme .selectionChange · kabul tradeOpen .successPop
+    "src/sk/ekranlar/train/parcalar/SkSecimCipi.tsx": {"light": 1},  # R-F · iOS SKSecimCipi SFXManager.haptic(.light)
+    "src/sk/ekranlar/train/parcalar/SkSegmentSecici.tsx": {"light": 1},  # R-F · iOS SKSegmentSecici haptic(.light)
+    "src/sk/ekranlar/train/parcalar/SkKaydirici.tsx": {"light": 2, "secim": 1},  # R-F · iOS SKKaldiracKaydirici surukle + dokun haptic(.light) · katTusu haptic(.selectionChange)
+    "src/sk/ekranlar/train/parcalar/SkIkiDokunusTusu.tsx": {"light": 1},  # R-F · iOS SKPiyasaIkincilTus haptic(.light) (P06/P14 LEAVE CAMPAIGN)
     "src/sk/ekranlar/ilerleme/LfaModSecici.tsx": {"secim": 1},
     "src/sk/ekranlar/ilerleme/OdullerEkrani.tsx": {"secim": 1},
     "src/sk/ekranlar/ilerleme/SkStreakEkrani.tsx": {"light": 6, "medium": 1},
