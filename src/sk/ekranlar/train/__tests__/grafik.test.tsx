@@ -1729,6 +1729,33 @@ describe('B · TrainGrafigi bileşeni', () => {
     // Mum 38 (10:00'da kapandı) close 105 + 38 × 0,1 = 108,80; şimdi 10:07:31 → 7 dk. Oluşan mum 39 (108,90) değil.
     expect(satir()).toBe('OFFLINE · last seen $108.80 · 7m ago');
   });
+
+  it('B15 X150 son görülen birleşik diziden değil, sunucu yanıtından (son mumu hariç) okunur', async () => {
+    // Bayat yanıt + canlı tik: grafikte birleşik mum (yerel kapanış) ve tikten açılmış mum var. Tik kaydı yokken
+    // (ör. kayıt başka sembolde, eski) son görülen yanıtın sondan bir önceki kapanmış mumu olmalı — birleşik mumun
+    // yerel kapanışı kapanış anında görülmemiş olabilir.
+    mockKlines.mockResolvedValue(sunucuMumlari());
+    fiyatDeposu.baglantiDegisti(true);
+    ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
+    await bekle();
+    sayfaHazir();
+    await bekle();
+    act(() => {
+      fiyatDeposu.fiyatlariAl({ prices: { BTCUSDT: 118 } });
+    });
+    await bekle(300);
+    jest.setSystemTime(SAAT + IV * 1000);
+    act(() => {
+      fiyatDeposu.fiyatlariAl({ prices: { BTCUSDT: 119 } });
+    });
+    await bekle(300);
+    expect(mockKlines).toHaveBeenCalledTimes(2);
+    beslemeSaati.sifirla();
+    act(() => beslemeSaati.soketDegisti('kapali', SAAT + IV * 1000));
+    await bekle(1_000);
+    // Yanıt 40 mum (39 önbellek anında oluşan) → kaynak mum 38: close 108,80, kapanış 10:00; şimdi 10:22:31 → 22 dk.
+    expect(satir()).toBe('OFFLINE · last seen $108.80 · 22m ago');
+  });
 });
 
 describe('gecmisBirlestir (RN 573 · iOS 578 BIRLESTIR tablosu)', () => {
@@ -1795,6 +1822,23 @@ describe('gecmisBirlestir (RN 573 · iOS 578 BIRLESTIR tablosu)', () => {
   ])('%s', (_ad, yerel, yeni, n, beklenen) => {
     expect(S.gecmisBirlestir(yerel, yeni, n)).toStrictEqual(beklenen);
   });
+  it('sonGorulen · iOS 578 ekleri: bayat yanıtın son mumu, kapanışı geçmiş olsa da kaynak değil', () => {
+    expect(S.sonGorulen(null, [S0, S1], (A0 + 1800 + 16) * 1000)).toStrictEqual(
+      {
+        fiyat: 101,
+        zaman: (A0 + K) * 1000,
+      },
+    );
+    expect(S.sonGorulen(null, [S0, Y1], (A0 + 900 + K) * 1000)).toStrictEqual({
+      fiyat: 101,
+      zaman: (A0 + K) * 1000,
+    });
+    // 578 sim ölçümü biçimi: gerçek son tik yanıtın son mumunun kapanışından ESKİ → yine tik (son mum aday değil).
+    const tik = { fiyat: 70.5, zaman: (A0 + 1800 - 16) * 1000 };
+    expect(S.sonGorulen(tik, [S0, S1], (A0 + 1800 + 16) * 1000)).toStrictEqual(
+      tik,
+    );
+  });
 });
 
 describe('sonGorulen (X150 · KARAR 97)', () => {
@@ -1822,10 +1866,11 @@ describe('sonGorulen (X150 · KARAR 97)', () => {
       { fiyat: 2, zaman: 1800_000 },
     ],
     [
-      'hepsi kapanmış → en son mum',
+      // iOS 578 ölçümü: yanıtın son mumu önbellek anında oluşuyordu; closeTime geçmişe düşse de close'u o anın fiyatı.
+      'yanıtın son mumu kapanmış görünse de kaynak değil → sondan bir önceki',
       null,
       2700_000,
-      { fiyat: 3, zaman: 2700_000 },
+      { fiyat: 2, zaman: 1800_000 },
     ],
     [
       'tik mumdan yeni → tik',
@@ -1848,8 +1893,14 @@ describe('sonGorulen (X150 · KARAR 97)', () => {
   ])('%s', (_ad, tik, simdi, beklenen) => {
     expect(S.sonGorulen(tik, DIZI, simdi)).toStrictEqual(beklenen);
   });
-  it('kapanmış mum da tik de yok → null; mum yoksa tik', () => {
+  it('kapanmış mum da tik de yok → null; mum yoksa tik; tek mumlu yanıt kaynak vermez', () => {
     expect(S.sonGorulen(null, [m(0, 1)], 500_000)).toBeNull();
+    expect(S.sonGorulen(null, [m(0, 1)], 5_000_000)).toBeNull();
+    // Cihaz saati sunucudan geride: sondan bir önceki mum cihaz saatine göre henüz kapanmadı → daha eskisi (M43).
+    expect(S.sonGorulen(null, DIZI, 1_000_000)).toStrictEqual({
+      fiyat: 1,
+      zaman: 900_000,
+    });
     expect(S.sonGorulen(null, [], 500_000)).toBeNull();
     expect(S.sonGorulen({ fiyat: 4, zaman: 1 }, [], 500_000)).toStrictEqual({
       fiyat: 4,

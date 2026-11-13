@@ -185,6 +185,8 @@ export const TrainGrafigi: React.FC<Props> = ({
   const [uyandirma, setUyandirma] = useState(0);
 
   const mumlar = useRef<Mum[]>([]);
+  /** Sunucunun son (boş olmayan) yanıtı, birleştirilmemiş — «son görülen»in tek mum kaynağı (X150 · iOS 578). */
+  const yanitMumlari = useRef<Mum[]>([]);
   const yukluAnahtar = useRef('');
   /** Sayfaya EN SON yazılan (iOS `lastCount` · `lastFirstOpen` · `lastCandle`). */
   const yazili = useRef<{ n: number; ilk: number | null; son: Mum | null }>({
@@ -368,6 +370,9 @@ export const TrainGrafigi: React.FC<Props> = ({
         if (iptal) return 'kalici';
         const yeni = ham.map(mumCoz).filter((m): m is Mum => m !== null);
         // Boş yanıt aynı piyasanın son görülen mumlarını silmez (soluk durur).
+        // «Son görülen» yalnız sunucunun kendi yanıtından okunur (`sonGorulen`); boş yanıt onu da silmez.
+        if (yukluAnahtar.current !== istenen || yeni.length)
+          yanitMumlari.current = yeni;
         if (yukluAnahtar.current !== istenen) mumlar.current = yeni;
         // Bayat önbellek yanıtı canlı tikin açtığı mumu silmez (`gecmisBirlestir`).
         else if (yeni.length)
@@ -382,6 +387,7 @@ export const TrainGrafigi: React.FC<Props> = ({
         if (iptal) return 'kalici';
         if (yukluAnahtar.current !== istenen) {
           mumlar.current = [];
+          yanitMumlari.current = [];
           setMumVar(false);
         }
         const n = notSinifla(e);
@@ -548,7 +554,7 @@ export const TrainGrafigi: React.FC<Props> = ({
       // «son görülen»e karışmaz (iOS I-P08a).
       const nokta = perp
         ? null
-        : sonGorulen(beslemeSaati.son(sembol), mumlar.current, simdi);
+        : sonGorulen(beslemeSaati.son(sembol), yanitMumlari.current, simdi);
       if (mumVar && nokta) return cevrimdisiSatiri(nokta, simdi);
       return t('sk.terminal.grafik.canliYok');
     }

@@ -65,16 +65,22 @@ export type Gozlem = { fiyat: number; zaman: number };
  * KAPANMIŞ mumu (close + closeTime). Oluşan mumun close'u kullanılmaz: anı bilinmez (Server önbelleği aralık/2 eski
  * olabilir) — eski kod onu «şimdi» damgasıyla yazıyordu, OFFLINE'da geçmiş yeniden gelince satır «6 sn önce» dedi,
  * gerçek son tik daha eskiydi (573 emülatörü). İkisinden zamanı yeni olan; ikisi de yoksa `null`.
+ *
+ * `yanit` SUNUCU YANITININ mumlarıdır (birleşik grafik dizisi değil) ve SON mumu hiç kaynak değildir (iOS 578 ölçümü):
+ * önbellek anında Binance yanıtının son mumu her zaman oluşan mumdur; sınır geçince closeTime'ı geçmişe düşer ama
+ * close'u hâlâ önbellek anının fiyatıdır («kapanmış» sanılıp «19s ago» dedi, fiyat 40 sn önceki). Sondan bir önceki
+ * mum önbellek anında da kapanmıştı → close + closeTime kesin. Birleşik dizide tikten açılmış yerel mum ve yerel
+ * kapanışla birleşmiş mum bulunur; onların close'u kapanış anında görülmemiş olabilir.
  */
 export const sonGorulen = (
   tik: Gozlem | null,
-  mumlar: readonly Mum[],
+  yanit: readonly Mum[],
   simdiMs: number,
 ): Gozlem | null => {
   let kapali: Mum | null = null;
-  for (let i = mumlar.length - 1; i >= 0; i--) {
-    if (mumlar[i].kapanis * 1000 <= simdiMs) {
-      kapali = mumlar[i];
+  for (let i = yanit.length - 2; i >= 0; i--) {
+    if (yanit[i].kapanis * 1000 <= simdiMs) {
+      kapali = yanit[i];
       break;
     }
   }

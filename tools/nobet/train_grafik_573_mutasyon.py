@@ -51,10 +51,13 @@ M = [
  ('M41 bileşen: bayat yanıt canlı mumu siler', G+'TrainGrafigi.tsx', 'mumlar.current = gecmisBirlestir(mumlar.current, yeni, mumSayisi);', 'mumlar.current = yeni;'),
  ('M42 birleştirme penceresi yok', G+'sunum.ts', 'return birlesik.length > n ? birlesik.slice(birlesik.length - n) : birlesik;', 'return birlesik;'),
  # X150 son görülen (KARAR 97): gerçek son tik ya da son KAPANMIŞ mum.
- ('M43 son görülen oluşan mumu kullanır', G+'sunum.ts', 'if (mumlar[i].kapanis * 1000 <= simdiMs) {', 'if (true) {'),
+ ('M43 son görülen oluşan mumu kullanır', G+'sunum.ts', 'if (yanit[i].kapanis * 1000 <= simdiMs) {', 'if (true) {'),
  ('M44 son görülen hep mum (tik ezilir)', G+'sunum.ts', 'return tik.zaman >= g.zaman ? tik : g;', 'return g;'),
  ('M45 son görülen eşit anda mum', G+'sunum.ts', 'return tik.zaman >= g.zaman ? tik : g;', 'return tik.zaman > g.zaman ? tik : g;'),
  ('M46 perp spot tiki son görülene karışır', G+'TrainGrafigi.tsx', '      const nokta = perp\n        ? null\n        : sonGorulen(', '      const nokta = false\n        ? null\n        : sonGorulen('),
+ # iOS 578 ölçümü: yanıtın son mumu (önbellek anında oluşan) son görülen kaynağı değil; kaynak birleşik dizi değil yanıt.
+ ('M54 son görülen yanıtın son mumunu da alır', G+'sunum.ts', 'for (let i = yanit.length - 2; i >= 0; i--) {', 'for (let i = yanit.length - 1; i >= 0; i--) {'),
+ ('M55 son görülen birleşik diziden', G+'TrainGrafigi.tsx', 'sonGorulen(beslemeSaati.son(sembol), yanitMumlari.current, simdi)', 'sonGorulen(beslemeSaati.son(sembol), mumlar.current, simdi)'),
  # iOS 578 eşi: bayat yanıtın son mumu yerelle birleşir (BIRLESTIR tablosu).
  ('M50 birleşik kapanış yanıtın', G+'sunum.ts', '      close: y.close,', '      close: sonYeni.close,'),
  ('M51 birleşik tepe yanıtın', G+'sunum.ts', '      high: Math.max(sonYeni.high, y.high),', '      high: sonYeni.high,'),
