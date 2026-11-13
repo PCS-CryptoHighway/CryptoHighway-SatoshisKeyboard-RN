@@ -1,0 +1,13 @@
+RED  P1X kapısı artıda kazanc
+RED  sente sıfır soluk değil (yalnız tam 0)
+RED  sıfır metin
+RED  sayı kapısı sente sıfırı görmez
+RED  canlı R elle kazanc
+RED  AFTER YOU LET GO yönsüz
+RED  canlı NET sabit kazanc
+RED  P05 karne eski elle yön rengi
+RED  GREEN sütunu iOS rdlKazanc değil
+RED  P02 TP seviye rolü değil
+RED  P02 SL seviye rolü değil
+control (no mutation): GREEN
+11/11 RED
