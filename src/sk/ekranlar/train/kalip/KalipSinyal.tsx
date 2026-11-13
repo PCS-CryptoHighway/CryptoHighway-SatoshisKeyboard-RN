@@ -35,7 +35,16 @@ import { para, pnl } from '../bicim';
 import { hataMetni, sinyallerOku, type TrainHatasi } from '../servis';
 import type { AcikSinyal, HamNesne, KisiselSure, P02Onizleme, SinyalYonu, Tur } from '../tipler';
 import { GeriSayim } from '../bilesen';
+import { TrainGrafigi } from '../grafik/TrainGrafigi';
+import { aralik as grafikAraligi } from '../grafik/sunum';
+import type { TrainCizgisi } from '../grafik/kopru';
+import { kisaAd } from '../defter/sunum';
+import { gorunurOku } from '../tipler/sinyal-seferi';
+import { grafikCizgisi, seviyeCizgisi, type P01Rol } from './tpSlTur/P01Parcalar';
+import { GunVeSonSinyal, MiniSeferKarti, SonucDizisi, gunDoldu, kapananlar, sonucDizisi, toplam } from './SinyalParcalar';
 import type { KalipBaglami } from './kayit';
+
+const gunDolduMu = (k: unknown): boolean => gunDoldu(k) !== null;
 
 const tam = (n: number) => sayiMetni(n, seciliParaDili(), { min: 0, max: 0 });
 /** Risk yüzdesi — EN "2%" · TR "%2" (KARAR 52; tek kapı `oranMetni`, sondaki sıfır düşer). */
@@ -100,6 +109,29 @@ export const KisiselSureSatiri: React.FC<{ sure: KisiselSure | null }> = ({ sure
       <SkYazi rol="satirMetni" renk={sure ? r.metin : r.soluk} tekSatir>{kisiselSureMetni(sure)}</SkYazi>
     </View>
   );
+};
+
+/**
+ * R-9 (iOS `kanalCizgileri` · Blok 544): açık teklifin kanal tepe/dip'i grafikte veri kesik — yalnız sunucunun `kural`ındaki
+ * sayılar; gelmeyen çizilmez.
+ */
+export const kanalCizgileri = (s: AcikSinyal | null, renk: (r: P01Rol) => string): TrainCizgisi[] => {
+  if (!s) return [];
+  const k = s.sinyal.kural;
+  return ([['kanalTepe', 'sk.train.p02.kural.kanalTepe'], ['kanalDip', 'sk.train.p02.kural.kanalDip']] as const).flatMap(([alan, anahtar]) =>
+    typeof k[alan] === 'number' && Number.isFinite(k[alan]) ? [{ id: `train.p02.${alan}`, fiyat: k[alan] as number, renk: renk('veri'), stil: 'kesik' as const, baslik: t(anahtar) }] : []);
+};
+/** R3 I6 (iOS `islemCizgileri`): açık işlemde giriş veri · TP amber · SL zarar; fiyatlar yalnız sunucunun `gorunurDurum.giris`inden. */
+export const islemCizgileri = (tur: Pick<Tur, 'gorunurDurum'> | null, renk: (r: P01Rol) => string): TrainCizgisi[] => {
+  const g = tur ? gorunurOku(tur.gorunurDurum)?.giris ?? null : null;
+  if (!g) return [];
+  return [seviyeCizgisi('giris', g.fiyat), seviyeCizgisi('tp', g.tp), seviyeCizgisi('sl', g.sl)].map(c => grafikCizgisi(c, renk));
+};
+/** Grafiğin sembolü: teklif → açık işlem → dersin `SYM` sabiti (teklif yokken de grafik ayakta); taban ad (iOS `temizle`). */
+export const grafikSembolu = (s: AcikSinyal | null, acik: Pick<Tur, 'sembol'> | null, sabitler: Readonly<Record<string, { deger: unknown } | undefined>>): string | null => {
+  const sym = sabitler.SYM?.deger;
+  const ham = s?.sinyal.sembol ?? acik?.sembol ?? (typeof sym === 'string' && sym !== '' ? sym : null);
+  return ham === null ? null : kisaAd(ham);
 };
 
 /** Bir `GET /sinyaller` turu; `kalanMs` = bu dersin teklifinin penceresi (döngü cevaptan okur, state'ten değil). */
@@ -285,11 +317,16 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
     if (sinyaller === null) return <SkYuzeyDurumu metin={t('sk.m3.durum.soruluyor')} />;
     if (sefer.durum === 'ACIK') {
       const siradaki = sefer.siradakiTur ? Date.parse(sefer.siradakiTur) : NaN;
+      // Pilot P02:600 (iOS `bekliyorGovdesi`): gün sınırı dolduysa yalnız «Day done · n/n»; değilse bekliyor + son sinyal.
+      if (gunDolduMu(sefer.araKarne)) return <GunVeSonSinyal araKarne={sefer.araKarne} turlar={sefer.turlar} />;
       return (
-        <View style={styles.satir}>
-          <SkRozet metin={t('sk.train.durum.bekliyor')} />
-          <View style={styles.esnek} />
-          {Number.isFinite(siradaki) ? <GeriSayim bitis={siradaki} /> : null}
+        <View style={styles.dikey}>
+          <View style={styles.satir}>
+            <SkRozet metin={t('sk.train.durum.bekliyor')} />
+            <View style={styles.esnek} />
+            {Number.isFinite(siradaki) ? <GeriSayim bitis={siradaki} /> : null}
+          </View>
+          <GunVeSonSinyal araKarne={null} turlar={sefer.turlar} />
         </View>
       );
     }
@@ -305,6 +342,8 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
     const long = s.sinyal.yon === 'LONG';
     return (
       <SkYuzeyKarti testID="train-p02-karar">
+        {/* R3 I6 · pilot k3 (:650): son 5 kapanan işlemin işareti, karar anında göz önünde. */}
+        <SonucDizisi sonuclar={sonucDizisi(kapananlar(sefer.turlar))} />
         <View style={styles.satir}>
           <SkYuzeyEtiketi metin={t('sk.train.p02.risk')} bilgi="train.ders.p02" />
           <View style={styles.esnek} />
@@ -372,8 +411,14 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
     );
   };
 
+  const cizgiRengi = (rol: P01Rol): string => (r as unknown as Record<string, string>)[rol];
+  const sembol = grafikSembolu(teklif, acikIslem, ders.sabitler);
   return (
     <View style={styles.dikey12}>
+      {/* 544 K2: grafik teklif gelip gidince yeniden kurulmaz — sembol sabit, teklif/işlem yalnız çizgileri değiştirir. */}
+      {sembol ? (
+        <TrainGrafigi sembol={sembol} aralik={grafikAraligi(typeof ders.sabitler.IV?.deger === 'string' ? ders.sabitler.IV.deger : null)} cizgiler={[...kanalCizgileri(teklif, cizgiRengi), ...islemCizgileri(acikIslem, cizgiRengi)]} />
+      ) : null}
       <SkYuzeyKarti testID="train-p02-serit" baslik={t('sk.cip.signal')} bilgi="train.ders.p02" rozet={seritRozeti()}>
         {seritGovdesi()}
         {kacanlar.length > 0 ? (
@@ -398,6 +443,7 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
           </View>
         ) : null}
       </SkYuzeyKarti>
+      <MiniSeferKarti sefer={sefer} toplam={toplam(ders.sabitler)} />
       {teklif ? kararKarti(teklif) : null}
     </View>
   );
