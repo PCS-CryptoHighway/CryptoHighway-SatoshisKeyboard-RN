@@ -263,6 +263,16 @@ describe('P5 görünüm', () => {
       await act(async () => { r.unmount(); });
     }
   });
+  olcumlu(serverVar, 'Server')('önce cevap, sonra hata: eski önizlemenin çizgisi ve planı ekranda kalmaz', async () => {
+    let n = 0;
+    const { r } = await kur({ onizleme: async () => (n++ === 0 ? { veri: onizlemeOf(vaka0()) } : { hata: { tur: 'ulasilamadi' } as TrainHatasi }) });
+    expect(mockGrafik.cizgiler).toHaveLength(3);
+    await act(async () => { await jest.advanceTimersByTimeAsync(5000); });
+    expect(mockGrafik.cizgiler).toEqual([]);
+    expect(var_(r, 'p01-plan')).toBe(false);
+    expect(var_(r, 'p01-onizleme-hata')).toBe(true);
+    await act(async () => { r.unmount(); });
+  });
   olcumlu(serverVar, 'Server')('START: gövde {tpAtr, slAtr} seçilen katlar; açık tur: önizleme yok, ROUND n OPEN · m:ss, sunucunun canlı sonucu', async () => {
     const { r, turAc } = await kur({});
     await act(async () => { r.root.findByProps({ testID: 'p01-sl-eksi' }).props.basildi(); });
@@ -356,6 +366,18 @@ describe('P6 doktrin', () => {
     expect(c).toEqual([]);
     expect([S.seviyeCizgisi('giris', 1), S.seviyeCizgisi('tp', 2), S.seviyeCizgisi('sl', 0)].map(x => [x.id, x.rol, x.stil]))
       .toEqual([['train.entry', 'veri', 'duz'], ['train.tp', 'amber', 'kesik'], ['train.sl', 'zarar', 'noktali']]);
+  });
+  it('bilet sınırı: SL = giriş ya da giriş = TP çubuk çizmez (sıkı eşitsizlik, iOS `sl < giris < tp`)', () => {
+    expect(S.bilet(100, 102, 100, 101)).toBeNull();
+    expect(S.bilet(100, 100, 99, 100)).toBeNull();
+    expect(S.bilet(100, 102, 99.999, null)).not.toBeNull();
+  });
+  olcumlu(serverVar, 'Server')('açık turda çizgiler YALNIZ gorunurDurum\'dan (önizleme varsa da)', () => {
+    const o = onizlemeOf(vaka0()) as never;
+    const g = { faz: 'pozisyon', giris: 1, tp: 3, sl: 0.5 } as never;
+    expect(p01Cizgileri({ gorunur: g, surenVar: true, onizleme: o, tpKat: 1, slKat: 1, adim: 0.25 }).map(x => [x.id, x.fiyat]))
+      .toEqual([['train.entry', 1], ['train.tp', 3], ['train.sl', 0.5]]);
+    expect(p01Cizgileri({ gorunur: null, surenVar: true, onizleme: o, tpKat: 1, slKat: 1, adim: 0.25 })).toEqual([]);
   });
   it('X56 tost: ilk okuma tost çıkarmaz; yalnız yeni olay', () => {
     const o = { anahtar: 'train:x', degerler: {} } as never;
