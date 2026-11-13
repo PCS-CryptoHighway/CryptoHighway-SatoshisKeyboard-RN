@@ -19,7 +19,8 @@ import { useUnrealizedPnl } from '../../../../hook/useUnrealizedPnl';
 import { formatNumberShort } from '../../../../utils/price';
 import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../../../sk/sifir/yokluk';
 import { p1xKisa, seciliParaDili } from '../../../../sk/para/sanalDolar';
-import React, { useMemo } from 'react';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 const BadgeDot = () => {
   const styles = useStyles();
@@ -104,7 +105,8 @@ const CurrencyIndicator = () => {
   const { navigateTo } = useAppNavigation();
   const { data: wallet, isLoading: isWalletLoading } = useWallet();
   const { data: goldItem, isLoading: isGoldLoading } = useUserItem(ITEM_CODES.GOLD);
-  const { projectedUsd, unrealizedPnlUsd, hasPositions, yas } = useUnrealizedPnl();
+  const { t } = useTranslation();
+  const { projectedUsd, hasPositions, yas } = useUnrealizedPnl();
 
   const formatBalance = (value?: string | null) => {
     if (!value) return '-';
@@ -122,14 +124,9 @@ const CurrencyIndicator = () => {
   const projectedText =
     hasPositions && projectedUsd ? p1xKisa(projectedUsd, seciliParaDili()) : '-';
 
-  // Signal-matching uPNL color: #00B37A positive, #FB2C36 negative
-  const upnlColor = useMemo(() => {
-    const val = Number(unrealizedPnlUsd);
-    if (!hasPositions || isNaN(val) || val === 0) {
-      return r('solukIkincil', K.white40);
-    }
-    return val > 0 ? r('kazanc', K.pnlPositive) : r('zarar', K.error);
-  }, [unrealizedPnlUsd, hasPositions, r]);
+  // X213 · DERSLER KARAR 157: orta hücre öngörülen varlıktır (Server `projectedP1x` = bakiye + Σ teminat + Σ PnL)
+  // → etiket «EQUITY» (`header.equity`), sayı aynen; renk nötr (USD hücresi gibi). Kâr/zarar rengi yalnız
+  // kâr/zarar sayısında: «uPNL» etiketi ve yön rengi Terminal `UPnlBar`da (gerçekleşmemiş PnL) kalır.
 
   return (
     <TouchableOpacity
@@ -147,10 +144,10 @@ const CurrencyIndicator = () => {
       />
       <CurrencyCard
         style={[styles.currencyBorder, styles.currencyCardCompact, { borderRightColor: r('cizgi', K.white5) }]}
-        currency="uPNL"
+        currency={t('header.equity')}
         number={projectedText}
         currencyColor={r('solukIkincil', K.white40)}
-        numberColor={upnlColor}
+        numberColor={r('metin', K.white)}
         yasSatiri={yasSatiri(yas)}
         />
       <CurrencyCard

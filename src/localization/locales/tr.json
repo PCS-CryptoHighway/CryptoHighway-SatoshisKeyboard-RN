@@ -1843,5 +1843,8 @@
     "chance": "Başarı Oranı",
     "costUsd": "Bedel ({{kur}})",
     "costGold": "Bedel (Gold)"
+  },
+  "header": {
+    "equity": "EQUITY"
   }
 }

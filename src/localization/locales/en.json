@@ -1843,5 +1843,8 @@
     "chance": "Success Rate",
     "costUsd": "Cost ({{kur}})",
     "costGold": "Cost (Gold)"
+  },
+  "header": {
+    "equity": "EQUITY"
   }
 }

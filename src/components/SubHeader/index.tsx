@@ -26,6 +26,7 @@ import { WalletPool } from '../../services/profile/profile.types';
 import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../sk/sifir/yokluk';
 import { p1xKisa, seciliParaDili } from '../../sk/para/sanalDolar';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
+import { useTranslation } from 'react-i18next';
 import { useTerminalStore } from '../../screens/TerminalScreen/store/terminalStore';
 
 type SubHeaderProps = {
@@ -53,7 +54,8 @@ const SubHeader: React.FC<SubHeaderProps> = ({
   const { data: goldItem, isLoading: isGoldLoading } = useUserItem(
     ITEM_CODES.GOLD,
   );
-  const { projectedUsd, unrealizedPnlUsd, hasPositions, yas } = useUnrealizedPnl();
+  const { t } = useTranslation();
+  const { projectedUsd, hasPositions, yas } = useUnrealizedPnl();
 
   // --- FORMATTERS & HELPERS ---
   const formatBalance = (value?: string | null) => {
@@ -73,21 +75,12 @@ const SubHeader: React.FC<SubHeaderProps> = ({
     ? '...'
     : bilinenMetin(kalemMiktari(goldItem), q => formatBalance(String(q)));
 
-  // 2. uPNL & Projected Data
+  // 2. EQUITY (öngörülen varlık) — X213 · DERSLER KARAR 157: Server `projectedP1x` = bakiye + Σ teminat + Σ PnL.
   const projectedText =
     hasPositions && projectedUsd ? p1xKisa(projectedUsd, seciliParaDili()) : '-';
 
-  // 3. uPNL Color Logic
-  const upnlColor = useMemo(() => {
-    const val = Number(unrealizedPnlUsd);
-
-    // Geçersiz veya 0 ise standart renk
-    if (!hasPositions || isNaN(val) || val === 0) {
-      return theme.colors.onBackground;
-    }
-    // Pozitif -> Primary (Yeşil), Negatif -> Error (Kırmızı)
-    return val > 0 ? theme.colors.primary : theme.colors.error;
-  }, [unrealizedPnlUsd, hasPositions, theme.colors]);
+  // 3. Renk: EQUITY hücresi nötr (USD hücresi gibi, varsayılan renk). Kâr/zarar rengi yalnız kâr/zarar sayısında;
+  //    «uPNL» etiketi ve yön rengi Terminal `UPnlBar`da kalır (KARAR 157 a).
 
   // 4. Signal (LTPI) Data
   const { ltpiDisplay, ltpiColor } = useMemo(() => {
@@ -169,9 +162,8 @@ const SubHeader: React.FC<SubHeaderProps> = ({
             styles.border,
             { borderRightColor: theme.colors.text.muted2 },
           ]}
-          currency="uPNL"
+          currency={t('header.equity')}
           number={projectedText}
-          numberColor={upnlColor} // Hesaplanan renk
           yasSatiri={yasSatiri(yas)}
         />
         <CurrencyCard currency="USD" number={usdText} />
