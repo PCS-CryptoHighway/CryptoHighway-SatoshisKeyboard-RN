@@ -1,3 +1,12 @@
+## 2026-11-13 · RN X156 — P04 uzaklık doları bölge kenarının hanesiyle (iOS `SKSayi.fark` aynası) · dal `sk-x156`, taban origin/sk **4f38ff86** · worktree `RN-x156` · orkestra 722479e2 · **push yok** · ✅ hazır (iniş sırası: iOS `sk-x156` 4ed4dcbd → bu dal)
+
+- **Kusur:** R-4 iOS'u birebir aynalamıştı: 900 dolarlık İLK DEĞMEYE UZAKLIK kendi hanesiyle TR `$900,000` (kare `D4-kare/r4/4-bolgeler-tr.png`).
+- **Onarım:** `sayi.ts` `farkDolar(fark, referans, dil)` (iOS `SKSayi.fark` eşi: hane `fiyatBasamagi(referans)`; referans yok / 0 / sonsuz → 2) · `bolge/sunum.ts` `uzaklikDolari(z)` (referans `z.y0`, web `Zones.tsx:40` `distanceText` ile aynı) · `KalipBolge.tsx` satır + odak kartı ona bağlı.
+- **Test** `train/__tests__/x156_fark.test.ts`: F1 iOS `sk_fiyat_farki_x156_guard` `VEKTOR` tablosu `git show` @ **SK_IOS_REF=b2149846** (11 vektör EN+TR birebir) · F2 545 fikstürü S1 `$1.500,00` / R2 `$900,00` · F3 tek ev.
+- **Web:** gerek yok. `CryptoHighwayApp` origin/main 9bd59e5 `src/screens/train/patterns/Zones.tsx:40/353/405` zaten `priceDigits(z.y0)` kullanıyor.
+- **Kare** `<proje>/X156-kare/rn/` (AVD sk_spike_a5 taze açılış, kilit `avd-kilit` alındı/bırakıldı, yüklü debug APK + bu daldan Metro; R-4 iskelesi `D4-kare/r4/iskele/` commit dışı, aynı fikstür): `sonra-{en,tr}-p04` + `-alt`: R2 `$900.00 · 1.5x ATR` / `$900,00 · 1,5x ATR`, S1 `$1,500.00` / `$1.500,00`. Önce = `D4-kare/r4/4-bolgeler-tr.png`.
+- **Kabul:** tsc 0 · tam jest `--no-cache --maxWorkers=2` (SK_IOS_KOK=IOS-ayna-1731 SK_IOS_REF=b2149846 · Server-ayna-c0b1 c0b17302) **245 suite / 4039 test yeşil**, 1 suite / 13 test atlandı · pre-push `< /dev/null` **🔴 0** (🟢 74 · 🟠 1 `sanal_dolar` P1X tavanı 8/8 · ⚪ 3 ad listesi / openapi / web kökü yok; hepsi tabandan gelir).
+
 ## 2026-11-13 · RN X177 + X178 — açık kaynak lisans sayfası telefonda akar: numaralı madde asılı girintili, aynen blok kırılmaz · dal `sk-x177`, taban origin/sk **4f38ff86** · worktree `RN-x177` · orkestra 722479e2 · **push yok** · ✅ hazır
 
 - **Kusur (ölçüldü):** `akit` yalnız tek girintili düz paragrafı akıtıyordu; Apache-2.0 §2–§9 (ilk satır 3, devam 6 boşluk), BSD/MIT maddeleri, boş satırsız GPL kopyaları ve CRLF'li her metin sabit 72–80 sütun kırılımıyla kaldı → 375 dp'de her satır bir kez kırıldı (taraklı). Ölçü (çok satırlı aynen paragrafta >56 karakter satır): **2433**.
