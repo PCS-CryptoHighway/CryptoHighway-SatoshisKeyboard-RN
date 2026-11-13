@@ -1,0 +1,42 @@
+taban yeşil
+H1 OFFLINE cevabı sonra: TUTTU
+H2 besleme sorulmaz: TUTTU
+H3 istek kapanıyor değil: TUTTU
+H4 meşgulken çift açık: TUTTU
+H5 ROUND_CLOSED hata satırı: TUTTU
+H6 ters sıra süre: TUTTU
+H7 VOID sonrası yok sayılır: TUTTU
+H8 çıkışsız vardı: TUTTU
+B1 net OFFLINE iken basılır: TUTTU
+B2 kapanıyor notu soluk: TUTTU
+B3 elle rozeti yol sözü: TUTTU
+B4 VOID sırası tur sırası: TUTTU
+B5 ATR fark hanesi sabit: TUTTU
+B6 ücret % iki hane önizlemede: TUTTU
+K1 oynanmamış karne sayı basar: TUTTU
+K2 çubuk tavansız: TUTTU
+K3 ELLE seviye rolünde: TUTTU
+K4 izlenen «…» yok: TUTTU
+K5 kesirli kalan: TUTTU
+K6 izleniyor eki yok: TUTTU
+K7 n yokken taraf boş: TUTTU
+K8 oran iki hane: TUTTU
+K9 X198 sıfır ücret zarar: TUTTU
+K10 açık satır n + 1 değil kapanan: TUTTU
+K11 bekleme sefer bitince de: TUTTU
+K12 sıfır sent işaretli: TUTTU
+V1 429 son cevabı siler: TUTTU
+V2 süren turda önizleme sorar: TUTTU
+V3 START gövdesine stop: TUTTU
+V4 kapat gövdesi yanlış: TUTTU
+V5 OFFLINE cevabı kalmaz: TUTTU
+V6 yeni canlı an OFFLINE'ı kaldırmaz: TUTTU
+V7 grafiğe ham sembol: TUTTU
+V8 tur öncesi plan çizgisi yok: TUTTU
+V9 TUT istek yollar: TUTTU
+V10 hata satırı ROUND_CLOSED'da: TUTTU
+V11 LOADING yerine CONNECTING: TUTTU
+V12 BIRAK fazında çizgi: TUTTU
+R1 kip seçici iskelet: TUTTU
+R2 karne bölümü yok: TUTTU
+40/40
