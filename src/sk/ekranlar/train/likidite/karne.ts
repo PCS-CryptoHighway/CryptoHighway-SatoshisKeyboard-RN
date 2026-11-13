@@ -37,6 +37,8 @@ const sent = (v: unknown): number | null => {
   return n !== null && Number.isInteger(n) ? n : null;
 };
 const tam = (n: number, dil: SayiDili): string => sayiMetni(n, dil, { min: 0, max: 0 });
+/** LEVELS EATEN · BOOK OUT satırının rolü (iOS `.zarar`): defterin bitmesi bir durumdur, para yönü değil (`yonRolu` dışı). */
+const DEFTER_BITTI_ROLU: Rol = 'zarar';
 
 /** İşaretsiz yüzde (iOS `SKSayi.yuzdeIsaretsiz`): EN `0.059%` · TR `%0,059`. */
 export const yuzde = (p: number, hane: number, dil: SayiDili): string => yuzdeSabit(p, dil, hane);
@@ -137,7 +139,7 @@ export const turDefteri = (sonuc: unknown, g: TurGirdisi, dil: SayiDili): TurDef
         { metin: slip === null ? '—' : kaymaMetni(slip, out, taban, dil), rol: 'zarar' },
       ] },
       { etiket: t('sk.train.p07.karne.sapma'), deger: [{ metin: kat === null ? '—' : sapmaMetni(kat, slip, taban, dil), rol: 'metin' }] },
-      { etiket: t('sk.train.p07.karne.kademe'), deger: [{ metin: out ? `${lvMetni} · ${t('sk.train.p07.karne.defterBitti')}` : lvMetni, rol: out ? 'zarar' : 'metin' }] },
+      { etiket: t('sk.train.p07.karne.kademe'), deger: [{ metin: out ? `${lvMetni} · ${t('sk.train.p07.karne.defterBitti')}` : lvMetni, rol: out ? DEFTER_BITTI_ROLU : 'metin' }] },
       { etiket: t('sk.train.p07.karne.kaymaUcretToplam'), deger: [{ metin: ucretli.join(' · '), rol: 'vurgu' }] },
       { etiket: t('sk.train.p03.brutNet'), deger: [
         { metin: got === null ? '' : `${dolarMetni(got, dil)} → `, rol: 'metin' }, { metin: net === null ? '—' : dolarMetni(net, dil), rol: 'veri' },
