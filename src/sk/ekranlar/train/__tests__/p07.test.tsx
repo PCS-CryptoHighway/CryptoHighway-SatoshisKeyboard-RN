@@ -15,6 +15,10 @@ import * as path from 'path';
 
 jest.mock('i18next', () => ({ language: 'en', exists: () => false, t: (k: string) => k }));
 jest.mock('../../../../services/apiClient', () => ({ apiClient: { get: jest.fn(), post: jest.fn() } }));
+const mockFx: string[] = [];
+jest.mock('../../../fx/fx', () => ({
+  fx: { his: (h: string) => { mockFx.push(`his:${h}`); }, eylem: () => undefined, sistem: () => undefined },
+}));
 
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import i18next from 'i18next';
@@ -22,6 +26,13 @@ import { kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 import * as S from '../likidite/sunum';
 import * as K from '../likidite/karne';
 import { onizlemeOku } from '../tipler/likidite';
+import { KalipLikidite } from '../kalip/KalipLikidite';
+import { KALIP_KAYDI, KalipIskeleti, type KalipBaglami } from '../kalip/kayit';
+import { dersOynanirMi, oynanirMi } from '../bicim';
+import { KALIP_KARNELERI, kalipKarnesiVarMi } from '../karne/kalipKarnesi';
+import { TrainKarne } from '../karne/TrainKarne';
+import type { TrainHatasi } from '../servis';
+import type { DersDetay, Sefer, Tur as TurDto } from '../tipler';
 
 const D = path.resolve(__dirname, '..');
 const IOS = kardesKaynak('IOS');
@@ -42,7 +53,6 @@ const M = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10];
 const B: S.Basamak[] = [[0.001, 0], [0.002, 0.07525749891599531], [0.005, 0.1747425010840047], [0.01, 0.25], [0.02, 0.3252574989159953],
   [0.05, 0.4247425010840047], [0.1, 0.5], [0.2, 0.5752574989159953], [0.5, 0.6747425010840047], [1, 0.75], [2, 0.8252574989159953],
   [5, 0.9247425010840047], [10, 1]].map(([yuzde, x]) => ({ yuzde, x }));
-const yakin = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 
 describe('L1 tanıma saf katmanı = iOS sk_p07_tanima_probe', () => {
   olcumlu(iosVar, 'iOS')(`aktarılan probe + iOS P07-SAF bloğu ref'tekiyle aynı (iOS ${IOS.ref})`, () => {
@@ -227,4 +237,155 @@ const SAF_SHA = 'a3a5203e73c2';
 const KARNE_GUARD_SHA = '21e14bef557d';
 const KARNE_SAF_SHA = '2de25a5fe117';
 
-void React; void ReactTestRenderer; void act; void fs; void D;
+// ── L4 görünüm ───────────────────────────────────────────────────────────
+
+const turOf = (o: Partial<TurDto> = {}): TurDto => ({
+  id: 't1', sira: 1, kalip: 'likidite', durum: 'BEKLIYOR', sembol: 'BTCUSDT,QUICKUSDT,ATOMUSDT', aralik: '', acilisMumMs: null, kapanisMumMs: null,
+  karar: {}, sonuc: null, netP1x: null, ucretP1x: 0, oyuncuKarari: true,
+  kararAni: null, kapatan: null, sinyalId: null, olusturuldu: '2026-10-01T10:00:00.000Z', kapandi: null, dolumlar: [], gorunurDurum: null, ...o,
+});
+const seferOf = (o: Partial<Sefer> = {}): Sefer => ({
+  id: 's1', dersId: 'P07', durum: 'ACIK', baslangicP1x: 0, bakiyeP1x: 0, hedefTur: 3, bitenTur: 0, acildi: '2026-10-01T09:00:00.000Z', bitti: null,
+  turlar: [], karne: null, siradakiTur: null, p03Izleme: null, ...o,
+});
+const sunucuSabitleri = (): DersDetay['sabitler'] => (JSON.parse(git(SERVER, 'src/content/sk/train/dersler/p07.json')!) as { sabitler: DersDetay['sabitler'] }).sabitler;
+const dersOf = (sabitler: DersDetay['sabitler'], id = 'P07'): DersDetay => ({ id, kalip: 'likidite', sabitler, sonucCumleleri: {} } as unknown as DersDetay);
+const tanimaFikstur = () => JSON.parse(git(IOS, 'tools/numbers/sk_p07_tanima_fikstur.json')!) as Record<string, Ham>;
+const acik: ReactTestRenderer.ReactTestRenderer[] = [];
+const kur = async (o: { tur: TurDto | null; sefer?: Sefer; ders?: DersDetay; onizleme?: unknown; kararVer?: () => Promise<TrainHatasi | null> }) => {
+  const kayit = { turAc: [] as unknown[], karar: [] as Array<[string, unknown]>, sor: 0 };
+  const baglam: KalipBaglami = {
+    ders: o.ders ?? dersOf(sunucuSabitleri()), sefer: o.sefer ?? seferOf(), tur: o.tur,
+    turAc: async k => { kayit.turAc.push(k); return null; },
+    kararVer: async (id, k) => { kayit.karar.push([id, k]); return o.kararVer ? o.kararVer() : null; },
+    okumaHatasi: null, yenidenSor: () => { kayit.sor += 1; }, etkin: true, gorunurDurum: null, sunucuAcar: false,
+    onizleme: (async (coz: (v: unknown) => unknown) => {
+      const v = o.onizleme === undefined ? null : coz(o.onizleme);
+      return v ? { veri: v } : { hata: { tur: 'bulunamadi' } };
+    }) as unknown as KalipBaglami['onizleme'],
+  };
+  let r!: ReactTestRenderer.ReactTestRenderer;
+  await act(async () => { r = ReactTestRenderer.create(<KalipLikidite baglam={baglam} />); });
+  await act(async () => { await Promise.resolve(); });
+  acik.push(r);
+  return { r, kayit };
+};
+const metin = (r: ReactTestRenderer.ReactTestRenderer) => JSON.stringify(r.toJSON());
+const say = (r: ReactTestRenderer.ReactTestRenderer, id: string) => r.root.findAll(n => n.props.testID === id && typeof n.type === 'string').length;
+const bas = async (r: ReactTestRenderer.ReactTestRenderer, id: string) => {
+  const n = r.root.findAll(x => x.props.testID === id && typeof x.props.onPressIn === 'function')[0];
+  await act(async () => { n.props.onPressIn(); await Promise.resolve(); await Promise.resolve(); });
+};
+const tusAcik = (r: ReactTestRenderer.ReactTestRenderer, id: string) => r.root.findAll(x => x.props.testID === id && typeof x.props.onPressIn === 'function')[0]?.props.disabled !== true;
+const EN = JSON.parse(fs.readFileSync(path.join(D, 'dil/en.json'), 'utf8')) as Record<string, string>;
+const TR = JSON.parse(fs.readFileSync(path.join(D, 'dil/tr.json'), 'utf8')) as Record<string, string>;
+
+describe('L4 görünüm', () => {
+  beforeEach(() => { dilSec('en'); mockFx.length = 0; });
+  afterEach(() => { act(() => { while (acik.length) acik.pop()!.unmount(); }); dilSec('en'); });
+  const hazir = iosVar && serverVar;
+
+  olcumlu(serverVar, 'Server')('tur yok → başlık + PLAY ROUND → turAc({}); VOID → tek satır + NEXT ROUND; sabit eksik → iskelet', async () => {
+    const yok = await kur({ tur: null });
+    expect(metin(yok.r)).toContain('Sell 10,000 in each');
+    expect(metin(yok.r)).toContain(EN['sk.train.p07.oyna']);
+    await bas(yok.r, 'p07-oyna');
+    expect(yok.kayit.turAc).toEqual([{}]);
+    const v = await kur({ tur: turOf({ durum: 'VOID' }) });
+    expect([say(v.r, 'p07-void'), metin(v.r).includes(EN['sk.train.p07.sonraki'])]).toEqual([1, true]);
+    const isk = await kur({ tur: null, ders: dersOf({} as DersDetay['sabitler']) });
+    expect(say(isk.r, 'train-kalip-iskelet')).toBe(1);
+  });
+
+  olcumlu(hazir, 'iOS/Server')('tanıma: sütunlar `sira`dan · defteri gelmeyen parite OFFLINE → LOCK bekler + sebep satırı', async () => {
+    const f = tanimaFikstur();
+    const { r } = await kur({ tur: turOf({ gorunurDurum: f.tahmin }), onizleme: f.onizleme });
+    const sutunlar = r.root.findAll(n => typeof n.type === 'string' && typeof n.props.testID === 'string' && n.props.testID.startsWith('p07-sutun-')).map(n => n.props.testID);
+    expect(sutunlar).toEqual(['p07-sutun-QUICKUSDT', 'p07-sutun-BTCUSDT', 'p07-sutun-ATOMUSDT']);
+    expect(say(r, 'p07-merdiven-offline')).toBe(1);
+    expect(say(r, 'p07-cevrimdisi')).toBe(1);
+    expect(tusAcik(r, 'p07-kilitle')).toBe(false);
+    expect(metin(r)).toContain('$1.8B');
+  });
+
+  olcumlu(hazir, 'iOS/Server')('tanıma: üç defter canlı → «SET 3 GUESSES» → ▲ orta basamak (-0.1%) ×3 → LOCK & SELL → karar {tahminler}', async () => {
+    const f = tanimaFikstur();
+    const o = JSON.parse(JSON.stringify(f.onizleme)) as { pariteler: Array<{ defter: unknown }> };
+    o.pariteler[1].defter = o.pariteler[0].defter;
+    const { r, kayit } = await kur({ tur: turOf({ gorunurDurum: f.tahmin }), onizleme: o });
+    expect(say(r, 'p07-cevrimdisi')).toBe(0);
+    expect(metin(r)).toContain('SET 3 GUESSES');
+    expect(tusAcik(r, 'p07-kilitle')).toBe(false);
+    for (const s of ['QUICKUSDT', 'BTCUSDT', 'ATOMUSDT']) await bas(r, `p07-adim-${s}-yukari`);
+    expect(r.root.findAll(n => n.props.testID === 'p07-tahmin-BTCUSDT' && typeof n.type === 'string')[0].props.children).toBe('-0.1%');
+    expect(mockFx).toEqual(['his:light', 'his:light', 'his:light']);
+    await bas(r, 'p07-adim-BTCUSDT-asagi');
+    expect(metin(r)).toContain(EN['sk.train.p07.kilitle']);
+    await bas(r, 'p07-kilitle');
+    expect(kayit.karar).toEqual([['t1', { tahminler: { QUICKUSDT: 0.1, BTCUSDT: 0.05, ATOMUSDT: 0.1 } }]]);
+  });
+
+  olcumlu(hazir, 'iOS/Server')('kilit sonrası: tahminler sunucunun · SELLING… · sayaç sunucunun dolum anına; 0\'da READING THE BOOK… · dolum yoklaması', async () => {
+    jest.useFakeTimers();
+    try {
+      const f = tanimaFikstur();
+      const g = { ...f.dolum, dolumEnErkenMs: Date.now() + 2500 };
+      const { r, kayit } = await kur({ tur: turOf({ durum: 'ACIK', gorunurDurum: g }), onizleme: f.onizleme });
+      expect(metin(r)).toContain(EN['sk.train.p07.satiliyor']);
+      expect(r.root.findAll(n => n.props.testID === 'p07-tahmin-QUICKUSDT' && typeof n.type === 'string')[0].props.children).toBe('-0.5%');
+      expect(r.root.findAll(n => n.props.testID === 'p07-sayac-n' && typeof n.type === 'string')[0].props.children).toBe('3');
+      await act(async () => { jest.advanceTimersByTime(3000); });
+      expect(say(r, 'p07-okunuyor')).toBe(1);
+      expect(kayit.sor).toBe(3);
+      await act(async () => { jest.advanceTimersByTime(30_000); });
+      expect(kayit.sor).toBe(S.DOLUM_YOKLAMA_SINIRI);
+    } finally {
+      act(() => { while (acik.length) acik.pop()!.unmount(); });
+      jest.useRealTimers();
+    }
+  });
+
+  olcumlu(hazir, 'iOS/Server')('TR baytı: başlık · LOCK · sebep satırı katalogdan', async () => {
+    dilSec('tr');
+    const f = tanimaFikstur();
+    const { r } = await kur({ tur: turOf({ gorunurDurum: f.tahmin }), onizleme: f.onizleme });
+    const m = metin(r);
+    expect(m).toContain('Her birinde 10.000 sat');
+    expect(m).toContain(TR['sk.train.p07.cevrimdisi']);
+    expect(m).toContain(TR['sk.train.p07.kilitle']);
+  });
+
+  olcumlu(hazir, 'iOS/Server')('karne: kapanan P07 turu tur bölümünde kare 3/4 + TOTAL SCORE bölümü (KALIP_KARNELERI.P07)', async () => {
+    const kf = karneFikstur();
+    const t0 = kf.turlar[0];
+    const tur = turOf({ durum: 'KAPANDI', sira: t0.sira, sembol: t0.sembol, sonuc: t0.sonuc as never, netP1x: -5220, ucretP1x: 2998 });
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await act(async () => {
+      r = ReactTestRenderer.create(<TrainKarne sefer={seferOf({ durum: 'BITTI', turlar: [tur], karne: kf.karne as never })} tur={tur}
+        ders={{ id: 'P07', kalip: 'likidite', sonucCumleleri: {}, sabitler: { ...sunucuSabitleri() } }} />);
+    });
+    acik.push(r);
+    expect([say(r, 'p07-tur-defteri'), say(r, 'p07-parite-karti'), say(r, 'p07-iz'), say(r, 'p07-karne')]).toEqual([1, 3, 3, 1]);
+    const m = metin(r);
+    for (const x of ['Round 1 · fill', 'SPREAD 0.059%', '100 PTS', 'ROUND 1/3 DONE', 'TOTAL SCORE', '506/900', 'Guess vs book']) expect([x, m.includes(x)]).toEqual([x, true]);
+    expect(kalipKarnesiVarMi('P07')).toBe(true);
+  });
+});
+
+describe('L5 kayıt satırları', () => {
+  it('likidite kayıtlı ve oynanır; P07 karne bölümü bağlı', () => {
+    expect(KALIP_KAYDI.likidite).toBe(KalipLikidite);
+    expect(KALIP_KAYDI.likidite).not.toBe(KalipIskeleti);
+    expect([oynanirMi('likidite'), dersOynanirMi({ id: 'P07', kalip: 'likidite', sabitler: {} })]).toEqual([true, true]);
+    expect(KALIP_KARNELERI.P07).not.toBeNull();
+  });
+});
+
+describe('L6 doktrin', () => {
+  it('P07 dosyalarında istek yolu, yüzde çarpanı, toUpperCase, literal renk yok', () => {
+    for (const f of ['kalip/KalipLikidite.tsx', 'kalip/DefterMerdiveni.tsx', 'likidite/sunum.ts', 'likidite/karne.ts']) {
+      const src = fs.readFileSync(path.join(D, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+      expect([f, /\/sk\/train|\/onizleme|apiClient|\* ?100\b|\/ ?100\b|toUpperCase|#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(src)]).toEqual([f, false]);
+    }
+  });
+});

@@ -61,7 +61,7 @@ export const sapmaMetni = (kat: number, slip: number | null, taban: number, dil:
 export const ucMetni = (p1x: number, dil: SayiDili): string => {
   const artik = p1x % 100;
   if (Math.abs(p1x) < 10000) return p1xMetni(p1x, dil);
-  const yuvarlak = p1x - artik + (Math.abs(artik) >= 50 ? Math.sign(artik) * 100 : 0);
+  const yuvarlak = p1x + (artik >= 50 ? 100 - artik : artik <= -50 ? -100 - artik : -artik);
   return p1xMetni(yuvarlak, dil).replace(/[.,]\d{2}$/, '');
 };
 /** Pilot `fp(p)`: ≥ 1000 → 2 · ≥ 1 → 4 · ≥ 0.01 → 5 · altı 7 hane. */
