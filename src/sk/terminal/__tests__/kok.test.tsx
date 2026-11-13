@@ -61,7 +61,18 @@ const temizle = () =>
 
 let r: ReactTestRenderer;
 let qc: QueryClient;
+/** X230: çizili ağaç. Aynı testte ikinci `ciz()` öncekini kapatır; yoksa store'a
+ *  abone kalan ilk ağaç test dosyası kapandıktan sonra yeniden çizer ve hata
+ *  aynı worker'daki sonraki dosyanın testine düşer (X114 D2 iki kez çiziyor). */
+let cizili = false;
+const agaclar: ReactTestRenderer[] = [];
+const kapat = () => {
+  if (!cizili) return;
+  cizili = false;
+  act(() => r.unmount());
+};
 const ciz = async (mod: 'fun' | 'ranked' = 'fun') => {
+  kapat();
   // gcTime ∞: react-query'nin 5 dk'lık çöp zamanlayıcısı jest'i açık tutmasın.
   qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
   await act(async () => {
@@ -71,6 +82,8 @@ const ciz = async (mod: 'fun' | 'ranked' = 'fun') => {
       </QueryClientProvider>,
     );
   });
+  cizili = true;
+  agaclar.push(r);
 };
 const bul = (id: string) => r.root.findAll(n => n.props.testID === id && typeof n.type === 'string');
 const var_ = (id: string) => bul(id).length > 0;
@@ -84,8 +97,12 @@ beforeEach(() => {
   temizle();
 });
 afterEach(() => {
-  act(() => r?.unmount());
+  kapat();
   qc?.clear();
+});
+// X230: dosya kapanırken açık ağaç kalmaz (kalan ağaç sonraki dosyada çizer).
+afterAll(() => {
+  expect(agaclar.filter(a => a.toJSON() !== null).length).toBe(0);
 });
 
 test('Ç1 yerleşim B sırası', async () => {

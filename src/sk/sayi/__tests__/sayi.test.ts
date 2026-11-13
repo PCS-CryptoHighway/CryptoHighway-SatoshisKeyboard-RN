@@ -302,9 +302,25 @@ const sayfaKos = (html: string, api: 'skGrafik' | 'grafik') => {
   class GozlemciSahte {
     observe() {}
   }
+  // X230: sayfanın kare kuyruğu (X221 eksen gizlemesi `requestAnimationFrame`
+  // ister) teste bağlı kalır. Küresel rAF (RN jest kurulumu = gerçek
+  // `setTimeout 0`) test dosyası kapandıktan sonra ateşleniyor ve sahte
+  // seride olmayan `priceToCoordinate` hatası AYNI worker'daki bir sonraki
+  // dosyanın testine düşüyordu (akis · streak-hatirlatici kırmızıları).
+  // Kuyruk burada boşaltılmaz: S5 biçimi ölçer, gizlemeyi x221-eksen.test sınar.
+  const kareler: Array<() => void> = [];
+  const kareIste = (f: () => void) => {
+    kareler.push(f);
+    return kareler.length;
+  };
   // eslint-disable-next-line no-new-func
-  new Function('window', 'document', 'ResizeObserver', betik)(pencere, belge, GozlemciSahte);
-  return { api: pencere[api] as { kur: (a: object) => void; veri: (d: object[]) => void }, y };
+  new Function('window', 'document', 'ResizeObserver', 'requestAnimationFrame', betik)(
+    pencere,
+    belge,
+    GozlemciSahte,
+    kareIste,
+  );
+  return { api: pencere[api] as { kur: (a: object) => void; veri: (d: object[]) => void }, y, kareler };
 };
 
 describe('S5 · grafik sayfaları eksen biçimini dilden ve son kapanıştan kurar', () => {
@@ -314,8 +330,9 @@ describe('S5 · grafik sayfaları eksen biçimini dilden ve son kapanıştan kur
     ['A-2 (grafik.html)', html, 'grafik'],
   ];
   it.each(sayfalar)('%s', (_ad, sayfa, ad) => {
+    const kureselKare = jest.spyOn(globalThis, 'requestAnimationFrame');
     for (const [yerel, dil] of [['tr-TR', 'tr'], ['en-US', 'en']] as const) {
-      const { api, y } = sayfaKos(sayfa, ad);
+      const { api, y, kareler } = sayfaKos(sayfa, ad);
       api.kur({ yerel, aralik: '1m', sagBosluk: 4 });
       api.veri([{ time: 1, open: 83000, high: 83300, low: 82900, close: 83280.004, value: 83280.004 }]);
       const bicim = y.grafik.localization.priceFormatter as (p: number) => string;
@@ -327,7 +344,12 @@ describe('S5 · grafik sayfaları eksen biçimini dilden ve son kapanıştan kur
       const son = y.seri[y.seri.length - 1];
       expect(son.priceFormat.minMove).toBeCloseTo(1e-5, 12);
       expect(son.priceFormat.formatter(1234.5)).toBe(eksenSayisi(1234.5, dil, 5));
+      // ölçüm planlandı ama sayfanın sahte kuyruğunda kaldı (küresel saate sızmadı)
+      expect(kareler.length).toBeGreaterThan(0);
     }
+    // X230: sayfa betiği test bittikten sonra ateşlenecek gerçek kare kuramaz
+    expect(kureselKare).not.toHaveBeenCalled();
+    kureselKare.mockRestore();
   });
 });
 
