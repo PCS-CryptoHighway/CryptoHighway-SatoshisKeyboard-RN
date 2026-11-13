@@ -39,7 +39,7 @@ M = [
     ('V7 429 deneme sıfırlamaz', V, "if (h.tur === 'sinirli') { deneme = 0; return ONIZLEME_ARALIGI_SN * 1000; }", "if (h.tur === 'sinirli') { return ONIZLEME_ARALIGI_SN * 1000; }"),
     ('V8 hata en az 5 sn değil', V, 'return Math.max(ONIZLEME_ARALIGI_SN, gecikme(deneme, false, rastgele())) * 1000;', 'return gecikme(deneme, false, rastgele()) * 1000;'),
     ('V9 kalıcı hata durmaz', T + 'servis.ts', "      if (ONIZLEME_KALICI.has(s.hata.tur)) return;\n", ''),
-    ('R1 START kip sormaz', T + 'bicim.ts', "oynanirMi(d.kalip) && (d.kalip !== 'tp-sl-tur' || tpSlOynanirMi(d.sabitler));", 'oynanirMi(d.kalip);'),
+    ('R1 START kip sormaz', T + 'bicim.ts', "oynanirMi(d.kalip) && (d.kalip !== 'tp-sl-tur' || tpSlOynanirMi(d.sabitler))", 'oynanirMi(d.kalip)'),
     ('R2 P01 karne bölümü yok', T + 'karne/kalipKarnesi.tsx', '  P01: P01Bolumu,', '  P01: null,'),
 ]
 

@@ -28,7 +28,7 @@ import i18next from 'i18next';
 import { kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 import * as S from '../kalip/P03Parcalar';
 import { kisaAd } from '../defter/sunum';
-import { BEKLE, GEC, GIR, KalipCagri, beklemeBasiMs, kararBekleyen, puanlanan, sayilan } from '../kalip/KalipCagri';
+import { BEKLE, GEC, GIR, KalipCagri, beklemeBasiMs, kararBekleyen, p03Katmanlari, puanlanan, sayilan } from '../kalip/KalipCagri';
 import { izlemeOku, gorunurOku } from '../tipler/cagri';
 import type { KalipBaglami } from '../kalip/kayit';
 import type { TrainHatasi } from '../servis';
@@ -144,6 +144,8 @@ describe('C1 saf sunum = iOS 549 fikstürü', () => {
       .toEqual([true, false, false, false]);
     expect([S.bekliyorRolu(true), S.bekliyorRolu(false)]).toEqual(['amber', 'soluk']);
     expect(S.UCLU_ROLLERI).toEqual({ kirilim: 'metin', tuttu: 'veri', geriDondu: 'zarar' });
+    // Puanlanan mum yoksa «—/m» (uydurma 0 yok; 542 K5'in 0'ı ayrı vaka, fikstürde).
+    expect([S.sayac(null, 5, 'en'), S.sayac(0, 5, 'tr'), S.sayac(3, 5, 'en')]).toEqual(['—/5', '0/5', '3/5']);
     expect([S.siradaki(0, 5, 'en'), S.siradaki(4, 5, 'en'), S.siradaki(5, 5, 'en'), S.siradaki(7, 5, 'tr'), S.siradaki(3, null, 'en'), S.siradaki(3, 0, 'en')])
       .toEqual(['1/5', '5/5', '1/5', '3/5', '—', '—']);
   });
@@ -340,6 +342,16 @@ describe('C3 görünüm', () => {
     expect(say(r, 'train-kalip-iskelet')).toBe(1);
     expect(say(r, 'kalip-p03')).toBe(0);
   });
+  it('aralık: karar bekleyen çağrıda kırılım anının karar\'ı (izleme güncel aralığından önce); yoksa izleme; o da yoksa süren tur', () => {
+    const renk = (r: string) => r;
+    const satir = { sembol: 'BTCUSDT', ust: 64250.5, alt: 63010.25, fiyat: 64300, yukariYuzde: 0, yukariFiyat: 0, asagiYuzde: 0, asagiFiyat: 0, hal: 'kirilim', disariYon: null, puanlanan: null, puanMumu: 5, olayMumuMs: null };
+    const b = turOf({ karar: { yon: 1, ust: 70000, alt: 69000, seviye: 70000, ortHacim: 1 } });
+    const ust = (o: Parameters<typeof p03Katmanlari>[0]) => p03Katmanlari(o).cizgiler.find(c => c.id === 'train.ust')?.fiyat ?? null;
+    expect(ust({ sembol: 'BTCUSDT', bekleyen: b, suren: b, satirlar: [satir], aralikMumu: 20, renk })).toBe(70000);
+    expect(ust({ sembol: 'BTCUSDT', bekleyen: null, suren: b, satirlar: [satir], aralikMumu: 20, renk })).toBe(64250.5);
+    expect(ust({ sembol: 'BTCUSDT', bekleyen: null, suren: b, satirlar: null, aralikMumu: 20, renk })).toBe(70000);
+    expect(ust({ sembol: 'ETHUSDT', bekleyen: b, suren: null, satirlar: [satir], aralikMumu: 20, renk })).toBeNull();
+  });
   it('tur seçicileri: karar bekleyen · puanlanan · sayılan · bekleme başı', () => {
     const k = turOf({ id: 'k', gorunurDurum: gd() as never });
     const p = turOf({ id: 'p', durum: 'BEKLIYOR', gorunurDurum: gd({ secim: 'BEKLE', turYeri: { turNo: 1, yer: 1 } }) as never, kararAni: '2026-10-01T09:30:00.000Z' });
@@ -366,6 +378,10 @@ describe('C3 görünüm', () => {
     expect(deger(r)).toEqual(['5', '2', '3']);
     expect(deger(ciz('ACIK', f.karneler.bes))).toEqual(['—', '—', '—']);
     expect(deger(ciz('BITTI', f.karneler.bos))).toEqual(['—', '—', '—']);
+    // İşlem yoksa (yalnız GEÇ/BEKLE) BRÜT → NET «—», ücret «—» (sunucunun 0'ı işlem gibi yazılmaz).
+    const islemsiz = metin(ciz('BITTI', { kirilim: 1, tuttu: 1, geriDondu: 0, brutP1x: 0, ucretP1x: 0, netP1x: 0, secimler: { GEC: { n: 1, tuttu: 1, geriDondu: 0, islem: 0 } } }));
+    expect(islemsiz).not.toContain('→ $0.00');
+    expect(islemsiz).toContain('FEE · —');
   });
 });
 
