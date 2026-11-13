@@ -24,7 +24,9 @@ M = [
 
 
 def kos() -> int:
-    return subprocess.run(['npx', 'jest', '--no-cache', '--testTimeout=60000', TEST], cwd=KOK, capture_output=True, text=True).returncode
+    # Brif RN-KILIT 11-13: her jest çağrısı süre sınırlı (perl alarm 300); stdin kapalı (X218).
+    return subprocess.run(['perl', '-e', 'alarm 300; exec @ARGV', './node_modules/.bin/jest', '--no-cache', '--testTimeout=60000', TEST],
+                          cwd=KOK, capture_output=True, text=True, stdin=subprocess.DEVNULL).returncode
 
 
 CAPA = '--capa' in sys.argv

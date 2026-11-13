@@ -43,9 +43,22 @@ fi
 if out=$(say "/sk/train" | grep -v "^$D/servis.ts:") && [ -n "$out" ]; then
   echo "🔴 '/sk/train' yalnız servis.ts'te yaşar"; echo "$out" | cut -d: -f1,2; kirmizi=1
 fi
-# X199 (iOS `temizle`): Train grafiğine yalnız TABAN sembol — `kisaAd(…)` · `k.taban` · dosyada `const X = kisaAd(…)` ile kurulan ad.
+# X199 (iOS `temizle`): Train grafiğine yalnız TABAN sembol — `kisaAd(…)` / `kisaSembol(…)` · `k.taban` · dosyada tanımı bunlardan
+# geçen ad (`const X = …kisaAd(…)…` ya da gövdesi `kisaAd` uygulayan aynı dosyadaki işlevin çağrısı).
 # Ham «BTCUSDT» Server `/market/klines` enum'unda (ILAN_EDILEN_COINLER) 400 verir.
-if out=$(perl -0777 -ne 'my $f = $_; while ($f =~ /<TrainGrafigi\b(.*?)\/>/sg) { my ($i) = $1 =~ /\bsembol=\{([^}]*)\}/; $i //= ""; $i =~ s/^\s+|\s+$//g; next if $i =~ /^kisaAd\(/ || $i eq "k.taban" || ($i =~ /^\w+$/ && $f =~ /const \Q$i\E = kisaAd\(/); print "$ARGV: sembol={$i}\n" }' $KAYNAK) && [ -n "$out" ]; then
+if out=$(perl -0777 -ne '
+  my $f = $_;
+  my $taban = sub { my $x = shift; return $x =~ /(?:kisaAd|kisaSembol)\(/ };
+  while ($f =~ /<TrainGrafigi\b(.*?)\/>/sg) {
+    my ($i) = $1 =~ /\bsembol=\{([^}]*)\}/; $i //= ""; $i =~ s/^\s+|\s+$//g;
+    next if $i =~ /^(?:\w+\.)?(?:kisaAd|kisaSembol)\(/ || $i eq "k.taban";
+    if ($i =~ /^\w+$/ && $f =~ /const \Q$i\E = ([^\n]*)/) {
+      my $rhs = $1;
+      next if $taban->($rhs);
+      if ($rhs =~ /^(\w+)\(/) { my $fn = $1; next if $f =~ /const \Q$fn\E = ([\s\S]*?)\n\};/ && $taban->($1); }
+    }
+    print "$ARGV: sembol={$i}\n";
+  }' $KAYNAK) && [ -n "$out" ]; then
   echo "🔴 X199 grafik ham sembol alıyor (taban olmalı: kisaAd)"; echo "$out"; kirmizi=1
 fi
 # R-C/R-D/R-F: defter · karne · parçalar da taranır; tek adlı istisna `oranYuzdesi` (fonlama ORANI → yüzde birimi, para değil).

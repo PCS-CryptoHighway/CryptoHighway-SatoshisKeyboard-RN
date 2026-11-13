@@ -9,7 +9,8 @@
  *   C5 doktrin: P04 dosyalarında istek yolu, `* 100` / `/ 100`, `toUpperCase`, literal renk yok.
  */
 import React from 'react';
-import { spawnSync } from 'child_process';
+// X218: süre sınırlı alt süreç (120 sn + SIGKILL; girdisizde stdin kapalı).
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import * as fs from 'fs';
 import * as path from 'path';
 

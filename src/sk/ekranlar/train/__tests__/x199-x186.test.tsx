@@ -8,7 +8,8 @@
  *          Kontrast her palette ≥ 4,5:1 (eskisi %40 opaklıkla 2,43–3,13:1).
  */
 import React from 'react';
-import { spawnSync } from 'child_process';
+// X218: süre sınırlı alt süreç (120 sn + SIGKILL; girdisizde stdin kapalı).
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import * as fs from 'fs';
 import * as path from 'path';
 import ReactTestRenderer, { act } from 'react-test-renderer';
@@ -42,8 +43,16 @@ export const grafikSembolleri = (): Array<{ dosya: string; ifade: string | null;
     const s = fs.readFileSync(y, 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
     return [...s.matchAll(/<TrainGrafigi\b([\s\S]*?)\/>/g)].map(m => {
       const ifade = /\bsembol=\{([^}]*)\}/.exec(m[1])?.[1].trim() ?? null;
-      // Taban: `kisaAd(…)` · kalıbın taban alanı `k.taban` · aynı dosyada `const X = kisaAd(…)` ile kurulmuş ad.
-      const taban = ifade !== null && (/^kisaAd\(/.test(ifade) || ifade === 'k.taban' || (/^\w+$/.test(ifade) && new RegExp(`const ${ifade} = kisaAd\\(`).test(s)));
+      // Taban (nobet.sh X199 ile aynı kural): `kisaAd(…)` / `kisaSembol(…)` · `k.taban` · aynı dosyada tanımı bunlardan geçen ad
+      // (`const X = …kisaAd(…)…` ya da gövdesi `kisaAd` uygulayan aynı dosyadaki işlevin çağrısı).
+      const tabanMi = (x: string) => /(?:kisaAd|kisaSembol)\(/.test(x);
+      let taban = ifade !== null && (/^(?:\w+\.)?(?:kisaAd|kisaSembol)\(/.test(ifade) || ifade === 'k.taban');
+      const tanim = ifade !== null && /^\w+$/.test(ifade) ? new RegExp(`const ${ifade} = ([^\\n]*)`).exec(s) : null;
+      if (!taban && tanim) {
+        const fn = /^(\w+)\(/.exec(tanim[1])?.[1];
+        const govde = fn ? new RegExp(`const ${fn} = ([\\s\\S]*?)\\n\\};`).exec(s) : null;
+        taban = tabanMi(tanim[1]) || (govde !== null && tabanMi(govde[1]));
+      }
       return { dosya: path.relative(D, y), ifade, taban };
     });
   });
@@ -51,9 +60,9 @@ export const grafikSembolleri = (): Array<{ dosya: string; ifade: string | null;
 describe('X199 · grafik taban sembol alır', () => {
   it('her Train grafik çağrısı kisaAd(…) ya da k.taban geçirir (ham ders sabiti yok)', () => {
     const c = grafikSembolleri();
-    expect(c.length).toBeGreaterThanOrEqual(6);
+    expect(c.length).toBeGreaterThanOrEqual(12);
     for (const x of c) expect([x.dosya, x.ifade, x.taban]).toEqual([x.dosya, x.ifade, true]);
-    expect(c.map(x => x.dosya)).toEqual(expect.arrayContaining(['kalip/KalipBolge.tsx', 'kalip/KalipCagri.tsx', 'kalip/tpSlTur/P01.tsx']));
+    expect(c.map(x => x.dosya)).toEqual(expect.arrayContaining(['kalip/KalipBolge.tsx', 'kalip/KalipCagri.tsx', 'kalip/tpSlTur/P01.tsx', 'kalip/KalipSinyal.tsx', 'kalip/KalipItki.tsx', 'kalip/KalipAkis.tsx']));
     expect([kisaAd('BTCUSDT'), kisaAd('PAXGUSDT'), kisaAd('BTC'), kisaAd('USDT')]).toEqual(['BTC', 'PAXG', 'BTC', 'USDT']);
   });
   olcumlu(serverVar, 'Server')('Server: klines sembolü ILAN_EDILEN_COINLER (taban); P01/P03/P04 ders sabitleri ham (kısaltılmadan 400)', () => {
