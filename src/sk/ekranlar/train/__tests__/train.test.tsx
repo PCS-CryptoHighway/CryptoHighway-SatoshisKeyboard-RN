@@ -118,6 +118,12 @@ describe('çözücüler', () => {
     expect(seferCoz(sefer({ durum: 'BIRAKILDI', turlar: [tur({ kalip: 'uydurma', durum: 'YENI' })] }))).not.toBeNull();
     // Metin olmayan değer hâlâ bozuk cevaptır.
     expect(derslerCoz([{ ...kart(), kalip: 7 }])).toBeNull();
+    // R-A · Blok 532: kartın `sunucuAcar`ı Server'ın zorunlu alanı; yoksa ya da mantıksal değilse cevap bozuk
+    // (oynatıcı onu kalıp adından türetmez, uydurmaz).
+    const sunucuAcarsiz: Record<string, unknown> = kart();
+    delete sunucuAcarsiz.sunucuAcar;
+    expect(derslerCoz([sunucuAcarsiz])).toBeNull();
+    expect(derslerCoz([kart({ sunucuAcar: 'true' })])).toBeNull();
     expect(seferCoz({ ...sefer(), durum: null })).toBeNull();
   });
   it('RN X66 · durum sözü: SURESI_DOLDU okunur, tanınmayan soluk «—»; Object üyesi anahtar sayılmaz', () => {
