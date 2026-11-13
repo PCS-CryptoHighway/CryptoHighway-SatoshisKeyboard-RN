@@ -10,7 +10,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent } from 'react-native';
 import Svg, { Line, Polyline } from 'react-native-svg';
-import { SkAksiyonTusu, SkRozet } from '../../../ekran/SkYuzey';
+import { SkRozet } from '../../../ekran/SkYuzey';
 import { SkYazi } from '../../../kabuk/SkYazi';
 import { renkCozucu, useSkTemaAdi, type SkRol } from '../../../ekran/tema';
 import { kisa as kisaDolar } from '../../../para/sanalDolar';
@@ -91,12 +91,14 @@ export const TahminSutunu: React.FC<{
   const renk = useRenk();
   const dil = seciliParaDili();
   const degisebilir = acik && !!parite?.defter;
+  // iOS `adimTusu`: 1 pt çizgi çerçeve · köşe 4 · en az 32 pt · işaret `.rozet` veri rengi; kilitliyken soluk ve dokunulmaz.
   const adimTusu = (isaret: string, yon: number) => (
-    <View style={!degisebilir && styles.kilitli} pointerEvents={degisebilir ? 'auto' : 'none'}>
-      <SkAksiyonTusu testID={`p07-adim-${sembol}-${yon > 0 ? 'yukari' : 'asagi'}`} etiket={isaret} renk={renk('veri')} asgariYukseklik={32} acik={degisebilir}
-        accessibilityLabel={t(yon > 0 ? 'sk.train.p07.daha' : 'sk.train.p07.dahaAz')}
-        basildi={() => { fx.his('light'); const b = S.adim(tahmin, yon, merdiven); if (b !== null) sec(b); }} />
-    </View>
+    <Pressable testID={`p07-adim-${sembol}-${yon > 0 ? 'yukari' : 'asagi'}`} disabled={!degisebilir} accessibilityRole="button"
+      accessibilityLabel={t(yon > 0 ? 'sk.train.p07.daha' : 'sk.train.p07.dahaAz')}
+      onPress={() => { fx.his('light'); const b = S.adim(tahmin, yon, merdiven); if (b !== null) sec(b); }}
+      style={[styles.adim, { borderColor: renk('cizgi') }, !degisebilir && styles.kilitli]}>
+      <SkYazi rol="rozet" renk={renk('veri')} tekSatir>{isaret}</SkYazi>
+    </Pressable>
   );
   return (
     <View testID={`p07-sutun-${sembol}`} style={[styles.sutun, { backgroundColor: renk('kart') }]}>
@@ -257,6 +259,7 @@ const styles = StyleSheet.create({
   eksen: { position: 'absolute', width: 40, textAlign: 'center' },
   sutun: { flex: 1, gap: 4, padding: 6, borderRadius: 6 },
   kilitli: { opacity: KILITLI_OPAKLIK },
+  adim: { minHeight: 32, borderWidth: 1, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
   orta: { textAlign: 'center', alignSelf: 'stretch' },
   ortuKap: { alignItems: 'center', justifyContent: 'center' },
   ortuKart: { alignItems: 'center', gap: 6, padding: 12, borderRadius: 6, maxWidth: 300 },

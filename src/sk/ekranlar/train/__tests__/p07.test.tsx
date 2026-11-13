@@ -273,8 +273,8 @@ const kur = async (o: { tur: TurDto | null; sefer?: Sefer; ders?: DersDetay; oni
 const metin = (r: ReactTestRenderer.ReactTestRenderer) => JSON.stringify(r.toJSON());
 const say = (r: ReactTestRenderer.ReactTestRenderer, id: string) => r.root.findAll(n => n.props.testID === id && typeof n.type === 'string').length;
 const bas = async (r: ReactTestRenderer.ReactTestRenderer, id: string) => {
-  const n = r.root.findAll(x => x.props.testID === id && typeof x.props.onPressIn === 'function')[0];
-  await act(async () => { n.props.onPressIn(); await Promise.resolve(); await Promise.resolve(); });
+  const n = r.root.findAll(x => x.props.testID === id && (typeof x.props.onPressIn === 'function' || typeof x.props.onPress === 'function'))[0];
+  await act(async () => { (n.props.onPressIn ?? n.props.onPress)(); await Promise.resolve(); await Promise.resolve(); });
 };
 const tusAcik = (r: ReactTestRenderer.ReactTestRenderer, id: string) => r.root.findAll(x => x.props.testID === id && typeof x.props.onPressIn === 'function')[0]?.props.disabled !== true;
 const EN = JSON.parse(fs.readFileSync(path.join(D, 'dil/en.json'), 'utf8')) as Record<string, string>;
