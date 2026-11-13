@@ -297,7 +297,7 @@ const kur = async (o: { tur?: Tur | null; etkin?: boolean; cevap?: () => Cevap; 
     okumaHatasi: null, yenidenSor: () => {}, etkin, gorunurDurum: t?.gorunurDurum ?? null, sunucuAcar: false,
     onizleme: (async (coz: (v: unknown) => unknown) => {
       istek++;
-      const c = (o.cevap ?? (() => ({ veri: ham(fikstur().onizleme, 'hazir') })))();
+      const c: Cevap = (o.cevap ?? (() => ({ veri: ham(fikstur().onizleme, 'hazir') })))();
       if (c.hata) return { hata: c.hata };
       const v = coz(c.veri);
       return v === null ? { hata: { tur: 'ulasilamadi' } } : { veri: v };
