@@ -115,10 +115,29 @@ index 7f48b1f..74845bf 100644
  }
 diff --git a/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurTarget.java b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurTarget.java
 new file mode 100644
-index 0000000..a8d2662
+index 0000000..2611e9f
 --- /dev/null
 +++ b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurTarget.java
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,68 @@
++/*
++ * Derived from Dimezis/BlurView 3.2.0 (Apache License 2.0)
++ * https://github.com/Dimezis/BlurView/tree/version-3.2.0
++ * Copyright 2025 Dmytro Saviuk
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
++ * except in compliance with the License. You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software distributed under the
++ * License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
++ * either express or implied. See the License for the specific language governing permissions
++ * and limitations under the License.
++ *
++ * Modified for @react-native-community/blur 4.4.1 (patches/, 2026): the blur runs in a
++ * RenderNode sized to this view plus the blur reach instead of BlurView's full-target layer,
++ * and the target/BlurView pairing is resolved by React Native nativeID.
++ */
 +package com.reactnativecommunity.blurview;
 +
 +import android.content.Context;
@@ -170,10 +189,29 @@ index 0000000..a8d2662
 +}
 diff --git a/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurView.java b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurView.java
 new file mode 100644
-index 0000000..c610f52
+index 0000000..14cbb00
 --- /dev/null
 +++ b/node_modules/@react-native-community/blur/android/src/main/java/com/reactnativecommunity/blurview/RNBlurView.java
-@@ -0,0 +1,157 @@
+@@ -0,0 +1,196 @@
++/*
++ * Derived from Dimezis/BlurView 3.2.0 (Apache License 2.0)
++ * https://github.com/Dimezis/BlurView/tree/version-3.2.0
++ * Copyright 2025 Dmytro Saviuk
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
++ * except in compliance with the License. You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software distributed under the
++ * License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
++ * either express or implied. See the License for the specific language governing permissions
++ * and limitations under the License.
++ *
++ * Modified for @react-native-community/blur 4.4.1 (patches/, 2026): the blur runs in a
++ * RenderNode sized to this view plus the blur reach instead of BlurView's full-target layer,
++ * and the target/BlurView pairing is resolved by React Native nativeID.
++ */
 +package com.reactnativecommunity.blurview;
 +
 +import android.content.Context;
@@ -219,11 +257,25 @@ index 0000000..c610f52
 +  private final int[] selfAt = new int[2];
 +  private int dx = Integer.MIN_VALUE;
 +  private int dy = Integer.MIN_VALUE;
++  /** Failed target look-ups in a row, and pre-draws left before the next one (tree walk back-off). */
++  private int misses = 0;
++  private int skip = 0;
 +
-+  /** Tracks the glass over its target (scroll-linked bar, capsule scale) and re-binds a re-mounted target. */
++  /**
++   * Tracks the glass over its target (scroll-linked bar, capsule scale) and re-binds a re-mounted
++   * target. An unbound glass does not walk the view tree every frame: after each miss it waits
++   * 0, 1, 3, 7, 15, then 31 pre-draws (the first retry is the very next frame).
++   */
 +  private final ViewTreeObserver.OnPreDrawListener watcher = () -> {
-+    if (target == null || !target.isAttachedToWindow()) bind();
-+    else if (place()) invalidate();
++    if (target == null || !target.isAttachedToWindow()) {
++      if (skip > 0) skip--;
++      else bind();
++      return true;
++    }
++    if (place()) invalidate();
++    // API 31 does not re-render the blurred layer when only the content under it changed
++    // (BlurView #246); re-setting the effect each pre-draw forces it, as BlurView 3.x does.
++    if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S) blurNode.setRenderEffect(effect());
 +    return true;
 +  };
 +
@@ -236,6 +288,7 @@ index 0000000..c610f52
 +    if (id == null ? targetId == null : id.equals(targetId)) return;
 +    targetId = id;
 +    target = null;
++    misses = skip = 0;
 +    bind();
 +    invalidate();
 +  }
@@ -269,7 +322,14 @@ index 0000000..c610f52
 +  private void bind() {
 +    if (!HARDWARE || targetId == null || !isAttachedToWindow()) return;
 +    View found = ReactFindViewUtil.findView(getRootView(), targetId);
-+    if (!(found instanceof RNBlurTarget) || found == target) return;
++    if (!(found instanceof RNBlurTarget) || !found.isAttachedToWindow()) {
++      target = null;
++      misses = Math.min(misses + 1, 6);
++      skip = (1 << (misses - 1)) - 1;
++      return;
++    }
++    misses = skip = 0;
++    if (found == target) return;
 +    target = (RNBlurTarget) found;
 +    dx = dy = Integer.MIN_VALUE;
 +    blurNode.setRenderEffect(effect());
@@ -288,8 +348,6 @@ index 0000000..c610f52
 +    dy = ny;
 +    contentNode.setTranslationX(nx);
 +    contentNode.setTranslationY(ny);
-+    // API 31 does not re-render a layer on a child's property change alone (BlurView #246).
-+    if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S) blurNode.setRenderEffect(effect());
 +    return true;
 +  }
 +
