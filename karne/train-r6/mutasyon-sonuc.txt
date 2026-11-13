@@ -1,0 +1,39 @@
+taban yeşil
+S1 üst pay yok: TUTTU
+S2 eşitlikte son basamak: TUTTU
+S3 ilk basış ilk basamak: TUTTU
+S4 basamak dışı tahmin kalır: TUTTU
+S5 eksik tahmin OFFLINE'dan önce: TUTTU
+S6 basamak dışı tahmin kabul: TUTTU
+S7 sayaç aşağı yuvarlar: TUTTU
+S8 dar eksende hepsi: TUTTU
+S9 EN eksen baştaki 0 kalır: TUTTU
+S10 çift sembol kabul: TUTTU
+S11 tahmin hanesi: TUTTU
+K1 OFF BY tersi alınmaz: TUTTU
+K2 taban altı «<» yok: TUTTU
+K3 defter bitti ≥ yok: TUTTU
+K4 $100 üstü kuruşlu: TUTTU
+K5 puan rolü eşiği: TUTTU
+K6 gösterim sırası sunucunun: TUTTU
+K7 BOOK OUT rolü metin: TUTTU
+K8 fiyat hanesi: TUTTU
+K9 iz log tabanı kırpılmaz: KAÇTI
+K10 TOTAL SCORE eksikte de: KAÇTI
+V1 kilit gövdesi sarmalsız: TUTTU
+V2 eksik tahmin etiketi yok: TUTTU
+V3 OFFLINE sebep satırı yok: TUTTU
+V4 yoklama sınırı yok: TUTTU
+V5 VOID satırı yok: TUTTU
+V6 kilit sonrası yerel tahmin: TUTTU
+P1 tahmin işareti artı: TUTTU
+P2 OFFLINE etiketi yok: TUTTU
+P3 sefer puanları açıkları da: KAÇTI
+R1 likidite kayıtsız: TUTTU
+R2 karne tur defteri yok: TUTTU
+29/32
+── ikinci tur (11-13): K9 eşdeğer mutanttı (log tabanı kırpılmasa da son [0,1] kırpması aynı sonucu verir) → «iz ölçeği MERDIVEN ucundan değil» ile değişti; K10 (yalnız puanToplam / yalnız puanTavani) ve P3 (CAMPAIGN yalnız kapanan turlar) sınavı yoktu → eklendi
+K9 iz ölçeği MERDIVEN ucundan değil: TUTTU
+K10 TOTAL SCORE eksikte de: TUTTU
+P3 sefer puanları açıkları da: TUTTU
+sonuç 32/32
