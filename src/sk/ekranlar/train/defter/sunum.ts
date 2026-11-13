@@ -127,7 +127,7 @@ const turNumarasi = (sira: number): string => String(Math.round(sira));
 const ok = (yon: number): string => (yon > 0 ? '▲' : '▼');
 
 /** Mum aralığı (iOS `SKTrainZaman.aralik`, KARAR 58 d): `15m` → `15M` · `15DK`; yalnız `<sayı><s|m|h|d>` okunur. */
-const okunurAralik = (a: string): string | null => {
+export const okunurAralik = (a: string): string | null => {
   const m = /^(\d+)([smhd])$/.exec(a);
   if (!m) return null;
   const tr = dil() === 'tr';

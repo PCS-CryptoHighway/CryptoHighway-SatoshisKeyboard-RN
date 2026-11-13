@@ -109,6 +109,8 @@ export type Sefer = {
   karne: HamNesne | null;
   /** R-D: sefer sürerken sunucunun ara karnesi (bitince `karne`); karne `karne ?? araKarne` okur. Tip üretilmiş sözleşmeden. */
   araKarne?: SeferDto['araKarne'];
+  /** R-3: P03 izleme satırları (Server 542 · KARAR 146); `null` = OFFLINE, alan yoksa P03 dışı. Tip üretilmiş sözleşmeden. */
+  p03Izleme?: SeferDto['p03Izleme'];
   siradakiTur: string | null;
   /** R-2 (P05): sunucunun ölçer satırları, HAM — her satır `tipler/tp-sl-tur › izlemeOku` ile sınanır (null = OFFLINE). */
   p05Olcer?: unknown;

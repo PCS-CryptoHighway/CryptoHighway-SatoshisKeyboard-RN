@@ -5,6 +5,7 @@
   "errors.backend.rateLimited": "Too many attempts. Give it a minute and try again.",
   "errors.http.badRequest": "Invalid request",
   "HELP": "HELP",
+  "PRICE": "PRICE",
   "sk.arcade.filtre.hepsi": "ALL %@",
   "sk.cekmece.terminal": "TERMINAL",
   "sk.cip.arcade": "ARCADE",

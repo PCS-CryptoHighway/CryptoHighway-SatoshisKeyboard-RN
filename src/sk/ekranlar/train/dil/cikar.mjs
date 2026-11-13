@@ -50,6 +50,8 @@ export const EK = [
   'sk.rozet.baglaniyor', 'sk.rozet.cevrimdisi',
   // R-2 (P05, iOS `SKP05Parcalari` + `SKKalipTpSlTur` P05 dalı): iz «YOU» · tekrar «henüz mum yok» · BIRAK tuşu.
   'sk.m3.piyasa.sen', 'sk.m3.piyasa.grafik.bos', 'common.skip',
+  // R-3 (P03 fiyat üçlüsü, iOS `SKP03FiyatUclusu`): orta sütunun sözü `PRICE`.
+  'PRICE',
 ];
 
 const oku = (yol, zorunlu) => {

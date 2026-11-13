@@ -5,6 +5,7 @@
   "errors.backend.rateLimited": "Çok fazla deneme oldu. Bir dakika bekle, tekrar dene.",
   "errors.http.badRequest": "Geçersiz istek",
   "HELP": "YARDIM",
+  "PRICE": "FİYAT",
   "sk.arcade.filtre.hepsi": "HEPSİ %@",
   "sk.cekmece.terminal": "TERMINAL",
   "sk.cip.arcade": "ARCADE",
