@@ -79,6 +79,8 @@ export const oynanirMi = (k: string): boolean => RN_OYNANAN_KALIPLAR.has(k);
  * `SKKalipCagri.oynanirMi`: karar tuşları sabit GIR/BEKLE/GEC; kalıbı paylaşan başka ders bu build'de açılmaz).
  */
 export const cagriOynanirMi = (dersId: string | undefined): boolean => dersId === 'P03';
+/** `bolge` yalnız P04 (R-4, iOS `SKKalipBolge` P04 görünümü; kalıbı paylaşan P17 kendi dilimini bekler). */
+export const bolgeOynanirMi = (dersId: string | undefined): boolean => dersId === 'P04';
 export const dersOynanirMi = (d: { id?: string; kalip: string; sabitler: Readonly<Record<string, { deger: unknown } | undefined>> }): boolean =>
   oynanirMi(d.kalip) && (d.kalip !== 'tp-sl-tur' || tpSlOynanirMi(d.sabitler)) && (d.kalip !== 'cagri' || cagriOynanirMi(d.id));
 /** Kapalı tuşun tek sözü (Onay 217, iOS `SKTrainDurumSozu.guncelle`). */
