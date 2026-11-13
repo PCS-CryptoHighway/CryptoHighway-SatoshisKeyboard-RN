@@ -27,6 +27,7 @@ import ReactTestRenderer, { act } from 'react-test-renderer';
 import i18next from 'i18next';
 import { kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 import * as S from '../kalip/P03Parcalar';
+import { kisaAd } from '../defter/sunum';
 import { BEKLE, GEC, GIR, KalipCagri, beklemeBasiMs, kararBekleyen, puanlanan, sayilan } from '../kalip/KalipCagri';
 import { izlemeOku, gorunurOku } from '../tipler/cagri';
 import type { KalipBaglami } from '../kalip/kayit';
@@ -135,7 +136,7 @@ describe('C1 saf sunum = iOS 549 fikstürü', () => {
         expect([u, d, [r.kirilim, r.tuttu, r.geriDondu]]).toEqual([u, d, u.beklenen]);
       }
     }
-    for (const [a, b] of f.kisa) { n++; expect(S.kisa(a)).toBe(b); }
+    for (const [a, b] of f.kisa) { n++; expect(kisaAd(a)).toBe(b); }
     expect(n).toBe(24 + 24 + 10 + 2 + 9 + 5 + 4 + 5 + 5 + 14 + 4);
   });
   it('probe satır içi tabloları: karar bekleniyor · iki renk · üçlü rolleri · sıradaki', () => {

@@ -32,7 +32,7 @@ import { gorunurOku, izlemeOku } from '../tipler/cagri';
 import { TrainGrafigi } from '../grafik/TrainGrafigi';
 import { aralik as grafikAraligi } from '../grafik/sunum';
 import type { TrainBandi, TrainCizgisi, TrainIsareti } from '../grafik/kopru';
-import { okunurAralik } from '../defter/sunum';
+import { kisaAd, okunurAralik } from '../defter/sunum';
 import { SkOlcekCubugu } from '../parcalar/SkOlcekCubugu';
 import { KarneSatiri } from '../karne/TrainKarne';
 import { KarakterSatiri } from '../karne/OgretmenCumlesi';
@@ -41,7 +41,7 @@ import { grafikCizgisi, seviyeCizgisi } from './tpSlTur/P01Parcalar';
 import { KalipIskeleti, type KalipBaglami } from './kayit';
 import {
   P03BeklemeGovdesi, P03FiyatUclusu, P03HacimSatiri, P03SembolSekmeleri, beklemeBasiMs as beklemeBasi, bekliyorRolu,
-  grafikSembolu as grafikSembolunuSec, isaret, kararBekliyorMu, kisa, satir, sayacOrani, secimMetni, seviyeAyri,
+  grafikSembolu as grafikSembolunuSec, isaret, kararBekliyorMu, satir, sayacOrani, secimMetni, seviyeAyri,
   type P03Satir, type P03Tur,
 } from './P03Parcalar';
 
@@ -295,7 +295,7 @@ const SembolBasi: React.FC<{ tur: Tur; sag?: React.ReactNode }> = ({ tur: x, sag
   return (
     <View style={styles.satir}>
       {y !== null ? <YonRozeti long={y > 0} /> : null}
-      <SkYazi rol="satir" renk={renk('metin')} tekSatir>{kisa(x.sembol)}</SkYazi>
+      <SkYazi rol="satir" renk={renk('metin')} tekSatir>{kisaAd(x.sembol)}</SkYazi>
       <View style={styles.esnek} />
       {sag}
     </View>

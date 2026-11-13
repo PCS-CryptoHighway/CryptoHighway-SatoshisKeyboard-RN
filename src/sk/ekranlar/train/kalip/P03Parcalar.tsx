@@ -57,9 +57,6 @@ export const satir = (s: P03IzlemeSatiri): P03Satir => ({
   puanMumu: s.puanMumu, olayMumuMs: s.olayMumuMs,
 });
 
-/** «BTCUSDT» → «BTC» (pilot `base`): yalnız sondaki USDT düşer. Tek ev `defter/sunum.kisaAd`. */
-export const kisa = kisaAd;
-
 /** Yön oku (pilot `dirL`): 1 → ↑ · −1 → ↓ · yok → "". */
 export const ok = (yon: number | null | undefined): string => (yon === 1 ? '↑' : yon === -1 ? '↓' : '');
 
@@ -242,7 +239,7 @@ export const P03SembolSekmeleri: React.FC<{ satirlar: readonly P03Satir[]; turla
     sec={sec}
     sekmeler={satirlar.map(s => {
       const k = sekme(s, turlar.find(x => x.sembol === s.sembol) ?? null, dil());
-      return { anahtar: s.sembol, ust: kisa(s.sembol), alt: sekmeSozu(k), altRol: sekmeRolu(k) };
+      return { anahtar: s.sembol, ust: kisaAd(s.sembol), alt: sekmeSozu(k), altRol: sekmeRolu(k) };
     })}
   />
 );
@@ -260,7 +257,7 @@ export const P03IzlemeIzgarasi: React.FC<{ satirlar: readonly P03Satir[]; turlar
         const [soz, deger] = izlemeMetni(i);
         return (
           <View key={s.sembol} testID={`p03-izle-${i.tur}`} style={styles.izleSatiri}>
-            <SkYazi rol="etiket" renk={renk('soluk')} tekSatir style={styles.izleSembol}>{kisa(s.sembol)}</SkYazi>
+            <SkYazi rol="etiket" renk={renk('soluk')} tekSatir style={styles.izleSembol}>{kisaAd(s.sembol)}</SkYazi>
             <SkYazi rol="satirMetni" renk={renk(rol.soz)} tekSatir style={styles.kucul}>{soz}</SkYazi>
             <View style={styles.esnek} />
             <SkYazi rol="satirMetni" renk={renk(rol.deger)} mono tekSatir>{deger}</SkYazi>
@@ -346,7 +343,7 @@ export const P03HacimSatiri: React.FC<{ sembol: string; ortHacim: number | null;
   const renk = useRenk();
   const deger = ortHacim === null || mumSayisi === null
     ? '—'
-    : tf('sk.train.p03.ortHacimDeger', tam(mumSayisi, dil()), `${sayiMetni(ortHacim, dil(), { min: 0, max: 2 })} ${kisa(sembol)}`);
+    : tf('sk.train.p03.ortHacimDeger', tam(mumSayisi, dil()), `${sayiMetni(ortHacim, dil(), { min: 0, max: 2 })} ${kisaAd(sembol)}`);
   return (
     <View testID="p03-hacim" style={styles.satir}>
       <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{t('sk.train.p03.hacim')}</SkYazi>
