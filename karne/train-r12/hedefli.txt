@@ -1,13 +1,14 @@
-PASS src/sk/ekranlar/train/__tests__/p12.test.tsx (5.935 s)
-PASS src/sk/ekranlar/train/__tests__/p01.test.tsx (7.323 s)
+PASS src/sk/ekranlar/train/__tests__/p12.test.tsx (14.422 s)
+PASS src/sk/ekranlar/train/__tests__/p11.test.tsx (14.615 s)
+PASS src/sk/ekranlar/train/__tests__/p01.test.tsx
 PASS src/sk/ekranlar/train/__tests__/p05.test.tsx
 PASS src/sk/ekranlar/train/__tests__/sozlesme.test.ts
 PASS src/sk/ekranlar/train/__tests__/karne.test.tsx
 PASS src/sk/ekranlar/train/__tests__/yon-rolu.test.tsx
-PASS src/sk/ekranlar/train/__tests__/train.test.tsx (6.036 s)
+PASS src/sk/ekranlar/train/__tests__/train.test.tsx (6.723 s)
 
-Test Suites: 7 passed, 7 total
-Tests:       1 skipped, 130 passed, 131 total
+Test Suites: 8 passed, 8 total
+Tests:       1 skipped, 157 passed, 158 total
 Snapshots:   0 total
-Time:        12.295 s
-Ran all test suites matching /src\/sk\/ekranlar\/train\/__tests__\/p12.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/p01.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/p05.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/train.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/karne.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/yon-rolu.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/sozlesme.test.ts/i.
+Time:        21.825 s
+Ran all test suites matching /src\/sk\/ekranlar\/train\/__tests__\/p11.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/p12.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/p01.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/p05.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/train.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/karne.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/yon-rolu.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/sozlesme.test.ts/i.

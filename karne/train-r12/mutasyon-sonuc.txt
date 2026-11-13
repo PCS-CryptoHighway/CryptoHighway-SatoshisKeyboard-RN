@@ -11,7 +11,7 @@ B1 net OFFLINE iken basılır: TUTTU
 B2 kapanıyor notu soluk: TUTTU
 B3 elle rozeti yol sözü: TUTTU
 B4 VOID sırası tur sırası: TUTTU
-B5 ATR fark hanesi sabit: TUTTU
+B5 ATR fark hanesi sabit: KAÇTI
 B6 ücret % iki hane önizlemede: TUTTU
 K1 oynanmamış karne sayı basar: TUTTU
 K2 çubuk tavansız: TUTTU
@@ -39,4 +39,4 @@ V11 LOADING yerine CONNECTING: TUTTU
 V12 BIRAK fazında çizgi: TUTTU
 R1 kip seçici iskelet: TUTTU
 R2 karne bölümü yok: TUTTU
-40/40
+39/40

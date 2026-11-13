@@ -1,0 +1,43 @@
+taban yeşil
+S1 sıfır sent işaretli basılır: TUTTU
+S2 süren turun seçimi yerine oyuncunun: TUTTU
+S3 geçerli cevapta mum sınanmaz: TUTTU
+S4 ATR yokken canlı: TUTTU
+S5 son cevap canlısız OFFLINE değil: TUTTU
+S6 OFFLINE satırı hiç: TUTTU
+S7 ÜCRET ÷ R rolü metin: TUTTU
+S8 TP/SL yer değişir: TUTTU
+S9 eşikte ATR katı düşer: TUTTU
+S10 oran iki haneli: TUTTU
+S11 stop yüzdesi tek hane: TUTTU
+S12 uydurma mum adı: TUTTU
+B1 bilet ödül/risk yer değişir: TUTTU
+B2 VOID açık turla da: TUTTU
+B3 VOID ilk biten: TUTTU
+B4 LOADING yerine CONNECTING: TUTTU
+K1 açık satır tur sırası (VOID dahil): TUTTU
+K2 hedef doluyken açık satır: TUTTU
+K3 kesirli i kabul: TUTTU
+K4 açık turun STOP %'si uydurulur: TUTTU
+K5 TP/SL rolü düşer: TUTTU
+K6 oynanmamış karne sayı basar: TUTTU
+K7 ortalama sayısız: TUTTU
+K8 kalan turda n = hedef: TUTTU
+K9 VOID sayısı 0 da: TUTTU
+K10 bekleme sefer bitince de: TUTTU
+K11 X198: sıfır ücret zarar: TUTTU
+K12 süre sınırı yok: TUTTU
+K13 kayıp rolü metin: TUTTU
+V1 429 son cevabı siler: TUTTU
+V2 öteki hata cevabı tutar: TUTTU
+V3 seçim değişince yeniden kurulmaz: TUTTU
+V4 arkada da sorar: TUTTU
+V5 START gövdesine TP: TUTTU
+V6 grafiğe ham sembol: TUTTU
+V7 mum açık turda açık: TUTTU
+V8 tur öncesi önizleme çizgisi: TUTTU
+V9 süren turda «aynı ücret» yok: TUTTU
+V10 BIRAK fazında çizgi: TUTTU
+R1 kip seçici iskelet: TUTTU
+R2 karne bölümü yok: TUTTU
+41/41

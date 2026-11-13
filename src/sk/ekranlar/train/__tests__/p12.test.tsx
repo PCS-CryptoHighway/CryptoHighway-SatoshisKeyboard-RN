@@ -41,6 +41,7 @@ import { kipSec, RN_OYNANAN_KIPLER, tpSlOynanirMi } from '../kalip/tpSlTur/kip';
 import { onizlemeEtiketle, gorunurOku } from '../tipler/tp-sl-tur';
 import { KALIP_KARNELERI } from '../karne/kalipKarnesi';
 import { dersOynanirMi } from '../bicim';
+import { farkDolar } from '../../../sayi/sayi';
 import type { Sonuc, TrainHatasi } from '../servis';
 import type { KalipBaglami } from '../kalip/kayit';
 import type { P12OnizlemeDto, TpSlGorunurDurum } from '../sozlesme/sunucu';
@@ -267,6 +268,12 @@ describe('L4 saf satırlar', () => {
     const b = S.onizlemeSatirlari(onz('offline'), null, null);
     expect([b.stop, b.tp, b.risk, b.ucret, b.ucretEtiketi]).toEqual([{ metin: '—', rol: 'soluk' }, { metin: '—', rol: 'soluk' }, S.BOS_HUCRE, S.BOS_HUCRE, 'ÜCRET · —']);
     expect([S.p12CevapHali(onz('dolu')), S.p12CevapHali(onz('offline')), S.p12CevapHali(onz('atrYok'))]).toEqual(['canli', 'fiyatYok', 'bekleniyor']);
+    // ATR farkının hanesi referans fiyattan (KARAR 154, hane tablosu çağrılır; sabit dize yok): 1 $ altı coinde ince hane.
+    const kucuk = { ...onz('dolu'), canli: { fiyat: 0.4321, zaman: 'x' }, atr: { ...onz('dolu').atr!, deger: 0.012345 } } as P12OnizlemeDto;
+    dilde('en');
+    const a = S.onizlemeSatirlari(kucuk, null, null).atr.metin;
+    expect(a).toBe(farkDolar(0.012345, 0.4321, 'en'));
+    expect(a).not.toBe(farkDolar(0.012345, 1, 'en'));
     expect([S.onizlemeNotu(onz('dolu')), S.onizlemeNotu(onz('offline')), S.onizlemeNotu(onz('atrYok')), S.onizlemeNotu(null)]).toEqual(['baslat', 'fiyatYok', null, null]);
   });
   olcumlu(iosVar, 'iOS')('açık bilet kare 3: dört hâl; net yalnız açık/kapanıyor; TUTMA sunucunun giriş anından; EN + TR', () => {
