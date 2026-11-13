@@ -31,6 +31,8 @@ import {
   seferOku, turAc as turAcIstegi, yeniAnahtar, type KokDurumu, type OnizlemeSorgusu, type TrainHatasi,
 } from './servis';
 import { trainKalipMi, turBittiMi, type DersDetay, type HamNesne, type Sefer, type Tur } from './tipler';
+import { gorunurOku as akisGorunurOku } from './tipler/akis';
+import { idemKapsami as p18IdemKapsami, kartSessizMi as p18KartSessizMi, ritim as p18Ritim } from './kalip/akis/sunum';
 import { TrainDefter, TrainItilenEkran, TrainKarne, TrainSanalSatiri, TrainTurDurumu } from './bilesen';
 import { defterGosterilirMi, dersSureleri } from './defter/sunum';
 import { okumaVar } from './kalip/rejim/sunum';
@@ -63,12 +65,25 @@ export const gecisSesi = (eski: Sefer | null, yeni: Sefer): 'win' | 'loss' | 'di
  * Sıradaki tazelemeye kadar (ms): sıradaki tur anı 1–30 sn; yoksa süren tur 15 sn; turu SUNUCU açan derste (kartın
  * `sunucuAcar`ı: P02 · P03 · P05) tur yokken de 15 sn — yeni turu ancak sorarak görür (iOS `tazelemeRitmi`); yoksa dur.
  */
-export const ritimMs = (s: Sefer | null, simdi = Date.now(), sunucuAcar = false): number | null => {
+export const ritimMs = (s: Sefer | null, simdi = Date.now(), sunucuAcar = false, ders?: Pick<DersDetay, 'kalip' | 'sabitler'> | null): number | null => {
   if (!s || s.durum !== 'ACIK') return null;
+  // iOS I-P18b (§3 ders 8 · d1 K5): P18 kartı pencere sürüyor / kayıt bekleniyorken kapanışa uyanır, kapanıştan sonraki 30 sn 2 sn.
+  const p18 = ders?.kalip === 'akis' ? akisGorunurOku(guncelTur(s)?.gorunurDurum)?.etkinKart ?? null : null;
+  const winMs = ders?.sabitler.WIN_MS?.deger;
+  const r = p18 ? p18Ritim(String(p18.durum), p18.W, typeof winMs === 'number' ? winMs : null, simdi) : null;
+  if (r !== null) return r * 1000;
   const an = s.siradakiTur ? Date.parse(s.siradakiTur) : NaN;
   if (Number.isFinite(an)) return Math.min(30_000, Math.max(1_000, an - simdi));
   if (s.turlar.some(x => !turBittiMi(x.durum))) return 15_000;
   return sunucuAcar ? 15_000 : null;
+};
+
+/** Bekleyen anahtarın kapsamı (iOS `idemKapsami`): gövdenin `islem`i; P18'de o eylemin kartı (sunucunun görünür durumundan). */
+export const idemKapsami = (ders: Pick<DersDetay, 'kalip'>, s: Sefer | null, karar: HamNesne): string => {
+  const islem = typeof karar.islem === 'string' ? karar.islem : null;
+  if (ders.kalip !== 'akis') return islem ?? '';
+  const g = akisGorunurOku(guncelTur(s)?.gorunurDurum);
+  return p18IdemKapsami(islem, g?.etkinKart?.W ?? null, g && g.kartlar.length > 0 ? Math.max(...g.kartlar.map(k => k.W)) : null);
 };
 
 export const DersOynatici: React.FC = () => {
@@ -76,6 +91,8 @@ export const DersOynatici: React.FC = () => {
   const dersId = (useRoute().params as { id?: string } | undefined)?.id ?? '';
   const [yukleme, setYukleme] = React.useState<KokDurumu>('soruluyor');
   const [ders, setDers] = React.useState<DersDetay | null>(null);
+  const dersRef = React.useRef(ders);
+  dersRef.current = ders;
   const [sefer, setSefer] = React.useState<Sefer | null>(null);
   const [hata, setHata] = React.useState<TrainHatasi | null>(null);
   /** R-A (iOS Blok 535-a): son `GET /sefer` okunamadı → sebebi (ritim durdu); başarılı okumada düşer. */
@@ -91,7 +108,8 @@ export const DersOynatici: React.FC = () => {
   const [calisiyor, setCalisiyor] = React.useState(false);
   const [ritim, setRitim] = React.useState(0);
   const seferRef = React.useRef<Sefer | null>(null);
-  const bekleyenAnahtar = React.useRef<string | null>(null);
+  /** Bekleyen `Idempotency-Key` KAPSAM başına (iOS `bekleyenAnahtarlar`; P18 N1: kart ve seçim ayrı, o eylemin kartıyla). */
+  const bekleyenAnahtar = React.useRef(new Map<string, string>());
   const yasiyor = React.useRef(true);
   React.useEffect(() => () => { yasiyor.current = false; }, []);
   // İstek sırası (DersListesi deseni): yalnız en son `seferOku` cevabı yazılır.
@@ -204,7 +222,7 @@ export const DersOynatici: React.FC = () => {
     oncekiUid.current = uid;
     istek.current += 1;
     nesil.current += 1;
-    bekleyenAnahtar.current = null;
+    bekleyenAnahtar.current = new Map();
     seferSil();
     setHata(null);
     okumaHatasiRef.current = null;
@@ -221,7 +239,7 @@ export const DersOynatici: React.FC = () => {
     let iptal = false;
     let id: ReturnType<typeof setTimeout> | undefined;
     const kur = () => {
-      const ms = ritimMs(seferRef.current, Date.now(), sunucuAcar);
+      const ms = ritimMs(seferRef.current, Date.now(), sunucuAcar, dersRef.current);
       if (ms === null) return;
       id = setTimeout(async () => {
         if (iptal) return;
@@ -242,22 +260,25 @@ export const DersOynatici: React.FC = () => {
     const n = nesil.current;
     setCalisiyor(true);
     setHata(null);
-    fx.eylem('action', 'light');
-    const anahtar = bekleyenAnahtar.current ?? yeniAnahtar();
-    bekleyenAnahtar.current = anahtar;
+    // X193 (iOS I-P18b · 535-a): P18 kartını ekran kendiliğinden açar (oyuncu basmadı) → basış ve kabul sesi yok.
+    const sessiz = p18KartSessizMi(ders.kalip, karar);
+    if (!sessiz) fx.eylem('action', 'light');
+    const kapsam = idemKapsami(ders, s, karar);
+    const anahtar = bekleyenAnahtar.current.get(kapsam) ?? yeniAnahtar();
+    bekleyenAnahtar.current.set(kapsam, anahtar);
     const c = await turAcIstegi(s.id, ders.kalip, karar, anahtar);
     // Oturum değiştiyse cevap önceki oyuncunundur: satır, ses, anahtar ve tazeleme yok.
     if (!yasiyor.current || n !== nesil.current) return c.hata ?? null;
     setCalisiyor(false);
     if (c.hata) {
       // Sunucu cevap verdiyse deneme bitti; ağda düştüyse anahtar kalır.
-      if (c.hata.tur !== 'ulasilamadi') bekleyenAnahtar.current = null;
+      if (c.hata.tur !== 'ulasilamadi') bekleyenAnahtar.current.delete(kapsam);
       setHata(c.hata);
       hataSesi(c.hata);
       return c.hata;
     }
-    bekleyenAnahtar.current = null;
-    fx.eylem('tradeOpen', 'medium');
+    bekleyenAnahtar.current.delete(kapsam);
+    if (!sessiz) fx.eylem('tradeOpen', 'medium');
     await tazele();
     // iOS d3 (P06 canlı bulgu): tur açılınca ritim yeniden kurulur — açılıştan önce «süren bir şey yok» diye biten
     // döngü oyuncunun açtığı turu (P01 · P04 · P06) hiç tazelemiyordu.

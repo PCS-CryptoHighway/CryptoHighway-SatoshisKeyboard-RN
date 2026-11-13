@@ -21,6 +21,7 @@ import { P07Karnesi } from '../kalip/DefterMerdiveni';
 import { P08Karnesi, P08SonKapanis } from '../kalip/tasfiye/P08Parcalar';
 import { P09Karnesi } from '../kalip/rejim/P09Parcalar';
 import { P02Karnesi, toplam } from '../kalip/SinyalParcalar';
+import { P18Karnesi } from '../kalip/akis/P18Parcalar';
 
 /**
  * Kalıp bölümü çizim anında çözülür: kalıp dosyası `KarneSatiri` için bu dosyayı da içe alan `TrainKarne`yi okur
@@ -36,6 +37,7 @@ const P09Bolumu: React.FC<KalipKarnesiProps> = p => <P09Karnesi {...p} />;
 /** R-9 (iOS `SKP02Karnesi`): eğri dersin `TOTAL` ekseniyle (iOS `SKP02Sunum.toplam`). */
 const P02Bolumu: React.FC<KalipKarnesiProps> = p => <P02Karnesi karne={p.karne} toplam={toplam(p.ders.sabitler ?? {})} />;
 const P11Bolumu: React.FC<KalipKarnesiProps> = p => <P11Karnesi {...p} />;
+const P18Bolumu: React.FC<KalipKarnesiProps> = p => <P18Karnesi karne={p.karne} seferAcik={p.sefer.durum === 'ACIK'} />;
 
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
@@ -56,7 +58,7 @@ export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipK
   P14: null,
   P15: null,
   P16: null,
-  P18: null,
+  P18: P18Bolumu,
 };
 /**
  * Kalıbın TUR bölümü (R-7, iOS `SKKarne` tur kısmı): son kapanan turun dersine özel kartı, ortak tur satırlarından ÖNCE
