@@ -38,9 +38,15 @@ M = [
  ('M32 bileşen: perp spot tik alır', G+'TrainGrafigi.tsx', '    if (perp || !etkin || !hazir) return;', '    if (!etkin || !hazir) return;'),
  ('M33 bileşen: soluk örtü yok', G+'TrainGrafigi.tsx', '  const ortu = cevrimdisi && mumVar && not', '  const ortu = false && mumVar && not'),
  ('M34 bileşen: 40 yerine sabit 50', G+'TrainGrafigi.tsx', '  mumSayisi = MUM_SAYISI,', '  mumSayisi = 50,'),
- ('M35 bileşen: boş yanıt mumları siler', G+'TrainGrafigi.tsx', 'if (yeni.length || yukluAnahtar.current !== istenen)\n          mumlar.current = yeni;', 'mumlar.current = yeni;'),
+ ('M35 bileşen: boş yanıt mumları siler', G+'TrainGrafigi.tsx', '        else if (yeni.length)\n          mumlar.current = gecmisBirlestir', '        else\n          mumlar.current = gecmisBirlestir'),
  ('M36 bileşen: cizimYok satırı yok', G+'TrainGrafigi.tsx', "    if (cizimYok) return t('sk.terminal.grafik.cizimYok');\n", ''),
  ('M37 bileşen: ortalama rengi OFFLINE amber kalır', G+'TrainGrafigi.tsx', 'ortalama: cevrimdisi ? mumRengi.yukselen : r.amber,', 'ortalama: r.amber,'),
+ # Emülatör turunda bulunan üç kusurun onarımları (B10–B12 + gecmisBirlestir tablosu).
+ ('M38 bileşen: yükleme olayı hazırı siler', G+'TrainGrafigi.tsx', '          androidLayerType="hardware"', '          onLoadStart={() => setSayfa(0)}\n          androidLayerType="hardware"'),
+ ('M39 bileşen: yeniden yüklenen sayfa kurulmaz', G+'TrainGrafigi.tsx', '          setSayfa(n => n + 1);', '          setSayfa(1);'),
+ ('M40 bileşen: yanıt bayat hazırla yazılır', G+'TrainGrafigi.tsx', '        veriYazGuncel.current(false);', '        veriYaz(false);'),
+ ('M41 bileşen: bayat yanıt canlı mumu siler', G+'TrainGrafigi.tsx', 'mumlar.current = gecmisBirlestir(mumlar.current, yeni, mumSayisi);', 'mumlar.current = yeni;'),
+ ('M42 birleştirme penceresi yok', G+'sunum.ts', 'return birlesik.length > n ? birlesik.slice(birlesik.length - n) : birlesik;', 'return birlesik;'),
 ]
 env = dict(os.environ)
 sonuc = []

@@ -1612,4 +1612,122 @@ describe('B · TrainGrafigi bileşeni', () => {
     expect(mockKlines).toHaveBeenCalledTimes(2);
     expect(satir()).toBeNull();
   });
+
+  it('B10 hazır yalnız sayfanın mesajından: geç gelen yükleme olayı veriyi durdurmaz; yeniden yüklenen sayfa baştan kurulur', async () => {
+    // 573 emülatörü (yük 22): Android `onLoadStart` sayfanın `hazir`ından SONRA geldi, hazır silindi, sayfa kurulu
+    // ama verisiz ve görünmez kaldı. Hazır artık yalnız sayfanın kendi mesajıdır; yükleme olayına bağlanmaz.
+    mockKlines.mockResolvedValue(sunucuMumlari());
+    ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
+    await bekle();
+    sayfaHazir();
+    await bekle();
+    const w = web()!;
+    expect(w.props.onLoadStart).toBeUndefined();
+    expect(komutlar()).toContain('veri');
+    expect(([] as unknown[]).concat(w.props.style)).not.toContainEqual({
+      opacity: 0,
+    });
+    // Sayfa yeniden yüklendi (yeni `hazir`): kur ve tam veri yeniden yazılır, eski sayfaya yazılanlar sayılmaz.
+    enjekte = [];
+    sayfaHazir();
+    await bekle();
+    expect(komutlar()).toContain('kur');
+    expect(komutlar()).toContain('veri');
+    expect(arguman(enjekte[komutlar().lastIndexOf('veri')])[0]).toHaveLength(
+      40,
+    );
+  });
+
+  it('B11 sayfa yanıttan ÖNCE hazırsa yanıt yine yazılır (tik gelmese de; dil değişiminde sıcak WebView)', async () => {
+    let coz: (m: ReturnType<typeof sunucuMumlari>) => void = () => {};
+    mockKlines.mockReturnValue(new Promise(c => (coz = c)));
+    ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
+    await bekle();
+    sayfaHazir();
+    await bekle();
+    expect(komutlar()).toContain('kur');
+    expect(komutlar()).not.toContain('veri');
+    coz(sunucuMumlari());
+    await bekle();
+    const i = komutlar().lastIndexOf('veri');
+    expect(i).toBeGreaterThan(-1);
+    expect(arguman(enjekte[i])[0]).toHaveLength(40);
+  });
+
+  it('B12 bayat önbellek yanıtı (Server TTL = aralık/2): yeni aralıkta tek istek, canlı mum silinmez, fiyat akar', async () => {
+    // Sunucu 15m'de ≤ 7,5 dk eski set döndürebilir. Eski kod her tikte mumu açıp yeniden istiyor, bayat yanıt mumu
+    // siliyordu: saniyede ~4 istek, grafik bayat kapanışta donuk (573 emülatörü: 04:15 mumu yok, fiyat 70.882,63'te).
+    mockKlines.mockResolvedValue(sunucuMumlari());
+    fiyatDeposu.baglantiDegisti(true);
+    ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
+    await bekle();
+    sayfaHazir();
+    await bekle();
+    expect(mockKlines).toHaveBeenCalledTimes(1);
+    jest.setSystemTime(SAAT + IV * 1000);
+    for (const f of [113, 114, 115, 116, 117, 118]) {
+      act(() => {
+        fiyatDeposu.fiyatlariAl({ prices: { BTCUSDT: f } });
+      });
+      await bekle(300);
+    }
+    expect(mockKlines).toHaveBeenCalledTimes(2);
+    enjekte = [];
+    act(() => {
+      fiyatDeposu.fiyatlariAl({ prices: { BTCUSDT: 119 } });
+    });
+    await bekle(300);
+    expect(komutlar()).toStrictEqual(['guncelle']);
+    expect(arguman(enjekte[0])[0]).toMatchObject({
+      acilis: bas + 40 * IV,
+      open: 113,
+      high: 119,
+      close: 119,
+    });
+  });
+});
+
+describe('gecmisBirlestir (RN 573 · bayat önbellek)', () => {
+  const m = (acilis: number, close = 1): S.Mum => ({
+    acilis,
+    open: close,
+    high: close,
+    low: close,
+    close,
+    hacim: 0,
+    kapanis: acilis + 899,
+  });
+  it.each([
+    [
+      'yanıt güncel → aynen',
+      [m(0), m(900)],
+      [m(0, 2), m(900, 2)],
+      40,
+      [m(0, 2), m(900, 2)],
+    ],
+    [
+      'yanıt yerelden yeni → aynen',
+      [m(0)],
+      [m(0, 2), m(900, 2)],
+      40,
+      [m(0, 2), m(900, 2)],
+    ],
+    [
+      'bayat yanıt → canlı mum sona',
+      [m(0), m(900), m(1800, 7)],
+      [m(0, 2), m(900, 2)],
+      40,
+      [m(0, 2), m(900, 2), m(1800, 7)],
+    ],
+    [
+      'pencere n',
+      [m(0), m(900), m(1800, 7)],
+      [m(0, 2), m(900, 2)],
+      2,
+      [m(900, 2), m(1800, 7)],
+    ],
+    ['boş yanıt → boş (çağıran ayrıca karar verir)', [m(0)], [], 40, []],
+  ])('%s', (_ad, yerel, yeni, n, beklenen) => {
+    expect(S.gecmisBirlestir(yerel, yeni, n)).toStrictEqual(beklenen);
+  });
 });

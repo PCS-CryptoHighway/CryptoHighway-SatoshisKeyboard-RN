@@ -55,6 +55,7 @@ import {
 import {
   ANA_OLCEK_HACIMLI,
   aralikSaniye,
+  gecmisBirlestir,
   CIZGI_ETIKETI,
   DIKEY_KALINLIK,
   DIKEY_KESIK,
@@ -164,7 +165,15 @@ export const TrainGrafigi: React.FC<Props> = ({
   }`;
 
   const web = useRef<WebView>(null);
-  const [hazir, setHazir] = useState(false);
+  /**
+   * Sayfanın kaçıncı `hazir` mesajı (0 = henüz yok). Tek doğruluk kaynağı sayfanın KENDİ mesajı: Android'de
+   * `onLoadStart` olayı ile sayfanın `postMessage`ı ayrı yollardan gelir ve yük altında sıra bozulur — geç gelen
+   * `onLoadStart` hazırı silerse sayfa kurulmuş ama veri hiç yazılmamış ve görünmez kalıyordu (573 emülatörü, yük 22).
+   * Sayfa yeniden yüklenirse yeni `hazir` sayıyı artırır; kur/veri/katman efektleri sayıya bağlı olduğu için yeniden
+   * yazılır. Aradaki komutlar `window.skTrain&&` kapısıyla boşa düşer.
+   */
+  const [sayfa, setSayfa] = useState(0);
+  const hazir = sayfa > 0;
   /** iOS Ö1 (sk-acilis-perf): grafik görünür olduğu turdan SONRAKİ turda kurulur. */
   const [grafikHazir, setGrafikHazir] = useState(false);
   useEffect(() => {
@@ -293,6 +302,14 @@ export const TrainGrafigi: React.FC<Props> = ({
     },
     [hazir, anahtar, calistir],
   );
+  /**
+   * Yükleme döngüsü uzun yaşar (bağımlılığı anahtar|etkin|uyandırma); yanıt geldiğinde EN SON `veriYaz`ı çağırır.
+   * Döngünün kendi kopyası kurulduğu turun `hazir`ını taşırdı: sayfa yanıttan ÖNCE hazır olunca (dil değişiminde
+   * yeniden kurulan sıcak WebView, hızlı telefon) yanıt «hazır değil» diye yazılmaz, tik gelmeyen OFFLINE'da grafik
+   * boş kalırdı (573 emülatörü).
+   */
+  const veriYazGuncel = useRef(veriYaz);
+  veriYazGuncel.current = veriYaz;
 
   const katmanlar: Katmanlar = useMemo(
     () => ({ bantlar, noktalar, dikeyler, isaretler }),
@@ -310,24 +327,24 @@ export const TrainGrafigi: React.FC<Props> = ({
     veriYaz(true);
     // cizgiJson/katmanJson kendi etkilerinde; burada kuruluşun anlık kopyası.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hazir, etkin, ayar, calistir]);
+  }, [hazir, sayfa, etkin, ayar, calistir]);
 
   // Renk kuruluştan SONRA da yazılır (`ayar` bağımlılığı): yeniden kurulan sayfa eski rengi taşımaz.
   useEffect(() => {
     if (hazir && etkin) calistir(komut('renk', renk));
-  }, [hazir, etkin, renk, ayar, calistir]);
+  }, [hazir, sayfa, etkin, renk, ayar, calistir]);
   useEffect(() => {
     if (hazir && etkin) calistir(komut('cizgiler', JSON.parse(cizgiJson)));
-  }, [hazir, etkin, cizgiJson, calistir]);
+  }, [hazir, sayfa, etkin, cizgiJson, calistir]);
   useEffect(() => {
     if (hazir && etkin) calistir(komut('katman', JSON.parse(katmanJson)));
-  }, [hazir, etkin, katmanJson, calistir]);
+  }, [hazir, sayfa, etkin, katmanJson, calistir]);
 
   // Çevirici: sayfa hazırken bağlı.
   useEffect(() => {
     aktifCevirici.bagla(hazir ? calistir : null);
     return () => aktifCevirici.bagla(null);
-  }, [hazir, aktifCevirici, calistir]);
+  }, [hazir, sayfa, aktifCevirici, calistir]);
 
   // ── Yükleme (iOS `.task(id: anahtar|etkin|uyandirma)` + `IstekGeriCekilme.kos`) ──
   const { durum: soket } = useWebSocket();
@@ -353,8 +370,10 @@ export const TrainGrafigi: React.FC<Props> = ({
         if (iptal) return 'kalici';
         const yeni = ham.map(mumCoz).filter((m): m is Mum => m !== null);
         // Boş yanıt aynı piyasanın son görülen mumlarını silmez (soluk durur).
-        if (yeni.length || yukluAnahtar.current !== istenen)
-          mumlar.current = yeni;
+        if (yukluAnahtar.current !== istenen) mumlar.current = yeni;
+        // Bayat önbellek yanıtı canlı tikin açtığı mumu silmez (`gecmisBirlestir`).
+        else if (yeni.length)
+          mumlar.current = gecmisBirlestir(mumlar.current, yeni, mumSayisi);
         yukluAnahtar.current = istenen;
         setMumVar(mumlar.current.length > 0);
         const son = yeni[yeni.length - 1];
@@ -365,7 +384,7 @@ export const TrainGrafigi: React.FC<Props> = ({
             zaman: Math.min(son.kapanis, Date.now() / 1000) * 1000,
           };
         setNot(yeni.length ? null : 'kaynakYok');
-        veriYaz(false);
+        veriYazGuncel.current(false);
         return yeni.length ? 'dolu' : 'bos';
       } catch (e) {
         // iOS 571: iptal «ulaşılamadı» değildir; nota ve son mumlara dokunulmaz.
@@ -395,14 +414,14 @@ export const TrainGrafigi: React.FC<Props> = ({
       iptal = true;
       if (uyku) clearTimeout(uyku);
     };
-    // veriYaz yalnız hazır olunca yazar; anahtar değişimi döngüyü yeniden kurar.
+    // Yazım `veriYazGuncel` ile (hazır sonradan gelse de); anahtar değişimi döngüyü yeniden kurar.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [anahtar, etkin, uyandirma]);
 
   // Hazır olunca (yükleme önce bittiyse) son seti yaz.
   useEffect(() => {
     if (hazir && etkin) veriYaz(true);
-  }, [hazir, etkin, veriYaz]);
+  }, [hazir, sayfa, etkin, veriYaz]);
 
   // Soket bağlandı + mum yok + hesap engeli yok → yeniden sor (iOS `statePublisher`).
   const sonSoket = useRef(soket);
@@ -434,7 +453,8 @@ export const TrainGrafigi: React.FC<Props> = ({
         m.push(s.mum);
         if (m.length > mumSayisi) m.splice(0, m.length - mumSayisi);
         veriYaz(false);
-        // Kapanan mum sunucunun kesin değerine otursun (hacim dahil).
+        // Kapanan mum sunucunun kesin değerine otursun (hacim dahil). Yanıt bayatsa bu mum `gecmisBirlestir` ile kalır;
+        // sonraki tik aynı aralığı günceller, yeniden istemez.
         setUyandirma(u => u + 1);
       }
     },
@@ -463,7 +483,7 @@ export const TrainGrafigi: React.FC<Props> = ({
       tikZamani.current = null;
       bekleyenTik.current = false;
     };
-  }, [perp, etkin, hazir, sembol, tikUygula]);
+  }, [perp, etkin, hazir, sayfa, sembol, tikUygula]);
 
   useEffect(() => {
     if (!perp || !etkin || canliMark === null || !(canliMark > 0)) return;
@@ -479,7 +499,7 @@ export const TrainGrafigi: React.FC<Props> = ({
       switch (m.type) {
         case 'hazir':
           yazili.current = { n: 0, ilk: null, son: null };
-          setHazir(true);
+          setSayfa(n => n + 1);
           break;
         case 'olcek':
           aktifCevirici.olcekYaz(
@@ -519,7 +539,7 @@ export const TrainGrafigi: React.FC<Props> = ({
       calistir(komut('ping', n));
     }, TIK_ARALIGI_MS);
     return () => clearInterval(z);
-  }, [olcum, hazir, calistir]);
+  }, [olcum, hazir, sayfa, calistir]);
 
   // ── Canlılık satırı (iOS `SKGrafikCanlilikKatmani`) ───────────────────────
   const [simdi, setSimdi] = useState(() => Date.now());
@@ -561,7 +581,6 @@ export const TrainGrafigi: React.FC<Props> = ({
           scrollEnabled={false}
           javaScriptEnabled
           onMessage={mesaj}
-          onLoadStart={() => setHazir(false)}
           androidLayerType="hardware"
           nestedScrollEnabled
           testID="sk-train-grafik-web"

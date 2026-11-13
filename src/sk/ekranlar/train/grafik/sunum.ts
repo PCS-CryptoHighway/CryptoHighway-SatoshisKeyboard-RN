@@ -56,6 +56,27 @@ export type Tik =
 
 export type Konum = { y: number; yukseklik: number };
 
+/**
+ * Yeniden istenen geçmişi elde olanla birleştirir (RN 573; iOS'ta karşılığı yok, rapor edildi).
+ * Sunucunun klines önbelleği aralığın yarısı kadar eski olabilir (Server `klines.route`: «Redis TTL = aralık/2»).
+ * Canlı tik yeni aralığın mumunu açıp geçmişi yeniden isteyince bayat yanıt o mumu silerdi; sonraki tik mumu yeniden
+ * açar, yine ister — önbellek düşene dek (15m'de ≤ 7,5 dk) saniyede ~4 istek ve donmuş grafik (573 emülatörü).
+ * Kural: yanıtın son mumundan YENİ yerel mumlar (yalnız canlı tikten doğmuş olabilirler) sona eklenir, pencere `n`.
+ * Yanıt güncelse (son açılışı yerelinkinden eski değil) yanıt aynen alınır — kapanan mum sunucunun kesin değerine oturur.
+ */
+export const gecmisBirlestir = (
+  yerel: Mum[],
+  yeni: Mum[],
+  n: number,
+): Mum[] => {
+  const sonYeni = yeni[yeni.length - 1];
+  if (!sonYeni) return yeni;
+  const ek = yerel.filter(m => m.acilis > sonYeni.acilis);
+  if (!ek.length) return yeni;
+  const birlesik = yeni.concat(ek);
+  return birlesik.length > n ? birlesik.slice(birlesik.length - n) : birlesik;
+};
+
 /** «15m» → 900 · «5m» → 300 · «1h» → 3600 · «1d» · «1w». Ay («1M») ve bozuk biçim → `null`. */
 export const aralikSaniye = (a: string): number | null => {
   if (a.length < 2) return null;
