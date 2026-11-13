@@ -306,7 +306,7 @@ describe('C4 görünüm', () => {
     expect(say(r, 'p04-odak')).toBe(1);
     expect(r.root.findAll(n => n.props.testID === 'p04-odak' && typeof n.type !== 'string')[0].props.baslik).toBe('R2 · RESISTANCE');
     const k = grafik();
-    expect([k.sembol, k.aralik]).toEqual(['BTCUSDT', '5m']);
+    expect([k.sembol, k.aralik]).toEqual(['BTC', '5m']); // X199: grafik taban sembol (iOS `SKKalipBolge.sembol` temizle)
     expect(k.bantlar.map(b => [b.id, b.dolguOpakligi, b.etiket])).toEqual([['z1', 0.16, 'S1'], ['z2', 0.16, 'R2'], ['z3', 0.1, 'S3']]);
     expect(k.cizgiler.map(c => [c.id, c.stil])).toEqual([
       ['train.bolge.z1.ust', 'duz'], ['train.bolge.z1.alt', 'duz'], ['train.bolge.z2.ust', 'duz'], ['train.bolge.z2.alt', 'duz'],

@@ -233,7 +233,7 @@ describe('C3 görünüm', () => {
     expect(metin(r)).toContain('Counted so far: 0');
     expect(metin(r)).toContain(EN.PRICE);
     const k = katmanlar();
-    expect(k.sembol).toBe('BTCUSDT');
+    expect(k.sembol).toBe('BTC'); // X199: grafik taban sembol (iOS `temizle`)
     expect(k.hacim).toBe(true);
     expect(k.cizgiler.map(c => [c.id, c.stil])).toEqual([['train.ust', 'kesik'], ['train.alt', 'kesik']]);
     expect(k.bantlar.map(b => [b.dolguOpakligi, b.sonMumSayisi])).toEqual([[0.09, 21]]);
@@ -245,7 +245,7 @@ describe('C3 görünüm', () => {
     expect(say(r, 'p03-sekmeler')).toBe(0);
     expect(say(r, 'p03-offline')).toBe(1);
     expect(metin(r)).toContain(EN['sk.train.hata.MARKET_OFFLINE']);
-    expect(katmanlar().sembol).toBe('BTCUSDT');
+    expect(katmanlar().sembol).toBe('BTC'); // X199
     expect(katmanlar().bantlar).toEqual([]);
     await act(async () => { r.unmount(); });
   });

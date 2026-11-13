@@ -43,6 +43,11 @@ fi
 if out=$(say "/sk/train" | grep -v "^$D/servis.ts:") && [ -n "$out" ]; then
   echo "🔴 '/sk/train' yalnız servis.ts'te yaşar"; echo "$out" | cut -d: -f1,2; kirmizi=1
 fi
+# X199 (iOS `temizle`): Train grafiğine yalnız TABAN sembol — `kisaAd(…)` · `k.taban` · dosyada `const X = kisaAd(…)` ile kurulan ad.
+# Ham «BTCUSDT» Server `/market/klines` enum'unda (ILAN_EDILEN_COINLER) 400 verir.
+if out=$(perl -0777 -ne 'my $f = $_; while ($f =~ /<TrainGrafigi\b(.*?)\/>/sg) { my ($i) = $1 =~ /\bsembol=\{([^}]*)\}/; $i //= ""; $i =~ s/^\s+|\s+$//g; next if $i =~ /^kisaAd\(/ || $i eq "k.taban" || ($i =~ /^\w+$/ && $f =~ /const \Q$i\E = kisaAd\(/); print "$ARGV: sembol={$i}\n" }' $KAYNAK) && [ -n "$out" ]; then
+  echo "🔴 X199 grafik ham sembol alıyor (taban olmalı: kisaAd)"; echo "$out"; kirmizi=1
+fi
 # R-C/R-D/R-F: defter · karne · parçalar da taranır; tek adlı istisna `oranYuzdesi` (fonlama ORANI → yüzde birimi, para değil).
 HESAP=$(git ls-files -co --exclude-standard -- "$D/kalip/*.tsx" "$D/bilesen.tsx" "$D/DersOynatici.tsx" "$D/defter/*.ts" "$D/defter/*.tsx" "$D/karne/*.ts" "$D/karne/*.tsx" "$D/parcalar/*.ts" "$D/parcalar/*.tsx")
 if [ -n "$HESAP" ] && out=$(grep -nE '\* ?100\b|/ ?100\b|P1x ?[-+*/] ?[a-zA-Z0-9]' $HESAP | grep -vE '^\S+:[0-9]+:\s*(\*|//)' | grep -v 'const oranYuzdesi = (oran: number): number => oran \* 100;') && [ -n "$out" ]; then
@@ -51,5 +56,5 @@ fi
 
 if [ $kirmizi -ne 0 ]; then echo "🔴 sk_train"; exit 1; fi
 if [ $olculemedi -ne 0 ]; then echo "⚪ sk_train: iOS okunamadı — ölçülemedi (yeşil değil)"; exit 2; fi
-echo "🟢 sk_train: dil iOS'la birebir · sayımlar Server'la birebir · literal renk 0 · satış ucu 0 · message 0 · /sk/train tek evde · istemci para hesabı 0"
+echo "🟢 sk_train: dil iOS'la birebir · sayımlar Server'la birebir · literal renk 0 · satış ucu 0 · message 0 · /sk/train tek evde · grafik taban sembol · istemci para hesabı 0"
 exit 0

@@ -22,6 +22,7 @@ import { dersle, hataMetni, kararReddiMi, onizlemeRitmi, type TrainHatasi } from
 import { turBittiMi, type Tur } from '../../tipler';
 import { gorunurOku, onizlemeEtiketle, type Onizleme } from '../../tipler/tp-sl-tur';
 import { TrainGrafigi } from '../../grafik/TrainGrafigi';
+import { kisaAd } from '../../defter/sunum';
 import { aralik as grafikAraligi, gecikme } from '../../grafik/sunum';
 import { TrainToast, type TrainToastIcerigi } from '../../parcalar/TrainToast';
 import { SkAdimSatiri } from '../../parcalar/SkKaydirici';
@@ -204,7 +205,7 @@ export const KalipP01: React.FC<{ baglam: KalipBaglami; izgara: Izgara }> = ({ b
       </SkYazi>
       {sembol ? (
         <View>
-          <TrainGrafigi sembol={sembol} aralik={grafikAraligi(iv)} cizgiler={cizgiler} />
+          <TrainGrafigi sembol={kisaAd(sembol)} aralik={grafikAraligi(iv)} cizgiler={cizgiler} />
           <View style={styles.tost} pointerEvents="box-none">
             <TrainToast icerik={toast} kapandi={id => setToast(x => (x?.id === id ? null : x))} />
           </View>

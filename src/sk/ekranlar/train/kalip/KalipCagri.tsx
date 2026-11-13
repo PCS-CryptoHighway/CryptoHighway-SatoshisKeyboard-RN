@@ -210,7 +210,8 @@ const P03Govdesi: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
       {sembol && katman ? (
         <>
           <TrainGrafigi
-            sembol={sembol}
+            // X199 · iOS `SKKalipCagri.semboller` (`temizle`): grafiğe taban sembol; satır kimliği ham kalır.
+            sembol={kisaAd(sembol)}
             aralik={grafikAraligi(metinSabit(ders, 'IV'))}
             cizgiler={katman.cizgiler}
             bantlar={katman.bantlar}

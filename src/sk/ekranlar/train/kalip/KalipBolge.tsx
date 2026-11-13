@@ -30,6 +30,7 @@ import { dersle, hataMetni, kararReddiMi, type TrainHatasi } from '../servis';
 import { turBittiMi, type Sefer, type Tur } from '../tipler';
 import { gorunurOku } from '../tipler/bolge';
 import { TrainGrafigi } from '../grafik/TrainGrafigi';
+import { kisaAd } from '../defter/sunum';
 import { aralik as grafikAraligi, aralikSaniye, MUM_SAYISI } from '../grafik/sunum';
 import { TrainGrafikCevirici, type TrainBandi, type TrainCizgisi, type TrainNoktasi } from '../grafik/kopru';
 import { SkOlcekCubugu } from '../parcalar/SkOlcekCubugu';
@@ -239,7 +240,8 @@ const P04Govdesi: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
     <View testID="kalip-p04" style={styles.dikey12}>
       {sembol ? (
         <View>
-          <TrainGrafigi sembol={sembol} aralik={aralik} cizgiler={katman.cizgiler} bantlar={katman.bantlar} noktalar={katman.noktalar} cevirici={cevirici} />
+          {/* X199 · iOS `SKKalipBolge.sembol` (`temizle`): ham «BTCUSDT» Server `/market/klines` enum'unda 400 — taban «BTC». */}
+          <TrainGrafigi sembol={kisaAd(sembol)} aralik={aralik} cizgiler={katman.cizgiler} bantlar={katman.bantlar} noktalar={katman.noktalar} cevirici={cevirici} />
           <CizimKatmani
             panel={panel}
             taslak={taslak ?? gonderilen}
