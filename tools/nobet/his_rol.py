@@ -437,6 +437,7 @@ TUM = {
     "src/sk/ekranlar/train/DersOynatici.tsx": {"light": 2, "medium": 1, "success": 1, "uyari": 2},  # action .light · tradeOpen .medium · win .successPop · loss/error .warning · dismiss .light
     "src/sk/ekranlar/train/kalip/KalipSinyal.tsx": {"light": 1, "medium": 1, "secim": 2, "success": 1},  # kaçırma dismiss .light · giriş action .medium · kesme .selectionChange · kabul tradeOpen .successPop
     "src/sk/ekranlar/train/kalip/KalipBolge.tsx": {"light": 1, "medium": 1, "success": 1, "uyari": 1},
+    "src/sk/ekranlar/train/kalip/KalipRejim.tsx": {"light": 1, "success": 1, "uyari": 1},  # R-8 · iOS SKKalipRejim.cal → SKTrainRolSunum.cal: doğru okuma win .successPop · yanlış loss .warning · void/ret dismiss .light
     "src/sk/ekranlar/train/kalip/DefterMerdiveni.tsx": {"light": 2},  # R-6 · iOS SKDefterMerdiveni dokunuşu + SKTahminSutunu ▲▼ SFXManager.haptic(.light)  # R-4 · SKKalipBolge.cal: değdi tradeOpen .medium · tuttu win .successPop · kırıldı loss .warning · tepkisiz/sınanmadı/void dismiss .light
     "src/sk/ekranlar/train/parcalar/SkSecimCipi.tsx": {"light": 1},  # R-F · iOS SKSecimCipi SFXManager.haptic(.light)
     "src/sk/ekranlar/train/parcalar/SkSegmentSecici.tsx": {"light": 1},  # R-F · iOS SKSegmentSecici haptic(.light)

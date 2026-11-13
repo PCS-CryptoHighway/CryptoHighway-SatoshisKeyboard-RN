@@ -119,6 +119,8 @@ describe('T1 saf katman = iOS sk_p09_okuma_probe (iOS fikstürü)', () => {
     expect(S.sebep(hd, false)).toEqual({ tur: 'kapi', neden: 'HAZIR_DEGIL', kalanMum: null, sonrakiKilitMs: null });
     expect(S.sebep(off, false)).toEqual({ tur: 'kapi', neden: 'OFFLINE', kalanMum: null, sonrakiKilitMs: null });
     expect([S.sebep(null, true), S.sebep(null, false)]).toEqual([{ tur: 'kapi', neden: 'OFFLINE', kalanMum: null, sonrakiKilitMs: null }, { tur: 'bekliyor' }]);
+    // iOS `SKP09Parcalari` :62 — kilit açık ama kutu ya da ATR yoksa kapı kapalı kalır (uydurma kutu çizilmez).
+    expect([S.sebep({ ...hazir, kutu: null }, false)?.tur, S.sebep({ ...hazir, atr: null }, false)?.tur]).toEqual(['kapi', 'kapi']);
     const b15 = S.bantlar(hazir, zs, '15m', false);
     const b1h = S.bantlar(hazir, zs, '1h', false);
     const taslak = b15.find(b => b.taslak)!;
@@ -240,6 +242,12 @@ describe('T2 kare 4–5 = iOS sk_p09_karne_guard kâhini', () => {
     const t = S.turKarnesi(sure, null);
     expect([t.rozet, t.aciklama]).toEqual([{ metin: 'EXPIRED', rol: 'soluk' }, 'Round closed with 2/3 reads: no new read for 14 days. No streak.']);
     expect(S.turKarnesi({ tur: { okunan: 2, rozet: 'YENI' } }, null).rozet).toEqual({ metin: '—', rol: 'soluk' });
+    // iOS `SKP09Karnesi` :154 — tanınmayan rozet okuma varken satırsız; okuma yokken pilotun boş hâli satırı.
+    expect(S.turKarnesi({ tur: { okunan: 2, rozet: 'YENI' } }, null).aciklama).toBeNull();
+    expect(S.turKarnesi({ tur: { okunan: 0, rozet: 'YENI' } }, null).aciklama).toBe(S.turKarnesi({ tur: { okunan: 0, rozet: 'ACIK' } }, null).aciklama);
+    expect(S.turKarnesi({ tur: { okunan: 0, rozet: 'ACIK' } }, null).aciklama).not.toBeNull();
+    // iOS :211 — `hazir` yalnız açık `true`; alan yoksa sayılar «—».
+    expect([S.dersKarnesi({ ders: { puanlanan: 3, dogru: 2 } }).dogru, S.dersKarnesi({ ders: { puanlanan: 3, dogru: 2, hazir: true } }).dogru.metin]).toEqual([{ metin: '—', rol: 'soluk' }, '2 / 3']);
     expect([S.okumaVar(null), S.okumaVar({ tur: { okunan: 0 } }), S.okumaVar({ tur: { okunan: 1 } })]).toEqual([false, false, true]);
   });
 });
