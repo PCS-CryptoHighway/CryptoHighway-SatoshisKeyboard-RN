@@ -1,0 +1,38 @@
+taban yeşil
+S1 değme olayı yok: TUTTU
+S2 tuttu sesi loss: TUTTU
+S3 açılışta eski olay çalar: KAÇTI
+S4 yeni bölge olay sayılır: TUTTU
+S5 tur kapanışında da ses: TUTTU
+S6 tek ses ilk olay: TUTTU
+S7 resT farkı yok sayılır: TUTTU
+S8 vuruş doğrusal: TUTTU
+S9 izlenen dolgu .10: TUTTU
+S10 biten bant pencere dışı da: TUTTU
+S11 taraf rengi ters: TUTTU
+S12 taslak eşitlikte destek: TUTTU
+S13 yakınlık kırpılmaz: TUTTU
+S14 odak puanlananı atlar: TUTTU
+S15 odak VOID sınanmış: TUTTU
+S16 kilit WS sormaz: TUTTU
+S17 VOID rolü zarar: TUTTU
+S18 dokunuş payı 10: TUTTU
+S19 değme mumu pencere sormaz: TUTTU
+V1 dokunuşta b ikinci uçtan: TUTTU
+V2 kilitliyken de çizer: TUTTU
+V3 tutma eşiği düz: TUTTU
+V4 ret satırı yok: TUTTU
+V5 boş liste yok: TUTTU
+V6 odak kartı yok: TUTTU
+V7 sınanan sayısı VOID dahil: TUTTU
+V8 tost yok: TUTTU
+V9 değme noktası yok: TUTTU
+V10 başka bolge dersi de oynar: TUTTU
+V11 karne bozuk satırı da alır: KAÇTI
+R1 bolge kayıtsız: TUTTU
+R2 karne P04 tablosu yok: TUTTU
+30/32
+── ikinci tur (11-13): S3 eşdeğer mutanttı (boş önceki iz zaten olay üretmez) → görünüm mutantı «yeni seferde önceki iz kalır» ile değişti; V11 kaçtı → bozuk durum/turns satırı sınava eklendi
+S3 yeni seferde önceki iz kalır: TUTTU
+V11 karne bozuk satırı da alır: TUTTU
+sonuç 32/32
