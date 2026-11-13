@@ -68,7 +68,7 @@ import { useSatirPnl, type SatirPnl } from '../../../hook/market/useSatirPnl';
 // eslint-disable-next-line import/first
 import PnlDisplay from '../../../screens/TerminalScreen/components/TradeCards/shared/PnlDisplay';
 // eslint-disable-next-line import/first
-import CurrencyCard from '../../../components/SubHeader/CurrencyCard';
+import CurrencyCard, { YAS_EN_KUCUK_OLCEK, YAS_HUCRESI_GENISLIGI } from '../../../components/SubHeader/CurrencyCard';
 // eslint-disable-next-line import/first
 import UPnlBar from '../../../screens/TerminalScreen/Contents/CryptoContent/components/UPnlBar';
 // eslint-disable-next-line import/first
@@ -266,6 +266,29 @@ describe('K3 · yaş', () => {
     act(() => r.update(<CurrencyCard currency="uPNL" number="$35.12" yasSatiri={null} />));
     expect(metinler(r)[1]).toBe('$35.12');
     expect(r.root.findAllByProps({ testID: 'pnl-soluk' })).toHaveLength(0);
+    act(() => r.unmount());
+  });
+
+  it('yaş hücresi taşmaz: taze ve bayat AYNI sabit genişlik (üst sınır = alt sınır); metin tek satır, küçülür; öteki hücre serbest', () => {
+    const genislik = (r: ReactTestRenderer.ReactTestRenderer) => {
+      const duz = Object.assign({}, ...([r.root.findByProps({ testID: 'yas-hucresi' }).props.style].flat(Infinity).filter(Boolean)));
+      return [duz.width, duz.minWidth, duz.maxWidth];
+    };
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    act(() => {
+      r = ReactTestRenderer.create(<CurrencyCard currency="uPNL" number="$35.12" yasSatiri={null} />);
+    });
+    const taze = genislik(r);
+    expect(taze).toEqual([YAS_HUCRESI_GENISLIGI, YAS_HUCRESI_GENISLIGI, YAS_HUCRESI_GENISLIGI]);
+    for (const satir of ['last seen · 59 s', 'son görülen · 59 sn', 'son görülen · 125 sn']) {
+      act(() => r.update(<CurrencyCard currency="uPNL" number="$35.12" yasSatiri={satir} />));
+      expect(genislik(r)).toEqual(taze);
+      for (const t of r.root.findAllByType(Text)) {
+        expect([t.props.numberOfLines, t.props.adjustsFontSizeToFit, t.props.minimumFontScale]).toEqual([1, true, YAS_EN_KUCUK_OLCEK]);
+      }
+    }
+    act(() => r.update(<CurrencyCard currency="GOLD" number="—" />));
+    expect(r.root.findAllByProps({ testID: 'yas-hucresi' })).toHaveLength(0);
     act(() => r.unmount());
   });
 
@@ -468,6 +491,13 @@ describe('455 · satır tek evden, SK_1 istemcide hesaplanmaz', () => {
     expect(yasSatiri(ust!.yas as never)).toBeNull();
     act(() => jest.advanceTimersByTime(5001));
     expect(yasSatiri(ust!.yas as never)).toBe('last seen · 5 s');
+    // Ek karar 2: üst bar YALNIZ equityUpdate'ten — satır yayını (pnlUpdate) başlığı yazmaz, toplanmaz.
+    const once = { u: ust!.unrealizedPnlUsd, y: yasSatiri(ust!.yas as never) };
+    act(() => {
+      emitPnlUpdate('p1', '999.99', Date.now());
+      wsDinleyici?.({ type: 'pnlUpdate', payload: { positionId: 'p1', userId: 'u', pcs: '888.88', asOf: iso(Date.now()), rulesVersion: 'SK_1' } });
+    });
+    expect({ u: ust!.unrealizedPnlUsd, y: yasSatiri(ust!.yas as never) }).toEqual(once);
     act(() => emitEquityUpdate({ balanceUsd: '2500.00', projectedUsd: '3500.00', unrealizedPnlUsd: '0.00' }));
     expect(ust!.yas).toBeNull();
     act(() => {
