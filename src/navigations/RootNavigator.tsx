@@ -19,6 +19,7 @@ import FloatingAdminSwitch from '../components/Admin/FloatingAdminSwitch';
 import { COLORS } from '../theme/colors';
 import TermsOfUseScreen from '../screens/Legal/TermsOfUseScreen';
 import PrivacyPolicyScreen from '../screens/Legal/PrivacyPolicyScreen';
+import OpenSourceLicensesScreen from '../screens/Legal/OpenSourceLicensesScreen';
 import { usePushNotification } from '../hook/usePushNotification';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -144,6 +145,7 @@ export default function RootNavigator() {
         <RootStack.Group screenOptions={{ presentation: 'fullScreenModal' }}>
           <RootStack.Screen name="TermsOfUse" component={TermsOfUseScreen} />
           <RootStack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
+          <RootStack.Screen name="OpenSourceLicenses" component={OpenSourceLicensesScreen} />
         </RootStack.Group>
       </RootStack.Navigator>
       {isAuthenticated && <FloatingAdminSwitch />}

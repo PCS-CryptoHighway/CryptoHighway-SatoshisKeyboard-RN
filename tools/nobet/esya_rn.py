@@ -99,6 +99,7 @@ from onaysiz_354 import BEKLENEN_354  # noqa: E402 — Blok 354 (KARAR 114 b): R
 from onaysiz_364 import BEKLENEN_364, BEKLENEN_364_L2  # noqa: E402 — Blok 364 (KARAR 115 S4): cüzdan geçmişi etiketleri (cuzdan_gecmisi H6 bayt bayt bakar)
 from onaysiz_369 import BEKLENEN_369, BEKLENEN_369_L3, BEKLENEN_369_L4  # noqa: E402 — Blok 369 (KARAR 116 taslağı): kahraman unvanı (unvan_369 U4/U6 bayt bayt bakar)
 from onaysiz_233 import BEKLENEN_233  # noqa: E402 — boş-defter kuralı (onay 22)
+from onaysiz_x151 import BEKLENEN_X151  # noqa: E402 — X151 açık kaynak lisansları başlık + giriş (Onay 278)
 
 AD = "esya_rn"
 DEFTER = "tools/i18n/onaysiz_tr.txt"
@@ -636,7 +637,7 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
             defter[a] = json.loads(d)
 # Boş-defter kuralı (onay 19 · 22): defterdeki her satır bir BEKLENEN kümesinde olmalı — onaylanıp çıkan satır geri
 # girerse ya da kümeye yazılmadan satır eklenirse kırmızı (küme boşken bayt karşılaştırması tek başına bunu görmez).
-for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2 | BEKLENEN_369 | BEKLENEN_369_L3 | BEKLENEN_369_L4)):
+for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2 | BEKLENEN_369 | BEKLENEN_369_L3 | BEKLENEN_369_L4 | BEKLENEN_X151)):
     kirmizi.append(f"E4 {DEFTER}: {a} hiçbir BEKLENEN kümesinde yok (onaysız satır kümeye yazılmadan girdi ya da onaylı satır geri geldi)")
 _tablo_259 = {}
 for a in sorted(BEKLENEN_259 | set(ONAY_259)):

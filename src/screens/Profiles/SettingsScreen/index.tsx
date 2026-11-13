@@ -79,6 +79,7 @@ const SettingsScreen = () => {
 
   const openTermsOfUseSheet = () => navigation.navigate('TermsOfUse');
   const openPrivacyPolicySheet = () => navigation.navigate('PrivacyPolicy');
+  const openLicenses = () => navigation.navigate('OpenSourceLicenses');
 
   return (
     <View
@@ -158,6 +159,10 @@ const SettingsScreen = () => {
             {
               title: t('legal.terms'),
               onPress: openTermsOfUseSheet,
+            },
+            {
+              title: t('legal.licenses'),
+              onPress: openLicenses,
             },
           ]}
         />

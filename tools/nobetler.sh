@@ -58,6 +58,7 @@ NOBETLER=(
   "tools/nobet/tr_sayi_eki.py"
   "tools/nobet/quest_serit.py"
   "tools/nobet/cekmece_kapi.py"
+  "tools/nobet/acik_kaynak.py"
   "tools/nobet/sheet_dinamik_boy.py"
   "tools/nobet/toren_ses.py"
   "tools/nobet/his_ayar.py"

@@ -1,0 +1,68 @@
+// Açık kaynak lisansları üreteci (X151) — Gradle init betiği.
+// `node tools/lisans/uret.mjs` çağırır; elle koşulmaz:
+//   ./gradlew -q --init-script ../tools/lisans/pom.gradle :app:lisansPomlari -Plisans.cikti=<dosya>
+// :app releaseRuntimeClasspath'indeki her Maven bileşeni için POM'u (gerekirse
+// üst POM zinciriyle) Gradle'ın kendi depolarından çözer ve satır yazar:
+//   grup:ad:sürüm \t lisans adı \t lisans url \t (lisans yoksa boş)
+// Proje bileşenleri (autolink :react-native-*) yazılmaz: onlar npm paketidir.
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.result.ResolvedArtifactResult
+import org.gradle.maven.MavenModule
+import org.gradle.maven.MavenPomArtifact
+
+allprojects { p ->
+  p.afterEvaluate {
+    if (p.path != ':app') return
+    p.tasks.register('lisansPomlari') {
+      doLast {
+        def cikti = new File(p.findProperty('lisans.cikti') ?: 'lisans-pomlari.tsv')
+        def cfg = p.configurations.getByName('releaseRuntimeClasspath')
+        def ids = cfg.incoming.resolutionResult.allComponents
+          .collect { it.id }
+          .findAll { it instanceof ModuleComponentIdentifier }
+        def pomOf = { List<ModuleComponentIdentifier> kimlikler ->
+          def m = [:]
+          if (kimlikler.isEmpty()) return m
+          def sonuc = p.dependencies.createArtifactResolutionQuery()
+            .forComponents(kimlikler)
+            .withArtifacts(MavenModule, MavenPomArtifact)
+            .execute()
+          sonuc.resolvedComponents.each { c ->
+            c.getArtifacts(MavenPomArtifact).each { a ->
+              if (a instanceof ResolvedArtifactResult) m[c.id.toString()] = a.file
+            }
+          }
+          m
+        }
+        def lisanslar = { File pom, int derinlik ->
+          def xml = new groovy.xml.XmlSlurper(false, false).parse(pom)
+          def l = xml.licenses.license.collect { [it.name.text().trim(), it.url.text().trim()] }
+          if (!l.isEmpty() || derinlik > 6 || xml.parent.isEmpty()) return [l, null]
+          def ust = org.gradle.internal.component.external.model.DefaultModuleComponentIdentifier.newId(
+            org.gradle.api.internal.artifacts.DefaultModuleIdentifier.newId(
+              xml.parent.groupId.text().trim(), xml.parent.artifactId.text().trim()),
+            xml.parent.version.text().trim())
+          [l, ust]
+        }
+        def satirlar = []
+        def pomlar = pomOf(ids)
+        ids.sort { it.toString() }.each { id ->
+          def pom = pomlar[id.toString()]
+          def bulunan = []
+          int d = 0
+          while (pom != null) {
+            def (l, ust) = lisanslar(pom, d)
+            if (!l.isEmpty()) { bulunan = l; break }
+            if (ust == null) break
+            pom = pomOf([ust])[ust.toString()]
+            d++
+          }
+          if (bulunan.isEmpty()) satirlar << "${id}\t\t"
+          else bulunan.each { satirlar << "${id}\t${it[0]}\t${it[1]}" }
+        }
+        cikti.text = satirlar.join('\n') + '\n'
+        println "lisansPomlari: ${ids.size()} bileşen → ${cikti}"
+      }
+    }
+  }
+}

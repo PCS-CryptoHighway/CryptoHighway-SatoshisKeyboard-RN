@@ -824,7 +824,8 @@
     "legal": {
       "title": "Gizlilik ve Politikalar",
       "privacy": "Gizlilik Politikası",
-      "terms": "Kullanım Şartları"
+      "terms": "Kullanım Şartları",
+      "licenses": "Açık Kaynak Lisansları"
     },
     "about": {
       "title": "Hakkında",
@@ -1362,6 +1363,9 @@
         "content": "Uygulama veya bu Şartlarla ilgili destek, soru ve şikayetlerin için:\n\nŞirket Ünvanı: PCS YAZILIM ORGANIZASYON LİMİTED ŞİRKETİ\nE-posta: support@cryptohighway.app\nWeb sitesi: https://cryptohighway.app\nAdres: HALKALI MERKEZ MAH. HALKALI CAD. NO:281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
       }
     ]
+  },
+  "openSourceLicenses": {
+    "intro": "Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif bildirimi aşağıda yer alır."
   },
   "privacyPolicy": {
     "screenTitle": "Gizlilik Politikası",

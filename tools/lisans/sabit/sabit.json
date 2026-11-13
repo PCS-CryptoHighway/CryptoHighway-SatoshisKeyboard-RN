@@ -1,0 +1,53 @@
+{
+  "_not": "X151 açık kaynak lisansları — üretecin elle tutulan TEK girdisi. Paket listesi buradan değil, release JS paketinin sourcemap'inden + autolink'ten + Gradle releaseRuntimeClasspath'ten üretilir. Burada yalnız (1) dağıtıma npm/Maven dışından giren bileşenler, (2) lisans metni paketinde gelmeyenlerin upstream metni, (3) lisans adı eşlemesi durur. Metinler upstream'den bayt bayt indirildi (kaynak alanı); etiket yoksa ana dal ve not.",
+  "lisansAdlari": [
+    { "desen": "apache", "spdx": "Apache-2.0" },
+    { "desen": "^mit", "spdx": "MIT" },
+    { "desen": "simplified bsd|bsd 2-clause|^bsd-2-clause", "spdx": "BSD-2-Clause" },
+    { "desen": "bsd-3-clause|^bsd license$", "spdx": "BSD-3-Clause" },
+    { "desen": "android software development kit license", "sartlar": true },
+    { "desen": "terms of service", "sartlar": true }
+  ],
+  "standartMetin": {
+    "Apache-2.0": { "metin": "metin/Apache-2.0.txt", "kaynak": "https://www.apache.org/licenses/LICENSE-2.0.txt" }
+  },
+  "npm": {
+    "metro-runtime": { "metin": "metin/npm-metro.txt", "kaynak": "https://github.com/facebook/metro/blob/v0.83.3/LICENSE" },
+    "@react-native/js-polyfills": { "metin": "paket:react-native", "kaynak": "react-native monorepo (packages/polyfills)" },
+    "@react-native/normalize-colors": { "metin": "paket:react-native", "kaynak": "react-native monorepo (packages/normalize-color)" },
+    "@react-native/assets-registry": { "metin": "paket:react-native", "kaynak": "react-native monorepo (packages/assets)" },
+    "@react-native/virtualized-lists": { "metin": "paket:react-native", "kaynak": "react-native monorepo (packages/virtualized-lists)" },
+    "html-parse-stringify": { "metin": "metin/npm-html-parse-stringify.txt", "kaynak": "https://github.com/HenrikJoreteg/html-parse-stringify/blob/master/LICENSE (sürüm etiketi yok)" },
+    "tiny-case": { "metin": "metin/npm-tiny-case.txt", "kaynak": "upstream'de lisans dosyası yok; package.json: license MIT, author Jason Quense — standart MIT metni bu telif satırıyla" },
+    "react-native-nitro-modules": { "metin": "metin/npm-react-native-nitro-modules.txt", "kaynak": "https://github.com/mrousavy/nitro/blob/v0.31.10/LICENSE" },
+    "@react-native-community/checkbox": { "metin": "metin/npm-checkbox.txt", "kaynak": "https://github.com/react-native-community/react-native-checkbox/blob/v0.5.20/LICENSE" },
+    "react-native-confetti-cannon": { "lisans": "MIT", "kaynak": "package.json'da lisans alanı yok; paketteki LICENSE dosyası MIT" }
+  },
+  "maven": [
+    { "desen": "com.facebook.fresco:", "metin": "metin/fresco.txt", "kaynak": "https://github.com/facebook/fresco/blob/v3.6.0/LICENSE" },
+    { "desen": "com.facebook.react:", "metin": "paket:react-native", "kaynak": "react-native 0.81.0 LICENSE (react-android ve hermes-android aynı depodan yayımlanır)" },
+    { "desen": "com.facebook.infer.annotation:", "metin": "metin/infer.txt", "kaynak": "https://github.com/facebook/infer/blob/main/LICENSE (annotation sürümü için etiket yok)" },
+    { "desen": "com.facebook.yoga:", "metin": "metin/yoga.txt", "kaynak": "https://github.com/facebook/yoga/blob/v1.19.0/LICENSE" },
+    { "desen": "com.github.bumptech.glide:", "metin": "metin/glide.txt", "kaynak": "https://github.com/bumptech/glide/blob/v4.16.0/LICENSE" },
+    { "desen": "com.github.zjupure:webpdecoder:", "metin": "metin/webpdecoder.txt", "kaynak": "https://github.com/zjupure/GlideWebpDecoder/blob/master/LICENSE (sürüm etiketi yok)" },
+    { "desen": "com.parse.bolts:", "metin": "metin/bolts-android.txt", "kaynak": "https://github.com/BoltsFramework/Bolts-Android/blob/1.4.0/LICENSE" },
+    { "desen": "io.github.hyochan.openiap:", "metin": "metin/openiap.txt", "kaynak": "https://github.com/hyodotdev/openiap/blob/main/LICENSE (sürüm etiketi yok)" },
+    { "desen": "org.aomedia.avif.android:", "metin": "metin/libavif.txt", "kaynak": "https://github.com/AOMediaCodec/libavif/blob/v1.1.1/LICENSE" },
+    { "desen": "androidx.datastore:datastore-preferences-external-protobuf:", "metin": "metin/protobuf.txt", "kaynak": "https://github.com/protocolbuffers/protobuf/blob/main/LICENSE (androidx'in yeniden paketlediği protobuf)" }
+  ],
+  "gomulu": [
+    { "ad": "BlurView (derived code)", "surum": "3.2.0", "lisans": "Apache-2.0", "metin": ["metin/blurview-LICENSE.md"], "telif": "Copyright 2025 Dmytro Saviuk", "kaynak": "https://github.com/Dimezis/BlurView/tree/version-3.2.0", "nerede": "patches/@react-native-community+blur+4.4.1.patch — RNBlurView.java, RNBlurTarget.java (değiştirildi)" },
+    { "ad": "Lightweight Charts", "surum": "4.0.0", "lisans": "Apache-2.0", "metin": ["metin/lightweight-charts-NOTICE.txt", "metin/lightweight-charts-LICENSE.txt"], "kaynak": "https://github.com/tradingview/lightweight-charts/tree/v4.0.0", "nerede": "android/app/src/main/assets/charts/lightweight-charts.standalone.production.js" },
+    { "ad": "DM Sans", "surum": "font", "lisans": "OFL-1.1", "metin": ["metin/dm-sans-OFL.txt"], "kaynak": "https://github.com/googlefonts/dm-fonts/blob/main/Sans/OFL.txt", "nerede": "android/app/src/main/assets/fonts/DMSans-*.ttf" },
+    { "ad": "Inter", "surum": "font", "lisans": "OFL-1.1", "metin": ["metin/inter-LICENSE.txt"], "kaynak": "https://github.com/rsms/inter/blob/master/LICENSE.txt", "nerede": "android/app/src/main/assets/fonts/Inter-*.ttf" },
+    { "ad": "Boost", "surum": "1.83.0", "lisans": "BSL-1.0", "metin": ["metin/boost.txt"], "kaynak": "https://github.com/boostorg/boost/blob/boost-1.83.0/LICENSE_1_0.txt", "nerede": "com.facebook.react:react-android (native)" },
+    { "ad": "double-conversion", "surum": "1.1.6", "lisans": "BSD-3-Clause", "metin": ["metin/double-conversion.txt"], "kaynak": "https://github.com/google/double-conversion/blob/v1.1.6/LICENSE", "nerede": "com.facebook.react:react-android (native)" },
+    { "ad": "fast_float", "surum": "8.0.0", "lisans": "MIT", "metin": ["metin/fast_float.txt"], "kaynak": "https://github.com/fastfloat/fast_float/blob/v8.0.0/LICENSE-MIT (Apache-2.0 / MIT / BSL-1.0 seçmeli; MIT seçildi)", "nerede": "com.facebook.react:react-android (native)" },
+    { "ad": "{fmt}", "surum": "11.0.2", "lisans": "MIT", "metin": ["metin/fmt.txt"], "kaynak": "https://github.com/fmtlib/fmt/blob/11.0.2/LICENSE", "nerede": "com.facebook.react:react-android (native)" },
+    { "ad": "Folly", "surum": "2024.11.18.00", "lisans": "Apache-2.0", "metin": ["metin/folly.txt"], "kaynak": "https://github.com/facebook/folly/blob/v2024.11.18.00/LICENSE", "nerede": "com.facebook.react:react-android (native)" },
+    { "ad": "glog", "surum": "0.3.5", "lisans": "BSD-3-Clause", "metin": ["metin/glog.txt"], "kaynak": "https://github.com/google/glog/blob/v0.3.5/COPYING", "nerede": "com.facebook.react:react-android (native)" },
+    { "ad": "Hermes", "surum": "RN 0.81.0", "lisans": "MIT", "metin": ["metin/hermes.txt"], "kaynak": "https://github.com/facebook/hermes/blob/e0fc67142ec0763c6b6153ca2bf96df815539782/LICENSE", "nerede": "com.facebook.react:hermes-android (native)" },
+    { "ad": "LLVM support library (llvh, in Hermes)", "surum": "Hermes e0fc6714", "lisans": "Apache-2.0 WITH LLVM-exception", "metin": ["metin/llvh.txt"], "kaynak": "https://github.com/facebook/hermes/blob/e0fc67142ec0763c6b6153ca2bf96df815539782/external/llvh/LICENSE.txt", "nerede": "com.facebook.react:hermes-android (native)" },
+    { "ad": "dtoa (in Hermes)", "surum": "Hermes e0fc6714", "lisans": "dtoa", "metin": ["metin/dtoa.txt"], "kaynak": "https://github.com/facebook/hermes/blob/e0fc67142ec0763c6b6153ca2bf96df815539782/external/dtoa/dtoa.c (dosya başı bildirimi)", "nerede": "com.facebook.react:hermes-android (native)" }
+  ]
+}

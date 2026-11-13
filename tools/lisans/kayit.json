@@ -1,0 +1,1952 @@
+{
+  "_not": "tools/lisans/uret.mjs üretir; elle düzenlenmez. `--dogrula` nöbeti bununla karşılaştırır.",
+  "izi": {
+    "yarn": "c530fc365898de2e8ca501a328919889dd5953b7ec13763a7ecd1b92e92358ec",
+    "yarnPaketSayisi": 547,
+    "gradle": "895113670c86b1c152e05c595e8bd60e3ecb7c20fe957eb76347a22e6af34cec",
+    "yamalar": "cbc370e5838bfd9e918f6c5534b861ff62d95e3db5d5cb488777c9a0b479cacf",
+    "sabit": "34e3a9186c690f1b97fc37286c167c02cc5f796aef6302b6dc72a7f1cc010488",
+    "uretec": "8d773df61b4ed37b74be9d86fec40b3f36066c45397cc225774382563480c574"
+  },
+  "html": {
+    "yol": "android/app/src/main/assets/lisanslar/lisanslar.html",
+    "sha256": "b841c3c27c9b77d2e5ef981b1a7f72d6807b1c05a32ae4702cb090a4065af4d0",
+    "bayt": 858124
+  },
+  "sayim": {
+    "gomulu": 13,
+    "npm": 103,
+    "maven": 241,
+    "bildirim": 108
+  },
+  "npm": [
+    {
+      "ad": "@babel/runtime",
+      "surum": "7.28.4",
+      "lisans": "MIT",
+      "dizin": "node_modules/@babel/runtime",
+      "metinSha": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    },
+    {
+      "ad": "@d11/react-native-fast-image",
+      "surum": "8.13.0",
+      "lisans": "(MIT AND Apache-2.0)",
+      "dizin": "node_modules/@d11/react-native-fast-image",
+      "metinSha": "8bfcc36aeacfa47c7e67b6c795e037bd4e6bc83f4a479e833aafcfb6f1e82582"
+    },
+    {
+      "ad": "@gorhom/bottom-sheet",
+      "surum": "5.2.8",
+      "lisans": "MIT",
+      "dizin": "node_modules/@gorhom/bottom-sheet",
+      "metinSha": "4446bf7e04d5e620b0b2c958935317f61028fe446844cf9a6205e3878e13b934"
+    },
+    {
+      "ad": "@gorhom/portal",
+      "surum": "1.0.14",
+      "lisans": "MIT",
+      "dizin": "node_modules/@gorhom/portal",
+      "metinSha": "4446bf7e04d5e620b0b2c958935317f61028fe446844cf9a6205e3878e13b934"
+    },
+    {
+      "ad": "@hookform/resolvers",
+      "surum": "5.2.2",
+      "lisans": "MIT",
+      "dizin": "node_modules/@hookform/resolvers",
+      "metinSha": "e8eeb472f0a5889c2c51625b86a3f9b8630680adb9f49a125352e2e426392780"
+    },
+    {
+      "ad": "@iabtcf/core",
+      "surum": "1.5.6",
+      "lisans": "Apache-2.0",
+      "dizin": "node_modules/@iabtcf/core",
+      "metinSha": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "ad": "@react-native-async-storage/async-storage",
+      "surum": "2.2.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-native-async-storage/async-storage",
+      "metinSha": "212dbf14b113759356207347826f21ac3c81151943fdb89ce25da5dc6214831c"
+    },
+    {
+      "ad": "@react-native-community/blur",
+      "surum": "4.4.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-native-community/blur",
+      "metinSha": "70c1ad1d39f1bf2e22488d76001142647742105517b745459294d01ce2654d00"
+    },
+    {
+      "ad": "@react-native-community/checkbox",
+      "surum": "0.5.20",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-native-community/checkbox",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "@react-native-community/netinfo",
+      "surum": "11.4.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-native-community/netinfo",
+      "metinSha": "22a28f29cff8f5ecf9f463301d9c03b8245a2952ebae0bcab633fd654c0792fb"
+    },
+    {
+      "ad": "@react-native-firebase/app",
+      "surum": "23.7.0",
+      "lisans": "Apache-2.0",
+      "dizin": "node_modules/@react-native-firebase/app",
+      "metinSha": "ee8eb9aaab62cc99d7ab756a29d3016f3b80ae56be8cc25ae30af43515032f54"
+    },
+    {
+      "ad": "@react-native-firebase/auth",
+      "surum": "23.7.0",
+      "lisans": "Apache-2.0",
+      "dizin": "node_modules/@react-native-firebase/auth",
+      "metinSha": "9d1200165d417ce68417864b4f62ae7196686f4ca205975f8fe4cf311742b99a"
+    },
+    {
+      "ad": "@react-native-firebase/messaging",
+      "surum": "23.7.0",
+      "lisans": "Apache-2.0",
+      "dizin": "node_modules/@react-native-firebase/messaging",
+      "metinSha": "9d1200165d417ce68417864b4f62ae7196686f4ca205975f8fe4cf311742b99a"
+    },
+    {
+      "ad": "@react-native-firebase/storage",
+      "surum": "23.7.0",
+      "lisans": "Apache-2.0",
+      "dizin": "node_modules/@react-native-firebase/storage",
+      "metinSha": "9d1200165d417ce68417864b4f62ae7196686f4ca205975f8fe4cf311742b99a"
+    },
+    {
+      "ad": "@react-native-google-signin/google-signin",
+      "surum": "16.0.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-native-google-signin/google-signin",
+      "metinSha": "3680a16525f40f4115c71d7f229ed134afb6946e31ae2af83aa35ce0bc58d539"
+    },
+    {
+      "ad": "@react-native-masked-view/masked-view",
+      "surum": "0.3.2",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-native-masked-view/masked-view",
+      "metinSha": "22a28f29cff8f5ecf9f463301d9c03b8245a2952ebae0bcab633fd654c0792fb"
+    },
+    {
+      "ad": "@react-native/assets-registry",
+      "surum": "0.81.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-native/assets-registry",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "@react-native/js-polyfills",
+      "surum": "0.81.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-native/js-polyfills",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "@react-native/normalize-colors",
+      "surum": "0.81.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-native/normalize-colors",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "@react-native/virtualized-lists",
+      "surum": "0.81.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-native/virtualized-lists",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "@react-navigation/bottom-tabs",
+      "surum": "7.8.12",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-navigation/bottom-tabs",
+      "metinSha": "c3bc4b85acdbcfe7b2ffe3c986dcfc0cc98980c1b98154c87fa5a894acd9ac78"
+    },
+    {
+      "ad": "@react-navigation/core",
+      "surum": "7.13.6",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-navigation/core",
+      "metinSha": "c3bc4b85acdbcfe7b2ffe3c986dcfc0cc98980c1b98154c87fa5a894acd9ac78"
+    },
+    {
+      "ad": "react-is",
+      "surum": "19.2.3",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-navigation/core/node_modules/react-is",
+      "metinSha": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "ad": "@react-navigation/elements",
+      "surum": "2.9.2",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-navigation/elements",
+      "metinSha": "c3bc4b85acdbcfe7b2ffe3c986dcfc0cc98980c1b98154c87fa5a894acd9ac78"
+    },
+    {
+      "ad": "@react-navigation/native",
+      "surum": "7.1.25",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-navigation/native",
+      "metinSha": "c3bc4b85acdbcfe7b2ffe3c986dcfc0cc98980c1b98154c87fa5a894acd9ac78"
+    },
+    {
+      "ad": "@react-navigation/native-stack",
+      "surum": "7.8.6",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-navigation/native-stack",
+      "metinSha": "c3bc4b85acdbcfe7b2ffe3c986dcfc0cc98980c1b98154c87fa5a894acd9ac78"
+    },
+    {
+      "ad": "@react-navigation/routers",
+      "surum": "7.5.2",
+      "lisans": "MIT",
+      "dizin": "node_modules/@react-navigation/routers",
+      "metinSha": "c3bc4b85acdbcfe7b2ffe3c986dcfc0cc98980c1b98154c87fa5a894acd9ac78"
+    },
+    {
+      "ad": "@tanstack/query-core",
+      "surum": "5.90.12",
+      "lisans": "MIT",
+      "dizin": "node_modules/@tanstack/query-core",
+      "metinSha": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    },
+    {
+      "ad": "@tanstack/react-query",
+      "surum": "5.90.12",
+      "lisans": "MIT",
+      "dizin": "node_modules/@tanstack/react-query",
+      "metinSha": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    },
+    {
+      "ad": "abort-controller",
+      "surum": "3.0.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/abort-controller",
+      "metinSha": "dbbf03317f0101fed5643cd87ca80fb769e358fa4f428445bf2315deeb23a154"
+    },
+    {
+      "ad": "base64-js",
+      "surum": "1.5.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/base64-js",
+      "metinSha": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+    },
+    {
+      "ad": "buffer",
+      "surum": "5.7.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/buffer",
+      "metinSha": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
+    },
+    {
+      "ad": "color",
+      "surum": "4.2.3",
+      "lisans": "MIT",
+      "dizin": "node_modules/color",
+      "metinSha": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848"
+    },
+    {
+      "ad": "color-convert",
+      "surum": "2.0.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/color-convert",
+      "metinSha": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4"
+    },
+    {
+      "ad": "color-name",
+      "surum": "1.1.4",
+      "lisans": "MIT",
+      "dizin": "node_modules/color-name",
+      "metinSha": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2"
+    },
+    {
+      "ad": "color-string",
+      "surum": "1.9.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/color-string",
+      "metinSha": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10"
+    },
+    {
+      "ad": "dayjs",
+      "surum": "1.11.19",
+      "lisans": "MIT",
+      "dizin": "node_modules/dayjs",
+      "metinSha": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+    },
+    {
+      "ad": "decode-uri-component",
+      "surum": "0.2.2",
+      "lisans": "MIT",
+      "dizin": "node_modules/decode-uri-component",
+      "metinSha": "ed7a9a0f74e43951b2520efe1a4349cb9ed5f3dff0b0f268e2e51a4d38df7ea4"
+    },
+    {
+      "ad": "dequal",
+      "surum": "2.0.3",
+      "lisans": "MIT",
+      "dizin": "node_modules/dequal",
+      "metinSha": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae"
+    },
+    {
+      "ad": "escape-string-regexp",
+      "surum": "4.0.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/escape-string-regexp",
+      "metinSha": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    },
+    {
+      "ad": "event-target-shim",
+      "surum": "5.0.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/event-target-shim",
+      "metinSha": "97d87142793695cd73243de7258694abe85b3b6060fca7f247b0a2afa8219678"
+    },
+    {
+      "ad": "fast-deep-equal",
+      "surum": "3.1.3",
+      "lisans": "MIT",
+      "dizin": "node_modules/fast-deep-equal",
+      "metinSha": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+    },
+    {
+      "ad": "filter-obj",
+      "surum": "1.1.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/filter-obj",
+      "metinSha": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c"
+    },
+    {
+      "ad": "hoist-non-react-statics",
+      "surum": "3.3.2",
+      "lisans": "BSD-3-Clause",
+      "dizin": "node_modules/hoist-non-react-statics",
+      "metinSha": "eb32ff0ec52b6ea86e3d3e06c6ad1b68ee03798b6729af13919f6d5c14b368f3"
+    },
+    {
+      "ad": "html-parse-stringify",
+      "surum": "3.0.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/html-parse-stringify",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "i18next",
+      "surum": "25.7.3",
+      "lisans": "MIT",
+      "dizin": "node_modules/i18next",
+      "metinSha": "def56080ea8d5d30d11771d221d1c9e98f3942afb8c61dd6136be5e806c926d6"
+    },
+    {
+      "ad": "ieee754",
+      "surum": "1.2.1",
+      "lisans": "BSD-3-Clause",
+      "dizin": "node_modules/ieee754",
+      "metinSha": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+    },
+    {
+      "ad": "invariant",
+      "surum": "2.2.4",
+      "lisans": "MIT",
+      "dizin": "node_modules/invariant",
+      "metinSha": "f657f99d3fb9647db92628e96007aabb46e5f04f33e49999075aab8e250ca7ce"
+    },
+    {
+      "ad": "memoize-one",
+      "surum": "5.2.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/memoize-one",
+      "metinSha": "b1c501095de70182748cb8e8d97ac5577701a4ef3b755ba30d59fd87b24bdb0f"
+    },
+    {
+      "ad": "metro-runtime",
+      "surum": "0.83.3",
+      "lisans": "MIT",
+      "dizin": "node_modules/metro-runtime",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "nanoid",
+      "surum": "3.3.11",
+      "lisans": "MIT",
+      "dizin": "node_modules/nanoid",
+      "metinSha": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987"
+    },
+    {
+      "ad": "nullthrows",
+      "surum": "1.1.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/nullthrows",
+      "metinSha": "dd5f97aa25431e25fea6654f12f4ce167dc19b3148ab515cc271aa8efe6eb0be"
+    },
+    {
+      "ad": "promise",
+      "surum": "8.3.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/promise",
+      "metinSha": "5e733eb92ed0c571da3f27c5da203e0a9f975b4f96e7692c9fa3660ca54820ec"
+    },
+    {
+      "ad": "property-expr",
+      "surum": "2.0.6",
+      "lisans": "MIT",
+      "dizin": "node_modules/property-expr",
+      "metinSha": "89ae1a9d73f2eb3948e37c810309ccc04e5c2c81cb83618df6bb6429d73d9fc1"
+    },
+    {
+      "ad": "punycode",
+      "surum": "2.3.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/punycode",
+      "metinSha": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a"
+    },
+    {
+      "ad": "query-string",
+      "surum": "7.1.3",
+      "lisans": "MIT",
+      "dizin": "node_modules/query-string",
+      "metinSha": "846c2349412e40c3c33095b2903f6a311ef4b30ccd26c214044a2cdc24fdc5cc"
+    },
+    {
+      "ad": "react",
+      "surum": "19.1.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react",
+      "metinSha": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "ad": "react-freeze",
+      "surum": "1.0.4",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-freeze",
+      "metinSha": "19ba4296d3501ae3a71920bc9872a5c50ce94105bbf4c2a21d5172658cedd6ae"
+    },
+    {
+      "ad": "react-hook-form",
+      "surum": "7.68.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-hook-form",
+      "metinSha": "e8eeb472f0a5889c2c51625b86a3f9b8630680adb9f49a125352e2e426392780"
+    },
+    {
+      "ad": "react-i18next",
+      "surum": "15.7.4",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-i18next",
+      "metinSha": "95bdba2cfae72e5337ecc7ccc33154492e33a533549628e385d32d98d1642859"
+    },
+    {
+      "ad": "react-is",
+      "surum": "16.13.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-is",
+      "metinSha": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "ad": "react-native",
+      "surum": "0.81.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native",
+      "metinSha": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "ad": "react-native-awesome-slider",
+      "surum": "2.9.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-awesome-slider",
+      "metinSha": "a515b873178d904fa1abf2f9fc0f16d0ceea10de48cb096742b16b867870b871"
+    },
+    {
+      "ad": "react-native-confetti-cannon",
+      "surum": "1.5.2",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-confetti-cannon",
+      "metinSha": "6277742b56be665cf5880f13b356a66368cc5f23cf10c04c4de4a7b9535b7718"
+    },
+    {
+      "ad": "react-native-device-info",
+      "surum": "15.0.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-device-info",
+      "metinSha": "cafb8684abc149c02d821083eee8ab43cfd1ee491e6d14e503334541ce06ec5a"
+    },
+    {
+      "ad": "react-native-gesture-handler",
+      "surum": "2.29.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-gesture-handler",
+      "metinSha": "f1ae22eddd3a96c3b7b8a494ef03749ae6a1e19574bacc9c195d83c916de09e2"
+    },
+    {
+      "ad": "react-native-google-mobile-ads",
+      "surum": "16.3.0",
+      "lisans": "Apache-2.0",
+      "dizin": "node_modules/react-native-google-mobile-ads",
+      "metinSha": "7ceae69c9b78f23c0d551cb63ca204e4b8f028a7621f148dd8ec3be0859f74e0"
+    },
+    {
+      "ad": "react-native-haptic-feedback",
+      "surum": "2.3.3",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-haptic-feedback",
+      "metinSha": "14108381dff7a883947a46c1a28e524db6464cf0f39e31768d67f47bc28e0983"
+    },
+    {
+      "ad": "react-native-iap",
+      "surum": "14.5.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-iap",
+      "metinSha": "df10e59cec2dfe16920bcffeba1d50b00e380f568e34fc0a298fe505f8d780c8"
+    },
+    {
+      "ad": "react-native-is-edge-to-edge",
+      "surum": "1.2.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-is-edge-to-edge",
+      "metinSha": "4efb635cc4fd67f738ce2af65f8b73514ee338d0d201b836ab3a823cfda771d1"
+    },
+    {
+      "ad": "react-native-linear-gradient",
+      "surum": "2.8.3",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-linear-gradient",
+      "metinSha": "6e25cc53807b75564774ac22ef5fe9ac418dfd9c6640049864e0c2c3c00b2891"
+    },
+    {
+      "ad": "react-native-localize",
+      "surum": "3.6.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-localize",
+      "metinSha": "5ec62734837a0ba261b6b12b801a415e6041a2d298d7175b350ab37797a171ca"
+    },
+    {
+      "ad": "react-native-nitro-modules",
+      "surum": "0.31.10",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-nitro-modules",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "react-native-notify-kit",
+      "surum": "10.8.0",
+      "lisans": "Apache-2.0",
+      "dizin": "node_modules/react-native-notify-kit",
+      "metinSha": "6da058a052e0700887d012271ef92a7fb34fbaddff78fdb321c8a5ae2d01e69e"
+    },
+    {
+      "ad": "react-native-otp-entry",
+      "surum": "1.8.5",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-otp-entry",
+      "metinSha": "07bd15cd9ea97eb3750b5b72ba1a04c8166db377d42b181af96ee8e98cbb1de8"
+    },
+    {
+      "ad": "react-native-reanimated",
+      "surum": "4.2.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-reanimated",
+      "metinSha": "f1ae22eddd3a96c3b7b8a494ef03749ae6a1e19574bacc9c195d83c916de09e2"
+    },
+    {
+      "ad": "react-native-restart",
+      "surum": "0.0.27",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-restart",
+      "metinSha": "75f2e47f97d2cc545d0af74cce1b5397fddd26f37c881983c70003bff5ded90b"
+    },
+    {
+      "ad": "react-native-safe-area-context",
+      "surum": "5.6.2",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-safe-area-context",
+      "metinSha": "f5c7a4d527258e11fdfe3d84eb73cd14fe6d64224ef051e59f6ee21fe378800c"
+    },
+    {
+      "ad": "react-native-screens",
+      "surum": "4.18.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-screens",
+      "metinSha": "95b52e497653b738fd50e4bd3a8197dc41593c63129acb4f8069dbf49530ef82"
+    },
+    {
+      "ad": "react-native-svg",
+      "surum": "15.15.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-svg",
+      "metinSha": "1bc2aa7dad15097cd71308d9ae013ff14d11a84357b170c1554f4035fb8a3acb"
+    },
+    {
+      "ad": "react-native-url-polyfill",
+      "surum": "3.0.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-url-polyfill",
+      "metinSha": "44c9dad53093c40f55d0de5faf29797074d7c72003d158fff6bb6a69ba3a13dc"
+    },
+    {
+      "ad": "react-native-video",
+      "surum": "6.18.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-video",
+      "metinSha": "ea8d477b1b8e22629223736e7247350495b1549cb3acf061483aabd010a94ea8"
+    },
+    {
+      "ad": "react-native-webview",
+      "surum": "13.16.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-webview",
+      "metinSha": "22a28f29cff8f5ecf9f463301d9c03b8245a2952ebae0bcab633fd654c0792fb"
+    },
+    {
+      "ad": "react-native-worklets",
+      "surum": "0.7.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/react-native-worklets",
+      "metinSha": "92c22d327a6644efda43527bfa6f136f4382359f40bc288eda0764f67be9c269"
+    },
+    {
+      "ad": "regenerator-runtime",
+      "surum": "0.13.11",
+      "lisans": "MIT",
+      "dizin": "node_modules/regenerator-runtime",
+      "metinSha": "51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd"
+    },
+    {
+      "ad": "scheduler",
+      "surum": "0.26.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/scheduler",
+      "metinSha": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "ad": "simple-swizzle",
+      "surum": "0.2.4",
+      "lisans": "MIT",
+      "dizin": "node_modules/simple-swizzle",
+      "metinSha": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973"
+    },
+    {
+      "ad": "is-arrayish",
+      "surum": "0.3.4",
+      "lisans": "MIT",
+      "dizin": "node_modules/simple-swizzle/node_modules/is-arrayish",
+      "metinSha": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1"
+    },
+    {
+      "ad": "split-on-first",
+      "surum": "1.1.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/split-on-first",
+      "metinSha": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+    },
+    {
+      "ad": "stacktrace-parser",
+      "surum": "0.1.11",
+      "lisans": "MIT",
+      "dizin": "node_modules/stacktrace-parser",
+      "metinSha": "e1898814043cb5500483d9c8517edda824b352f696d35e5043fcfb537c221531"
+    },
+    {
+      "ad": "strict-uri-encode",
+      "surum": "2.0.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/strict-uri-encode",
+      "metinSha": "e6fdf7ac2af533b4436d99aa75df32aa78690510f7d68a3e73e8576967298d2f"
+    },
+    {
+      "ad": "tiny-case",
+      "surum": "1.0.3",
+      "lisans": "MIT",
+      "dizin": "node_modules/tiny-case",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "toposort",
+      "surum": "2.0.2",
+      "lisans": "MIT",
+      "dizin": "node_modules/toposort",
+      "metinSha": "0e15c200e47c53a384aa01271398af2f43df40332061b8c0be1907cb9e61e8d2"
+    },
+    {
+      "ad": "use-deep-compare-effect",
+      "surum": "1.8.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/use-deep-compare-effect",
+      "metinSha": "bfa09d57d1de35570dfd7b14e1dc3f5af860728b76bdf79d8c50c5e505eef4f2"
+    },
+    {
+      "ad": "use-latest-callback",
+      "surum": "0.2.6",
+      "lisans": "MIT",
+      "dizin": "node_modules/use-latest-callback",
+      "metinSha": "29de249ac0cee0d56924ff07bdabc8f708ad58432c7a357f6065000c49b12e11"
+    },
+    {
+      "ad": "use-sync-external-store",
+      "surum": "1.6.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/use-sync-external-store",
+      "metinSha": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "ad": "void-elements",
+      "surum": "3.1.0",
+      "lisans": "MIT",
+      "dizin": "node_modules/void-elements",
+      "metinSha": "405a272eaef556691ad7dda96db3237c9544afe18725842a1a5b3ec308960222"
+    },
+    {
+      "ad": "warn-once",
+      "surum": "0.1.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/warn-once",
+      "metinSha": "f9a72660f8b9b8a9ae3773ecaab64f61d1412a4f1c9eb945e455d22608fdc348"
+    },
+    {
+      "ad": "webidl-conversions",
+      "surum": "5.0.0",
+      "lisans": "BSD-2-Clause",
+      "dizin": "node_modules/webidl-conversions",
+      "metinSha": "a889cc4dbee2ae172c179856b25d75b0b7a5a136e1b97109b9b590b2ff1a879c"
+    },
+    {
+      "ad": "whatwg-fetch",
+      "surum": "3.6.20",
+      "lisans": "MIT",
+      "dizin": "node_modules/whatwg-fetch",
+      "metinSha": "c887d1c97797646dbb216925ab44a93c6b3e7f03bbe6ef6e0f92b8b8ade63014"
+    },
+    {
+      "ad": "whatwg-url-without-unicode",
+      "surum": "8.0.0-3",
+      "lisans": "MIT",
+      "dizin": "node_modules/whatwg-url-without-unicode",
+      "metinSha": "6b7a1792144374d84dc5ed3655b8bbe2754d06f4f1f64a9fb8b9de2d6f448b85"
+    },
+    {
+      "ad": "yup",
+      "surum": "1.7.1",
+      "lisans": "MIT",
+      "dizin": "node_modules/yup",
+      "metinSha": "89ae1a9d73f2eb3948e37c810309ccc04e5c2c81cb83618df6bb6429d73d9fc1"
+    },
+    {
+      "ad": "zustand",
+      "surum": "5.0.9",
+      "lisans": "MIT",
+      "dizin": "node_modules/zustand",
+      "metinSha": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417"
+    }
+  ],
+  "maven": [
+    {
+      "ad": "androidx.activity:activity-ktx",
+      "surum": "1.9.3",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.activity:activity",
+      "surum": "1.9.3",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.annotation:annotation-experimental",
+      "surum": "1.5.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.annotation:annotation-jvm",
+      "surum": "1.9.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.annotation:annotation",
+      "surum": "1.9.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.appcompat:appcompat-resources",
+      "surum": "1.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.appcompat:appcompat",
+      "surum": "1.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.arch.core:core-common",
+      "surum": "2.2.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.arch.core:core-runtime",
+      "surum": "2.2.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.autofill:autofill",
+      "surum": "1.1.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.browser:browser",
+      "surum": "1.8.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.cardview:cardview",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.collection:collection-jvm",
+      "surum": "1.5.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.collection:collection-ktx",
+      "surum": "1.5.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.collection:collection",
+      "surum": "1.5.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.runtime:runtime-android",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.runtime:runtime-saveable-android",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.runtime:runtime-saveable",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.runtime:runtime",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-android",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-geometry-android",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-geometry",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-graphics-android",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-graphics",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-text-android",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-text",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-unit-android",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-unit",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-util-android",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui-util",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.compose.ui:ui",
+      "surum": "1.6.8",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.concurrent:concurrent-futures-ktx",
+      "surum": "1.1.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.concurrent:concurrent-futures",
+      "surum": "1.1.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.constraintlayout:constraintlayout-solver",
+      "surum": "2.0.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.constraintlayout:constraintlayout",
+      "surum": "2.0.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.coordinatorlayout:coordinatorlayout",
+      "surum": "1.2.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.core:core-ktx",
+      "surum": "1.16.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.core:core-viewtree",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.core:core",
+      "surum": "1.16.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.credentials:credentials-play-services-auth",
+      "surum": "1.2.0-rc01",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.credentials:credentials",
+      "surum": "1.2.0-rc01",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.cursoradapter:cursoradapter",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.customview:customview-poolingcontainer",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.customview:customview",
+      "surum": "1.1.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore-android",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore-core-android",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore-core-okio-jvm",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore-core-okio",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore-core",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore-preferences-android",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore-preferences-core-android",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore-preferences-core",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore-preferences-external-protobuf",
+      "surum": "1.1.7",
+      "lisans": "BSD-3-Clause"
+    },
+    {
+      "ad": "androidx.datastore:datastore-preferences-proto",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore-preferences",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.datastore:datastore",
+      "surum": "1.1.7",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.documentfile:documentfile",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.drawerlayout:drawerlayout",
+      "surum": "1.1.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.dynamicanimation:dynamicanimation",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.emoji2:emoji2-views-helper",
+      "surum": "1.3.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.emoji2:emoji2",
+      "surum": "1.3.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.exifinterface:exifinterface",
+      "surum": "1.3.6",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.fragment:fragment-ktx",
+      "surum": "1.6.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.fragment:fragment",
+      "surum": "1.6.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.interpolator:interpolator",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.legacy:legacy-support-core-utils",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-common",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-livedata-core-ktx",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-livedata-core",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-livedata",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-process",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-runtime-ktx",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-runtime",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-service",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-viewmodel-ktx",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.lifecycle:lifecycle-viewmodel",
+      "surum": "2.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.loader:loader",
+      "surum": "1.1.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.localbroadcastmanager:localbroadcastmanager",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-common",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-container",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-database",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-datasource-okhttp",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-datasource",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-decoder",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-exoplayer-dash",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-exoplayer-hls",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-exoplayer-smoothstreaming",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-exoplayer",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-extractor",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-session",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media3:media3-ui",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.media:media",
+      "surum": "1.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.print:print",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.privacysandbox.ads:ads-adservices-java",
+      "surum": "1.0.0-beta05",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.privacysandbox.ads:ads-adservices",
+      "surum": "1.0.0-beta05",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.profileinstaller:profileinstaller",
+      "surum": "1.4.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.recyclerview:recyclerview",
+      "surum": "1.3.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.resourceinspection:resourceinspection-annotation",
+      "surum": "1.0.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.room:room-common-jvm",
+      "surum": "2.8.4",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.room:room-common",
+      "surum": "2.8.4",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.room:room-runtime-android",
+      "surum": "2.8.4",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.room:room-runtime",
+      "surum": "2.8.4",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.savedstate:savedstate-ktx",
+      "surum": "1.2.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.savedstate:savedstate",
+      "surum": "1.2.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.sqlite:sqlite-android",
+      "surum": "2.6.2",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.sqlite:sqlite-framework-android",
+      "surum": "2.6.2",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.sqlite:sqlite-framework",
+      "surum": "2.6.2",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.sqlite:sqlite",
+      "surum": "2.6.2",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.startup:startup-runtime",
+      "surum": "1.1.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.swiperefreshlayout:swiperefreshlayout",
+      "surum": "1.1.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.tracing:tracing-ktx",
+      "surum": "1.2.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.tracing:tracing",
+      "surum": "1.2.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.transition:transition",
+      "surum": "1.5.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.vectordrawable:vectordrawable-animated",
+      "surum": "1.1.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.vectordrawable:vectordrawable",
+      "surum": "1.1.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.versionedparcelable:versionedparcelable",
+      "surum": "1.1.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.viewpager2:viewpager2",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.viewpager:viewpager",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.webkit:webkit",
+      "surum": "1.14.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "androidx.work:work-runtime",
+      "surum": "2.11.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.android.billingclient:billing-ktx",
+      "surum": "8.0.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.android.billingclient:billing",
+      "surum": "8.0.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.android.installreferrer:installreferrer",
+      "surum": "1.1.2",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.caverock:androidsvg",
+      "surum": "1.4",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.facebook.fbjni:fbjni",
+      "surum": "0.7.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.facebook.fresco:drawee",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:fbcore",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:fresco",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:imagepipeline-base",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:imagepipeline-native",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:imagepipeline-okhttp3",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:imagepipeline",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:memory-type-ashmem",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:memory-type-java",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:memory-type-native",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:middleware",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:nativeimagefilters",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:nativeimagetranscoder",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:soloader",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:ui-common",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:ui-core",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:urimod",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.fresco:vito-source",
+      "surum": "3.6.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.infer.annotation:infer-annotation",
+      "surum": "0.18.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.react:hermes-android",
+      "surum": "0.81.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.react:react-android",
+      "surum": "0.81.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.facebook.soloader:annotation",
+      "surum": "0.12.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.facebook.soloader:nativeloader",
+      "surum": "0.12.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.facebook.soloader:soloader",
+      "surum": "0.12.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.facebook.yoga:proguard-annotations",
+      "surum": "1.19.0",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "com.github.bumptech.glide:annotations",
+      "surum": "4.16.0",
+      "lisans": "BSD-2-Clause / Apache-2.0"
+    },
+    {
+      "ad": "com.github.bumptech.glide:avif-integration",
+      "surum": "4.16.0",
+      "lisans": "BSD-2-Clause / Apache-2.0"
+    },
+    {
+      "ad": "com.github.bumptech.glide:disklrucache",
+      "surum": "4.16.0",
+      "lisans": "BSD-2-Clause / Apache-2.0"
+    },
+    {
+      "ad": "com.github.bumptech.glide:gifdecoder",
+      "surum": "4.16.0",
+      "lisans": "BSD-2-Clause / Apache-2.0"
+    },
+    {
+      "ad": "com.github.bumptech.glide:glide",
+      "surum": "4.16.0",
+      "lisans": "BSD-2-Clause / Apache-2.0"
+    },
+    {
+      "ad": "com.github.bumptech.glide:okhttp3-integration",
+      "surum": "4.16.0",
+      "lisans": "BSD-2-Clause / Apache-2.0"
+    },
+    {
+      "ad": "com.github.penfeizhou.android.animation:apng",
+      "surum": "3.0.5",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.github.penfeizhou.android.animation:avif",
+      "surum": "3.0.5",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.github.penfeizhou.android.animation:awebp",
+      "surum": "3.0.5",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.github.penfeizhou.android.animation:frameanimation",
+      "surum": "3.0.5",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.github.penfeizhou.android.animation:gif",
+      "surum": "3.0.5",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.github.penfeizhou.android.animation:glide-plugin",
+      "surum": "3.0.5",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.github.zjupure:webpdecoder",
+      "surum": "2.7.4.16.0",
+      "lisans": "BSD-2-Clause / Apache-2.0"
+    },
+    {
+      "ad": "com.google.android.datatransport:transport-api",
+      "surum": "3.1.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.android.datatransport:transport-backend-cct",
+      "surum": "3.1.9",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.android.datatransport:transport-runtime",
+      "surum": "3.1.9",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-ads-api",
+      "surum": "25.0.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-ads-identifier",
+      "surum": "18.0.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-ads",
+      "surum": "25.0.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-appset",
+      "surum": "16.0.1",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-auth-api-phone",
+      "surum": "18.0.2",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-auth-base",
+      "surum": "18.0.10",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-auth",
+      "surum": "21.4.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-base",
+      "surum": "18.5.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-basement",
+      "surum": "18.9.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-cloud-messaging",
+      "surum": "17.2.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-fido",
+      "surum": "20.1.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-location",
+      "surum": "19.0.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-measurement-base",
+      "surum": "20.1.2",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-measurement-sdk-api",
+      "surum": "20.1.2",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-places-placereport",
+      "surum": "17.0.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-stats",
+      "surum": "17.0.2",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.gms:play-services-tasks",
+      "surum": "18.2.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.libraries.identity.googleid:googleid",
+      "surum": "1.1.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.material:material",
+      "surum": "1.12.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.android.play:core-common",
+      "surum": "2.0.3",
+      "lisans": "Play Core Software Development Kit Terms of Service"
+    },
+    {
+      "ad": "com.google.android.play:integrity",
+      "surum": "1.3.0",
+      "lisans": "Play Integrity API Terms of Service"
+    },
+    {
+      "ad": "com.google.android.recaptcha:recaptcha",
+      "surum": "18.6.1",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.android.ump:user-messaging-platform",
+      "surum": "4.0.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.code.findbugs:jsr305",
+      "surum": "3.0.2",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.code.gson:gson",
+      "surum": "2.10.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.errorprone:error_prone_annotations",
+      "surum": "2.41.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-annotations",
+      "surum": "17.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-appcheck-interop",
+      "surum": "17.1.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-appcheck",
+      "surum": "19.0.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-auth-interop",
+      "surum": "20.0.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.firebase:firebase-auth",
+      "surum": "24.0.1",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.firebase:firebase-bom",
+      "surum": "34.6.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-common",
+      "surum": "22.0.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-components",
+      "surum": "19.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-datatransport",
+      "surum": "18.2.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-encoders-json",
+      "surum": "18.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-encoders-proto",
+      "surum": "16.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-encoders",
+      "surum": "17.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-iid-interop",
+      "surum": "17.1.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.firebase:firebase-installations-interop",
+      "surum": "17.1.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-installations",
+      "surum": "19.0.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-measurement-connector",
+      "surum": "19.0.0",
+      "lisans": "Android Software Development Kit License"
+    },
+    {
+      "ad": "com.google.firebase:firebase-messaging",
+      "surum": "25.0.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.firebase:firebase-storage",
+      "surum": "22.0.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.guava:failureaccess",
+      "surum": "1.0.3",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.guava:guava",
+      "surum": "33.5.0-android",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.guava:listenablefuture",
+      "surum": "9999.0-empty-to-avoid-conflict-with-guava",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.google.j2objc:j2objc-annotations",
+      "surum": "3.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.jakewharton:process-phoenix",
+      "surum": "2.1.2",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.parse.bolts:bolts-tasks",
+      "surum": "1.4.0",
+      "lisans": "BSD-3-Clause"
+    },
+    {
+      "ad": "com.squareup.okhttp3:okhttp-urlconnection",
+      "surum": "4.9.2",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.squareup.okhttp3:okhttp",
+      "surum": "4.12.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.squareup.okio:okio-jvm",
+      "surum": "3.6.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "com.squareup.okio:okio",
+      "surum": "3.6.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "io.github.hyochan.openiap:openiap-google",
+      "surum": "1.3.10",
+      "lisans": "MIT"
+    },
+    {
+      "ad": "javax.inject:javax.inject",
+      "surum": "1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.aomedia.avif.android:avif",
+      "surum": "1.1.1.14d8e3c4",
+      "lisans": "BSD-2-Clause"
+    },
+    {
+      "ad": "org.greenrobot:eventbus-java",
+      "surum": "3.3.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.greenrobot:eventbus",
+      "surum": "3.3.1",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlin:kotlin-android-extensions-runtime",
+      "surum": "1.9.22",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlin:kotlin-annotations-jvm",
+      "surum": "1.3.72",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlin:kotlin-bom",
+      "surum": "1.8.22",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlin:kotlin-parcelize-runtime",
+      "surum": "1.9.22",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "surum": "2.1.20",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "surum": "1.9.10",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "surum": "1.9.10",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlin:kotlin-stdlib",
+      "surum": "2.1.20",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+      "surum": "1.9.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlinx:kotlinx-coroutines-bom",
+      "surum": "1.9.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+      "surum": "1.9.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+      "surum": "1.9.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains.kotlinx:kotlinx-coroutines-play-services",
+      "surum": "1.9.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jetbrains:annotations",
+      "surum": "23.0.0",
+      "lisans": "Apache-2.0"
+    },
+    {
+      "ad": "org.jspecify:jspecify",
+      "surum": "1.0.0",
+      "lisans": "Apache-2.0"
+    }
+  ]
+}

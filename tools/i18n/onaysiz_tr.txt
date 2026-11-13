@@ -170,3 +170,7 @@
 # Orkestra kararıyla yeni değerle defterde kalır → onay 75 (BEKLENEN_369_L4).
 # Onay 75 (DENETIM-TR-ONAY-75-RELIC-2026-10-22 §A, başka göz; KARAR 81 c): 2/2 ONAY (tally.channel · the-long-wall) → silindi;
 # onaysiz_369.py ONAY_369_L4 beş satır (unvan_369 U12 ters kural). Blok 369 satırı 0; kalan 73 = Blok 364 cüzdan satırları (dokunulmadı).
+# X151 (2026-11-13, orkestra ba8dd763 «ilerle»; Onay 278): açık kaynak lisansları sayfası — başlık + tek giriş cümlesi.
+# Yazan X151 → onay başka göz (DENETIM-TR-ONAY-278). Lisans metinleri İngilizce kalır (çevrilmez).
+settingsScreen.legal.licenses	"Açık Kaynak Lisansları"
+openSourceLicenses.intro	"Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif bildirimi aşağıda yer alır."

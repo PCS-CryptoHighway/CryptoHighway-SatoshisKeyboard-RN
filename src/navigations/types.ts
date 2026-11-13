@@ -10,6 +10,7 @@ export type RootStackParamList = {
   UpdateRequired: undefined;
   TermsOfUse: undefined;
   PrivacyPolicy: undefined;
+  OpenSourceLicenses: undefined;
 };
 
 export type SignalManagementStackParamList = {

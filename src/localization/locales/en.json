@@ -788,7 +788,8 @@
     "legal": {
       "title": "Privacy and Policies",
       "privacy": "Privacy Policy",
-      "terms": "Terms of Use"
+      "terms": "Terms of Use",
+      "licenses": "Open Source Licenses"
     },
     "about": {
       "title": "About",
@@ -1326,6 +1327,9 @@
         "content": "For support, questions, or complaints regarding the App or these Terms:\n\nCompany: PCS YAZILIM ORGANIZASYON LİMİTED ŞİRKETİ\nEmail: support@cryptohighway.app\nWebsite: https://cryptohighway.app\nAddress: HALKALI MERKEZ MAH. HALKALI CAD. NO:281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
       }
     ]
+  },
+  "openSourceLicenses": {
+    "intro": "This app includes open-source software. Each component's license and copyright notice is listed below."
   },
   "privacyPolicy": {
     "screenTitle": "Privacy Policy",
