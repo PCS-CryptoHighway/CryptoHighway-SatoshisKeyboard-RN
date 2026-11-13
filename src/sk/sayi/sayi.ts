@@ -58,16 +58,19 @@ export const sayiMetni = (n: number, dil: SayiDili, hane: Hane = {}, isaretli = 
   return isaret + grupla(tam, binlik) + (kesir ? ondalik + kesir : '');
 };
 
-/** Prototip `priceDigits` (iOS `SKSanalDolar.fiyatBasamagi`): ≥ 1000 → 2 · ≥ 1 → 3 · ≥ 0,01 → 5 · altı 8. */
+/**
+ * Prototip `priceDigits` (iOS `SKSanalDolar.fiyatBasamagi`): ≥ 1 → 2 · ≥ 0,01 → 5 · altı 8.
+ * KARAR 154 (a): 1–1000 bandı 3 → 2 hane (`$80.770` binlik gibi okunuyordu; SOL adımı 0,01).
+ */
 export const fiyatBasamagi = (fiyat: number): number => {
   const p = Math.abs(fiyat);
   if (p >= 1000) return 2;
-  if (p >= 1) return 3;
+  if (p >= 1) return 2;
   if (p >= 0.01) return 5;
   return 8;
 };
 
-/** Piyasa fiyatının SAYISI (`$` yok): EN `81,108.11` · `101.190` · TR `81.108,11` · `101,190`. */
+/** Piyasa fiyatının SAYISI (`$` yok): EN `81,108.11` · `101.19` · TR `81.108,11` · `101,19`. */
 export const fiyatSayisi = (fiyat: number, dil: SayiDili): string => {
   const b = fiyatBasamagi(fiyat);
   return sayiMetni(fiyat, dil, { min: b, max: b });
@@ -202,4 +205,4 @@ export const kisaSayiMetni = (n: number, dil: SayiDili): string => {
 export const EKSEN_JS = String.raw`function(n,h,b,o){if(!isFinite(n))return '—';var s=Math.abs(n).toFixed(h).split('.');var k=s[1]||'';var z=/^0*$/.test(s[0]+k);return (n<0&&!z?'-':'')+s[0].replace(/\B(?=(\d{3})+(?!\d))/g,b)+(k?o+k:'');}`;
 
 /** `fiyatBasamagi`in WebView metni (`var BASAMAK = …;`). */
-export const BASAMAK_JS = String.raw`function(f){var p=Math.abs(f);return p>=1000?2:p>=1?3:p>=0.01?5:8;}`;
+export const BASAMAK_JS = String.raw`function(f){var p=Math.abs(f);return p>=1000?2:p>=1?2:p>=0.01?5:8;}`;

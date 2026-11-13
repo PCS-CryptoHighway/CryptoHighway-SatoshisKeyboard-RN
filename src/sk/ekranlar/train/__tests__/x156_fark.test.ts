@@ -38,7 +38,7 @@ describe('F2 P04 uzaklık doları', () => {
     expect(uzaklikDolari({ uzaklik: { fiyat: 1500 }, y0: 63000 }, 'tr')).toBe('$1.500,00');
     expect(uzaklikDolari({ uzaklik: { fiyat: 900 }, y0: 65500 }, 'tr')).toBe('$900,00');
     expect(uzaklikDolari({ uzaklik: { fiyat: 900 }, y0: 65500 }, 'en')).toBe('$900.00');
-    expect(uzaklikDolari({ uzaklik: { fiyat: 0.5 }, y0: 101 }, 'en')).toBe('$0.500');
+    expect(uzaklikDolari({ uzaklik: { fiyat: 0.5 }, y0: 101 }, 'en')).toBe('$0.50');
     expect(uzaklikDolari({ uzaklik: null, y0: 65500 }, 'en')).toBe('—');
   });
 });

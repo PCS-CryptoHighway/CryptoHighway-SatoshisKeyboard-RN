@@ -176,9 +176,9 @@ describe('K3 · biçim (iOS SKSanalDolar)', () => {
     expect(yuzde(0, 'en')).toBe('0.00%'); // sıfır işaretsiz (eski kopya `+0.00%` basıyordu)
     expect(fiyat(81234.567, 'en')).toBe('$81,234.57');
     expect(fiyat(81234.567, 'tr')).toBe('$81.234,57');
-    expect(fiyat(1.23456, 'tr')).toBe('$1,235');
+    expect(fiyat(1.23456, 'tr')).toBe('$1,23');
     expect(fiyat(0.332109, 'en')).toBe('$0.33211');
-    expect(fiyat(-150, 'tr')).toBe('-$150,000');
+    expect(fiyat(-150, 'tr')).toBe('-$150,00');
   });
   it('kaldıraç · kademe · klavye adı · zaman · girdi', () => {
     expect(kaldiracYazisi(1, 'en')).toBe('1.0x');
