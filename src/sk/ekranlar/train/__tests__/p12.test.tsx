@@ -156,6 +156,12 @@ describe('L1 karne = iOS sk_p12_karne_guard kâhini', () => {
     expect(S.defter({ n: 0 }, { hedef: 1e9, acik: false, girisMs: null, simdiMs: 0 }).satirlar).toHaveLength(100);
     expect(S.defter({ n: 1, kalan: 1, void: 2 }, { hedef: 2, acik: false, girisMs: null, simdiMs: 0 }).altSatir).toBe('1 round left. The ledger keeps your rounds across days. VOID: 2');
     expect(S.ayna({ n: 2, hw: 0, hl: 0, w: 1.5, l: -1 }, 10, null)).toMatchObject({ cubuk: [0, 0], kazancSayisi: '—', kayipSayisi: '—' });
+    // açık satır sunucunun n'inden (VOID sıra harcar): n = 4, gelen kapanış 3 → açık satır 5.
+    expect(S.defter({ n: 4, turlar: [{ i: 1 }, { i: 2 }, { i: 3 }] }, { hedef: 10, acik: true, girisMs: null, simdiMs: 0 }).satirlar.findIndex(x => x.acik) + 1).toBe(5);
+    // bekleme yalnız sefer sürerken, cümle yokken, hedef varken.
+    expect([S.bekleme({ seferAcik: false, karne: {}, bitenTur: 3, hedef: 10 }), S.bekleme({ seferAcik: true, karne: { cumle: [{}] }, bitenTur: 3, hedef: 10 }), S.bekleme({ seferAcik: true, karne: {}, bitenTur: 3, hedef: null })]).toEqual([null, null, null]);
+    // «sonrası» çözüldü ama çıkış fiyatı yok → uydurma satır yok.
+    expect(S.sonTur({ i: 1, res: 'HAND', cikis: null, sonra: 'TP', sonraMs: 5 }, 1)).toEqual({ tur: 'yok' });
   });
   it('X198 (bilinçli sapma): sente yuvarlanan ücret «$0.00» zarar rengi ALMAZ', () => {
     dilde('en');
