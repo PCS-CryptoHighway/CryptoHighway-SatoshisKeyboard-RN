@@ -7,7 +7,7 @@
  * Alan adı **`pcs`**. 1.3 istemcisi `pnl` okuyordu; Server o adı hiç göndermedi → satır hiç yazılmıyordu (Ö6).
  * `pnl` yalnız eski yük için ikinci kaynaktır. `asOf` fiyatın anıdır (tik `meta.ts`), sunucu saati değil;
  * okunamazsa YOK sayılır (K3: sayı aynen, yaş satırı yok). `sk1` = kare `rulesVersion: 'SK_1'` taşıyor
- * (CH_13 kapısı: etiketsiz kare satıra yazılmaz — `canliPnlKaresiYazilir`). Okunamayan yük `null` (okunamadı ≠ 0).
+ * (CH_13 kapısı, KARAR 156: etiketsiz kare satıra yazılmaz — `canliPnlKaresiYazilir`). Okunamayan yük `null` (okunamadı ≠ 0).
  */
 export type PnlTeli = { positionId: string; pnl: number; sk1: boolean; asOf?: number };
 
@@ -39,9 +39,10 @@ export const pnlFromWire = (yuk: unknown): PnlTeli | null => {
 };
 
 /**
- * CH_13 KAPISI (orkestra Ek karar 11-13 · KUYRUK X185): WS `pnlUpdate` satıra YALNIZ SK_1 karesiyse yazılır.
- * Etiketsiz (CH_13 worker) kare bugünkü gibi YAZILMAZ — çözücü `pcs`ye dönünce Classic satırı ilk kez Server'ın
- * `payable(calculatePnL)` değerini alırdı; bu, ölçülmemiş bir Classic davranış değişikliğidir (iki yazar titreşebilir).
+ * CH_13 KAPISI — ÜRÜN KURALI (DERSLER KARAR 156, X185): WS `pnlUpdate` satıra YALNIZ SK_1 karesiyse yazılır.
+ * `rulesVersion`suz / CH_13 (worker) kare Classic satırını YAZMAZ; satırın tek yazarı istemci kural yoludur. Formül
+ * aynıdır, ama kare ≤ 5 sn eski aynı sayıyı yaşsız (`asOf` yok) getirir ve iki yazar titreşir (60.00 → 50.00 → 60.00);
+ * 1.3'te de bu yol hiç çalışmadı (App Store davranışı). Yeniden açılma yalnız KARAR 156 (d) koşuluyla.
  */
 export const canliPnlKaresiYazilir = (t: PnlTeli): boolean => t.sk1;
 

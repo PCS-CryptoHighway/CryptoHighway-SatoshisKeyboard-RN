@@ -522,3 +522,78 @@ describe('455 · satır tek evden, SK_1 istemcide hesaplanmaz', () => {
     birak();
   });
 });
+
+/**
+ * X185-r · DERSLER KARAR 156 — Classic (CH_13) satırının TEK yazarı istemci kural yoludur. Worker'ın `pcs`
+ * karesi (`rulesVersion`suz ya da `CH_13`) satırı YAZMAZ; SK_1 karesi yazar. Kapı (`PnLFeedHandler` →
+ * `canliPnlKaresiYazilir`) geçici değil, ÜRÜN KURALIDIR: iki yazar ≤ 5 sn eski aynı sayıyı yaşsız getirip
+ * titreşirdi (60.00 → 50.00 → 60.00). Yeniden açılma yalnız KARAR 156 (d) koşuluyla.
+ */
+describe('X185 · CH_13 karesi Classic satırını yazmaz (KARAR 156, ürün kuralı)', () => {
+  const sonlar: Record<string, SatirPnl> = {};
+  const Satir = (p: { id: string; rulesVersion?: string; pnlUsd: string }) => {
+    sonlar[p.id] = useSatirPnl({
+      positionId: p.id,
+      symbol: 'BTC',
+      entryPrice: 100,
+      leverage: 5,
+      side: 'LONG',
+      sizeUsd: 5000,
+      pnlUsd: p.pnlUsd,
+      rulesVersion: p.rulesVersion,
+    });
+    return null;
+  };
+
+  it('uçtan uca: `rulesVersion`suz / CH_13 / dizi kare → Classic satırı istemci hesabında kalır, kayda bile girmez; SK_1 karesi SK_1 satırını yazar', () => {
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    act(() => {
+      r = ReactTestRenderer.create(
+        <>
+          <PnLFeedHandler />
+          <Satir id="x185-ch13" rulesVersion="CH_13" pnlUsd="0" />
+          <Satir id="x185-surumsuz" pnlUsd="0" />
+          <Satir id="x185-sk1" rulesVersion="SK_1" pnlUsd="1.00" />
+        </>,
+      );
+    });
+    // Kırmızıda da söküm: SK_1 satırının 1 Hz yaş saati açık kalırsa jest süreci çıkmaz (mutasyon koşusu asılır).
+    try {
+      expect(sonlar['x185-ch13'].pnl).toBe(BRUT);
+      expect(sonlar['x185-surumsuz'].pnl).toBe(BRUT);
+
+      act(() => {
+        // Server CH_13 worker karesinin baytları: `{positionId,userId,pcs}` (asOf yok, rulesVersion yok).
+        wsDinleyici!({ type: 'pnlUpdate', payload: { positionId: 'x185-ch13', userId: 'u', pcs: '50.00' } });
+        wsDinleyici!({ type: 'pnlUpdate', payload: { positionId: 'x185-surumsuz', userId: 'u', pcs: '60.00' } });
+        // İleride D uygulanırsa karenin taşıyacağı etiket — bugün yine yazılmaz.
+        wsDinleyici!({ type: 'pnlUpdate', payload: { positionId: 'x185-ch13', userId: 'u', pcs: '50.00', asOf: iso(T0), rulesVersion: 'CH_13' } });
+        wsDinleyici!({ type: 'pnlUpdate', payload: [{ positionId: 'x185-surumsuz', userId: 'u', pcs: '60.00' }] });
+        wsDinleyici!({ type: 'pnlUpdate', payload: { positionId: 'x185-sk1', userId: 'u', pcs: '7.25', asOf: iso(T0), rulesVersion: 'SK_1' } });
+      });
+
+      for (const id of ['x185-ch13', 'x185-surumsuz']) {
+        expect([id, sonlar[id].pnl, sonlar[id].yas, sonCanliPnl(id)]).toEqual([id, BRUT, null, undefined]);
+      }
+      expect(sonlar['x185-sk1'].pnl).toBe(7.25);
+      expect(sonCanliPnl('x185-sk1')).toEqual({ positionId: 'x185-sk1', pnl: 7.25, asOf: T0 });
+    } finally {
+      act(() => r.unmount());
+    }
+  });
+
+  it('kapı ürün kuralı olarak çivili: yalnız `rulesVersion: "SK_1"` geçer (büyük/küçük, boşluk, eksik etiket geçmez)', () => {
+    const kare = (rv: unknown) => pnlFromWire({ positionId: 'k', userId: 'u', pcs: '1.00', rulesVersion: rv })!;
+    expect(canliPnlKaresiYazilir(kare('SK_1'))).toBe(true);
+    for (const rv of [undefined, null, '', 'CH_13', 'sk_1', 'SK_1 ', 'SK_2', 1]) {
+      expect([rv, canliPnlKaresiYazilir(kare(rv))]).toEqual([rv, false]);
+    }
+    const SRC = path.resolve(__dirname, '../../..');
+    const isleyici = fs.readFileSync(path.join(SRC, 'components/PnLFeedHandler.tsx'), 'utf8');
+    const tel = fs.readFileSync(path.join(SRC, 'services/market/pnl.wire.ts'), 'utf8');
+    // Yorum kuralın adını taşır: geçici iz («bugünkü gibi», KUYRUK) değil, KARAR 156.
+    expect(isleyici).toMatch(/KARAR 156/);
+    expect(tel).toMatch(/KARAR 156/);
+    expect(`${isleyici}\n${tel}`).not.toMatch(/bugünkü gibi/);
+  });
+});

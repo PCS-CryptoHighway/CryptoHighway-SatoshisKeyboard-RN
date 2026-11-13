@@ -47,7 +47,8 @@ export const PnLFeedHandler = () => {
       if (msg.type === 'pnlUpdate') {
         // X165 (Ö6): Server alanı `pcs` (`terminal.gozcu.ts` · `wssOnline.ts`); 1.3 `pnl` okuyordu → satır hiç
         // yazılmıyordu. Okuyucu `pnl.wire.ts`; `asOf` (fiyatın anı) K3 yaşına taşınır.
-        // CH_13 kapısı: yalnız SK_1 karesi yazılır; etiketsiz kare bugünkü gibi yazılmaz (KUYRUK X185).
+        // CH_13 kapısı — ÜRÜN KURALI (DERSLER KARAR 156): yalnız SK_1 karesi yazılır. `rulesVersion`suz / CH_13
+        // kare Classic satırını YAZMAZ; o satırın tek yazarı istemci kural yoludur (`useSatirPnl` → `useCalculatedPnL`).
         pnlListesiFromWire(msg.payload)
           .filter(canliPnlKaresiYazilir)
           .forEach(p => {
