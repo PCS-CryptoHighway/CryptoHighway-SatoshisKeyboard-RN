@@ -11,6 +11,7 @@
  *   Z4 görünüm: kurulum (segmentler sabitten, OFFLINE/seçim kilidi, önizleme özet + coin fiyatı, bayat önizleme «—», START
  *      gövdesi) · koşan sefer (tablo, PICK, sayaç, LIVE, fark, grafik katmanları, okuma hatası «—», LEAVE çift dokunuş) · TR · karne bölümü.
  *   Z5 doktrin: P06 dosyalarında istek yolu, `* 100` / `/ 100`, `toUpperCase` yok.
+ *   Z6 kayıt satırları: `zamana-yayma` kayıtlı; ders düzeyinde yalnız P06 kipi oynanır (P14 değil); P06 karne bölümü bağlı.
  */
 import React from 'react';
 import { spawnSync } from 'child_process';
@@ -41,7 +42,9 @@ import { ONIZLEME_ARALIGI_MS, ONIZLEME_ERTELEMESI_MS, onizlemeHataBeklemesi } fr
 import { P06Karnesi } from '../kalip/zamanaYayma/IkiPlanTablosu';
 import { IKI_DOKUNUS_SURESI_SN } from '../parcalar/SkIkiDokunusTusu';
 import { gorunurOku, onizlemeOku } from '../tipler/zamana-yayma';
-import type { KalipBaglami } from '../kalip/kayit';
+import { KALIP_KAYDI, KalipIskeleti, type KalipBaglami } from '../kalip/kayit';
+import { dersOynanirMi, oynanirMi } from '../bicim';
+import { KALIP_KARNELERI } from '../karne/kalipKarnesi';
 import type { OnizlemeSorgusu, TrainHatasi } from '../servis';
 import type { DersDetay, HamNesne, Sefer, Tur } from '../tipler';
 
@@ -107,6 +110,9 @@ describe('Z1 karne = iOS sk_ikiplan_karne_p06b GIRDI → BEKLENEN', () => {
     expect(k).toContain('if case .nesne(let d)? = o["degerler"], case .nesne(let g)? = d["gap"]');
     expect(k).toContain('SKIkiPlanTablosu(satirlar: k.ust.map(Self.tabloSatiri), ek: k.alt2.map(Self.tabloSatiri),');
     expect(k).toContain('(karne["not"]?.dizi ?? []).compactMap(SKCumleSatiri.init).compactMap { $0.metin(sablonlar) }');
+    // Pilot `kaba` (:417): eşik 1000 HARİÇ (iOS `f > 1000`).
+    expect(k).toContain('SKSayi.fiyat(f, dil: dil, hane: f > 1000 ? 0 : 2)');
+    expect([S.kaba(1000), S.kaba(1000.4), S.kaba(999.995)]).toEqual(['$1,000.00', '$1,000', '$1,000.00']);
   });
 });
 
@@ -119,6 +125,10 @@ describe('Z2 iOS kaynağı', () => {
     const kume = (ad: string) => [...new RegExp(`static let ${ad}: Set<String> = \\[([^\\]]*)\\]`).exec(p14)![1].matchAll(/"(\w+)"/g)].map(x => x[1]);
     expect(kume('ayirtEdici')).toEqual([...P14_AYIRT_EDICI]);
     expect(kume('p06Kurulum')).toEqual([...P06_KURULUM]);
+    // Hepsi gerekir: P14 anahtarlarının bir kısmı P14 yapmaz; P06 kurulum anahtarı varsa P14 değildir.
+    expect(p14Mu(P14_AYIRT_EDICI.slice(0, 6))).toBe(false);
+    expect(p14Mu([...P14_AYIRT_EDICI])).toBe(true);
+    expect(p14Mu([...P14_AYIRT_EDICI, 'KUR_MUM_N'])).toBe(false);
     const kal = git(IOS, IOS_KALIP)!;
     const yap = kal.slice(kal.indexOf('struct SKYaymaKurulumu'));
     const okunan = [...yap.matchAll(/(?:liste|metin|tam)\("(\w+)"\)/g)].map(x => x[1]);
@@ -349,6 +359,13 @@ describe('Z4 görünüm', () => {
     const ozet = () => r.root.findAll(n => n.props.testID === 'p06-ozet' && typeof n.type === 'string')[0]
       .findAll(n => (n.type as unknown) === 'Text' && typeof n.props.children === 'string').map(n => n.props.children as string);
     expect(ozet().filter((_, i) => i % 2 === 1)).toEqual(['—', '—', '—', '—', '—']);
+    // Erteleme 400 ms: peş peşe dokunuşlar tek istek (son seçim).
+    await act(async () => { jest.advanceTimersByTime(ONIZLEME_ERTELEMESI_MS - 1); await Promise.resolve(); });
+    expect(sorgular).toHaveLength(0);
+    await bas(r, 'p06-parca-10');
+    await bas(r, 'p06-parca-7');
+    await act(async () => { jest.advanceTimersByTime(ONIZLEME_ERTELEMESI_MS - 1); await Promise.resolve(); });
+    expect(sorgular).toHaveLength(0);
     await onizlemeGelsin();
     expect(sorgular).toEqual([{ sembol: 'BTCUSDT', tutar: 5000, parca: 7, aralik: '1d' }]);
     const o = ozet();
@@ -521,5 +538,23 @@ describe('Z5 doktrin', () => {
       const src = fs.readFileSync(path.join(D, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
       expect([f, /\/sk\/train|\/onizleme|apiClient|\* ?100\b|\/ ?100\b|toUpperCase|#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(src)]).toEqual([f, false]);
     }
+  });
+});
+
+// ── Z6 · kayıt satırları ──────────────────────────────────────────────────────
+
+describe('Z6 kayıt satırları', () => {
+  olcumlu(serverVar, 'Server')('zamana-yayma kayıtlı; START yalnız P06 kipinde (P14 kapalı); P06 karne bölümü bağlı', async () => {
+    expect(KALIP_KAYDI['zamana-yayma']).toBe(KalipZamanaYayma);
+    expect(KALIP_KAYDI['zamana-yayma']).not.toBe(KalipIskeleti);
+    expect(oynanirMi('zamana-yayma')).toBe(true);
+    const [p06, p14] = [sunucuDersi('P06'), sunucuDersi('P14')];
+    expect([dersOynanirMi({ id: 'P06', kalip: 'zamana-yayma', sabitler: p06.sabitler }), dersOynanirMi({ id: 'P14', kalip: 'zamana-yayma', sabitler: p14.sabitler }), dersOynanirMi({ kalip: 'zamana-yayma', sabitler: {} })])
+      .toEqual([true, false, false]);
+    const Bolum = KALIP_KARNELERI.P06!;
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await act(async () => { r = ReactTestRenderer.create(<Bolum ders={{ id: 'P06', kalip: 'zamana-yayma', sonucCumleleri: {} }} sefer={seferOf({ durum: 'BITTI' })} karne={{}} />); });
+    expect(r.toJSON()).toBeNull();
+    await act(async () => { r.unmount(); });
   });
 });

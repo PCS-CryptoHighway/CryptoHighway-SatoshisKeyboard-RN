@@ -8,6 +8,7 @@ import { p1xIsaretli, p1xMetni, seciliParaDili } from '../../para/sanalDolar';
 import { t, tf } from './dil';
 import type { DersTuru, OyuncuDurumu, SeferDurumu, Sure, TurDurumu } from './tipler';
 import { tpSlOynanirMi } from './kalip/tpSlTur/kip';
+import { zamanaYaymaOynanirMi } from './kalip/zamanaYayma/kip';
 
 /** Mum aralığı (KARAR 58 d): "15m" → EN `15M` · TR `15DK`. Tanınmayan biçim olduğu gibi. */
 export const aralik = (a: string, dil = seciliParaDili()): string => {
@@ -70,20 +71,22 @@ export const seferDurumSozu = (d: SeferDurumu): string => anahtarSozu(SEFER_DURU
  * START rolündeki her tuş KAPALI: sunucuda oynanamayan sefer açılmaz, 14 gün asılı kalmaz. `kalip/kayit.tsx`
  * ile eşitliğini test sayar.
  */
-export const RN_OYNANAN_KALIPLAR: ReadonlySet<string> = new Set(['tp-sl-tur', 'sinyal-seferi', 'cagri', 'bolge']);
+export const RN_OYNANAN_KALIPLAR: ReadonlySet<string> = new Set(['tp-sl-tur', 'sinyal-seferi', 'cagri', 'bolge', 'zamana-yayma']);
 export const oynanirMi = (k: string): boolean => RN_OYNANAN_KALIPLAR.has(k);
 /**
  * Ders düzeyinde (R-1): kip ailesi olan kalıpta kip de yazılmış olmalı — `tp-sl-tur` yalnız `kip.ts RN_OYNANAN_KIPLER`
  * kiplerinde (bugün P01); kip yalnız ders sabitlerinden (KARAR 149). Liste kartı sabit taşımaz → kartta kalıp düzeyi
  * (`oynanirMi`); oynatıcının START'ı bunu sorar, P05/P11/P12 seferi açılmaz. `cagri` yalnız P03 (R-3, iOS
- * `SKKalipCagri.oynanirMi`: karar tuşları sabit GIR/BEKLE/GEC; kalıbı paylaşan başka ders bu build'de açılmaz).
+ * `SKKalipCagri.oynanirMi`: karar tuşları sabit GIR/BEKLE/GEC; kalıbı paylaşan başka ders bu build'de açılmaz). `zamana-yayma` yalnız P06 kipinde (R-5, `kalip/zamanaYayma/kip.ts`: kip sabitlerden; P14 kendi
+ * dilimine dek açılmaz).
  */
 export const cagriOynanirMi = (dersId: string | undefined): boolean => dersId === 'P03';
 /** `bolge` yalnız P04 (R-4; Server'da bugün `bolge` kalıbında tek ders P04 — ölçüldü; yeni bir ders kendi dilimini bekler, sessiz açılmaz). */
 export const bolgeOynanirMi = (dersId: string | undefined): boolean => dersId === 'P04';
 export const dersOynanirMi = (d: { id?: string; kalip: string; sabitler: Readonly<Record<string, { deger: unknown } | undefined>> }): boolean =>
   oynanirMi(d.kalip) && (d.kalip !== 'tp-sl-tur' || tpSlOynanirMi(d.sabitler)) && (d.kalip !== 'cagri' || cagriOynanirMi(d.id))
-  && (d.kalip !== 'bolge' || bolgeOynanirMi(d.id));
+  && (d.kalip !== 'bolge' || bolgeOynanirMi(d.id))
+  && (d.kalip !== 'zamana-yayma' || zamanaYaymaOynanirMi(d.sabitler));
 /** Kapalı tuşun tek sözü (Onay 217, iOS `SKTrainDurumSozu.guncelle`). */
 export const guncelleSozu = (): string => t('sk.train.kart.guncelle');
 export const seferDurumRolu = (d: SeferDurumu): SkRol => (d === 'ACIK' ? 'vurgu' : d === 'IFLAS' ? 'zarar' : 'soluk');

@@ -17,6 +17,7 @@ import { KalipSinyal } from './KalipSinyal';
 import { KalipTpSlTur } from './tpSlTur';
 import { KalipCagri } from './KalipCagri';
 import { KalipBolge } from './KalipBolge';
+import { KalipZamanaYayma } from './zamanaYayma';
 import type * as TpSlTur from '../tipler/tp-sl-tur';
 import type * as SinyalSeferi from '../tipler/sinyal-seferi';
 import type * as Cagri from '../tipler/cagri';
@@ -88,7 +89,7 @@ export const KALIP_KAYDI: Record<TrainKalip, React.FC<{ baglam: KalipBaglami }>>
   'sinyal-seferi': KalipSinyal,
   cagri: KalipCagri,
   bolge: KalipBolge,
-  'zamana-yayma': KalipIskeleti,
+  'zamana-yayma': KalipZamanaYayma,
   likidite: KalipIskeleti,
   tasfiye: KalipIskeleti,
   rejim: KalipIskeleti,
