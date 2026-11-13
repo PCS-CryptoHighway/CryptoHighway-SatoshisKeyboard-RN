@@ -14,7 +14,7 @@ import { carpanMetni, fiyatDolar, sayiDizesiMetni, sayiMetni, seciliParaDili } f
 import { buyukHarf } from '../../../../harf/harf';
 import { t, tf } from '../../dil';
 import { kalanSure, para, pnl, pnlRolu } from '../../bicim';
-import { basaBasMetni, kisaAd } from '../../defter/sunum';
+import { basaBasMetni, kisaAd, yonRolu } from '../../defter/sunum';
 import { KarneSatiri } from '../../karne/TrainKarne';
 import { gorunurOku } from '../../tipler/tp-sl-tur';
 import { useTerminalBesleme } from '../../../../terminal/SkPazarListesi';
@@ -33,8 +33,6 @@ export const fiyatMetni = (f: number): string => fiyatDolar(f, dil());
 export const tamSayi = (n: number): string => sayiMetni(n, dil(), { min: 0, max: 0 });
 /** R:R — `1 : 2.00` (iOS `SKTrainPlanSatirlari.rr`, hane 2). */
 export const rrMetni = (x: number): string => `1 : ${sayiMetni(x, dil(), { min: 2, max: 2 })}`;
-/** Yön rolü (iOS `skParaYonRengi`): artı kazanç · eksi zarar · sıfır metin. */
-const yonRolu = (x: number): SkRol => (x > 0 ? 'kazanc' : x < 0 ? 'zarar' : 'metin');
 
 /** iOS `SKTrainRolSunum.geriSayimEsigi` (sn): son dakikada amber, öncesi gövde. */
 export const GERI_SAYIM_ESIGI_SN = 60;

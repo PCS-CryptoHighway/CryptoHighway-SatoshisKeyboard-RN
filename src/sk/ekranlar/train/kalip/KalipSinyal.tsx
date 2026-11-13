@@ -31,7 +31,7 @@ import { carpanMetni, fiyatDolar, kaldiracMetni, oranMetni, sayiMetni, seciliPar
 import { yasYazisi } from '../../../terminal/grafik/cevrimdisi';
 import { buyukHarf } from '../../../harf/harf';
 import { cogulTf, t, tf } from '../dil';
-import { para, pnl, pnlRolu } from '../bicim';
+import { para, pnl } from '../bicim';
 import { hataMetni, sinyallerOku, type TrainHatasi } from '../servis';
 import type { AcikSinyal, HamNesne, KisiselSure, P02Onizleme, SinyalYonu, Tur } from '../tipler';
 import { GeriSayim } from '../bilesen';
@@ -326,8 +326,8 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
         </View>
         {o ? (
           <View style={styles.dikey}>
-            <Satir etiket={t('sk.terminal.sl')} deger={`${fiyat(o.sl)} · ${pnl(o.stopNetP1x)}`} rol={(r as unknown as Record<string, string>)[pnlRolu(o.stopNetP1x)]} />
-            <Satir etiket={t('sk.terminal.tp')} deger={`${fiyat(o.tp)} · ${pnl(o.hedefNetP1x)}`} rol={(r as unknown as Record<string, string>)[pnlRolu(o.hedefNetP1x)]} />
+            <Satir etiket={t('sk.terminal.sl')} deger={`${fiyat(o.sl)} · ${pnl(o.stopNetP1x)}`} rol={r.zarar} />
+            <Satir etiket={t('sk.terminal.tp')} deger={`${fiyat(o.tp)} · ${pnl(o.hedefNetP1x)}`} rol={r.amber} />
             <Satir etiket={tf('sk.train.etiket.ucret', para(o.stopUcretP1x))} />
             <Satir etiket={buyukHarf(t('sk.terminal.k.size'), 'dil')} deger={`${sayiMetni(o.adet, dil, { min: 0, max: 5 })} · ${kaldiracMetni(o.kaldiracKati, dil)}`} />
           </View>

@@ -192,7 +192,7 @@ describe('K6 para', () => {
   });
   it('tur: brüt → ücret → (funding) → net; P08 tasfiyesi brüt ve ücreti yazmaz', () => {
     expect(turSonucuSatirlari({ sonuc: { brutP1x: 420, funding: { netP1x: -25 } }, ucretP1x: 70 }, 325).map(s => [s.etiket, s.deger ?? null, s.rol])).toEqual([
-      ['GROSS RESULT', '+$4.20', 'kazanc'], ['FEE · $0.70', null, 'soluk'], ['FUNDING', '-$0.25', 'zarar'], ['NET RESULT', '+$3.25', 'kazanc'],
+      ['GROSS RESULT', '+$4.20', 'veri'], ['FEE · $0.70', null, 'soluk'], ['FUNDING', '-$0.25', 'zarar'], ['NET RESULT', '+$3.25', 'veri'],
     ]);
     expect(turSonucuSatirlari({ sonuc: { brutP1x: -8032, kapanis: 'tasfiye' }, ucretP1x: 500 }, -10000).map(s => s.etiket)).toEqual(['NET RESULT']);
     // brüt sunucudan gelmediyse geri türetilmez

@@ -22,7 +22,7 @@ import { renkCozucu, useSkTemaAdi, type SkRol } from '../../../../ekran/tema';
 import { carpanMetni, sayiMetni, seciliParaDili, yuzdeSabit } from '../../../../sayi/sayi';
 import { piyasaServisi } from '../../../../piyasa/servis';
 import { t, tf } from '../../dil';
-import { aralik as aralikMetni, kalanSure, para, pnl } from '../../bicim';
+import { aralik as aralikMetni, kalanSure, para, pnl, pnlRolu } from '../../bicim';
 import { gecen, kisaAd } from '../../defter/sunum';
 import { aralikSaniye, notSinifla, NOT_ANAHTARI } from '../../grafik/sunum';
 import { SkOlcekCubugu } from '../../parcalar/SkOlcekCubugu';
@@ -534,7 +534,7 @@ const nesneAl = (k: HamNesne | null | undefined, ad: string): HamNesne | null =>
   return typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as HamNesne) : null;
 };
 const ortPnl = (p: number | null): string => (p === null ? '—' : pnl(p));
-const ortRol = (p: number | null): SkRol => (p === null ? 'soluk' : p > 0 ? 'kazanc' : p < 0 ? 'zarar' : 'metin');
+const ortRol = (p: number | null): SkRol => (p === null ? 'soluk' : pnlRolu(p));
 const kbAtr = (x: number | null): string => (x === null ? '—' : atrMetni(x, { min: 1, max: 1 }));
 
 /** Karne sayıları (saf; test pilot sırasını sınar): başlık · satırlar · YAKIN / KOVALAMA tablosu. */

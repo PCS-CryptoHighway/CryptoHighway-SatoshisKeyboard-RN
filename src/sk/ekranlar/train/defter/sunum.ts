@@ -104,7 +104,7 @@ export const seviyeRolu = (cikis: string): DefterRol | null => (cikis === 'TP' ?
 
 /** İşaretli $ yön rolü (iOS `SKSanalDolar.yon`): cent'e yuvarlanınca sıfır soluk. */
 const sentSifir = (usd: number): boolean => !/[1-9]/.test(sayiMetni(Math.abs(usd), 'en', { min: 2, max: 2 }));
-export const yonRolu = (usd: number): DefterRol => (sentSifir(usd) ? 'soluk' : usd > 0 ? 'veri' : 'zarar');
+export const yonRolu = (usd: number): 'veri' | 'zarar' | 'soluk' => (sentSifir(usd) ? 'soluk' : usd > 0 ? 'veri' : 'zarar');
 /** P1X tamsayısının yön rolü (100 P1X = $1; birim, hesap değil). */
 const p1xRolu = (p1x: number): DefterRol => (p1x > 0 ? 'veri' : p1x < 0 ? 'zarar' : 'soluk');
 

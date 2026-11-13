@@ -24,8 +24,13 @@ export const para = (p1x: number): string => p1xMetni(p1x, seciliParaDili());
 /** PnL: `+$0.75` · `-$0.75` · sıfır İŞARETSİZ `$0.00` (iOS `SKSanalDolar.pnl`). */
 export const pnl = (p1x: number): string => (p1x === 0 ? para(0) : p1xIsaretli(p1x, seciliParaDili()));
 
-/** Yön rengi — sıfır nötr (iOS `skParaYonRengi`). */
-export const pnlRolu = (p1x: number): SkRol => (p1x > 0 ? 'kazanc' : p1x < 0 ? 'zarar' : 'metin');
+/** Para yönünün rolü (iOS `skParaYonRengi`: artı veri · eksi zarar · sıfır soluk) — `defter/sunum › yonRolu` ile aynı kural. */
+export type YonRolu = 'veri' | 'zarar' | 'soluk';
+/**
+ * P1X PnL'in yön rolü — iOS `SKTrainPara.renk` (= `skParaYonRengi(dolar(p1x))`): metnin yönünden, sente yuvarlanınca sıfır
+ * soluk (karne ORTALAMASI ondalıklı P1X taşır: 0,3 P1X «$0.00» basar, renk de soluk). `kazanc` değil `veri` (X173).
+ */
+export const pnlRolu = (p1x: number): YonRolu => (!/[1-9]/.test(para(Math.abs(p1x))) ? 'soluk' : p1x > 0 ? 'veri' : 'zarar');
 
 export const turAdi = (tur: DersTuru): string =>
   tur === 'KARAR' ? t('sk.train.kart.tur.KARAR') : tur === 'ALGI' ? t('sk.train.kart.tur.ALGI') : tur === 'BILGI' ? t('sk.train.kart.tur.BILGI') : BILINMEYEN_SOZ;
