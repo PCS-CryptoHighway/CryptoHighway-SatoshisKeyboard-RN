@@ -22,7 +22,7 @@ import { renkCozucu, useSkTemaAdi, type SkRol } from '../../../../ekran/tema';
 import { carpanMetni, sayiMetni, seciliParaDili, yuzdeSabit } from '../../../../sayi/sayi';
 import { piyasaServisi } from '../../../../piyasa/servis';
 import { t, tf } from '../../dil';
-import { aralik as aralikMetni, kalanSure, para, pnl, pnlRolu } from '../../bicim';
+import { aralik as aralikMetni, kalanSure, para, pnl, pnlRolu, pnlYonu } from '../../bicim';
 import { gecen, kisaAd } from '../../defter/sunum';
 import { aralikSaniye, notSinifla, NOT_ANAHTARI } from '../../grafik/sunum';
 import { SkOlcekCubugu } from '../../parcalar/SkOlcekCubugu';
@@ -201,8 +201,14 @@ export const replayCizgileri = (mode: string, origin: number, decP: number | nul
   return c;
 };
 
-/** Çıkış noktası: girildi ve net < 0 → zarar; öteki → veri. */
-export const cikisRolu = (mode: string, netP1x: number | null): P05Rol => (mode === 'enter' && (netP1x ?? 0) < 0 ? 'zarar' : 'veri');
+/**
+ * Çıkış noktası (X198 rol kuralı, iOS `SKP05Sunum.cikisRolu`): renk BASILAN net'ten. `netYon` = defterin bastığı net'in yönü
+ * (`pnlYonu`, sente yuvarlanmış; çağıran verir). Girildi: −1 → zarar · 0 («$0.00») → soluk · +1 → veri. Bırakıldı/kaçtı ya da net yok → veri.
+ */
+export const cikisRolu = (mode: string, netYon: number | null): P05Rol => {
+  if (mode !== 'enter' || netYon === null) return 'veri';
+  return netYon < 0 ? 'zarar' : netYon === 0 ? 'soluk' : 'veri';
+};
 
 /** Pilot `xAt`: zamanın mum birimindeki yeri (0…n). Mum yoksa `null`; ilk mumdan önce 0, sondan sonra n. */
 export const mumKonumu = (tAn: number, acilislarMs: readonly number[], aralikMs: number): number | null => {
@@ -502,7 +508,7 @@ export const P05Tekrar: React.FC<{ tur: Tur; aralik: string | null }> = ({ tur, 
             mumlar={y.mumlar} aralikMs={sn !== null ? sn * 1000 : 1}
             cizgiler={replayCizgileri(mode, sayiAl(s, 'origin') ?? 0, sayiAl(s, 'decP'), sayiAl(s, 'tp'))}
             flagT={sayiAl(s, 'flagT')} decT={sayiAl(s, 'decT')} decP={sayiAl(s, 'decP')} exitT={sayiAl(s, 'exitT')} exitP={sayiAl(s, 'exitP')}
-            cikis={cikisRolu(mode, tur.netP1x)}
+            cikis={cikisRolu(mode, tur.netP1x === null || tur.netP1x === undefined ? null : pnlYonu(tur.netP1x))}
           />
         ) : y?.not ? (
           <SkYuzeyDurumu testID="p05-tekrar-notu" metin={t(REPLAY_NOTU_ANAHTARI[y.not])} />

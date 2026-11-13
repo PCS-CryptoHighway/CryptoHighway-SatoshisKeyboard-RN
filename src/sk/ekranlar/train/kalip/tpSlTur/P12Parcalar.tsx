@@ -210,12 +210,11 @@ const sonraSayisi = (n: number | null, isabet: number | null, bitti: number | nu
   if (voidS !== null && voidS > 0) s += ` · ${tamSayi(voidS)} ${t('sk.train.p12.void')}`;
   return { metin: s, rol: 'metin' };
 };
-/** Karnenin ÜCRET satırının rolü (yön rengi değil): ödenmiş ve basılan tutar sıfır değil → zarar; değilse metin (X198). */
-export const UCRET_ROLU: Readonly<Record<'odendi' | 'sifir', P12Rol>> = { odendi: 'zarar', sifir: 'metin' };
-export const ucretHucresi = (ucretP1x: number): Hucre => {
-  const h = paraHucresi(-ucretP1x);
-  return { metin: h.metin, rol: UCRET_ROLU[ucretP1x > 0 && h.rol !== 'soluk' ? 'odendi' : 'sifir'] };
-};
+/**
+ * Karnenin ÜCRET satırı: eksi işaretli toplam ücret. X198 (iOS be8f5cad `para(-ucret)` → `yonRolu`): renk BASILAN değerden —
+ * sente sıfır «$0.00» soluk, ödenmiş basılan ücret zarar. (Önceki RN sapması «metin» kalktı; iOS ile aynı kural.)
+ */
+export const ucretHucresi = (ucretP1x: number): Hucre => paraHucresi(-ucretP1x);
 export const ayna = (k: HamNesne | null, hedef: number | null, ucretOrani: number | null): Ayna => {
   const z = k ?? {};
   const n = sayi(z.n);

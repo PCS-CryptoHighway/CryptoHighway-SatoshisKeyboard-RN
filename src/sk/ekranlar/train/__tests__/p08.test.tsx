@@ -90,7 +90,7 @@ describe(`T1 saf katman = iOS sk_p08_pozisyon_probe D1–D13 (iOS fikstürü)`, 
     const a = MODEL.indexOf('// MARK: - tasfiye (P08)');
     expect(sha12(MODEL.slice(a, MODEL.indexOf('// MARK: - ', a + 10)))).toBe('5ac81b0eff0f');
     expect(sha12(KALIP.slice(KALIP.indexOf('struct SKTasfiyeKurulumu')))).toBe('9e3e41a01db2');
-    expect(sha12(/\/\/ P08-SAF:BAS\n([\s\S]*?)\/\/ P08-SAF:SON/.exec(KARNE)![1])).toBe('1541b3c92267');
+    expect(sha12(/\/\/ P08-SAF:BAS\n([\s\S]*?)\/\/ P08-SAF:SON/.exec(KARNE)![1])).toBe('2c7b70977f98'); // X198 (iOS be8f5cad): döküm rolü `kayipRolu` → RN `tasfiye/sunum.kayipRolu`
   });
   olcumlu(iosVar, 'iOS')('D1 canlı · D2 OFFLINE · D3 short tasfiye / funding / kesik ATR / ATR\'siz bant / yarım canlı · D4 bozuk → null', () => {
     const c = gr('canli')!;

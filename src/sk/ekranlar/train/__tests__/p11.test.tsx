@@ -173,9 +173,9 @@ describe('K1 karne = iOS sk_p11_karne_guard kâhini', () => {
   });
   it('X198 (bilinçli sapma): sente yuvarlanan ücret «$0.00» basar ve zarar rengi ALMAZ; gerçek ücret zarar', () => {
     dilde('en');
-    expect(S.ucretHucresi(0.3)).toEqual({ metin: '$0.00', rol: 'metin' });
+    expect(S.ucretHucresi(0.3)).toEqual({ metin: '$0.00', rol: 'soluk' }); // X198: sente sıfır soluk (iOS be8f5cad)
     expect(S.ucretHucresi(30922)).toEqual({ metin: '-$309.22', rol: 'zarar' });
-    expect(S.ucretHucresi(0)).toEqual({ metin: '$0.00', rol: 'metin' });
+    expect(S.ucretHucresi(0)).toEqual({ metin: '$0.00', rol: 'soluk' });
     expect(S.paraHucresi(-0.4)).toEqual({ metin: '$0.00', rol: 'soluk' });
     expect(S.paraHucresi(-6602)).toEqual({ metin: '-$66.02', rol: 'zarar' });
   });

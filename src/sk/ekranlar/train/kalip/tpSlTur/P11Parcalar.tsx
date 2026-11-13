@@ -250,15 +250,10 @@ export const kare4 = (k: HamNesne, o: { hedef: number | null; acik: AcikTur | nu
 };
 
 /**
- * Karnenin ÜCRET satırı: eksi işaretli toplam ücret. iOS rolü `ucret > 0 ? zarar : metin`; RN rengi BASILAN değerden okur
- * (X198): sente yuvarlanınca «$0.00» basan ücret zarar rengi almaz, metin kalır (iOS'tan bilinçli tek sapma).
+ * Karnenin ÜCRET satırı: eksi işaretli toplam ücret. X198 (iOS be8f5cad `para(-ucret)` → `yonRolu`): renk BASILAN değerden —
+ * sente sıfır «$0.00» soluk, ödenmiş basılan ücret zarar. (Önceki RN sapması «metin» kalktı; iOS ile aynı kural.)
  */
-/** Ücret satırının rolü (yön rengi değil: ücret hep giderdir) — ödenmiş, basılan tutar sıfır değil → zarar; değilse metin. */
-export const UCRET_ROLU: Readonly<Record<'odendi' | 'sifir', P11Rol>> = { odendi: 'zarar', sifir: 'metin' };
-export const ucretHucresi = (ucretP1x: number): Hucre => {
-  const h = paraHucresi(-ucretP1x);
-  return { metin: h.metin, rol: UCRET_ROLU[ucretP1x > 0 && h.rol !== 'soluk' ? 'odendi' : 'sifir'] };
-};
+export const ucretHucresi = (ucretP1x: number): Hucre => paraHucresi(-ucretP1x);
 
 /** Pilot :669 «n rounds left. …» (çoğul) + «VOID: n» — iOS K5 hesap istisnası (`hedef − n`, sunucuda alan yok). */
 export const altSatir = (n: number | null, hedef: number | null, voidSayisi: number | null): string | null => {

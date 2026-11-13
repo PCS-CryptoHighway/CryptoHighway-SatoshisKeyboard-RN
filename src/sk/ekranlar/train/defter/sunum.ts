@@ -13,7 +13,7 @@ import { p1xIsaretli, p1xMetni, isaretli as usdIsaretli, metin as usdMetin, seci
 import { carpanMetni, fiyatDolar, sayiDizesiMetni, sayiMetni, yuzdeEki, yuzdeSabit } from '../../../sayi/sayi';
 import { buyukHarfDilde } from '../../../harf/harf';
 import { cogulTf, t, tf } from '../dil';
-import { BILINMEYEN_SOZ, TUR_DURUM_ANAHTARI } from '../bicim';
+import { BILINMEYEN_SOZ, TUR_DURUM_ANAHTARI, pnlYonu } from '../bicim';
 import type { DersKalibi, Dolum, HamNesne, TurDurumu } from '../tipler';
 
 // ── Çıktı ────────────────────────────────────────────────────────────────
@@ -193,7 +193,8 @@ export const baslikRozeti = (g: DefterTurGirdisi): { parca: DefterParca; kacirma
   const mode = yazi(s?.mode);
   if (ders === 'P05' && mode) {
     if (mode === 'enter' && g.durum === 'KAPANDI' && g.netP1x !== null)
-      return { parca: g.netP1x >= 0 ? rozet(t('sk.train.p05.yesil'), 'veri') : rozet(t('sk.train.p05.kirmizi'), 'zarar'), kacirma: null };
+      // X198: GREEN/RED basılan net'in yönünden (sente sıfır «$0.00» GREEN — pilot `net >= 0`; ham −1 P1X RED değil).
+      return { parca: pnlYonu(g.netP1x) >= 0 ? rozet(t('sk.train.p05.yesil'), 'veri') : rozet(t('sk.train.p05.kirmizi'), 'zarar'), kacirma: null };
     if (mode === 'pass' && g.durum === 'KAPANDI') return { parca: rozet(buyuk(t('sk.train.p05.biraktin')), 'soluk'), kacirma: null };
     if (mode === 'missed' && (g.durum === 'KACIRILDI_HATA' || g.durum === 'KACIRILDI_GECERLI'))
       return { parca: rozet(t('sk.train.p05.kararYok'), 'soluk'), kacirma: durumRozeti };

@@ -291,7 +291,7 @@ export const P01Karnesi: React.FC<KalipKarnesiProps> = ({ karne: k }) => {
       <KarneSatiri etiket={t('sk.train.p01.basaBasAtr')} deger={beX === null ? '—' : `${carpanMetni(beX, dil(), { min: 2, max: 2 })} ATR`} rol="veri" />
       <KarneSatiri etiket={t('sk.train.p01.girisAtrOrt')} deger={say > 0 && atr !== null ? fiyatMetni(atr) : '—'} rol="veri" />
       <KarneSatiri etiket={t('sk.train.p01.tpOrt')} deger={ortPnl(n(k, 'aw'))} rol={ortRol(n(k, 'aw'))} />
-      <KarneSatiri etiket={t('sk.train.p01.slOrt')} deger={ortPnl(al)} rol={al === null ? 'soluk' : 'zarar'} />
+      <KarneSatiri etiket={t('sk.train.p01.slOrt')} deger={ortPnl(al)} rol={ortRol(al)} /* X198: basılan değerden */ />
       <KarneSatiri etiket={t('sk.train.p01.rrOrt')} deger={rr === null ? '—' : `${rrMetni(rr)} · NET ${rrN === null ? '—' : rrMetni(rrN)}`} rol="metin" />
     </View>
   );

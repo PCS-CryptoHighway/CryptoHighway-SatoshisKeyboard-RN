@@ -32,6 +32,8 @@ export type YonRolu = 'veri' | 'zarar' | 'soluk';
  * soluk (karne ORTALAMASI ondalıklı P1X taşır: 0,3 P1X «$0.00» basar, renk de soluk). `kazanc` değil `veri` (X173).
  */
 export const pnlRolu = (p1x: number): YonRolu => (!/[1-9]/.test(para(Math.abs(p1x))) ? 'soluk' : p1x > 0 ? 'veri' : 'zarar');
+/** BASILAN P1X PnL'in yönü (iOS `SKSanalDolar.yon(SKTrainPara.dolar(p1x))`, X198): −1 · 0 (sente sıfır «$0.00») · +1. */
+export const pnlYonu = (p1x: number): -1 | 0 | 1 => { const r = pnlRolu(p1x); return r === 'soluk' ? 0 : r === 'veri' ? 1 : -1; };
 
 export const turAdi = (tur: DersTuru): string =>
   tur === 'KARAR' ? t('sk.train.kart.tur.KARAR') : tur === 'ALGI' ? t('sk.train.kart.tur.ALGI') : tur === 'BILGI' ? t('sk.train.kart.tur.BILGI') : BILINMEYEN_SOZ;

@@ -334,6 +334,11 @@ const p1xAl = (v: unknown): number | null => {
 /** Pilot `usd(-x)`: kayıp/ücret eksi işaretli; sıfır işaretsiz. İşaret METNE eklenir (sayı çevrilmez). */
 export const eksiP1x = (p1x: number): string => (pnlRolu(p1x) === 'soluk' ? para(p1x) : `-${para(p1x)}`);
 
+/**
+ * X198 · döküm satırının rolü BASILAN değerden (iOS `SKP08KarneSunum.kayipRolu`; rol kuralı `pnlRolu` emsali): değer yok
+ * («—») ya da sente sıfır («$0.00») → soluk; öteki → zarar. Ham P1X'in işaretine/varlığına bakılmaz.
+ */
+export const kayipRolu = (p1x: number | null): KarneRolu => (p1x === null || pnlRolu(p1x) === 'soluk' ? 'soluk' : 'zarar');
 /** Kapanan pozisyonun kartı; `kapanis` tasfiye/oyuncu değilse `null`. `ucretOrani` dersin `FEE` sabiti. */
 export const sonKapanis = (s: HamNesne, ucretOrani: number | null): SonKapanis | null => {
   const tur = metinAl(s.kapanis);
@@ -346,12 +351,13 @@ export const sonKapanis = (s: HamNesne, ucretOrani: number | null): SonKapanis |
     // LKQGRXRH: fiyat kaybı + çıkış ücreti + kalan bakım = teminat; açılış ücreti bakiyeden (pilot :279-283).
     const brut = p1xAl(s.brutP1x);
     const [kalan, teminat] = [p1xAl(s.kalanBakimP1x), p1xAl(s.teminatP1x)];
+    const [cikis, acilis] = [p1xAl(s.cikisUcretiP1x), p1xAl(s.acilisUcretiP1x)];
     satirlar.push(
-      { etiket: t('sk.train.p08.karne.fiyatKaybi'), deger: brut === null ? BOS : para(brut), rol: 'zarar' },
-      { etiket: t('sk.train.p08.karne.cikisUcreti'), deger: ucretli(p1xAl(s.cikisUcretiP1x)), rol: 'zarar' },
-      { etiket: t('sk.train.p08.karne.kalanBakim'), deger: kalan === null ? BOS : eksiP1x(kalan), rol: 'zarar' },
-      { etiket: t('sk.train.p08.karne.teminat'), deger: teminat === null ? BOS : eksiP1x(teminat), rol: 'zarar' },
-      { etiket: t('sk.train.p08.karne.acilisUcreti'), deger: ucretli(p1xAl(s.acilisUcretiP1x)), rol: 'zarar' },
+      { etiket: t('sk.train.p08.karne.fiyatKaybi'), deger: brut === null ? BOS : para(brut), rol: kayipRolu(brut) },
+      { etiket: t('sk.train.p08.karne.cikisUcreti'), deger: ucretli(cikis), rol: kayipRolu(cikis) },
+      { etiket: t('sk.train.p08.karne.kalanBakim'), deger: kalan === null ? BOS : eksiP1x(kalan), rol: kayipRolu(kalan) },
+      { etiket: t('sk.train.p08.karne.teminat'), deger: teminat === null ? BOS : eksiP1x(teminat), rol: kayipRolu(teminat) },
+      { etiket: t('sk.train.p08.karne.acilisUcreti'), deger: ucretli(acilis), rol: kayipRolu(acilis) },
     );
   }
   const yon = metinAl(s.yon);
