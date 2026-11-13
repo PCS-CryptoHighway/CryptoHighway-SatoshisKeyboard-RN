@@ -417,6 +417,7 @@ describe('C4 görünüm', () => {
     const sonuc = { bolgeler: [
       { ad: 'S1', side: 'S', wAtr: 0.4, dAtr: 1.8, turns: 2, st: 'held' }, { ad: 'R2', side: 'R', wAtr: 0.12, dAtr: 1.1, turns: 0, st: 'broken' },
       { ad: 'S3', side: 'S', turns: 1, st: 'flat' }, { ad: 'X', side: 'Q', turns: 1, st: 'held' },
+      { ad: 'Y', side: 'S', turns: 1, st: 'zzz' }, { ad: 'Z', side: 'S', st: 'held' },
     ] };
     let r!: ReactTestRenderer.ReactTestRenderer;
     act(() => { r = ReactTestRenderer.create(<BolgeKarnesi tur={{ sonuc } as never} />); });
@@ -426,6 +427,22 @@ describe('C4 görünüm', () => {
     for (const s of ['ZONE', 'TALL', 'GAP', 'TURNS', 'RESULT', '0.40', '1.8', '0.12', '1.1', 'HELD', 'BROKEN', 'NO REACTION', '—', EN['sk.train.p04.tablo.not']]) expect([s, m.includes(s)]).toEqual([s, true]);
     act(() => { r = ReactTestRenderer.create(<BolgeKarnesi tur={{ sonuc: {} } as never} />); });
     expect(r.toJSON()).toBeNull();
+  });
+
+  it('yeni sefer = yeniden açılış: önceki seferin izi olay üretmez', async () => {
+    const { guncelle } = await kur({ sefer: seferOf({ turlar: [turOf({ gorunurDurum: gd([bolge()]) as never })] }) });
+    await guncelle(seferOf({ id: 's2', turlar: [turOf({ gorunurDurum: gd([bolge({ st: 'eval', touchT: Date.now(), touchP: 63100, closes: 0, uzaklik: null })]) as never })] }));
+    expect(mockFx).toEqual([]);
+  });
+
+  olcumlu(serverVar, 'Server')('K4 satırları = Server p04 vektörünün pilot f4 tablosu (gerçek mumla yargılanmış round 1)', () => {
+    const v = JSON.parse(git(SERVER, 'tests/sk/train/vektorler/p04.json')!) as { tur: { beklenen: { son: Ham[]; f4: { satirlar: string[] } } } };
+    const sonuc = { bolgeler: v.tur.beklenen.son.filter(z => z.round === 1).map(z => ({ ad: `${z.side}${z.n}`, side: z.side, wAtr: z.wAtr, dAtr: z.dAtr, turns: z.turns, st: z.st })) };
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    act(() => { r = ReactTestRenderer.create(<BolgeKarnesi tur={{ sonuc } as never} />); });
+    acik.push(r);
+    const yazilar = r.root.findAll(n => (n.type as unknown) === 'Text').map(n => n.props.children).filter((c): c is string => typeof c === 'string');
+    expect(yazilar.slice(0, v.tur.beklenen.f4.satirlar.length)).toEqual(v.tur.beklenen.f4.satirlar);
   });
 
   it('p04Katmanlari: önceki turun pencere dışı sonucu bant değil', () => {
