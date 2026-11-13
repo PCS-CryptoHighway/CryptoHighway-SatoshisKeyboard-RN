@@ -44,7 +44,7 @@ M = [
     ('S28 bekleme cümleyle de', S, "if (!seferAcik || Array.isArray(k.cumle)) return null;", "if (!seferAcik) return null;"),
     ('V1 gövde secim', V, "await baglam.kararVer(x.id, { yol });", "await baglam.kararVer(x.id, { secim: yol });"),
     ('V2 409 tek satır yok', V, "    if (h?.tur === 'pencereKapali') setKapananTur(x.id);\n", ""),
-    ('V3 seçilmişte tuş açık', V, "const acikTus = canli && !mesgul && (g?.yol ?? null) === null;", "const acikTus = canli && !mesgul;"),
+    # V3 (seçilmişte tuş açık) eşdeğer mutant: canlı kart yalnız `kararBekleyen` (gorunur.yol === null) turunda çizilir — çıkarıldı.
     ('V4 grafik işareti yön ters', V, "yukari: gg.yon > 0, renk: renk('amber')", "yukari: gg.yon < 0, renk: renk('amber')"),
     ('V5 aralık çizgisi düz', V, "fiyat: ust, renk: renk('veri'), stil: 'kesik'", "fiyat: ust, renk: renk('veri'), stil: 'duz'"),
     ('V6 okuma düştü sayılmaz', V, "okumaDustu: baglam.okumaHatasi !== null,", "okumaDustu: false,"),

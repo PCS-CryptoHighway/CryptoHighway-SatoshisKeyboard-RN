@@ -311,6 +311,7 @@ describe('I4 görünüm', () => {
     expect(yazi(r, 'p16-cagri-basligi')).toBe(`IMPULSE ${S.ok(g.yon)} ${g.sym.replace('USDT', '')}`);
     expect(say(r, 'p16-sayac')).toBe(1);
     expect(yazilar(r, 'p16-yon')[0]).toBe(g.yon > 0 ? 'UP' : 'DOWN');
+    expect(r.root.findAll(n => n.props.testID === 'p16-yon' && typeof n.type !== 'string')[0].props.rol).toBe(g.yon > 0 ? 'veri' : 'zarar');
     expect(yazi(r, 'p16-kap')).toBe('Closes only · 12 candles or no score');
     expect(yazi(r, 'p16-alt')).toBe(EN['sk.train.p16.secTalimat']);
     for (const y of S.YOLLAR) expect(tus(r, `p16-yol-${y}`).props.disabled).not.toBe(true);
@@ -328,10 +329,16 @@ describe('I4 görünüm', () => {
     expect(say(a.r, 'p16-pencere-kapali')).toBe(1);
     expect(say(a.r, 'p16-yol-DOGRUDAN')).toBe(1);
     await act(async () => { a.r.unmount(); });
-    const b = await kur('cagri', { kararHatasi: { tur: 'gecersizKarar' } });
-    await basIn(b.r, 'p16-yol-DOGRUDAN');
-    expect(say(b.r, 'p16-hata')).toBe(1);
-    await act(async () => { b.r.unmount(); });
+    const renkOf = async (h: TrainHatasi) => {
+      const x = await kur('cagri', { kararHatasi: h });
+      await basIn(x.r, 'p16-yol-DOGRUDAN');
+      expect(say(x.r, 'p16-hata')).toBe(1);
+      const rk = x.r.root.findAll(n => n.props.testID === 'p16-hata' && typeof n.type !== 'string')[0].props.renk as string;
+      await act(async () => { x.r.unmount(); });
+      return rk;
+    };
+    // 400 karar reddi zarar rolünde, öteki (tur kapalı) soluk — iki ayrı renk (iOS `h.kararReddi ? .rdlZarar : .rdlSoluk`).
+    expect(await renkOf({ tur: 'gecersizKarar' })).not.toBe(await renkOf({ tur: 'turKapali' }));
   });
   olcumlu(iosVar, 'iOS')('seçildi: donmuş kart, tuşlar kapalı, seçilen vurgu; alt «You chose … · waiting for record»; WAITING soluk', async () => {
     const { r } = await kur('secildi');
@@ -381,6 +388,11 @@ describe('I4 görünüm', () => {
     expect(yazilar(r, 'p16-karne-tur')[0]).toBe(y ? `ROUND ${y.turNo} · ${y.yer}/6` : '—');
     expect(say(r, 'p16-karne-bos')).toBe(1);
     expect(voidSebepleri(sefer)).toEqual([]);
+    // En SON tur yeri (iOS `turlar.reversed()…first`), VOID sebepleri yalnız VOID itki turlarından.
+    const t0 = sefer.turlar[0];
+    const iki = { turlar: [{ ...t0, gorunurDurum: { ...(t0.gorunurDurum as object), turYeri: { turNo: 1, yer: 1 } } }, { ...t0, id: 'x2', durum: 'VOID', sonuc: { ...(t0.sonuc ?? {}), void: 'offline' }, gorunurDurum: { ...(t0.gorunurDurum as object), turYeri: { turNo: 1, yer: 5 } } }] } as unknown as Sefer;
+    expect(sonTurYeri(iki)).toEqual({ turNo: 1, yer: 5 });
+    expect(voidSebepleri(iki)).toEqual(['offline']);
     await act(async () => { r.unmount(); });
   });
   olcumlu(iosVar, 'iOS')('karne biten: önizleme okunmaz (CAMPAIGN_CLOSED) → piyasa «—»; kare 5 dolu', async () => {
