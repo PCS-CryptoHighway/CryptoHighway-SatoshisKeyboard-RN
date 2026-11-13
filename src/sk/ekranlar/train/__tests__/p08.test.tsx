@@ -180,6 +180,14 @@ describe(`T1 saf katman = iOS sk_p08_pozisyon_probe D1–D13 (iOS fikstürü)`, 
     expect([S.yuzde(1.6), S.atrMetni(2.31), S.atrMetni(123.4), S.atrMetni(null), S.cizgiMetni(0), S.cizgiMetni(61889.3), S.ucretMetni(1005), S.ucretMetni(0), S.kaldiracYazisi(25)])
       .toEqual(['1.60%', '2.3 ATR', '123 ATR', '—', EN['sk.train.p08.yok'], '$61,889.30', '-$10.05', '$0.00', '25x']);
     expect(S.ucretEtiketi(k)).toBe('FEE · 0.1%');
+    // `atrS` eşiği 100 (10–100 arası tek hane) · SHORT formülü `+` · durum önceliği: akış yokken uyarı söylenmez.
+    expect([S.atrMetni(45.62), S.atrMetni(99.94)]).toEqual(['45.6 ATR', '99.9 ATR']);
+    expect(S.liqFormulu('short', 64000, 50, 0.004, 65000)!.deger).toBe('$64,000.00 × (1 + 1/50) ÷ (1 + 0.4%) = $65,000.00');
+    expect(S.durumSatiri(gr('tasfiye')!, false, null)).toEqual({ metin: EN['sk.train.p08.akisYok'], rol: 'amber' });
+    expect(S.durumSatiri(gr('tasfiye')!, true, null)).toEqual({ metin: EN['sk.train.tasfiye.uyari'], rol: 'zarar' });
+    // Sonlu yüzdesi olmayan mesafe mesafe değildir → canlı değil (iOS `SKTrainTasfiyeMesafesi`).
+    const c = fikstur().gorunur.canli as Record<string, unknown>;
+    expect([S.gorunurDurumu({ ...c, mesafe: { yuzde: 'x', atr: 2 } })?.mesafe, S.canliMi(S.gorunurDurumu({ ...c, mesafe: { yuzde: null, atr: 2 } })!)]).toEqual([null, false]);
     expect(S.buyuklukMetni(a, 'BTC')).toMatch(/^\$2,500\.00 · \d\.\d{4} BTC$/);
     const s = S.ikinciKatmanAcilis(a, k);
     expect(s.map(x => x.etiket)).toEqual([EN['sk.train.p08.teminat'], EN['sk.train.p08.buyukluk'], EN['sk.train.p08.liq'], EN['sk.train.p08.tasfiyeye'], EN['sk.train.p08.karne.acilisUcreti'], EN['sk.train.p08.seninki'], 'FEE · 0.1%']);
@@ -260,6 +268,8 @@ describe('T3 Server', () => {
     const c = { ...d.sabitler } as Record<string, unknown>;
     delete c.KALDIRAC_ADIM;
     expect(S.tasfiyeKurulumu(c as DersDetay['sabitler'])).toBeNull();
+    // Varsayılan kaldıraç aralık dışında → kurulum yok (uydurma kırpma yok).
+    expect(S.tasfiyeKurulumu({ ...d.sabitler, KALDIRAC_VARSAYILAN: { deger: k.kaldiracMax + 1 } } as unknown as DersDetay['sabitler'])).toBeNull();
   });
   olcumlu(serverVar, 'Server')('gövdeler = P08IstemciAcisSemasi / P08IstemciKararSemasi; önizleme sorgusu; 409 nedenleri', () => {
     const k = git(SERVER, 'src/features/sk-train/kalip/tasfiye.ts')!;
@@ -339,9 +349,11 @@ describe('T4 görünüm', () => {
     const { r, sorgular, turlar } = await kur({ onizlemeCevabi: s => ({ ...(fikstur().onizleme.acilis as object), secim: { yon: s.yon, kaldirac: s.kaldirac, teminat: s.teminat } }) });
     expect(say(r, 'p08-kutu')).toBe(1);
     expect(sorgular).toHaveLength(0);
+    await ertele(399);
+    expect(sorgular).toHaveLength(0);
     expect(yazi(r, 'p08-kutu-buyukluk')).toBe('—');
     expect(r.root.findAll(n => n.props.testID === 'p08-ac' && n.props.acik !== undefined)[0].props.acik).toBe(false);
-    await ertele(400);
+    await ertele(1);
     const k = kurulum();
     expect(sorgular).toEqual([{ yon: 'long', kaldirac: k.kaldiracVarsayilan, teminat: k.teminatVarsayilan }]);
     expect(yazi(r, 'p08-kutu-buyukluk')).toMatch(/^\$2,500\.00 · \d\.\d{4} BTC$/);
@@ -360,6 +372,16 @@ describe('T4 görünüm', () => {
     expect(yazi(r, 'p08-kutu-buyukluk')).toBe('—');
     await ertele(400);
     expect(sorgular.at(-1)).toMatchObject({ yon: 'short' });
+    await act(async () => { r.unmount(); });
+  });
+  olcumlu(hazir, 'iOS/Server')('şerit: pozisyon açılınca eski önizlemenin fiyatı basılmaz (OFFLINE pozisyonda «—»)', async () => {
+    const { r } = await kur({ onizlemeCevabi: s => ({ ...(fikstur().onizleme.acilis as object), secim: { yon: s.yon, kaldirac: s.kaldirac, teminat: s.teminat } }) });
+    await ertele(400);
+    expect(yazi(r, 'p08-son')).toBe('$64,210.50');
+    const eski = r.root.findByType(KalipTasfiye).props.baglam as KalipBaglami;
+    const t = turOf(fikstur().gorunur.cevrimdisi);
+    await act(async () => { r.update(<KalipTasfiye baglam={{ ...eski, tur: t, sefer: seferOf({ turlar: [t] }) }} />); });
+    expect(yazi(r, 'p08-son')).toBe('—');
     await act(async () => { r.unmount(); });
   });
   olcumlu(hazir, 'iOS/Server')('kutu kapısı: OFFLINE · RED · yetersiz satırı; saat başı 409 → 5 sn bekleme satırı', async () => {
