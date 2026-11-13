@@ -28,9 +28,12 @@ export type KarneDersi = Pick<DersDetay, 'id' | 'kalip' | 'sonucCumleleri'> & Pa
 import { KalipKarnesi, kalipKarnesiVarMi } from './kalipKarnesi';
 import { cumleSatirlari, gelis, OgretmenCumlesi } from './OgretmenCumlesi';
 import { BolgeKarnesi } from '../kalip/KalipBolge';
+import { P07TurBolumu } from '../kalip/DefterMerdiveni';
 
 /** P04 kapanan turun bölgeleri (iOS `SKKarne` › `SKBolgeKarnesi`, tur bölümünde). Çizimde çözülür: `KalipBolge` bu dosyayı içe alır. */
 const BolgeTuru: React.FC<{ tur: Tur }> = ({ tur }) => <BolgeKarnesi tur={tur} />;
+/** P07 kapanan turun defteri (iOS `SKKarne` › `SKP07TurDefteri`, tur bölümünde brüt/ücret/net'in üstünde). */
+const P07Turu: React.FC<React.ComponentProps<typeof P07TurBolumu>> = p => <P07TurBolumu {...p} />;
 
 // ── Saf satırlar ─────────────────────────────────────────────────────────
 
@@ -101,6 +104,7 @@ export const TrainKarne: React.FC<{ sefer: Sefer; tur: Tur | null; ders?: KarneD
   return (
     <SkYuzeyKarti testID="train-karne" baslik={t('sk.train.etiket.karne')} bilgi="train.lesson" rozet={parasiz ? undefined : <SkSanalDolarRozeti />}>
       {tur && tur.netP1x !== null && tur.kalip === 'bolge' ? <BolgeTuru tur={tur} /> : null}
+      {tur && tur.netP1x !== null && tur.kalip === 'likidite' ? <P07Turu tur={tur} sefer={sefer} sabitler={ders?.sabitler ?? {}} /> : null}
       {tur && tur.netP1x !== null && !parasiz ? (
         <>
           {turSonucuSatirlari(tur, tur.netP1x).map((s, i) => <KarneSatiri key={`t${i}`} {...s} />)}
