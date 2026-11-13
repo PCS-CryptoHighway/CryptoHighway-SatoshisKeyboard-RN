@@ -80,6 +80,18 @@ export const fiyatDolar = (fiyat: number, dil: SayiDili): string => {
   return g.startsWith('-') ? `-$${g.slice(1)}` : `$${g}`;
 };
 
+/**
+ * Fiyat FARKI (iOS `SKSayi.fark`, X156): uzaklık · aralık genişliği · ATR — hane REFERANS fiyatın
+ * (`fiyatBasamagi(referans)`), farkın kendi büyüklüğünün değil: 900 @ 65.000 → EN `$900.00` · TR `$900,00`
+ * (eski `$900.000` binlik okunuyordu); 0,5 @ 101 → `$0.500`. Referans yoksa / sıfır / sonlu değilse iki hane.
+ */
+export const farkDolar = (fark: number, referans: number | null | undefined, dil: SayiDili): string => {
+  const b = referans != null && Number.isFinite(referans) && referans !== 0 ? fiyatBasamagi(referans) : 2;
+  const g = sayiMetni(fark, dil, { min: b, max: b });
+  if (g === '—') return g;
+  return g.startsWith('-') ? `-$${g.slice(1)}` : `$${g}`;
+};
+
 /** Yüzde (girdi yüzde birimi: 9.38 = %9,38), işaretli: EN `+9.38%` · `-1.20%` · TR `+%9,38` · `-%1,20`. */
 export const yuzdeMetni = (yuzde: number, dil: SayiDili, hane = 2): string =>
   yuzdeSabit(yuzde, dil, hane, true);

@@ -396,7 +396,7 @@ export const BolgeSatirlari: React.FC<{
       {z.st === 'wait' ? (
         z.uzaklik ? (
           <>
-            <KarneSatiri etiket={t('sk.train.p04.uzaklik')} deger={`${fiyat(z.uzaklik.fiyat)} · ${carpanMetni(z.uzaklik.atr, dil())} ATR`} rol="veri" />
+            <KarneSatiri etiket={t('sk.train.p04.uzaklik')} deger={`${B.uzaklikDolari(z, dil())} · ${carpanMetni(z.uzaklik.atr, dil())} ATR`} rol="veri" />
             <SkOlcekCubugu testID="p04-yakinlik" oran={B.yakinlik(z.uzaklik.atr, far)} rol="veri" boyut="orta" />
           </>
         ) : !canliVar ? <CanliYok /> : null
@@ -459,7 +459,7 @@ const OdakKarti: React.FC<{ z: B.Bolge; far: number | null; away: number | null 
         {bekliyor ? (
           <>
             <SkYazi testID="p04-odak-deger" rol="buyukDeger" renk={renk('veri')} mono tekSatir>
-              {z.uzaklik ? `${iki(z.uzaklik.atr)} ATR · ${fiyat(z.uzaklik.fiyat)}` : '—'}
+              {z.uzaklik ? `${iki(z.uzaklik.atr)} ATR · ${B.uzaklikDolari(z, dil())}` : '—'}
             </SkYazi>
             <SkOlcekCubugu oran={B.yakinlik(z.uzaklik?.atr, far)} rol="veri" boyut="buyuk" />
           </>

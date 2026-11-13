@@ -9,6 +9,7 @@
  */
 import type { BolgeGorunurDurum } from '../sozlesme/sunucu';
 import { durumRolu as turDurumRolu, type DefterRol } from '../defter/sunum';
+import { farkDolar, type SayiDili } from '../../../sayi/sayi';
 
 export type BolgeDurumu = 'wait' | 'eval' | 'held' | 'broken' | 'flat' | 'expired' | 'void';
 export type BolgeTarafi = 'S' | 'R';
@@ -194,6 +195,13 @@ export const taslakTarafiFiyat = (ortaFiyat: number | null, canliFiyat: number |
 // ── Yakınlık ölçeği (FAR · AWAY dersin sabiti; oran sunucunun ATR sayısı) ───
 
 const kirp01 = (x: number): number => Math.min(1, Math.max(0, x));
+/**
+ * İLK DEĞMEYE UZAKLIK doları (X156, iOS `SKSayi.fark(u.fiyat, referans: z.y0, …)`): fark, bölge kenarının fiyat
+ * hanesiyle — `$900,000` (TR, binlik okunuyordu) → `$900,00`. Uzaklık yoksa `—`.
+ */
+export const uzaklikDolari = (z: { uzaklik: { fiyat: number } | null; y0: number }, dil: SayiDili): string =>
+  z.uzaklik ? farkDolar(z.uzaklik.fiyat, z.y0, dil) : '—';
+
 /** Bekleyen bölge: `1 − uzaklik.atr / FAR` (pilot :601). */
 export const yakinlik = (uzaklikAtr: number | null | undefined, far: number | null | undefined): number | null =>
   uzaklikAtr == null || far == null || !Number.isFinite(uzaklikAtr) || !(far > 0) ? null : kirp01(1 - uzaklikAtr / far);
