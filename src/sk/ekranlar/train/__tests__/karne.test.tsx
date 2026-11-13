@@ -19,8 +19,8 @@ const mockI18n: { language: string } = require('i18next');
 
 import { cumleMetni, cumleSatirlari, degerMetni, gelis, gelisKarari, P02_GECIKMESI_SN, type CumleDegeri, type CumleSatiri } from '../karne/OgretmenCumlesi';
 import { KALIP_KARNELERI, KalipKarnesi, kalipKarnesiVarMi } from '../karne/kalipKarnesi';
-import { TrainKarne, parasizMi, seferSatirlari, turSonucuSatirlari, type KarneDersi, type KarneSeferi } from '../karne/TrainKarne';
-import { TRAIN_KALIPLARI, type Tur } from '../tipler';
+import { TrainKarne, parasizMi, seferSatirlari, turSonucuSatirlari, type KarneDersi } from '../karne/TrainKarne';
+import { TRAIN_KALIPLARI, type Sefer, type Tur } from '../tipler';
 import { RN_OYNANAN_KALIPLAR } from '../bicim';
 
 const IOS = kardesKaynak('IOS');
@@ -64,7 +64,7 @@ describe('K1 iOS P08 cümleleri', () => {
   });
 });
 
-const d = (tur: string, deger: unknown, ondalik = 0, ek: Partial<CumleDegeri> = {}): CumleDegeri => ({ tur, deger, ondalik, ...ek });
+const d = (tur: string, deger: CumleDegeri['deger'], ondalik = 0, ek: Partial<CumleDegeri> = {}): CumleDegeri => ({ tur, deger, ondalik, ...ek });
 describe('K2 değer biçimleri', () => {
   it('her tür, EN sonra TR', () => {
     const vakalar: Array<[CumleDegeri, string, string]> = [
@@ -152,10 +152,10 @@ const tur = (o: Partial<Tur> = {}): Tur => ({
   karar: {}, sonuc: { brutP1x: 420 }, netP1x: 350, ucretP1x: 70, oyuncuKarari: true, kararAni: null, kapatan: null, sinyalId: null,
   olusturuldu: '2026-11-13T10:00:00.000Z', kapandi: null, dolumlar: [], gorunurDurum: null, ...o,
 });
-const sefer = (o: Partial<KarneSeferi> = {}): KarneSeferi => ({
+const sefer = (o: Partial<Sefer> = {}): Sefer => ({
   id: 's1', dersId: 'P08', durum: 'BITTI', baslangicP1x: 0, bakiyeP1x: 350, hedefTur: 1, bitenTur: 1, acildi: '2026-11-13T10:00:00.000Z',
   bitti: null, turlar: [], karne: { puan: 71.6 }, siradakiTur: null, odul: null, ...o,
-} as KarneSeferi);
+} as Sefer);
 const metinler = (kok: TestRenderer.ReactTestInstance): string[] =>
   kok.findAll(n => typeof n.props.children === 'string' && (n.type as unknown) === 'Text').map(n => n.props.children as string);
 const cizilen: TestRenderer.ReactTestRenderer[] = [];

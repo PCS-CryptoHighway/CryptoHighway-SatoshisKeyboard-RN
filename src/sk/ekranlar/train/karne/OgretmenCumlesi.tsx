@@ -18,11 +18,13 @@ import { carpanMetni, sayiMetni, yuzdeSabit } from '../../../sayi/sayi';
 import { cogulTf, DIL_TABLOSU, t, tf } from '../dil';
 import { gecen } from '../defter/sunum';
 import type { DersKalibi, HamNesne } from '../tipler';
+import type { CumleSatiri } from '../sozlesme/sunucu';
 
 // ── Model (iOS `SKCumleSatiri`, Server `CumleSatiriSemasi`) ─────────────
 
-export type CumleDegeri = { tur: string; deger: unknown; ondalik: number; sinir?: string; onEtiket?: string };
-export type CumleSatiri = { anahtar: string; degerler: Record<string, CumleDegeri> };
+/** Model = R-P'nin üretilmiş sözleşme tipi (Server `CumleSatiriSemasi`); çözücü hoşgörülü (bilinmeyen tür «—»). */
+export type { CumleSatiri };
+export type CumleDegeri = CumleSatiri['degerler'][string];
 
 const nesne = (v: unknown): HamNesne | null => (v && typeof v === 'object' && !Array.isArray(v) ? (v as HamNesne) : null);
 
@@ -37,7 +39,8 @@ export const cumleSatiriCoz = (ham: unknown): CumleSatiri | null => {
       const n = nesne(v);
       if (!n || typeof n.tur !== 'string') return null;
       const ondalik = typeof n.ondalik === 'number' && Number.isFinite(n.ondalik) ? Math.trunc(n.ondalik) : 0;
-      const d: CumleDegeri = { tur: n.tur, deger: n.deger ?? null, ondalik };
+      const deger = typeof n.deger === 'number' || typeof n.deger === 'string' ? n.deger : null;
+      const d: CumleDegeri = { tur: n.tur, deger, ondalik };
       if (typeof n.sinir === 'string') d.sinir = n.sinir;
       if (typeof n.onEtiket === 'string') d.onEtiket = n.onEtiket;
       degerler[ad] = d;

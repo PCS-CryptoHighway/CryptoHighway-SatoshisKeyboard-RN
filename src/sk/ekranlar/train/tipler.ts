@@ -61,6 +61,11 @@ export type DersKarti = {
 export type DersDetay = DersKarti & {
   nasilCalisir: string[];
   sabitler: Record<string, { deger: unknown; kaynakIzi: string }>;
+  /**
+   * R-D: öğretmen cümlesinin şablonları (dilli, `Accept-Language`); karne `{{ad}}` yerine değeri koyar. Çözücü denetlemez
+   * (yoksa cümle çizilmez) → isteğe bağlı; tip üretilmiş sözleşmeden.
+   */
+  sonucCumleleri?: DersDetayDto['sonucCumleleri'];
 };
 
 export type Dolum = { zaman: string; fiyat: string; adet: string; yon: 'BUY' | 'SELL'; ucretP1x: number; kaynak: string };
@@ -102,6 +107,8 @@ export type Sefer = {
   bitti: string | null;
   turlar: Tur[];
   karne: HamNesne | null;
+  /** R-D: sefer sürerken sunucunun ara karnesi (bitince `karne`); karne `karne ?? araKarne` okur. Tip üretilmiş sözleşmeden. */
+  araKarne?: SeferDto['araKarne'];
   siradakiTur: string | null;
   /** Server `OdulDtoSemasi.optional()`: KARAR 4 satırı yoksa alan HİÇ gelmez (null değil). */
   odul?: Odul;

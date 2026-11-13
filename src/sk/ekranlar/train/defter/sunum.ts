@@ -46,6 +46,17 @@ export type DefterTurGirdisi = {
   /** Brif 549 (KARAR 145): sunucu turun seçimini yazmış mı (`gorunurDurum.secim` metin). */
   secimYazili?: boolean;
 };
+/**
+ * Dersin süre sabitleri (iOS `SKDersOynatici`: `ders.sabitler["ROUND_MS"/"FLAG_MS"]?.deger.sayi`); sayı değilse `null` → o neden
+ * çizilmez (uydurma süre yok).
+ */
+export const dersSureleri = (sabitler: Record<string, { deger: unknown }> | null | undefined): DefterSureleri => {
+  const ms = (ad: string): number | null => {
+    const v = sabitler?.[ad]?.deger;
+    return typeof v === 'number' && Number.isFinite(v) ? v : null;
+  };
+  return { turSuresiMs: ms('ROUND_MS'), kararSuresiMs: ms('FLAG_MS') };
+};
 /** Ders sabitleri: `turSuresiMs` = ROUND_MS (`time` nedeni), `kararSuresiMs` = FLAG_MS (`expired`); yoksa o neden çizilmez. */
 export type DefterSureleri = { turSuresiMs?: number | null; kararSuresiMs?: number | null };
 

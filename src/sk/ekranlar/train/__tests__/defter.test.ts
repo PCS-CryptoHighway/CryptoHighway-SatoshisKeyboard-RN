@@ -16,7 +16,7 @@ jest.mock('i18next', () => ({ language: 'en' }));
 const mockI18n: { language: string } = require('i18next');
 
 import {
-  defterTuru, dolumSatiri, durumRolu, fundingSatirlari, kotasyonMu, paraliMi, defterGosterilirMi, turEtiketi,
+  defterTuru, dersSureleri, dolumSatiri, durumRolu, fundingSatirlari, kotasyonMu, paraliMi, defterGosterilirMi, turEtiketi,
   type DefterSatiri,
 } from '../defter/sunum';
 import { TRAIN_KALIPLARI } from '../tipler';
@@ -97,6 +97,14 @@ describe('D2 tablolar', () => {
   });
 });
 
+describe('D2b ders süre sabitleri (iOS SKDersOynatici ROUND_MS · FLAG_MS)', () => {
+  it('sayı → ms; yoksa ya da sayı değilse null (neden çizilmez)', () => {
+    expect(dersSureleri({ ROUND_MS: { deger: 900000 }, FLAG_MS: { deger: 60000 } })).toEqual({ turSuresiMs: 900000, kararSuresiMs: 60000 });
+    expect(dersSureleri({ ROUND_MS: { deger: '900000' } })).toEqual({ turSuresiMs: null, kararSuresiMs: null });
+    expect(dersSureleri(undefined)).toEqual({ turSuresiMs: null, kararSuresiMs: null });
+  });
+});
+
 describe('D3 kanıt satırları (iOS SKDolumSatiri · SKFundingSatiri)', () => {
   it('dolum ve funding, EN ve TR', () => {
     dilSec('en');
@@ -127,6 +135,11 @@ describe('D4 tek ev', () => {
     // emülatör karesi (P05 «+1.50R» kenardan taşıyordu): parça iOS `skTekSatir` gibi küçülür, satırdan taşmaz
     expect(src.match(/style=\{styles\.parca\}/g)?.length).toBe(3);
     expect(src).toMatch(/parca: \{ flexShrink: 1 \}/);
+  });
+  it('oynatıcı: karne dersi alır, defter yalnız iOS kümesinde ve süreler ders sabitinden (R-A bağlamı)', () => {
+    const src = oku('DersOynatici.tsx');
+    expect(src).toMatch(/<TrainKarne sefer=\{sefer\} tur=\{kapanan\} ders=\{ders\} \/>/);
+    expect(src).toMatch(/defterGosterilirMi\(ders\.kalip\) \? <TrainDefter turlar=\{sefer\.turlar\} \{\.\.\.dersSureleri\(ders\.sabitler\)\} \/>/);
   });
   it('bilesen.tsx defteri yalnız dışa aktarır; kopyası yok', () => {
     const src = oku('bilesen.tsx');

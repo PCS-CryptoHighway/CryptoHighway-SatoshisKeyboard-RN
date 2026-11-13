@@ -32,6 +32,7 @@ import {
 } from './servis';
 import { trainKalipMi, turBittiMi, type DersDetay, type HamNesne, type Sefer, type Tur } from './tipler';
 import { TrainDefter, TrainItilenEkran, TrainKarne, TrainSanalSatiri, TrainTurDurumu } from './bilesen';
+import { defterGosterilirMi, dersSureleri } from './defter/sunum';
 import { KalipGorunumu, type KalipBaglami } from './kalip/kayit';
 import { useAuthStore } from '../../../store/authStore';
 
@@ -316,11 +317,12 @@ export const DersOynatici: React.FC = () => {
             <>
               <TrainTurDurumu sefer={sefer} tur={tur} hata={hata} yenidenSor={okumaHatasi ? yenidenSor : undefined} sureDoldu={() => { tazele(); }} />
               {sefer.durum === 'ACIK' ? <KalipGorunumu baglam={baglam(ders, sefer)} /> : null}
-              {sefer.durum !== 'ACIK' || kapanan ? <TrainKarne sefer={sefer} tur={kapanan} /> : null}
+              {sefer.durum !== 'ACIK' || kapanan ? <TrainKarne sefer={sefer} tur={kapanan} ders={ders} /> : null}
               {sefer.durum !== 'ACIK' ? (
                 <SkAksiyonTusu testID="train-yeni-sefer" etiket={oynanirMi(ders.kalip) ? t('sk.train.eylem.yeniSefer') : guncelleSozu()} bicim="birincil" acik={oynanirMi(ders.kalip) && !calisiyor} basildi={seferiGetir} />
               ) : null}
-              <TrainDefter turlar={sefer.turlar} />
+              {/* iOS `SKDersOynatici`: defter kartı para kalıplarında + P16/P17 (olay satırları); süreler ders sabitinden (ROUND_MS · FLAG_MS). */}
+              {defterGosterilirMi(ders.kalip) ? <TrainDefter turlar={sefer.turlar} {...dersSureleri(ders.sabitler)} /> : null}
             </>
           ) : (
             <View style={styles.dikey}>

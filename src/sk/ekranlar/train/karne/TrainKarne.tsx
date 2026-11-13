@@ -19,14 +19,11 @@ import { seciliParaDili } from '../../../para/sanalDolar';
 import { para, pnl, pnlRolu } from '../bicim';
 import { t, tf } from '../dil';
 import type { DersDetay, DersKalibi, HamNesne, Sefer, Tur } from '../tipler';
+
+/** Karnenin okuduğu ders alanları (R-P sözleşmesi: `DersDetay` + `sonucCumleleri`). */
+export type KarneDersi = Pick<DersDetay, 'id' | 'kalip' | 'sonucCumleleri'>;
 import { KalipKarnesi, kalipKarnesiVarMi } from './kalipKarnesi';
 import { cumleSatirlari, gelis, OgretmenCumlesi } from './OgretmenCumlesi';
-
-// ── Geçici yerel tipler (R-P sözleşme dilimi inince birleşir) ─────────────
-/** Karnenin okuduğu ders alanları. `sonucCumleleri` (Server `DersDetayDto.sonucCumleleri`, dilli) R-P'de `DersDetay`'e girer. */
-export type KarneDersi = Pick<DersDetay, 'id' | 'kalip'> & { sonucCumleleri?: Record<string, string> | null };
-/** Sürende ara karne (Server `SeferDto.araKarne`); R-P'de `Sefer`'e girer. Çözücü ham nesneyi geçirir, alan çalışırken var. */
-export type KarneSeferi = Sefer & { araKarne?: HamNesne | null };
 
 // ── Saf satırlar ─────────────────────────────────────────────────────────
 
@@ -58,10 +55,10 @@ export const turSonucuSatirlari = (tur: Pick<Tur, 'sonuc' | 'ucretP1x'>, net: nu
 };
 
 /** Bitmiş seferde `karne`, sürende `araKarne` — sunucunun kurduğu tek karne. */
-export const gecerliKarne = (s: KarneSeferi): HamNesne | null => s.karne ?? s.araKarne ?? null;
+export const gecerliKarne = (s: Sefer): HamNesne | null => s.karne ?? s.araKarne ?? null;
 
 /** Sefer bölümü: CAMPAIGN (başlangıç 0 → «CAMPAIGN · NET RESULT», işaretli) · SCORECARD puanı (sunucu verdiyse). */
-export const seferSatirlari = (s: KarneSeferi): KarneSatiriVerisi[] => {
+export const seferSatirlari = (s: Sefer): KarneSatiriVerisi[] => {
   const netYok = s.baslangicP1x === 0;
   const satirlar: KarneSatiriVerisi[] = [{
     etiket: netYok ? `${t('sk.train.etiket.sefer')} · ${t('sk.train.etiket.net')}` : t('sk.train.etiket.sefer'),
@@ -90,7 +87,7 @@ export const KarneSatiri: React.FC<KarneSatiriVerisi> = ({ etiket, deger, rol, b
 
 const Cizgi: React.FC = () => <View style={[styles.cizgi, { backgroundColor: renk('cizgi') }]} />;
 
-export const TrainKarne: React.FC<{ sefer: KarneSeferi; tur: Tur | null; ders?: KarneDersi | null }> = ({ sefer, tur, ders }) => {
+export const TrainKarne: React.FC<{ sefer: Sefer; tur: Tur | null; ders?: KarneDersi | null }> = ({ sefer, tur, ders }) => {
   const parasiz = parasizMi(ders?.kalip);
   const karne = gecerliKarne(sefer);
   const cumleler = ders ? cumleSatirlari(karne, ders.kalip) : [];
