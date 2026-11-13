@@ -49,7 +49,8 @@ sayim = json.load(open(os.path.join(KOK, "src/sk/kabuk/sozlesme/skDunya.json"), 
 # iOS a8bb2aa0 (I4-K2, RN-7): + kabuk 2 yüzeyleri 6 = 84.
 # iOS sk-k6-birlesim-6 56e37b73 (RN-cekmece, D-a + K6 Train): + dailyQuests + 4 Train kökü = 89.
 # iOS sk-k6-birlesim-6 b814c396 (sk-streak-anatomi 9a1a34fe; sk-rn-sk-streak): + skStreak = 90.
-if sayim != {"dunya": 5, "pil": 5, "ray": 9, "cip": 60, "yol": 90}:
+# iOS sk-x151-lisans 8a6f1916 (X151, LOOK › SETTINGS › LICENSES): + openSourceLicenses = 91.
+if sayim != {"dunya": 5, "pil": 5, "ray": 9, "cip": 60, "yol": 91}:
     kirmizi.append(f"sayım plan §0.3 değil: {sayim}")
 
 if kirmizi:
