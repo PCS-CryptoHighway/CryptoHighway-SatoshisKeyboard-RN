@@ -326,7 +326,7 @@ describe('T4 görünüm', () => {
     expect(metin(r)).toContain('0 / 3');
     expect([tus(r, 'p09-TREND').props.acik, tus(r, 'p09-YATAY').props.acik, tus(r, 'p09-YATAY').props.etiket]).toEqual([true, true, 'RANGE']);
     const g = sonGrafik();
-    expect([g.sembol, g.aralik, g.bantlar.map(b => [b.id, b.dolguOpakligi, b.etiket, b.baslangicSn]), g.cizgiler]).toEqual(['BTCUSDT', '15m', [['train.p09.taslak', 0.09, 'LAST 4H', 1793832300]], []]);
+    expect([g.sembol, g.aralik, g.bantlar.map(b => [b.id, b.dolguOpakligi, b.etiket, b.baslangicSn]), g.cizgiler]).toEqual(['BTC', '15m', [['train.p09.taslak', 0.09, 'LAST 4H', 1793832300]], []]);
     expect(istek()).toBe(1);
     await bas(r, 'p09-TREND');
     expect(kilitler).toEqual([{ rejim: 'TREND', kutuSonMumMs: 1793845800000 }]);

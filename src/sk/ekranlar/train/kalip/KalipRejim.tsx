@@ -34,6 +34,7 @@ import type { TrainBandi, TrainCizgisi } from '../grafik/kopru';
 import { SkSegmentSecici } from '../parcalar/SkSegmentSecici';
 import { TrainToast, type TrainToastIcerigi } from '../parcalar/TrainToast';
 import { cumleMetni } from '../karne/OgretmenCumlesi';
+import { kisaAd } from '../defter/sunum';
 import type { KalipBaglami } from './kayit';
 import * as S from './rejim/sunum';
 import { P09BosListe, P09KuralAnahtari, P09OkumaAyrintisi, P09OkumaSatiri, P09Sayac, useRenk } from './rejim/P09Parcalar';
@@ -179,7 +180,8 @@ const P09Govdesi: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
         sec={setAralik}
       />
       <View>
-        <TrainGrafigi sembol={sembol} aralik={grafikAraligi(aralik)} cizgiler={katman.cizgiler} bantlar={katman.bantlar} />
+        {/* iOS `SKTerminalBeslemeSaati.temizle(SYM)`: ham «BTCUSDT» Server `/market/klines` enum'unda 400 (555 ölçümü). */}
+        <TrainGrafigi sembol={kisaAd(sembol)} aralik={grafikAraligi(aralik)} cizgiler={katman.cizgiler} bantlar={katman.bantlar} />
         <View pointerEvents="none" style={styles.tostKap}>
           <TrainToast testID="p09-toast" icerik={toast} kapandi={id => setToast(x => (x?.id === id ? null : x))} />
         </View>
