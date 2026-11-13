@@ -1,0 +1,26 @@
+RED  ölçer tavanı 2 (pilot 1,5)
+RED  eşik rengi istemci hesabı (sunucunun esikteMi değil)
+RED  OFFLINE fazdan bağımsız
+RED  rozette OFFLINE önce değil
+RED  bırakışta REPLAY IN yerine ENDS IN
+RED  iz payı yok
+RED  ölçek tepeye çivili değil (546 D1)
+RED  kararda YOU yok
+RED  tekrar 3 mum önceden
+RED  son kapanmış mum sınırı yok (Binance [])
+RED  çıkış sonrası mum kalır
+RED  503 «henüz mum yok» değil
+RED  START amber (TP rolü)
+RED  bırakışta çıkış zarar
+RED  mum dışı konum yok
+RED  YOU yerine NOW
+RED  karne AVG PAST FLAG düştü
+RED  kurulamayan tekrar «henüz mum yok» der (546 K4)
+RED  karar gövdesi Server şemasından sapar
+RED  bırakışta GİRİŞ/TP çizgileri kalır
+RED  işarette girince-SL çizgisi yok
+RED  karar dikeyi yok
+RED  OFFLINE iken karar tuşları açık
+RED  ölçer sırası SYMS değil
+control (no mutation): GREEN
+24/24 RED
