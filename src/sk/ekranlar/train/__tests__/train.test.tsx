@@ -190,7 +190,7 @@ describe('kalıp kaydı', () => {
     expect(TRAIN_KALIPLARI).toHaveLength(13);
     expect(Object.keys(KALIP_KAYDI).sort()).toEqual([...TRAIN_KALIPLARI].sort());
     const iskelet = TRAIN_KALIPLARI.filter(k => KALIP_KAYDI[k] === KalipIskeleti);
-    expect(iskelet).toEqual(['ikili', 'sikisma', 'itki', 'kabul-ret']);
+    expect(iskelet).toEqual(['ikili', 'sikisma', 'itki']);
   });
   it('oynanırlık = kayıt: gerçek görünümü olan kalıp oynanır, iskelet ve tanınmayan oynanmaz', () => {
     // TRAIN-ESLIK K3 (dalga 2): `denetimli` dersin kalıbı kayıtlı (gerçek görünüm) ama Server yayına alana dek oynanmaz;
