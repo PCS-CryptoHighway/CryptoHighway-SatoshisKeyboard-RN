@@ -290,11 +290,14 @@ export const SkAksiyonTusu: React.FC<TusProps> = ({
         testID={testID}
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? etiket}
+        accessibilityState={{ disabled: !acik }}
         disabled={!acik}
         onPressIn={basildi}
-        style={[styles.birincil, !acik && styles.kapali, { backgroundColor: r('vurgu', '') }]}
+        // X186 · iOS K29 (`SKTusHali.kapali`): kapalı birincil soluklaştırılmaz — dolgu yok, yazı ve düz çerçeve SOLUK rolünde
+        // (her palette ≥ 4,5:1; eskisi %40 opaklıkla 2,4–3,1:1 idi). Açık tuş dolu vurgu, yazı vurguÜstü.
+        style={[styles.birincil, acik ? { backgroundColor: r('vurgu', '') } : [styles.birincilKapali, { borderColor: r('soluk', '') }]]}
       >
-        <SkYazi rol="dugme" renk={r('vurguUstu', '')} tekSatir>
+        <SkYazi rol="dugme" renk={acik ? r('vurguUstu', '') : r('soluk', '')} tekSatir>
           {etiket}
         </SkYazi>
       </Pressable>
@@ -365,4 +368,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  birincilKapali: { backgroundColor: 'transparent', borderWidth: 1 },
 });
