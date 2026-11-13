@@ -21,6 +21,7 @@
   "sk.m3.durum.soruluyor": "CONNECTING…",
   "sk.m3.piyasa.bilet.longAc": "OPEN LONG",
   "sk.m3.piyasa.bilet.shortAc": "OPEN SHORT",
+  "sk.m3.piyasa.defter.makas": "SPREAD",
   "sk.m3.piyasa.emir.al": "BUY",
   "sk.m3.piyasa.emir.sat": "SELL",
   "sk.m3.piyasa.grafik.bos": "NO CANDLES YET",

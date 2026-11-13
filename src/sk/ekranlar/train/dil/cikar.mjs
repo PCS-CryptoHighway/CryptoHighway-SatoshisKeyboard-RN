@@ -52,6 +52,8 @@ export const EK = [
   'sk.m3.piyasa.sen', 'sk.m3.piyasa.grafik.bos', 'common.skip',
   // R-3 (P03 fiyat üçlüsü, iOS `SKP03FiyatUclusu`): orta sütunun sözü `PRICE`.
   'PRICE',
+  // R-6 (P07 tur defteri, iOS `SKP07KarneSunum` parite kartı): makas sözü `SPREAD`.
+  'sk.m3.piyasa.defter.makas',
 ];
 
 const oku = (yol, zorunlu) => {
