@@ -54,6 +54,8 @@ export const EK = [
   'PRICE',
   // R-6 (P07 tur defteri, iOS `SKP07KarneSunum` parite kartı): makas sözü `SPREAD`.
   'sk.m3.piyasa.defter.makas',
+  // R-7 (P08 son kapanış rozeti, iOS `SKP08KarneSunum.kapanis`): CLOSED (LIQUIDATED zaten tabloda).
+  'sk.m3.piyasa.pozisyon.kapandi',
 ];
 
 const oku = (yol, zorunlu) => {

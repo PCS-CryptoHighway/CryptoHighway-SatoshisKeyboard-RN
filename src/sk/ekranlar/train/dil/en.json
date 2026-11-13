@@ -26,6 +26,7 @@
   "sk.m3.piyasa.emir.sat": "SELL",
   "sk.m3.piyasa.grafik.bos": "NO CANDLES YET",
   "sk.m3.piyasa.grafik.giris": "ENTRY",
+  "sk.m3.piyasa.pozisyon.kapandi": "CLOSED",
   "sk.m3.piyasa.pozisyon.likide": "LIQUIDATED",
   "sk.m3.piyasa.sen": "YOU",
   "sk.paket.hata.hesap": "Connect your account with Apple or Google first.",

@@ -25,7 +25,7 @@ import type { DersDetay, DersKalibi, HamNesne, Sefer, Tur } from '../tipler';
  * bölümü dersin `FEE` oranını okur (R-5 P06, iOS `SKKarne` › `ucretOrani: ders?.sabitler["FEE"]`).
  */
 export type KarneDersi = Pick<DersDetay, 'id' | 'kalip' | 'sonucCumleleri'> & Partial<Pick<DersDetay, 'sabitler'>>;
-import { KalipKarnesi, kalipKarnesiVarMi } from './kalipKarnesi';
+import { KalipKarnesi, KalipTurBolumu, kalipKarnesiVarMi } from './kalipKarnesi';
 import { cumleSatirlari, gelis, OgretmenCumlesi } from './OgretmenCumlesi';
 import { BolgeKarnesi } from '../kalip/KalipBolge';
 import { P07TurBolumu } from '../kalip/DefterMerdiveni';
@@ -107,6 +107,7 @@ export const TrainKarne: React.FC<{ sefer: Sefer; tur: Tur | null; ders?: KarneD
       {tur && tur.netP1x !== null && tur.kalip === 'likidite' ? <P07Turu tur={tur} sefer={sefer} sabitler={ders?.sabitler ?? {}} /> : null}
       {tur && tur.netP1x !== null && !parasiz ? (
         <>
+          {ders ? <KalipTurBolumu ders={ders} tur={tur} /> : null}
           {turSonucuSatirlari(tur, tur.netP1x).map((s, i) => <KarneSatiri key={`t${i}`} {...s} />)}
           <Cizgi />
         </>

@@ -10,7 +10,7 @@
 import React from 'react';
 import { SkYuzeyDurumu } from '../../../ekran/SkYuzey';
 import { guncelleSozu, oynanirMi } from '../bicim';
-import type { HamNesne, Sefer } from '../tipler';
+import type { HamNesne, Sefer, Tur } from '../tipler';
 import type { KarneDersi } from './TrainKarne';
 import { P01Karnesi } from '../kalip/tpSlTur/P01Parcalar';
 import { P05Karnesi } from '../kalip/tpSlTur/P05Parcalar';
@@ -49,6 +49,17 @@ export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipK
   P16: null,
   P18: null,
 };
+/**
+ * Kalıbın TUR bölümü (R-7, iOS `SKKarne` tur kısmı): son kapanan turun dersine özel kartı, ortak tur satırlarından ÖNCE
+ * (P08 «LAST CLOSE», iOS `SKP08SonKapanis`). Kalıp dilimi yalnız kendi girdisini doldurur; yoksa çizilmez.
+ */
+export type KalipTurBolumuProps = { ders: KarneDersi; tur: Tur };
+export const KALIP_TUR_BOLUMLERI: Readonly<Record<string, React.ComponentType<KalipTurBolumuProps> | undefined>> = {};
+export const KalipTurBolumu: React.FC<KalipTurBolumuProps> = props => {
+  const Bolum = Object.prototype.hasOwnProperty.call(KALIP_TUR_BOLUMLERI, props.ders.id) ? KALIP_TUR_BOLUMLERI[props.ders.id] : undefined;
+  return Bolum ? <Bolum {...props} /> : null;
+};
+
 export const kalipKarnesiVarMi = (dersId: string): boolean => Object.prototype.hasOwnProperty.call(KALIP_KARNELERI, dersId);
 
 export const KalipKarnesi: React.FC<KalipKarnesiProps> = props => {
