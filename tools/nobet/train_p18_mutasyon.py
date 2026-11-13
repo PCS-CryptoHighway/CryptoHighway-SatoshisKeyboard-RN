@@ -89,7 +89,8 @@ M = [
 
 
 def kos() -> int:
-    return subprocess.run(['npx', 'jest', '--no-cache', '--testTimeout=60000', TEST], cwd=KOK, capture_output=True, text=True).returncode
+    # Orkestra 11-13 akşam: her jest çağrısı süre sınırlı (asılı kalmasın); süre aşımı da 🔴 sayılır.
+    return subprocess.run(['perl', '-e', 'alarm 300; exec @ARGV', 'npx', 'jest', '--no-cache', '--testTimeout=60000', TEST], cwd=KOK, capture_output=True, text=True).returncode
 
 
 if '--capa' in sys.argv:
