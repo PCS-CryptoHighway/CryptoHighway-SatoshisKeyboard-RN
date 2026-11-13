@@ -1270,7 +1270,12 @@ const bekle = async (ms = 0) => {
 
 describe('B · TrainGrafigi bileşeni', () => {
   beforeEach(() => {
-    jest.useFakeTimers({ now: SAAT });
+    // `fiyatDeposu` modül tekili: saati ileri alan sınavların (B4 · B9 · B12) «gelecekteki» kaydı sonraki sınavda
+    // canlı sayılıp ortak tik kaydına (X150 son görülen) sızmasın — kayıt 60 sn eskitilir (depo onu OFFLINE sayar).
+    jest.useFakeTimers({ now: SAAT - 60_000 });
+    fiyatDeposu.fiyatlariAl({ prices: { BTCUSDT: 1 } });
+    jest.advanceTimersByTime(50);
+    jest.setSystemTime(SAAT);
     enjekte = [];
     mockKlines.mockReset();
     mockMark.mockReset();
@@ -1462,7 +1467,8 @@ describe('B · TrainGrafigi bileşeni', () => {
     ).toHaveLength(0);
     act(() => beslemeSaati.soketDegisti('kapali', SAAT));
     await bekle(1_000);
-    expect(satir()).toMatch(/^OFFLINE · last seen \$108\.90 · /);
+    // X150: son görülen = gerçek son tik (beforeEach: 105, 500 ms önce); oluşan mumun 108,90'ı «şimdi» damgasıyla değil.
+    expect(satir()).toMatch(/^OFFLINE · last seen \$105\.00 · /);
     const soluk = r.root.findAll(
       n => n.props.testID === 'sk-train-grafik-soluk' && n.props.style,
     );
@@ -1485,7 +1491,7 @@ describe('B · TrainGrafigi bileşeni', () => {
     ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
     await bekle();
     await bekle(1_000);
-    expect(satir()).toMatch(/^ÇEVRİMDIŞI · son görülen \$108,90 · /);
+    expect(satir()).toMatch(/^ÇEVRİMDIŞI · son görülen \$105,00 · /);
   });
 
   it('B6 hacim ayarı yalnız istenince; ortalama sunucudan; perp kaynakta spot istek ve spot tik yok', async () => {
@@ -1685,6 +1691,44 @@ describe('B · TrainGrafigi bileşeni', () => {
       close: 119,
     });
   });
+  it('B13 X150 OFFLINE yeniden kurulum: geçmiş yeniden gelse de son görülen gerçek son tikin fiyatı ve yaşı', async () => {
+    // 573 emülatörü: dil değişimi grafiği yeniden kurdu, geçmiş yeniden geldi, satır oluşan mumun kapanışını «6 sn önce»
+    // dedi; gerçek son tik daha eskiydi. Tik ortak kayıtta (`beslemeSaati`) yaşar, mum onu ezmez.
+    beslemeSaati.tik('BTC', 104.25, SAAT - 34_000);
+    act(() => beslemeSaati.soketDegisti('kapali', SAAT - 30_000));
+    mockKlines.mockResolvedValue(sunucuMumlari());
+    ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
+    await bekle();
+    sayfaHazir();
+    await bekle(1_000);
+    expect(satir()).toBe('OFFLINE · last seen $104.25 · 35s ago');
+    // Perp kaynakta spot tik «son görülen»e karışmaz (iOS I-P08a): mark mumlarıyla canlı fiyat yok satırı.
+    act(() => r.unmount());
+    mockMark.mockResolvedValue(sunucuMumlari().map(m => ({ ...m, volume: 0 })));
+    ciz(
+      <TrainGrafigi
+        sembol="BTC"
+        aralik="15m"
+        kaynak={{ tur: 'perpMark', canli: null }}
+      />,
+    );
+    await bekle();
+    sayfaHazir();
+    await bekle(1_000);
+    expect(satir()).not.toMatch(/104\.25/);
+  });
+
+  it('B14 X150 tik hiç yoksa son KAPANMIŞ mum: kapanışı ve kapanış anından yaş; oluşan mum kullanılmaz', async () => {
+    beslemeSaati.sifirla();
+    act(() => beslemeSaati.soketDegisti('kapali', SAAT));
+    mockKlines.mockResolvedValue(sunucuMumlari());
+    ciz(<TrainGrafigi sembol="BTC" aralik="15m" />);
+    await bekle();
+    sayfaHazir();
+    await bekle(1_000);
+    // Mum 38 (10:00'da kapandı) close 105 + 38 × 0,1 = 108,80; şimdi 10:07:31 → 7 dk. Oluşan mum 39 (108,90) değil.
+    expect(satir()).toBe('OFFLINE · last seen $108.80 · 7m ago');
+  });
 });
 
 describe('gecmisBirlestir (RN 573 · bayat önbellek)', () => {
@@ -1729,5 +1773,66 @@ describe('gecmisBirlestir (RN 573 · bayat önbellek)', () => {
     ['boş yanıt → boş (çağıran ayrıca karar verir)', [m(0)], [], 40, []],
   ])('%s', (_ad, yerel, yeni, n, beklenen) => {
     expect(S.gecmisBirlestir(yerel, yeni, n)).toStrictEqual(beklenen);
+  });
+});
+
+describe('sonGorulen (X150 · KARAR 97)', () => {
+  const m = (acilis: number, close: number): S.Mum => ({
+    acilis,
+    open: close,
+    high: close,
+    low: close,
+    close,
+    hacim: 0,
+    kapanis: acilis + 900,
+  });
+  const DIZI = [m(0, 1), m(900, 2), m(1800, 3)]; // son mum 2700'de kapanır
+  it.each([
+    [
+      'tik yok → son kapanmış mum',
+      null,
+      2000_000,
+      { fiyat: 2, zaman: 1800_000 },
+    ],
+    [
+      'oluşan mum kullanılmaz (kapanışı gelecekte)',
+      null,
+      2600_000,
+      { fiyat: 2, zaman: 1800_000 },
+    ],
+    [
+      'hepsi kapanmış → en son mum',
+      null,
+      2700_000,
+      { fiyat: 3, zaman: 2700_000 },
+    ],
+    [
+      'tik mumdan yeni → tik',
+      { fiyat: 9, zaman: 1900_000 },
+      2000_000,
+      { fiyat: 9, zaman: 1900_000 },
+    ],
+    [
+      'mum tikten yeni → mum',
+      { fiyat: 9, zaman: 1700_000 },
+      2000_000,
+      { fiyat: 2, zaman: 1800_000 },
+    ],
+    [
+      'eşit an → tik',
+      { fiyat: 9, zaman: 1800_000 },
+      2000_000,
+      { fiyat: 9, zaman: 1800_000 },
+    ],
+  ])('%s', (_ad, tik, simdi, beklenen) => {
+    expect(S.sonGorulen(tik, DIZI, simdi)).toStrictEqual(beklenen);
+  });
+  it('kapanmış mum da tik de yok → null; mum yoksa tik', () => {
+    expect(S.sonGorulen(null, [m(0, 1)], 500_000)).toBeNull();
+    expect(S.sonGorulen(null, [], 500_000)).toBeNull();
+    expect(S.sonGorulen({ fiyat: 4, zaman: 1 }, [], 500_000)).toStrictEqual({
+      fiyat: 4,
+      zaman: 1,
+    });
   });
 });

@@ -56,6 +56,36 @@ export type Tik =
 
 export type Konum = { y: number; yukseklik: number };
 
+/** Gerçek gözlem: fiyat + an (ms). Terminalin `GercekNokta`sıyla aynı şekil. */
+export type Gozlem = { fiyat: number; zaman: number };
+
+/**
+ * KARAR 97 «son görülen» (X150): zamanı KESİN bilinen en yeni GERÇEK gözlem — fiyat ve anı birlikte doğru.
+ * Kaynaklar: canlı tik (ortak `beslemeSaati`: fiyat + tik anı; yeniden kurulumda yaşar) ve sunucu geçmişinin son
+ * KAPANMIŞ mumu (close + closeTime). Oluşan mumun close'u kullanılmaz: anı bilinmez (Server önbelleği aralık/2 eski
+ * olabilir) — eski kod onu «şimdi» damgasıyla yazıyordu, OFFLINE'da geçmiş yeniden gelince satır «6 sn önce» dedi,
+ * gerçek son tik daha eskiydi (573 emülatörü). İkisinden zamanı yeni olan; ikisi de yoksa `null`.
+ */
+export const sonGorulen = (
+  tik: Gozlem | null,
+  mumlar: readonly Mum[],
+  simdiMs: number,
+): Gozlem | null => {
+  let kapali: Mum | null = null;
+  for (let i = mumlar.length - 1; i >= 0; i--) {
+    if (mumlar[i].kapanis * 1000 <= simdiMs) {
+      kapali = mumlar[i];
+      break;
+    }
+  }
+  const g = kapali
+    ? { fiyat: kapali.close, zaman: kapali.kapanis * 1000 }
+    : null;
+  if (!tik) return g;
+  if (!g) return tik;
+  return tik.zaman >= g.zaman ? tik : g;
+};
+
 /**
  * Yeniden istenen geçmişi elde olanla birleştirir (RN 573; iOS'ta karşılığı yok, rapor edildi).
  * Sunucunun klines önbelleği aralığın yarısı kadar eski olabilir (Server `klines.route`: «Redis TTL = aralık/2»).

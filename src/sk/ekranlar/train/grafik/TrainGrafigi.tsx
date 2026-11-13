@@ -25,10 +25,8 @@ import { AppState, StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { useOdak } from '../../../terminal/odak';
 import { useTerminalBesleme } from '../../../terminal/SkPazarListesi';
-import {
-  cevrimdisiSatiri,
-  type GercekNokta,
-} from '../../../terminal/grafik/cevrimdisi';
+import { cevrimdisiSatiri } from '../../../terminal/grafik/cevrimdisi';
+import { beslemeSaati } from '../../../terminal/besleme';
 import { fiyatDeposu } from '../../../../providers/Price/fiyatDeposu';
 import { useWebSocket } from '../../../../providers/WebSocketProvider/WebSocketProvider';
 import { piyasaServisi } from '../../../piyasa/servis';
@@ -56,6 +54,7 @@ import {
   ANA_OLCEK_HACIMLI,
   aralikSaniye,
   gecmisBirlestir,
+  sonGorulen,
   CIZGI_ETIKETI,
   DIKEY_KALINLIK,
   DIKEY_KESIK,
@@ -187,7 +186,6 @@ export const TrainGrafigi: React.FC<Props> = ({
 
   const mumlar = useRef<Mum[]>([]);
   const yukluAnahtar = useRef('');
-  const sonNokta = useRef<GercekNokta | null>(null);
   /** Sayfaya EN SON yazılan (iOS `lastCount` · `lastFirstOpen` · `lastCandle`). */
   const yazili = useRef<{ n: number; ilk: number | null; son: Mum | null }>({
     n: 0,
@@ -376,13 +374,6 @@ export const TrainGrafigi: React.FC<Props> = ({
           mumlar.current = gecmisBirlestir(mumlar.current, yeni, mumSayisi);
         yukluAnahtar.current = istenen;
         setMumVar(mumlar.current.length > 0);
-        const son = yeni[yeni.length - 1];
-        // Perp mark fiyatı spot «son görülen» kaydına yazılmaz; oluşan mumun kapanış anı gelecekte olabilir.
-        if (!perp && son)
-          sonNokta.current = {
-            fiyat: son.close,
-            zaman: Math.min(son.kapanis, Date.now() / 1000) * 1000,
-          };
         setNot(yeni.length ? null : 'kaynakYok');
         veriYazGuncel.current(false);
         return yeni.length ? 'dolu' : 'bos';
@@ -443,7 +434,6 @@ export const TrainGrafigi: React.FC<Props> = ({
       const sn = aralik === null ? null : aralikSaniye(aralik);
       if (sn === null || yukluAnahtar.current !== anahtar) return;
       const simdi = Date.now() / 1000;
-      if (!perp) sonNokta.current = { fiyat, zaman: simdi * 1000 };
       const m = mumlar.current;
       const s = tikHesapla(m.length ? m[m.length - 1] : null, fiyat, simdi, sn);
       if (s.tur === 'guncelle') {
@@ -458,7 +448,7 @@ export const TrainGrafigi: React.FC<Props> = ({
         setUyandirma(u => u + 1);
       }
     },
-    [aralik, anahtar, perp, mumSayisi, veriYaz],
+    [aralik, anahtar, mumSayisi, veriYaz],
   );
 
   useEffect(() => {
@@ -554,8 +544,12 @@ export const TrainGrafigi: React.FC<Props> = ({
     if (not === 'hesapGerekli') return t(NOT_ANAHTARI.hesapGerekli);
     if (cevrimdisi) {
       // KARAR 97: eski mum yaşı söylenmeden durmaz — fiyat + yaş.
-      if (mumVar && sonNokta.current)
-        return cevrimdisiSatiri(sonNokta.current, simdi);
+      // X150: gerçek son tik (ortak kayıt) ya da son KAPANMIŞ mum — hangisinin anı yeniyse. Perp mark fiyatı spot
+      // «son görülen»e karışmaz (iOS I-P08a).
+      const nokta = perp
+        ? null
+        : sonGorulen(beslemeSaati.son(sembol), mumlar.current, simdi);
+      if (mumVar && nokta) return cevrimdisiSatiri(nokta, simdi);
       return t('sk.terminal.grafik.canliYok');
     }
     if (cizimYok) return t('sk.terminal.grafik.cizimYok');

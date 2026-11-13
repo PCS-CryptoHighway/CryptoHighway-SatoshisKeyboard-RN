@@ -42,7 +42,14 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
   const r = rdl();
   const odakta = useOdak();
   const web = useRef<WebView>(null);
-  const [hazir, setHazir] = useState(false);
+  /**
+   * Sayfanın kaçıncı `hazir` mesajı (0 = yok; X149, Train R-B 573 onarımının aynısı). Android'de `onLoadStart` ile
+   * sayfanın `postMessage`ı ayrı yollardan gelir, yük altında sıra bozulur: geç gelen `onLoadStart` hazırı silerse
+   * sayfa kurulu ama verisiz ve görünmez kalıyordu. Hazır yalnız sayfanın kendi mesajı; yeniden yüklenen sayfa yeni
+   * `hazir` ile baştan kurulur (efektler sayıya bağlı).
+   */
+  const [sayfa, setSayfa] = useState(0);
+  const hazir = sayfa > 0;
   const mumlar = useRef<Mum[]>([]);
   const bekleyen = useRef<Mum | null>(null);
   const zamanlayici = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -78,14 +85,14 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
     mumlar.current = dakikaMumlari(gecmis.data ?? []);
     calistir(`window.skGrafik.kur(${JSON.stringify(ayar)})`);
     calistir(`window.skGrafik.veri(${JSON.stringify(mumlar.current)})`);
-  }, [hazir, odakta, gecmis.data, ayar, sembol, calistir]);
+  }, [hazir, sayfa, odakta, gecmis.data, ayar, sembol, calistir]);
 
   // Çizgiler (kuruluştan sonra; kuruluş çizgileri siler).
   const cizgiJson = JSON.stringify(cizgiler);
   useEffect(() => {
     if (!hazir || !odakta) return;
     calistir(`window.skGrafik.cizgiler(${cizgiJson})`);
-  }, [hazir, odakta, cizgiJson, gecmis.data, ayar, sembol, calistir]);
+  }, [hazir, sayfa, odakta, cizgiJson, gecmis.data, ayar, sembol, calistir]);
 
   // Canlı tik → son mum (ref), ≤ 4 Hz WebView'e.
   useEffect(() => {
@@ -107,12 +114,12 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
       if (zamanlayici.current) clearTimeout(zamanlayici.current);
       zamanlayici.current = null;
     };
-  }, [hazir, odakta, sembol, calistir]);
+  }, [hazir, sayfa, odakta, sembol, calistir]);
 
   const mesaj = useCallback((e: WebViewMessageEvent) => {
     try {
       const m = JSON.parse(e.nativeEvent.data);
-      if (m?.type === 'hazir') setHazir(true);
+      if (m?.type === 'hazir') setSayfa(n => n + 1);
     } catch {
       // bozuk mesaj yok sayılır
     }
@@ -151,7 +158,6 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
         scrollEnabled={false}
         javaScriptEnabled
         onMessage={mesaj}
-        onLoadStart={() => setHazir(false)}
         androidLayerType="hardware"
         nestedScrollEnabled
       />

@@ -3,6 +3,9 @@
 import subprocess, sys, os, pathlib
 KOK = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parents[2])
 G = 'src/sk/ekranlar/train/grafik/'
+T = 'src/sk/terminal/grafik/'
+GT = 'src/sk/ekranlar/train/__tests__/grafik.test.tsx'
+T149 = 'src/sk/terminal/__tests__/grafikHazir149.test.tsx'
 M = [
  ('M1 mumSayisi 39', G+'sunum.ts', 'export const MUM_SAYISI = 40;', 'export const MUM_SAYISI = 39;'),
  ('M2 zaman payı 30', G+'sunum.ts', 'export const ZAMAN_EKSENI_PAYI = 32;', 'export const ZAMAN_EKSENI_PAYI = 30;'),
@@ -47,17 +50,27 @@ M = [
  ('M40 bileşen: yanıt bayat hazırla yazılır', G+'TrainGrafigi.tsx', '        veriYazGuncel.current(false);', '        veriYaz(false);'),
  ('M41 bileşen: bayat yanıt canlı mumu siler', G+'TrainGrafigi.tsx', 'mumlar.current = gecmisBirlestir(mumlar.current, yeni, mumSayisi);', 'mumlar.current = yeni;'),
  ('M42 birleştirme penceresi yok', G+'sunum.ts', 'return birlesik.length > n ? birlesik.slice(birlesik.length - n) : birlesik;', 'return birlesik;'),
+ # X150 son görülen (KARAR 97): gerçek son tik ya da son KAPANMIŞ mum.
+ ('M43 son görülen oluşan mumu kullanır', G+'sunum.ts', 'if (mumlar[i].kapanis * 1000 <= simdiMs) {', 'if (true) {'),
+ ('M44 son görülen hep mum (tik ezilir)', G+'sunum.ts', 'return tik.zaman >= g.zaman ? tik : g;', 'return g;'),
+ ('M45 son görülen eşit anda mum', G+'sunum.ts', 'return tik.zaman >= g.zaman ? tik : g;', 'return tik.zaman > g.zaman ? tik : g;'),
+ ('M46 perp spot tiki son görülene karışır', G+'TrainGrafigi.tsx', '      const nokta = perp\n        ? null\n        : sonGorulen(', '      const nokta = false\n        ? null\n        : sonGorulen('),
+ # X149 terminal grafiği hazır yarışı (sınav: grafikHazir149).
+ ('M47 terminal: yükleme olayı hazırı siler', T+'SkTerminalGrafigi.tsx', '        androidLayerType="hardware"', '        onLoadStart={() => setSayfa(0)}\n        androidLayerType="hardware"', T149),
+ ('M48 terminal: yeniden yüklenen sayfa kurulmaz', T+'SkTerminalGrafigi.tsx', "setSayfa(n => n + 1)", "setSayfa(1)", T149),
+ ('M49 terminal: kuruluş sayfa sayısına bağlı değil', T+'SkTerminalGrafigi.tsx', '  }, [hazir, sayfa, odakta, gecmis.data, ayar, sembol, calistir]);', '  }, [hazir, odakta, gecmis.data, ayar, sembol, calistir]);', T149),
 ]
 env = dict(os.environ)
 sonuc = []
-for ad, dosya, eski, yeni in M:
+for ad, dosya, eski, yeni, *sinav in M:
+    sinav = sinav[0] if sinav else GT
     p = KOK / dosya
     orj = p.read_text()
     if orj.count(eski) != 1:
         sonuc.append((ad, f'ÇAPA {orj.count(eski)}')); print(ad, 'ÇAPA', orj.count(eski), flush=True); continue
     p.write_text(orj.replace(eski, yeni))
     try:
-        r = subprocess.run(['npx', 'jest', 'src/sk/ekranlar/train/__tests__/grafik.test.tsx', '--silent'], cwd=KOK, env=env, capture_output=True, text=True)
+        r = subprocess.run(['npx', 'jest', sinav, '--silent'], cwd=KOK, env=env, capture_output=True, text=True)
         durum = 'TUTTU' if r.returncode != 0 else 'KAÇTI'
     finally:
         p.write_text(orj)
