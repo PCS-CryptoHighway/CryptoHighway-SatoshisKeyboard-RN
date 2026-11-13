@@ -19,6 +19,7 @@ import { P06Karnesi } from '../kalip/zamanaYayma/IkiPlanTablosu';
 import { P07Karnesi } from '../kalip/DefterMerdiveni';
 import { P08Karnesi, P08SonKapanis } from '../kalip/tasfiye/P08Parcalar';
 import { P09Karnesi } from '../kalip/rejim/P09Parcalar';
+import { P02Karnesi, toplam } from '../kalip/SinyalParcalar';
 
 /**
  * Kalıp bölümü çizim anında çözülür: kalıp dosyası `KarneSatiri` için bu dosyayı da içe alan `TrainKarne`yi okur
@@ -31,6 +32,8 @@ const P06Bolumu: React.FC<KalipKarnesiProps> = p => <P06Karnesi {...p} />;
 const P07Bolumu: React.FC<KalipKarnesiProps> = p => <P07Karnesi karne={p.karne} />;
 const P08Bolumu: React.FC<KalipKarnesiProps> = p => <P08Karnesi {...p} />;
 const P09Bolumu: React.FC<KalipKarnesiProps> = p => <P09Karnesi {...p} />;
+/** R-9 (iOS `SKP02Karnesi`): eğri dersin `TOTAL` ekseniyle (iOS `SKP02Sunum.toplam`). */
+const P02Bolumu: React.FC<KalipKarnesiProps> = p => <P02Karnesi karne={p.karne} toplam={toplam(p.ders.sabitler ?? {})} />;
 
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
@@ -38,7 +41,7 @@ export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesn
 export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipKarnesiProps> | null>> = {
   P17: null,
   P01: P01Bolumu,
-  P02: null,
+  P02: P02Bolumu,
   P03: P03Bolumu,
   P05: P05Bolumu,
   P06: P06Bolumu,

@@ -12,6 +12,8 @@ jest.mock('../../../../services/apiClient', () => ({
   apiClient: { get: jest.fn(), post: jest.fn() },
 }));
 jest.mock('i18next', () => ({ language: 'en', exists: () => false, t: (k: string) => k }));
+// R-9: P02 artık grafik çizer (iOS `SKTrainGrafigi`); grafik kendi testinde (`grafik.test`), burada çizim yok.
+jest.mock('../grafik/TrainGrafigi', () => ({ TrainGrafigi: () => null }));
 const mockNav: { odakta: boolean; odak: (() => void) | null; baglam: unknown } = { odakta: true, odak: null, baglam: null };
 // Oynatıcının kalıba verdiği bağlam yakalanır (turAc'ı bugün hiçbir kalıp çağırmaz); çizim gerçek kalıptır.
 jest.mock('../kalip/kayit', () => {

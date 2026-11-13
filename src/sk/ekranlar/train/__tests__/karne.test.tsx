@@ -181,8 +181,9 @@ describe('K5 kalıp karnesi anahtarı', () => {
     const oynanmaz = ciz(<KalipKarnesi ders={{ id: 'P15', kalip: 'sikisma' }} sefer={sefer()} karne={karne} />);
     expect(metinler(oynanmaz.root)).toEqual(['UPDATE THE APP TO PLAY THIS LESSON']);
     expect(RN_OYNANAN_KALIPLAR.has('sinyal-seferi')).toBe(true);
+    // R-9: P02 bölümü yazıldı (iOS `SKP02Karnesi`) — `egri`siz karnede yalnız CAMPAIGN başlığı, eğri yok (uydurma çizim yok).
     const oynanir = ciz(<KalipKarnesi ders={{ id: 'P02', kalip: 'sinyal-seferi' }} sefer={sefer()} karne={karne} />);
-    expect(oynanir.toJSON()).toBeNull();
+    expect(metinler(oynanir.root)).toEqual(['CAMPAIGN']);
   });
 });
 

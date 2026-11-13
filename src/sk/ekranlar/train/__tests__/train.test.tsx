@@ -7,6 +7,8 @@ import React from 'react';
 import fs from 'fs';
 import path from 'path';
 
+// R-9: P02 artık grafik çizer (iOS `SKTrainGrafigi`); grafik kendi testinde (`grafik.test`), burada çizim yok.
+jest.mock('../grafik/TrainGrafigi', () => ({ TrainGrafigi: () => null }));
 jest.mock('../../../../services/apiClient', () => ({
   apiClient: { get: jest.fn(), post: jest.fn() },
 }));
