@@ -1,0 +1,31 @@
+taban yeşil
+G1 oran aşağı yuvarlanır: TUTTU
+G2 merkezin kendi etiketi gizlenir: TUTTU
+G3 yuvarlak olmayan da gizlenir: TUTTU
+G4 yalnız ilk merkez: TUTTU
+G5 küme sınırı kapalı: TUTTU
+G6 ızgara kaba (adım ×10): TUTTU
+G7 küme sayılmaz, her tikte yaz: TUTTU
+G8 aynı küme yine yazılır: TUTTU
+G9 ölçüm en büyük merkezde: TUTTU
+G10 pay 9: TUTTU
+T1 canlı fiyat merkez değil: TUTTU
+T2 canlı tikte her tik ölçülür: TUTTU
+T3 canlı tik hiç ölçülmez: TUTTU
+T4 çizgi etiketi merkez değil: TUTTU
+T5 veri yazılınca ölçülmez: TUTTU
+T6 biçimleyici gizlemesiz: TUTTU
+M1 canlı fiyat merkez değil: TUTTU
+M2 canlı tikte her tik ölçülür: TUTTU
+M3 çizgi merkez değil: TUTTU
+M4 biçimleyici gizlemesiz: TUTTU
+M5 veri yazılınca ölçülmez: TUTTU
+H1 kopya ayrıştı: TUTTU
+H2 canlı fiyat merkez değil: TUTTU
+H3 canlı tikte her tik ölçülür: TUTTU
+H4 biçimleyici gizlemesiz: TUTTU
+X1 eski seri boşaltılmaz: TUTTU
+X2 veri yokken de boşaltır: TUTTU
+X3 anahtar değişince beklenir: TUTTU
+X4 boşaltma yazılanı sıfırlamaz: TUTTU
+29/29
