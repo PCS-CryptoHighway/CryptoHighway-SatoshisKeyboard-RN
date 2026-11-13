@@ -180,6 +180,7 @@ ONAYLI = {
     "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx": 1,  # pozisyon al (.tradeOpen, .medium)
     "src/sk/ekranlar/train/DersOynatici.tsx": 1,     # tur açıldı (SKDersOynatici playEnhanced(.tradeOpen, haptic: .medium), Blok 519)
     "src/sk/ekranlar/train/kalip/KalipSinyal.tsx": 1,  # P02 giriş tuşu (SKKalipSinyal playEnhanced(.action, haptic: .medium), Blok 519)
+    "src/sk/ekranlar/train/kalip/KalipBolge.tsx": 1,  # P04 değdi (SKKalipBolge.cal → SKTrainRolSunum.cal(.islemAcildi) = tradeOpen · .medium, KARAR 143, R-4)
     "src/store/gunlukDonusStore.ts": 1,               # iOS playClaimCeremony 7/14 equipParagon haptic: .medium (Blok 100)
     "src/store/skIlerlemeStore.ts": 1,                # talep başarı (play(.success, haptic: .medium))
     "src/sk/terminal/bilesen/SkAksiyonTusu.tsx": 1,   # aksiyon tuşu (SKBasisMandali .medium)
@@ -435,6 +436,7 @@ TUM = {
     "src/sk/ekranlar/train/bilesen.tsx": {"light": 1},  # R-A şeridin okuma düşüşü satırı (SKTurDurumu yenidenSor: SKTrainRolSunum.cal(.karar) = playEnhanced(.action, haptic: .light))  # SKDersListesi süzgeç SFXManager.haptic(.light)
     "src/sk/ekranlar/train/DersOynatici.tsx": {"light": 2, "medium": 1, "success": 1, "uyari": 2},  # action .light · tradeOpen .medium · win .successPop · loss/error .warning · dismiss .light
     "src/sk/ekranlar/train/kalip/KalipSinyal.tsx": {"light": 1, "medium": 1, "secim": 2, "success": 1},  # kaçırma dismiss .light · giriş action .medium · kesme .selectionChange · kabul tradeOpen .successPop
+    "src/sk/ekranlar/train/kalip/KalipBolge.tsx": {"light": 1, "medium": 1, "success": 1, "uyari": 1},  # R-4 · SKKalipBolge.cal: değdi tradeOpen .medium · tuttu win .successPop · kırıldı loss .warning · tepkisiz/sınanmadı/void dismiss .light
     "src/sk/ekranlar/train/parcalar/SkSecimCipi.tsx": {"light": 1},  # R-F · iOS SKSecimCipi SFXManager.haptic(.light)
     "src/sk/ekranlar/train/parcalar/SkSegmentSecici.tsx": {"light": 1},  # R-F · iOS SKSegmentSecici haptic(.light)
     "src/sk/ekranlar/train/parcalar/SkKaydirici.tsx": {"light": 2, "secim": 1},  # R-F · iOS SKKaldiracKaydirici surukle + dokun haptic(.light) · katTusu haptic(.selectionChange)
