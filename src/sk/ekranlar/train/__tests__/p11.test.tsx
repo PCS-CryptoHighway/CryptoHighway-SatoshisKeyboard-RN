@@ -34,6 +34,7 @@ jest.mock('../grafik/TrainGrafigi', () => ({
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import i18next from 'i18next';
 import { kardesKaynak } from '../../../../../tools/jest/kardesDepo';
+import { cogulMetinleri, cogulYolu } from '../../../../../tools/jest/cogulMetin';
 import * as S from '../kalip/tpSlTur/P11Parcalar';
 import { KalipP11, p11Cizgileri } from '../kalip/tpSlTur/P11';
 import { KalipTpSlTur } from '../kalip/tpSlTur';
@@ -85,11 +86,11 @@ type KahinCevabi = { K: Record<string, Record<string, unknown>>; TR: Record<stri
 const kahin = (karneler: Array<{ ad: string; durum: string; karne: HamNesne }>, acik: HamNesne | null): KahinCevabi => {
   const src = git(IOS, 'tools/numbers/sk_p11_karne_guard.py')!;
   const blok = src.slice(src.indexOf('HEDEF = 10'), src.indexOf('\ndef yol('));
-  const girdi = JSON.stringify({
-    strings: git(IOS, 'CryptoHighway/Localization/en.lproj/Localizable.strings'),
-    sd: git(IOS, 'CryptoHighway/Localization/en.lproj/Localizable.stringsdict'),
-    karneler, acik,
-  });
+  // Çoğul tablo ortak yardımcıyla açılır (`cogul_okuyucu` C1/C2): kâhinin `cogul[anahtar][one|other]` girdisi.
+  const strings = 'CryptoHighway/Localization/en.lproj/Localizable.strings';
+  const sd = git(IOS, cogulYolu(strings));
+  const cogul = { 'sk.train.p11.kalan': { one: cogulMetinleri(sd, { kategori: 'one' })['sk.train.p11.kalan'], other: cogulMetinleri(sd)['sk.train.p11.kalan'] } };
+  const girdi = JSON.stringify({ strings: git(IOS, strings), cogul, karneler, acik });
   const py = [
     'from __future__ import annotations',
     'import json, os, plistlib, re, sys',
@@ -98,7 +99,7 @@ const kahin = (karneler: Array<{ ad: string; durum: string; karne: HamNesne }>, 
     blok,
     'G = json.loads(sys.stdin.read())',
     'en = dict(re.findall(r\'^"([^"]+)"\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)";\', G["strings"], re.M))',
-    'cogul = {"sk.train.p11.kalan": plistlib.loads(G["sd"].encode("utf-8"))["sk.train.p11.kalan"]["n"]}',
+    'cogul = G["cogul"]',
     'K = {x["ad"]: kahin(x["karne"], G["acik"] if x["durum"] == "ACIK" else None, en, cogul) for x in G["karneler"]}',
     'print(json.dumps({"K": K, "TR": TR_ELLE, "HEDEF": HEDEF, "SURE": SURE}, ensure_ascii=False))',
   ].join('\n');
