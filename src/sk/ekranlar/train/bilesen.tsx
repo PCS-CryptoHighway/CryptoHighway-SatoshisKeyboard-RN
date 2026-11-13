@@ -24,6 +24,7 @@ import { hataMetni, kararReddiMi, type TrainHatasi } from './servis';
 import { fx } from '../../fx/fx';
 import type { DersKarti, Sefer, Tur } from './tipler';
 import { turEtiketi } from './defter/sunum';
+import { cift as ikiliCift, gorunurDurumu as ikiliGorunur, seritCifti, seritSayaci } from './kalip/ikili/sunum';
 
 const renk = (rol: SkRol): string => (rdl() as unknown as Record<string, string>)[rol];
 
@@ -80,11 +81,24 @@ export const TrainTurDurumu: React.FC<{
   /** R-A (iOS `SKTurDurumu.yenidenSor`, Blok 535-a): okuma düştüyse satır dokunulur ve oynatıcı yeniden sorar. */
   yenidenSor?: () => void;
   sureDoldu: () => void;
-}> = ({ sefer, tur, hata, yenidenSor, sureDoldu }) => {
+  /**
+   * P10 `ikili` dersinde ders sabiti `ROUND` (yoksa `null`); başka derste verilmez. iOS `SKTurDurumu`: ikili turda sayaç
+   * kartıyla TEK kaynak (`seritSayaci`: sunucunun `sayac.olculen / boyu`; tur yoksa 0 / ROUND) ve etiket oynanan çift
+   * (`seritCifti`, «BTC/PAXG»; turun yer tutucu sembolü «BTCUSDT · —» okunmaz).
+   */
+  ikiliTurBoyu?: number | null;
+}> = ({ sefer, tur, hata, yenidenSor, sureDoldu, ikiliTurBoyu }) => {
   const n = tur?.sira ?? sefer.bitenTur;
-  const sayac = sefer.hedefTur !== null
-    ? tf('sk.train.durum.turSayaci', String(n), String(sefer.hedefTur))
-    : `${t('sk.train.etiket.tur')} ${n}`;
+  const ikili = tur ? tur.kalip === 'ikili' : ikiliTurBoyu !== undefined;
+  const ig = tur && ikili ? ikiliGorunur(tur.gorunurDurum) : null;
+  const is = ikili ? seritSayaci(ig, tur !== null, ikiliTurBoyu ?? null) : null;
+  const sayac = ikili
+    ? tf('sk.train.durum.turSayaci', is ? String(is.n) : '—', is ? String(is.boyu) : '—')
+    : sefer.hedefTur !== null
+      ? tf('sk.train.durum.turSayaci', String(n), String(sefer.hedefTur))
+      : `${t('sk.train.etiket.tur')} ${n}`;
+  const ic = ikili ? seritCifti(ig) : null;
+  const etiket = !tur ? null : ikili ? (ic ? ikiliCift(ic.a, ic.b) : null) : turEtiketi(tur.kalip, tur.sembol, tur.aralik);
   const acik = sefer.durum === 'ACIK';
   const rozetMetni = !acik || !tur ? seferDurumSozu(sefer.durum) : turDurumSozu(tur.durum);
   const rozetRolu = !acik || !tur ? seferDurumRolu(sefer.durum) : turDurumRolu(tur.durum);
@@ -95,7 +109,7 @@ export const TrainTurDurumu: React.FC<{
       <View style={styles.satir}>
         <SkYazi rol="satirMetni" renk={renk('metin')} tekSatir>{sayac}</SkYazi>
         {/* iOS X133-b: şerit sayacının yanı defter başlığıyla TEK kaynak (`turEtiketi`: kısa ad, okunur aralık). */}
-        {tur && turEtiketi(tur.kalip, tur.sembol, tur.aralik) ? <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{turEtiketi(tur.kalip, tur.sembol, tur.aralik)}</SkYazi> : null}
+        {etiket ? <SkYazi testID="train-tur-etiketi" rol="etiket" renk={renk('soluk')} tekSatir>{etiket}</SkYazi> : null}
         <View style={styles.esnek} />
         {Number.isFinite(bitis) ? <GeriSayim bitis={bitis} doldu={sureDoldu} /> : null}
         <SkRozet metin={rozetMetni} rol={rozetRolu} />

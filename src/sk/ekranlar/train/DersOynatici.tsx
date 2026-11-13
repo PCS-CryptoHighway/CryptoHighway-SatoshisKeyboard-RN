@@ -37,6 +37,7 @@ import { TrainDefter, TrainItilenEkran, TrainKarne, TrainSanalSatiri, TrainTurDu
 import { okunanVar as p17OkunanVar } from './kalip/kabulRet/sunum';
 import { defterGosterilirMi, dersSureleri } from './defter/sunum';
 import { okumaVar } from './kalip/rejim/sunum';
+import { tahminVar as ikiliTahminVar, turBoyu as ikiliTurBoyu } from './kalip/ikili/sunum';
 import { KalipGorunumu, type KalipBaglami } from './kalip/kayit';
 import { useAuthStore } from '../../../store/authStore';
 
@@ -338,14 +339,16 @@ export const DersOynatici: React.FC = () => {
           </SkYuzeyKarti>
           {sefer ? (
             <>
-              <TrainTurDurumu sefer={sefer} tur={tur} hata={hata} yenidenSor={okumaHatasi ? yenidenSor : undefined} sureDoldu={() => { tazele(); }} />
+              <TrainTurDurumu sefer={sefer} tur={tur} hata={hata} yenidenSor={okumaHatasi ? yenidenSor : undefined} sureDoldu={() => { tazele(); }}
+                ikiliTurBoyu={ders.kalip === 'ikili' ? ikiliTurBoyu(ders.sabitler) : undefined} />
               {sefer.durum === 'ACIK' ? <KalipGorunumu baglam={baglam(ders, sefer)} /> : null}
               {/* iOS I-P17b: P17 sefer = 1 tur — sefer sürerken karne yalnız okuma varken (sunucunun `tur.okunan`ı). */}
               {ders.kalip === 'kabul-ret' && sefer.durum === 'ACIK' && !kapanan && p17OkunanVar(sefer.araKarne) ? <TrainKarne sefer={sefer} tur={null} ders={ders} /> : null}
-              {/* iOS `SKDersOynatici` :533 — P09 seferi sürerken karne, seferde en az bir okuma varken (`okumaVar`, sayı sunucunun). */}
-              {sefer.durum !== 'ACIK' || kapanan || (ders.kalip === 'rejim' && okumaVar(sefer.araKarne)) ? <TrainKarne sefer={sefer} tur={kapanan} ders={ders} /> : null}
+              {/* iOS `SKDersOynatici` :533–534 — P09 / P10 seferi sürerken karne, seferde en az bir okuma / tahmin varken (sayı sunucunun). */}
+              {sefer.durum !== 'ACIK' || kapanan || (ders.kalip === 'rejim' && okumaVar(sefer.araKarne)) || (ders.kalip === 'ikili' && ikiliTahminVar(sefer.araKarne)) ? <TrainKarne sefer={sefer} tur={kapanan} ders={ders} /> : null}
               {sefer.durum !== 'ACIK' ? (
-                <SkAksiyonTusu testID="train-yeni-sefer" etiket={dersOynanirMi(ders) ? t('sk.train.eylem.yeniSefer') : guncelleSozu()} bicim="birincil" acik={dersOynanirMi(ders) && !calisiyor} basildi={seferiGetir} />
+                // I-P10b (KARAR 147): P10 biten seferden yeni sefer pilot kare 5 sözüyle (NEXT ROUND).
+                <SkAksiyonTusu testID="train-yeni-sefer" etiket={dersOynanirMi(ders) ? t(ders.kalip === 'ikili' ? 'sk.train.p10.sonrakiTur' : 'sk.train.eylem.yeniSefer') : guncelleSozu()} bicim="birincil" acik={dersOynanirMi(ders) && !calisiyor} basildi={seferiGetir} />
               ) : null}
               {/* iOS `SKDersOynatici`: defter kartı para kalıplarında + P16/P17 (olay satırları); süreler ders sabitinden (ROUND_MS · FLAG_MS). */}
               {defterGosterilirMi(ders.kalip) ? <TrainDefter turlar={sefer.turlar} {...dersSureleri(ders.sabitler)} /> : null}
