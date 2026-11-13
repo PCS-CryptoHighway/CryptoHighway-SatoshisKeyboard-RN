@@ -1,0 +1,188 @@
+/**
+ * TRAIN · P18 `akis` sunumu (R-18) — iOS `SKP18Kapi` (`SKP18Parcalari.swift` › `P18-SAF:BAS…SON`) + `SKP18Sunum` +
+ * `SKP18PiyasaSayimi` + `SKP18KarneSunum` + `SKTrainAkisIstek` eşi. Saf: React/RN yok.
+ *
+ * iOS ikizi X195 dalı (`sk-x195` 046485ac; X195 + X196 burada BAŞTAN doğru): kart PENCERE'deyken CUM. DELTA şeridi kartın
+ * sembolünün nöbet şeridinden [W, W + WIN_MS) süzülür, kapanışta kartın kendi `seri`sine sıçramasız geçilir; «This window»
+ * satırı kart yokken ve PENCERE iken görünür (`seritNoktalari` · `buPencereGorunur`) · BOUGHT / SOLD iki taraf sabit 2 hane
+ * (`olcuSatirlari`). X193: kendiliğinden kart sessiz (`kartSessizMi`, oynatıcı okur). X194: geçici sonuç (iOS
+ * `SKTrainHatasi.yinelenir`) aynı pencerede 2 · 4 · 8 sn geri çekilerek en çok 4 deneme (`kartGeriCekilme`).
+ *
+ * HESAP YOK (KARAR 61 · KARAR 146): okuma, dX, pX, alınan/satılan, ATR, isabet, deneme, bantlar, W sunucunun. İstemci pencere
+ * başını yalnız «bu pencereye kart açıldı mı» sorusu için kendi saatinden bölüştürür. Tek birim çevirisi oran 0–1 → %
+ * (`defter/sunum.oranYuzdesi`, hesap taramasının adlı istisnası).
+ */
+import type { AkisDefterSatiri, AkisEtkinKart, AkisGorunurDurum, AkisHukmu, AkisKesik, AkisOlcu, AkisOnizlemeDto, AkisSeritNoktasi, AkisTurKarnesi } from '../../sozlesme/sunucu';
+import { oranYuzdesi } from '../../defter/sunum';
+import { oranMetni, sayiMetni, yuzdeEki, type SayiDili } from '../../../../sayi/sayi';
+import { buyukHarf } from '../../../../harf/harf';
+import { cogulTf, t, tf } from '../../dil';
+
+export type Gorunur = AkisGorunurDurum;
+export type Onizleme = AkisOnizlemeDto;
+export type EtkinKart = AkisEtkinKart;
+export type DefterSatiri = AkisDefterSatiri;
+export type SeritNoktasi = AkisSeritNoktasi;
+export type Okuma = 'H' | 'A' | 'D' | 'B';
+export const OKUMALAR: readonly Okuma[] = ['H', 'A', 'D', 'B'];
+export type Rol = 'vurgu' | 'amber' | 'veri' | 'zarar' | 'soluk' | 'metin' | 'kazanc';
+const TIRE = '—';
+const sonlu = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
+const tam = (n: number, dil: SayiDili) => sayiMetni(n, dil, { min: 0, max: 0 });
+const iki = (n: number, dil: SayiDili) => sayiMetni(n, dil, { min: 2, max: 2 });
+
+// ═══ Kapı (iOS `SKP18Kapi`, P18-SAF) ═══════════════════════════════════════
+
+/** Kapanış sonrası kısa ritmin süresi (ms) · kısa ritim adımı (sn) · ritmin üst sınırı (sn). */
+export const KISA_RITIM_PAYI_MS = 30_000;
+export const KISA_RITIM = 2;
+export const UZUN_RITIM = 15;
+/** Oynatıcının bekleme süresi (sn): PENCERE/KAYIT iken kapanışa dek kapanış anına (1–15 sn), kapanıştan sonraki 30 sn 2 sn. */
+export const ritim = (durum: string | null | undefined, W: number | null | undefined, winMs: number | null | undefined, simdiMs: number): number | null => {
+  if (!durum || W == null || winMs == null || !(winMs > 0) || (durum !== 'PENCERE' && durum !== 'KAYIT')) return null;
+  const kapanis = W + winMs;
+  if (simdiMs < kapanis) return Math.min(UZUN_RITIM, Math.max(1, (kapanis - simdiMs) / 1000));
+  return simdiMs - kapanis <= KISA_RITIM_PAYI_MS ? KISA_RITIM : null;
+};
+/** İstemcinin bölüştürdüğü pencere başı (yalnız açma kapısı için; kartın W'si sunucunun). */
+export const pencereBasi = (simdiMs: number, winMs: number): number => (winMs > 0 ? Math.floor(simdiMs / winMs) * winMs : simdiMs);
+/** Kart kendiliğinden açılır mı (pilot H:558-570 · d1 E2): her koşul tek başına kapatır. */
+export const kartAcilir = (o: { seferAcik: boolean; okumaDustu: boolean; etkinVar: boolean; kartlarW: readonly number[]; pencere: number; denenen: ReadonlySet<number> }): boolean =>
+  o.seferAcik && !o.okumaDustu && !o.etkinVar && o.pencere > 0 && !o.kartlarW.includes(o.pencere) && !o.denenen.has(o.pencere);
+/** N1 (564–566): bekleyen `Idempotency-Key`in kapsamı — eylem + o eylemin kartı; öteki kalıplarda yalnız `islem`. */
+export const idemKapsami = (islem: string | null | undefined, etkinW: number | null | undefined, sonW: number | null | undefined): string => {
+  if (islem === 'kart') return `kart:${sonW ?? -1}`;
+  if (islem === 'sec') return `sec:${etkinW ?? -1}`;
+  return islem ?? '';
+};
+/** Etkin kartın şeridi için sabit eksen [W, W + WIN_MS − 1 dk]; WIN_MS ≤ 1 dk ya da yoksa `null`. */
+export const seritEkseni = (W: number, winMs: number | null | undefined): [number, number] | null =>
+  winMs == null || !(winMs > 60_000) ? null : [W, W + winMs - 60_000];
+/** 566: aynı penceredeki kart denemesinin üst sınırı (ilk + 3 yeniden). */
+export const KART_DENEME_TAVANI = 4;
+/** X194 / 566: geçici sonuçta (`yinelenir`) aynı pencerede 2 · 4 · 8 sn sonra yeniden; tavanda ya da kalıcı sonuçta `null`. */
+export const kartGeriCekilme = (yinelenir: boolean, deneme: number): number | null =>
+  !yinelenir || deneme < 1 || deneme >= KART_DENEME_TAVANI ? null : 2 ** deneme;
+/**
+ * X195: CUM. DELTA şeridinin noktaları. Kart PENCERE'deyken sunucunun `seri`si boştur; o zaman kartın sembolünün nöbet şeridi
+ * (`serit` + `olusan`) kartın penceresine [W, W + WIN_MS) süzülür (iki seri aynı formül → kapanışta sıçrama yok). Kart yokken
+ * nöbetin bütün şeridi; kartın serisi geldiyse o.
+ */
+export const seritNoktalari = (
+  kart: { W: number; durum: string; seri: readonly SeritNoktasi[] } | null, winMs: number | null | undefined,
+  serit: readonly SeritNoktasi[], olusan: SeritNoktasi | null | undefined,
+): SeritNoktasi[] => {
+  const nobet = [...serit, ...(olusan ? [olusan] : [])];
+  if (!kart) return nobet;
+  if (kart.seri.length > 0 || kart.durum !== 'PENCERE') return [...kart.seri];
+  return nobet.filter(n => n.dakikaMs >= kart.W && (winMs == null || n.dakikaMs < kart.W + winMs));
+};
+/** X195: «This window» (oluşan dakika) satırı kart yokken ve kart PENCERE iken görünür. */
+export const buPencereGorunur = (etkinDurum: string | null | undefined): boolean => etkinDurum == null || etkinDurum === 'PENCERE';
+/** X193: P18 kartını ekran kendiliğinden açar (oyuncu basmadı) → oynatıcı basış ve kabul sesi çalmaz. */
+export const kartSessizMi = (kalip: string, karar: { islem?: unknown }): boolean => kalip === 'akis' && karar.islem === 'kart';
+/** CALL ölçeği (iOS `SKP16Sunum.sayacOrani` = `SKP03Sunum`): kalan sn yukarı yuvarlanır ÷ çağrı süresi, 0–1. */
+export const sayacOrani = (kalanSn: number | null | undefined, cagriSn: number | null | undefined): number | null =>
+  !sonlu(kalanSn) || !sonlu(cagriSn) || !(cagriSn > 0) ? null : Math.min(1, Math.max(0, Math.ceil(Math.max(0, kalanSn)) / cagriSn));
+
+// ═══ İstek gövdeleri (iOS `SKTrainAkisIstek`) ═══════════════════════════════
+
+/** Kart aç `{islem:'kart', sym}` (W yok: sunucu seçer); biçimsiz sembol (2–20, A–Z 0–9) gönderilmez. */
+export const kartGovdesi = (sym: string): { islem: 'kart'; sym: string } | null => (/^[A-Z0-9]{2,20}$/.test(sym) ? { islem: 'kart', sym } : null);
+/** Seç `{islem:'sec', okuma}`; bilinmeyen okuma gönderilmez. */
+export const secGovdesi = (o: string): { islem: 'sec'; okuma: Okuma } | null => ((OKUMALAR as readonly string[]).includes(o) ? { islem: 'sec', okuma: o as Okuma } : null);
+
+// ═══ Söz (iOS `SKP18Sunum`) ════════════════════════════════════════════════
+
+/** Pencere saati — cihazın yerel saati `HH:mm` (566 · KARAR 16: «UTC» yazılmaz; W sunucuda UTC'ye çapalı). */
+export const saat = (ms: number): string => {
+  const d = new Date(ms);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+/** `BTCUSDT` → `BTC` (iOS `temizle`: büyük harf, `USDT` ve `USD` düşer). */
+export const kisa = (sym: string): string => buyukHarf(sym, 'kod').split('USDT').join('').split('USD').join('');
+/** «WINDOW 14:15 · BTC». */
+export const pencereSozu = (W: number, sym: string): string => `${tf('sk.train.p18.pencere', saat(W))} · ${kisa(sym)}`;
+/** Okumanın adı — yalnız sunucunun anahtarı (`p18.okuma.<kod>`); bilinmeyen «—». */
+export const okumaAnahtari = (o: string | null | undefined): string | null => ((OKUMALAR as readonly string[]).includes(o ?? '') ? `sk.train.p18.okuma.${o}` : null);
+export const okumaAdi = (o: string | null | undefined): string => { const a = okumaAnahtari(o); return a ? t(a) : TIRE; };
+
+/** Etkin kartın rozeti (ara hâl 5–7): (anahtar, rol, nokta) ya da `null`. */
+export const rozetSozu = (d: string): { anahtar: string; rol: Rol; nokta: boolean } | null => {
+  switch (d) {
+    case 'PENCERE': return { anahtar: 'sk.train.p18.pencereSuruyor', rol: 'soluk', nokta: true };
+    case 'KAYIT': return { anahtar: 'sk.train.p15.kayitBekleniyor', rol: 'soluk', nokta: false };
+    case 'CAGRI': return { anahtar: 'sk.train.p18.cagriAcik', rol: 'amber', nokta: true };
+    default: return null;
+  }
+};
+/** Defter satırının sağ sözü ve rolü (pilot kare 4). VOID · NO DATA yalnız nodata'nın; offline çıplak VOID. */
+export const defterSozu = (k: Pick<DefterSatiri, 'durum' | 'secim' | 'isabet' | 'voidNeden'>): { metin: string; rol: Rol } => {
+  switch (k.durum) {
+    case 'PENCERE': return { metin: t('sk.train.p18.pencereSuruyor'), rol: 'soluk' };
+    case 'KAYIT': return { metin: t('sk.train.p15.kayitBekleniyor'), rol: 'soluk' };
+    case 'CAGRI': return { metin: t('sk.train.p18.cagriAcik'), rol: 'amber' };
+    case 'SECILMEDI': return { metin: t('sk.train.p03.secilmedi'), rol: 'soluk' };
+    case 'VOID': return { metin: t(k.voidNeden === 'nodata' ? 'sk.train.durum.void' : 'sk.train.p12.void'), rol: 'soluk' };
+    case 'KILITLI': {
+      const ad = okumaAdi(k.secim);
+      if (k.isabet == null) return { metin: ad, rol: 'metin' };
+      return { metin: `${ad} · ${t(k.isabet ? 'sk.train.p10.isabet' : 'sk.train.p10.iska')}`, rol: k.isabet ? 'kazanc' : 'zarar' };
+    }
+    default: return { metin: TIRE, rol: 'soluk' };
+  }
+};
+/** VOID dipnotu (nedenine göre; neden yoksa genel VOID satırı). */
+export const voidDipnotu = (n: string | null | undefined): string =>
+  t(n === 'nodata' ? 'sk.train.p18.void.nodata' : n === 'offline' ? 'sk.train.p18.void.offline' : 'sk.train.durum.void');
+/**
+ * «Bands: flat < 0.3 units · no push < 10%» — ders sabitleri `P_FLAT` (aralık birimi) · `D_FLAT` (pay). Katalog satırı iOS
+ * `String(format:)` kaçışıyla `%%` taşır; RN `tf` kaçışı çözmüyor (katalogdaki TEK `%%` satırı bu) → burada `%`.
+ */
+export const bantSozu = (pFlat: number | null, dFlat: number | null, dil: SayiDili): string | null =>
+  pFlat === null || dFlat === null ? null
+    : tf('sk.train.p18.bant', sayiMetni(pFlat, dil, { min: 0, max: 2 }), sayiMetni(oranYuzdesi(dFlat), dil, { min: 0, max: 1 })).split('%%').join('%');
+/** Nöbetin oluşan dakikasındaki birikimli fark; yoksa (delik / bütçe kapalı) «—». */
+export const olusanSozu = (n: SeritNoktasi | null | undefined, dil: SayiDili): string => {
+  const v = n?.birikimli;
+  return v == null ? TIRE : `${v > 0 ? '+' : ''}${sayiMetni(v, dil, { min: 0, max: 2 })}`;
+};
+/** Kilit sonrası ölçü satırları (sunucunun `ol`u). X196: BOUGHT / SOLD iki taraf sabit 2 hane. */
+export const olcuSatirlari = (o: AkisOlcu, dil: SayiDili): { fiyat: string; fark: string; alinanSatilan: string; atr: string } => ({
+  fiyat: `${o.pX > 0 ? '+' : ''}${iki(o.pX, dil)}`,
+  fark: sonlu(o.dX) ? yuzdeEki(sayiMetni(oranYuzdesi(o.dX), dil, { min: 0, max: 1 }, true), dil) : TIRE,
+  alinanSatilan: `${iki(o.alinan, dil)} / ${iki(o.satilan, dil)}`,
+  atr: sonlu(o.atr) ? `$${iki(o.atr, dil)}` : TIRE,
+});
+/** Başlık sayacı «n WINDOWS · 3 COINS» (çoğul). */
+export const sayacSozu = (n: number, dil: SayiDili): string => cogulTf('sk.train.p18.sayac', n, tam(n, dil));
+
+// ═══ Piyasa tablosu (iOS `SKP18PiyasaSayimi`) ═══════════════════════════════
+
+/** Sunucunun hüküm satırlarının SAYIMI (sayı türetmez); `null` liste → `null` («—»). Bilinmeyen okuma sayılmaz. */
+export const piyasaSayimi = (satirlar: ReadonlyArray<AkisHukmu | AkisKesik> | null | undefined): { okuma: Record<Okuma, number>; kesik: number; tam: number } | null => {
+  if (!satirlar) return null;
+  const okuma: Record<Okuma, number> = { H: 0, A: 0, D: 0, B: 0 };
+  let kesik = 0;
+  for (const s of satirlar) {
+    if ('kesik' in s && s.kesik === true) { kesik += 1; continue; }
+    const o = String((s as AkisHukmu).okuma);
+    if ((OKUMALAR as readonly string[]).includes(o)) okuma[o as Okuma] += 1;
+  }
+  return { okuma, kesik, tam: OKUMALAR.reduce((a, o) => a + okuma[o], 0) };
+};
+/** PAY hücresi: sunucunun 0–1 oranı → % (0 hane; EN `30%` · TR `%30`); yoksa / aralık dışı «—». */
+export const payMetni = (v: number | null | undefined, dil: SayiDili): string => (!sonlu(v) || v < 0 || v > 1 ? TIRE : oranMetni(oranYuzdesi(v), dil, 0));
+/** Önizleme ritmi: her pencere kapanışından 20 sn sonra (en az 5 sn). */
+export const piyasaBekleMs = (simdiMs: number, winMs: number): number => Math.max(5_000, pencereBasi(simdiMs, winMs) + winMs + 20_000 - simdiMs);
+
+// ═══ Karne (iOS `SKP18KarneSunum`) ══════════════════════════════════════════
+
+export type TurKarnesi = AkisTurKarnesi;
+/** «isabet / sayılan» (iki sunucu sayısı; oran yazılmaz). */
+export const isabetSozu = (isabet: number, sayilan: number, dil: SayiDili): string => `${tam(isabet, dil)} / ${tam(sayilan, dil)}`;
+/** Tembel okuma + isabeti; yoksa «—». */
+export const tembelSozu = (x: { okuma: string; isabet: number } | null | undefined, dil: SayiDili): string => (x ? `${okumaAdi(x.okuma)} · ${tam(x.isabet, dil)}` : TIRE);
+/** «n · isabet HIT». */
+export const secimSozu = (s: { n: number; isabet: number }, dil: SayiDili): string => `${tam(s.n, dil)} · ${tam(s.isabet, dil)} ${t('sk.train.p10.isabet')}`;
