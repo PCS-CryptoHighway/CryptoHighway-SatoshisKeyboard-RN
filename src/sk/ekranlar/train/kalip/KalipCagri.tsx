@@ -25,7 +25,7 @@ import { renkCozucu, useSkTemaAdi, type SkRol } from '../../../ekran/tema';
 import { buyukHarf } from '../../../harf/harf';
 import { fiyatDolar, sayiDizesiMetni, sayiMetni, seciliParaDili } from '../../../sayi/sayi';
 import { t, tf } from '../dil';
-import { dersBilgiKimligi, kalanSure, para, pnl, pnlRolu } from '../bicim';
+import { cagriOynanirMi, dersBilgiKimligi, guncelleSozu, kalanSure, para, pnl, pnlRolu } from '../bicim';
 import { dersle, hataMetni, kararReddiMi, type TrainHatasi } from '../servis';
 import { turBittiMi, type Sefer, type Tur } from '../tipler';
 import { gorunurOku, izlemeOku } from '../tipler/cagri';
@@ -38,7 +38,7 @@ import { KarneSatiri } from '../karne/TrainKarne';
 import { KarakterSatiri } from '../karne/OgretmenCumlesi';
 import { geriSayimRolu, YonRozeti } from './tpSlTur/ortak';
 import { grafikCizgisi, seviyeCizgisi } from './tpSlTur/P01Parcalar';
-import { KalipIskeleti, type KalipBaglami } from './kayit';
+import type { KalipBaglami } from './kayit';
 import {
   P03BeklemeGovdesi, P03FiyatUclusu, P03HacimSatiri, P03SembolSekmeleri, beklemeBasiMs as beklemeBasi, bekliyorRolu,
   grafikSembolu as grafikSembolunuSec, isaret, kararBekliyorMu, satir, sayacOrani, secimMetni, seviyeAyri,
@@ -47,8 +47,8 @@ import {
 
 type CagriGorunur = NonNullable<ReturnType<typeof gorunurOku>>;
 
-/** I-P15a-0: bu ekran YALNIZ P03'ün (karar tuşları sabit GIR/BEKLE/GEC); `cagri` kalıbıyla gelen başka ders dürüst iskelet. */
-export const cagriOynanirMi = (dersId: string): boolean => dersId === 'P03';
+/** I-P15a-0: bu ekran YALNIZ P03'ün (karar tuşları sabit GIR/BEKLE/GEC); `cagri` kalıbıyla gelen başka ders dürüst iskelet. Tek ev `bicim`. */
+export { cagriOynanirMi };
 
 /** Server `CAGRI_SECIMLERI`. */
 export const GIR = 'GIR';
@@ -141,7 +141,8 @@ const useRenk = () => {
 };
 
 export const KalipCagri: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) =>
-  cagriOynanirMi(baglam.ders.id) ? <P03Govdesi baglam={baglam} /> : <KalipIskeleti />;
+  // Kalıp kaydının yedeğiyle aynı satır ve kimlik (`KalipIskeleti`; kayda döngüsel içe aktarım yok — tpSlTur emsali).
+  cagriOynanirMi(baglam.ders.id) ? <P03Govdesi baglam={baglam} /> : <SkYuzeyDurumu testID="train-kalip-iskelet" metin={guncelleSozu()} />;
 
 const P03Govdesi: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   const renk = useRenk();

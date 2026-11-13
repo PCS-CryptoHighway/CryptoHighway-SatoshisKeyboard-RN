@@ -15,6 +15,7 @@ import { trainKalipMi } from '../tipler';
 import type { DersDetay, HamNesne, Sefer, TrainKalip, Tur } from '../tipler';
 import { KalipSinyal } from './KalipSinyal';
 import { KalipTpSlTur } from './tpSlTur';
+import { KalipCagri } from './KalipCagri';
 import type * as TpSlTur from '../tipler/tp-sl-tur';
 import type * as SinyalSeferi from '../tipler/sinyal-seferi';
 import type * as Cagri from '../tipler/cagri';
@@ -84,7 +85,7 @@ export const KalipIskeleti: React.FC = () => <SkYuzeyDurumu testID="train-kalip-
 export const KALIP_KAYDI: Record<TrainKalip, React.FC<{ baglam: KalipBaglami }>> = {
   'tp-sl-tur': KalipTpSlTur,
   'sinyal-seferi': KalipSinyal,
-  cagri: KalipIskeleti,
+  cagri: KalipCagri,
   bolge: KalipIskeleti,
   'zamana-yayma': KalipIskeleti,
   likidite: KalipIskeleti,

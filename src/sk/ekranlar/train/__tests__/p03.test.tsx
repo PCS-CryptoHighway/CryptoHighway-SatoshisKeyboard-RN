@@ -30,7 +30,9 @@ import * as S from '../kalip/P03Parcalar';
 import { kisaAd } from '../defter/sunum';
 import { BEKLE, GEC, GIR, KalipCagri, beklemeBasiMs, kararBekleyen, p03Katmanlari, puanlanan, sayilan } from '../kalip/KalipCagri';
 import { izlemeOku, gorunurOku } from '../tipler/cagri';
-import type { KalipBaglami } from '../kalip/kayit';
+import { KALIP_KAYDI, KalipIskeleti, type KalipBaglami } from '../kalip/kayit';
+import { dersOynanirMi, oynanirMi } from '../bicim';
+import { KALIP_KARNELERI } from '../karne/kalipKarnesi';
 import type { TrainHatasi } from '../servis';
 import type { DersDetay, Sefer, Tur } from '../tipler';
 
@@ -391,5 +393,20 @@ describe('C4 doktrin', () => {
       const src = fs.readFileSync(path.join(D, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
       expect([f, /\/sk\/train|\/onizleme|apiClient|\* ?100\b|\/ ?100\b|toUpperCase/.test(src)]).toEqual([f, false]);
     }
+  });
+});
+
+describe('C5 kayıt satırları', () => {
+  it('cagri kayıtlı; ders düzeyinde yalnız P03 oynanır; P03 karne bölümü bağlı', () => {
+    expect(KALIP_KAYDI.cagri).toBe(KalipCagri);
+    expect(KALIP_KAYDI.cagri).not.toBe(KalipIskeleti);
+    expect(oynanirMi('cagri')).toBe(true);
+    expect([dersOynanirMi({ id: 'P03', kalip: 'cagri', sabitler: {} }), dersOynanirMi({ id: 'P16', kalip: 'cagri', sabitler: {} }), dersOynanirMi({ kalip: 'cagri', sabitler: {} })])
+      .toEqual([true, false, false]);
+    const Bolum = KALIP_KARNELERI.P03!;
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    act(() => { r = ReactTestRenderer.create(<Bolum ders={{ id: 'P03', kalip: 'cagri', sonucCumleleri: {} }} sefer={seferOf({ durum: 'BITTI' })} karne={{}} />); });
+    expect(say(r, 'p03-karne')).toBe(1);
+    expect(metin(r)).not.toMatch(/\$\d/);
   });
 });

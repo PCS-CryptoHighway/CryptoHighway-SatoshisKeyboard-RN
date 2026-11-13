@@ -184,11 +184,11 @@ describe('oynatıcı saf kuralları', () => {
 });
 
 describe('kalıp kaydı', () => {
-  it('on üç kalıbın hepsi kayıtlı; P01 (tp-sl-tur) ve P02 gerçek, öteki on biri dürüst yedek', () => {
+  it('on üç kalıbın hepsi kayıtlı; P01 (tp-sl-tur), P02 ve P03 (cagri) gerçek, öteki on biri dürüst yedek', () => {
     expect(TRAIN_KALIPLARI).toHaveLength(13);
     expect(Object.keys(KALIP_KAYDI).sort()).toEqual([...TRAIN_KALIPLARI].sort());
     const iskelet = TRAIN_KALIPLARI.filter(k => KALIP_KAYDI[k] === KalipIskeleti);
-    expect(iskelet).toEqual(['cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye', 'rejim', 'ikili', 'sikisma', 'itki', 'kabul-ret', 'akis']);
+    expect(iskelet).toEqual(['bolge', 'zamana-yayma', 'likidite', 'tasfiye', 'rejim', 'ikili', 'sikisma', 'itki', 'kabul-ret', 'akis']);
   });
   it('oynanırlık = kayıt: gerçek görünümü olan kalıp oynanır, iskelet ve tanınmayan oynanmaz', () => {
     for (const k of TRAIN_KALIPLARI) expect([k, oynanirMi(k)]).toEqual([k, KALIP_KAYDI[k] !== KalipIskeleti]);
