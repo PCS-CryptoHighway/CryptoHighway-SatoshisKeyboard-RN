@@ -1,0 +1,53 @@
+taban yeşil
+S1 kurulum P14 kipi sormaz: TUTTU
+S2 alım bölgesi sınırı yok: TUTTU
+S3 bozuk adım listesi kabul: TUTTU
+S4 plan rolleri ters: TUTTU
+S5 başlangıç adları ters: TUTTU
+S6 pahalı zarar rengi: TUTTU
+S7 pay başlangıçtan değil: KAÇTI
+S8 bayat önizleme kabul: TUTTU
+S9 başlangıç eşleşmede yok: TUTTU
+S10 kilit gösterge önce: TUTTU
+S11 önizleme hatası OFFLINE değil: TUTTU
+S12 seçili coin canlı kontrolü yok: TUTTU
+S13 ret satırı canlı sözü yok: TUTTU
+S14 adım anında da sayar: TUTTU
+S15 bitti turu sayar: TUTTU
+S16 OFFLINE satırı canlıda da: TUTTU
+S17 VOID satırı tam yazılır: TUTTU
+S18 pay notla birlikte: KAÇTI
+S19 kayıt etiketi yok: TUTTU
+S20 canlısız değer kalır: KAÇTI
+S21 canlısız net kalır: KAÇTI
+S22 kalan nakit düz: TUTTU
+S23 düz önde fark işareti: TUTTU
+S24 berabere işaretli: TUTTU
+S25 nakit tükendi adımı 0 tabanlı: TUTTU
+S26 kayıttan eki yok: TUTTU
+S27 karne net brütten: TUTTU
+S28 PICK sütunu sabit: KAÇTI
+V1 erteleme yok: KAÇTI
+V2 arkada da sorar: TUTTU
+V3 hata bayrağı düşmez: TUTTU
+V4 sorguda başlangıç yok: TUTTU
+V5 gövdede secim yok: TUTTU
+V6 okuma hatası canlı sayılır: TUTTU
+V7 LEAVE eylemi yanlış: TUTTU
+V8 hızlı ortalama düz çizgi: TUTTU
+V9 noktalar alımsız adımlar da: KAÇTI
+V10 grafik ham sembol: TUTTU
+V11 son satır OFFLINE değil: TUTTU
+V12 besleme son işlem canlı: KAÇTI
+R1 defter eskiden yeniye: TUTTU
+R2 karne sabit not yok: TUTTU
+R3 boş hâl yok: TUTTU
+R4 VOID tam satırı yok: TUTTU
+R5 ibre göstergesizken de: TUTTU
+I1 ek tam satırlar çizilmez: TUTTU
+I2 seçim sütunu yok sayılır: TUTTU
+I3 başlık çağırandan değil: KAÇTI
+X1 P14 iskelete düşer: TUTTU
+K1 karne bölümü yok: TUTTU
+K2 START P14 açar: TUTTU
+42/51
