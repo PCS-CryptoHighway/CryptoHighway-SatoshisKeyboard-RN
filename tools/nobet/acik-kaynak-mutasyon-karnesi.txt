@@ -1,11 +1,22 @@
-# X151 acik_kaynak mutasyon karnesi — python3 tools/nobet/acik_kaynak_mutasyon.py (2026-11-13, taban 97822f21 + çalışma ağacı)
 ÖLDÜ     M1 sayfa baytı elle değişir · 🔴 nobet
 ÖLDÜ     M2 yeni üretim bağımlılığı (liste bayat) · 🔴 nobet
 ÖLDÜ     M3 sabit lisans metni değişir · 🔴 nobet
 ÖLDÜ     M4 Gradle dosyası değişir (Maven kümesi bayat) · 🔴 nobet
 ÖLDÜ     M5 kurulu paket sürümü listeden sapar · 🔴 nobet
 ÖLDÜ     M6 APPENDIX şablon cümlesi sızar (eski süzgeç) · 🔴 jest, nobet
-ÖLDÜ     M7 akış karışık girintili paragrafı da birleştirir · 🔴 jest, nobet
+ÖLDÜ     M7 akış karışık girintili paragrafı da birleştirir · 🔴 jest
+ÖLDÜ     M15 madde işareti tanınmaz (numaralı madde akmaz) · 🔴 jest
+ÖLDÜ     M16 CRLF normalleşmez · 🔴 jest
+ÖLDÜ     M17 sözcük sınavı kör · 🔴 jest
+ÖLDÜ     M18 tablo kuralı kapalı (hizalı tablo akar) · 🔴 jest
+ÖLDÜ     M19 çizgi satırı paragrafı ayırmaz · 🔴 jest
+ÖLDÜ     M20 boş satırsız GPL paragrafı ayrılmaz · 🔴 jest
+ÖLDÜ     M21 iç içe madde üst maddeye yapışır (bölüm sonu yok sayılır) · 🔴 jest
+ÖLDÜ     M22 göreli girinti tabanı düşer · 🔴 jest
+ÖLDÜ     M23 asılı girinti CSS'i sayfadan düşer · 🔴 jest, nobet
+ÖLDÜ     M24 sayfa eski akışla kalır (üretilmiş HTML'de akan blok satır sonlu) · 🔴 jest, nobet
+ÖLDÜ     M25 aynen blok yeniden kırılır (sayfa CSS'i) · 🔴 jest, nobet
+ÖLDÜ     M26 aynen bloğun ortak girintisi sökülmez · 🔴 jest
 ÖLDÜ     M8 http bağlantısı WebView'de açılır · 🔴 jest
 ÖLDÜ     M9 renk betiği true döndürmez · 🔴 jest
 ÖLDÜ     M10 Classic Ayarlar satırı düşer · 🔴 jest
@@ -13,4 +24,5 @@
 ÖLDÜ     M12 sayfa yerel varlık yerine uzak adres · 🔴 jest
 ÖLDÜ     M13 onaylı TR giriş baytı sapar (Onay 278 DÜZELT geri) · 🔴 jest
 ÖLDÜ     M14 onaylanmış satır onaysız deftere geri döner · 🔴 sen
-14/14 öldü
+26/26 öldü
+git status (mutasyon dosyaları): temiz
