@@ -178,7 +178,7 @@ describe('K5 kalıp karnesi anahtarı', () => {
   });
   it('yazılmamış girdi: oynanamayan derste dürüst satır, oynanabilende bölüm yok', () => {
     const karne = { puan: 1 };
-    const oynanmaz = ciz(<KalipKarnesi ders={{ id: 'P08', kalip: 'tasfiye' }} sefer={sefer()} karne={karne} />);
+    const oynanmaz = ciz(<KalipKarnesi ders={{ id: 'P15', kalip: 'sikisma' }} sefer={sefer()} karne={karne} />);
     expect(metinler(oynanmaz.root)).toEqual(['UPDATE THE APP TO PLAY THIS LESSON']);
     expect(RN_OYNANAN_KALIPLAR.has('sinyal-seferi')).toBe(true);
     const oynanir = ciz(<KalipKarnesi ders={{ id: 'P02', kalip: 'sinyal-seferi' }} sefer={sefer()} karne={karne} />);
@@ -202,7 +202,7 @@ describe('K6 para', () => {
     expect(seferSatirlari(sefer({ baslangicP1x: 100000, bakiyeP1x: 100350, karne: null, araKarne: { puan: 40 } })).map(s => [s.etiket, s.deger])).toEqual([['SEFER', '$1.003,50'], ['KARNE', '40']]);
   });
   it('kart: para kalıbında $ rozeti + para satırı; parasız kalıpta ikisi de yok', () => {
-    const para = ciz(<TrainKarne sefer={sefer()} tur={tur()} ders={{ id: 'P08', kalip: 'tasfiye' }} />);
+    const para = ciz(<TrainKarne sefer={sefer()} tur={tur()} ders={{ id: 'P15', kalip: 'sikisma' }} />);
     expect(para.root.findAll(n => n.props.testID === 'sk-rozet-sanal').length).toBeGreaterThan(0);
     expect(metinler(para.root)).toEqual(expect.arrayContaining(['GROSS RESULT', 'NET RESULT', 'CAMPAIGN · NET RESULT', 'UPDATE THE APP TO PLAY THIS LESSON']));
     const ders: KarneDersi = { id: 'P09', kalip: 'rejim', sonucCumleleri: { a: 'Read {{n}}.' } };

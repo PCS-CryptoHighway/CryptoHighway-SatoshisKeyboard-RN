@@ -10,6 +10,7 @@
  *   T4 görünüm EN + TR: kutu (önizleme 400 ms, hücreler, kapı satırları, OPEN gövdesi, saat başı) · pozisyon canlı / OFFLINE /
  *      tasfiye ediliyor / funding bekliyor · kaydırıcı (RED'de karar yok) · CLOSE · grafik katmanları (perp mark) · şerit · karne bölümleri.
  *   T5 doktrin: P08 dosyalarında istek yolu, `* 100` / `/ 100`, literal renk, `toUpperCase` yok.
+ *   T6 kayıt satırları: `tasfiye` kayıtlı ve oynanır; karne bölümü + tur bölümü (son kapanış, dersin FEE'siyle) bağlı.
  */
 import React from 'react';
 import { spawnSync } from 'child_process';
@@ -34,7 +35,10 @@ import * as S from '../kalip/tasfiye/sunum';
 import { kaydiriciDegeri, kaydiriciOrani, adimla, yatayBaskin } from '../parcalar/SkKaydirici';
 import { KalipTasfiye, p08HataMetni, p08HataRolu } from '../kalip/KalipTasfiye';
 import { P08Karnesi, P08SonKapanis } from '../kalip/tasfiye/P08Parcalar';
-import type { KalipBaglami } from '../kalip/kayit';
+import { KALIP_KAYDI, KalipIskeleti, type KalipBaglami } from '../kalip/kayit';
+import { dersOynanirMi, oynanirMi } from '../bicim';
+import { KALIP_KARNELERI, KALIP_TUR_BOLUMLERI } from '../karne/kalipKarnesi';
+import { TrainKarne } from '../karne/TrainKarne';
 import type { OnizlemeSorgusu, TrainHatasi } from '../servis';
 import type { DersDetay, HamNesne, Sefer, Tur } from '../tipler';
 
@@ -199,7 +203,7 @@ describe(`T1 saf katman = iOS sk_p08_pozisyon_probe D1–D13 (iOS fikstürü)`, 
 
 type Kahin = { baslik: string; sure: string; rozet: [string, string]; ozet: string; satirlar: string[][] };
 const karneFiksturu = () => JSON.parse(git(IOS, 'tools/numbers/sk_p08_karne_fikstur.json')!) as {
-  sabitler: Record<string, unknown>; tekil: Array<{ ad: string; sonuc: HamNesne; karne: HamNesne }>; iflasKarne: HamNesne;
+  sabitler: Record<string, unknown>; tekil: Array<{ ad: string; sonuc: HamNesne; karne: HamNesne; netP1x: number; ucretP1x: number }>; iflasKarne: HamNesne;
 };
 const kahin = (): { K: Kahin[]; TR: Record<string, Kahin & { karne: string[][] }> } => {
   const src = git(IOS, 'tools/numbers/sk_p08_karne_guard.py')!;
@@ -486,5 +490,26 @@ describe('T5 doktrin', () => {
       const src = fs.readFileSync(path.join(D, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
       expect([f, /\/sk\/train|\/onizleme|apiClient|\* ?100\b|\/ ?100\b|toUpperCase|#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(src)]).toEqual([f, false]);
     }
+  });
+});
+
+// ── T6 · kayıt satırları ──────────────────────────────────────────────────
+
+describe('T6 kayıt satırları', () => {
+  olcumlu(iosVar, 'iOS')('tasfiye kayıtlı + oynanır; KALIP_KARNELERI.P08 · KALIP_TUR_BOLUMLERI.P08; TrainKarne son kapanışı tur satırlarından önce çizer', async () => {
+    expect(KALIP_KAYDI.tasfiye).toBe(KalipTasfiye);
+    expect(KALIP_KAYDI.tasfiye).not.toBe(KalipIskeleti);
+    expect([oynanirMi('tasfiye'), dersOynanirMi({ id: 'P08', kalip: 'tasfiye', sabitler: {} })]).toEqual([true, true]);
+    expect([KALIP_KARNELERI.P08 !== null, KALIP_TUR_BOLUMLERI.P08 !== undefined]).toEqual([true, true]);
+    const f = karneFiksturu();
+    const v = f.tekil[0];
+    const tur = turOf(null, { durum: 'KAPANDI', sonuc: v.sonuc, netP1x: v.netP1x, ucretP1x: v.ucretP1x });
+    const ders = { id: 'P08', kalip: 'tasfiye', sonucCumleleri: {}, sabitler: { FEE: { deger: 0.001 } } } as unknown as DersDetay;
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await act(async () => { r = ReactTestRenderer.create(<TrainKarne sefer={seferOf({ turlar: [tur], karne: v.karne })} tur={tur} ders={ders} />); });
+    expect(say(r, 'p08-son-kapanis')).toBe(1);
+    expect(say(r, 'p08-karne')).toBe(1);
+    expect(metin(r)).toContain('-$4.92 · 0.1%');
+    await act(async () => { r.unmount(); });
   });
 });

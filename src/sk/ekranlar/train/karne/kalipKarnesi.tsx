@@ -17,6 +17,7 @@ import { P05Karnesi } from '../kalip/tpSlTur/P05Parcalar';
 import { P03Karnesi } from '../kalip/P03Parcalar';
 import { P06Karnesi } from '../kalip/zamanaYayma/IkiPlanTablosu';
 import { P07Karnesi } from '../kalip/DefterMerdiveni';
+import { P08Karnesi, P08SonKapanis } from '../kalip/tasfiye/P08Parcalar';
 
 /**
  * Kalıp bölümü çizim anında çözülür: kalıp dosyası `KarneSatiri` için bu dosyayı da içe alan `TrainKarne`yi okur
@@ -27,6 +28,7 @@ const P05Bolumu: React.FC<KalipKarnesiProps> = p => <P05Karnesi {...p} />;
 const P03Bolumu: React.FC<KalipKarnesiProps> = p => <P03Karnesi {...p} />;
 const P06Bolumu: React.FC<KalipKarnesiProps> = p => <P06Karnesi {...p} />;
 const P07Bolumu: React.FC<KalipKarnesiProps> = p => <P07Karnesi karne={p.karne} />;
+const P08Bolumu: React.FC<KalipKarnesiProps> = p => <P08Karnesi {...p} />;
 
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
@@ -39,7 +41,7 @@ export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipK
   P05: P05Bolumu,
   P06: P06Bolumu,
   P07: P07Bolumu,
-  P08: null,
+  P08: P08Bolumu,
   P09: null,
   P10: null,
   P11: null,
@@ -54,7 +56,13 @@ export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipK
  * (P08 «LAST CLOSE», iOS `SKP08SonKapanis`). Kalıp dilimi yalnız kendi girdisini doldurur; yoksa çizilmez.
  */
 export type KalipTurBolumuProps = { ders: KarneDersi; tur: Tur };
-export const KALIP_TUR_BOLUMLERI: Readonly<Record<string, React.ComponentType<KalipTurBolumuProps> | undefined>> = {};
+const P08TurBolumu: React.FC<KalipTurBolumuProps> = ({ ders, tur }) => {
+  const fee = ders.sabitler?.FEE?.deger;
+  return <P08SonKapanis tur={tur} ucretOrani={typeof fee === 'number' && Number.isFinite(fee) ? fee : null} />;
+};
+export const KALIP_TUR_BOLUMLERI: Readonly<Record<string, React.ComponentType<KalipTurBolumuProps> | undefined>> = {
+  P08: P08TurBolumu,
+};
 export const KalipTurBolumu: React.FC<KalipTurBolumuProps> = props => {
   const Bolum = Object.prototype.hasOwnProperty.call(KALIP_TUR_BOLUMLERI, props.ders.id) ? KALIP_TUR_BOLUMLERI[props.ders.id] : undefined;
   return Bolum ? <Bolum {...props} /> : null;
