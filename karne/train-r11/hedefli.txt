@@ -1,0 +1,13 @@
+PASS src/sk/ekranlar/train/__tests__/p11.test.tsx (6.44 s)
+PASS src/sk/ekranlar/train/__tests__/p01.test.tsx (7.609 s)
+PASS src/sk/ekranlar/train/__tests__/p05.test.tsx
+PASS src/sk/ekranlar/train/__tests__/sozlesme.test.ts
+PASS src/sk/ekranlar/train/__tests__/karne.test.tsx
+PASS src/sk/ekranlar/train/__tests__/yon-rolu.test.tsx
+PASS src/sk/ekranlar/train/__tests__/train.test.tsx (6.116 s)
+
+Test Suites: 7 passed, 7 total
+Tests:       1 skipped, 132 passed, 133 total
+Snapshots:   0 total
+Time:        12.947 s
+Ran all test suites matching /src\/sk\/ekranlar\/train\/__tests__\/p11.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/p01.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/p05.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/train.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/karne.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/yon-rolu.test.tsx|src\/sk\/ekranlar\/train\/__tests__\/sozlesme.test.ts/i.
