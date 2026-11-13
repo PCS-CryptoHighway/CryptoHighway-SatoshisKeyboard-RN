@@ -26,6 +26,7 @@ import { P18Karnesi } from '../kalip/akis/P18Parcalar';
 import { P17Karnesi } from '../kalip/kabulRet/P17Parcalar';
 import { P14Karnesi } from '../kalip/zamanaYayma/P14Parcalar';
 import { P16Karnesi } from '../kalip/itki/P16Parcalar';
+import { P10Karnesi } from '../kalip/ikili/P10Parcalar';
 
 /**
  * Kalıp bölümü çizim anında çözülür: kalıp dosyası `KarneSatiri` için bu dosyayı da içe alan `TrainKarne`yi okur
@@ -46,6 +47,7 @@ const P17Bolumu: React.FC<KalipKarnesiProps> = p => <P17Karnesi {...p} />;
 const P14Bolumu: React.FC<KalipKarnesiProps> = p => <P14Karnesi {...p} />;
 const P16Bolumu: React.FC<KalipKarnesiProps> = p => <P16Karnesi {...p} />;
 const P12Bolumu: React.FC<KalipKarnesiProps> = p => <P12Karnesi {...p} />;
+const P10Bolumu: React.FC<KalipKarnesiProps> = p => <P10Karnesi {...p} />;
 
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
@@ -60,7 +62,7 @@ export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipK
   P07: P07Bolumu,
   P08: P08Bolumu,
   P09: P09Bolumu,
-  P10: null,
+  P10: P10Bolumu,
   P11: P11Bolumu,
   P12: P12Bolumu,
   P14: P14Bolumu,
