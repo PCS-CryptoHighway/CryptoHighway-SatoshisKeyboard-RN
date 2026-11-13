@@ -18,8 +18,6 @@ import { SkYazi } from '../../../../kabuk/SkYazi';
 import { renkCozucu, useSkTemaAdi, type SkRol } from '../../../../ekran/tema';
 import { t, tf } from '../../dil';
 import { dersBilgiKimligi, para, pnl } from '../../bicim';
-import { buyukHarf } from '../../../../harf/harf';
-import { sayiDizesiMetni, seciliParaDili } from '../../../../sayi/sayi';
 import { dersle, hataMetni, kararReddiMi, onizlemeRitmi, type TrainHatasi } from '../../servis';
 import { turBittiMi, type Tur } from '../../tipler';
 import { gorunurOku, onizlemeEtiketle, type Onizleme } from '../../tipler/tp-sl-tur';
@@ -29,15 +27,13 @@ import { TrainToast, type TrainToastIcerigi } from '../../parcalar/TrainToast';
 import { SkAdimSatiri } from '../../parcalar/SkKaydirici';
 import { KarneSatiri } from '../../karne/TrainKarne';
 import { KarakterSatiri } from '../../karne/OgretmenCumlesi';
-import { kisaAd } from '../../defter/sunum';
-import { useTerminalBesleme } from '../../../../terminal/SkPazarListesi';
 import type { KalipBaglami } from '../kayit';
 import type { Izgara } from './kip';
 import {
-  ONIZLEME_ARALIGI_SN, P01BiletCubugu, P01TurIzi, P01Tusu, PlanSatirlari, CanliSonucSatirlari, YonRozeti,
-  ayniKat, bilet, fiyatMetni, grafikCizgisi, katMetni, olayIzleri, olayMetni, onizlemeHali, seviyeCizgisi, tamSayi,
-  tazeOlay, tostKimligi, turIzi, tus, type OlayIzi, type P01Rol, type SeviyeCizgisi,
+  ONIZLEME_ARALIGI_SN, P01BiletCubugu, P01TurIzi, P01Tusu, ayniKat, bilet, grafikCizgisi, olayIzleri, olayMetni,
+  onizlemeHali, seviyeCizgisi, tazeOlay, tostKimligi, turIzi, tus, type OlayIzi, type P01Rol, type SeviyeCizgisi,
 } from './P01Parcalar';
+import { AcikTurSatirlari, PlanSatirlari, fiyatMetni, katMetni, tamSayi } from './ortak';
 
 type P01Onizleme = Extract<Onizleme, { ders: 'P01' }>['veri'];
 type Gorunur = NonNullable<ReturnType<typeof gorunurOku>>;
@@ -219,7 +215,7 @@ export const KalipP01: React.FC<{ baglam: KalipBaglami; izgara: Izgara }> = ({ b
           {iz.length ? <P01TurIzi izler={iz} nabiz={baglam.etkin} /> : null}
           {suren ? (
             <>
-              <AcikTurSatirlari tur={suren} gorunur={gorunur} atrN={typeof ders.sabitler.ATRN?.deger === 'number' ? (ders.sabitler.ATRN.deger as number) : null} />
+              <AcikTurSatirlari tur={suren} atrN={typeof ders.sabitler.ATRN?.deger === 'number' ? (ders.sabitler.ATRN.deger as number) : null} />
               {biletVerisi ? <P01BiletCubugu bilet={biletVerisi} /> : null}
             </>
           ) : (
@@ -265,46 +261,6 @@ const OnizlemeSatirlari: React.FC<{ onizleme: P01Onizleme | null; hata: TrainHat
         ) : null
       ) : <SkYuzeyDurumu testID="p01-fiyat-yok" metin={hataMetni({ tur: 'fiyatYok' })} renk={renk('zarar')} />}
       {o.atr && atrN !== null ? <KarneSatiri etiket={tf('sk.train.p02.kural.atr', tamSayi(atrN))} deger={fiyatMetni(o.atr.deger)} rol="metin" /> : null}
-    </View>
-  );
-};
-
-/** Açık tur: yön · sembol · seçilen katlar (`karar`) · ATR · giriş dolumu · plan · CANLI SONUÇ — hepsi sunucunun sayısı. */
-const AcikTurSatirlari: React.FC<{ tur: Tur; gorunur: Gorunur | null; atrN: number | null }> = ({ tur: x, gorunur: g, atrN }) => {
-  const renk = useRenk();
-  const k = (ad: string) => (typeof x.karar[ad] === 'number' ? (x.karar[ad] as number) : null);
-  const giris = x.dolumlar[0];
-  const besleme = useTerminalBesleme(kisaAd(x.sembol));
-  const atr = k('atr');
-  return (
-    <View testID="p01-acik-tur" style={styles.dikey6}>
-      <View style={styles.satir}>
-        <YonRozeti long={g?.yon !== 'SHORT'} />
-        <SkYazi rol="satirMetni" renk={renk('metin')} tekSatir>{kisaAd(x.sembol)}</SkYazi>
-      </View>
-      {k('tpAtr') !== null ? <KarneSatiri etiket={t('sk.terminal.tp')} deger={katMetni(k('tpAtr')!)} rol="amber" /> : null}
-      {k('slAtr') !== null ? <KarneSatiri etiket={t('sk.terminal.sl')} deger={katMetni(k('slAtr')!)} rol="zarar" /> : null}
-      {atr !== null && atrN !== null ? <KarneSatiri etiket={tf('sk.train.p02.kural.atr', tamSayi(atrN))} deger={fiyatMetni(atr)} rol="metin" /> : null}
-      {giris ? (
-        <>
-          <KarneSatiri etiket={t('sk.m3.piyasa.grafik.giris')} deger={Number.isFinite(Number(giris.fiyat)) ? fiyatMetni(Number(giris.fiyat)) : giris.fiyat} rol="veri" />
-          <KarneSatiri etiket={buyukHarf(t('sk.terminal.k.size'), 'dil')} deger={sayiDizesiMetni(giris.adet, seciliParaDili())} rol="metin" />
-          <KarneSatiri etiket={tf('sk.train.etiket.ucret', para(giris.ucretP1x))} rol="metin" />
-        </>
-      ) : null}
-      {g?.plan ? <PlanSatirlari rrBrut={g.plan.rrBrut} rrNet={g.plan.rrNet} basaBas={g.plan.basaBas} /> : null}
-      {g ? (
-        g.canli ? (
-          g.canli.acik ? <CanliSonucSatirlari acik={g.canli.acik} /> : null
-        ) : besleme.hal === 'canli' ? (
-          <SkYuzeyDurumu metin={t('sk.train.p11.kayitOkunuyor')} />
-        ) : (
-          <>
-            <CanliSonucSatirlari acik={null} />
-            <SkYuzeyDurumu metin={t('sk.train.p11.turBekler')} />
-          </>
-        )
-      ) : null}
     </View>
   );
 };

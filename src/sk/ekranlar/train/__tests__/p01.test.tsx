@@ -33,6 +33,7 @@ import { onizlemeEtiketle } from '../tipler/tp-sl-tur';
 import { onizlemeRitmi, type Sonuc, type TrainHatasi } from '../servis';
 import { KALIP_KAYDI, KalipIskeleti, type KalipBaglami } from '../kalip/kayit';
 import { dersOynanirMi } from '../bicim';
+import { AcikTurSatirlari, GERI_SAYIM_ESIGI_SN, geriSayimRolu, longMu } from '../kalip/tpSlTur/ortak';
 import { KALIP_KARNELERI } from '../karne/kalipKarnesi';
 import type { DersDetay, Sefer, Tur } from '../tipler';
 
@@ -317,6 +318,27 @@ describe('P7 kayıt satırları', () => {
     expect(r.root.findAll(n => n.props.testID === 'p01-karne' && typeof n.type === 'string')).toHaveLength(1);
     expect(metin(r)).toContain('Round ledger');
     expect(metin(r)).not.toMatch(/\$\d/);
+  });
+});
+
+describe('P8 ortak açık tur (P01 · P05 · P11 · P12 tek ev)', () => {
+  olcumlu(iosVar, 'iOS')('geri sayım eşiği iOS SKTrainRolSunum.geriSayimEsigi; son dakikada amber', () => {
+    const rol = git(IOS, 'CryptoHighway/SK/Train/SKTrainRolSunum.swift')!;
+    expect(rol).toMatch(new RegExp(`static let geriSayimEsigi: TimeInterval = ${GERI_SAYIM_ESIGI_SN}\\b`));
+    expect([geriSayimRolu(60_000), geriSayimRolu(61_000), geriSayimRolu(null)]).toEqual(['amber', 'metin', 'metin']);
+  });
+  it('yön P05 işaretin dir\'inden; işaret yoksa long', () => {
+    expect([longMu({ karar: { isaret: { dir: -1 } } }), longMu({ karar: { isaret: { dir: 1 } } }), longMu({ karar: {} })]).toEqual([false, true, true]);
+  });
+  it('P05 bırak: sunucunun birakSonrasiAtr\'ı satırda; P05 canlı yoksa OFFLINE', () => {
+    const g = (o: object) => ({ ders: 'P05', faz: 'birak', sembol: 'BTCUSDT', yon: 'LONG', atr: 1, giris: null, girisMs: null, tp: null, sl: null, bitisMs: null, pencereBitisMs: null, baslangic: null, iz: null, plan: null, canli: null, iv: null, ucretOrani: null, kapatIstegiMs: null, olay: null, ...o });
+    const ciz = (gd: object) => {
+      let r!: ReactTestRenderer.ReactTestRenderer;
+      act(() => { r = ReactTestRenderer.create(<AcikTurSatirlari tur={turOf({ durum: 'ACIK', karar: { isaret: { dir: 1 } }, gorunurDurum: gd as never })} atrN={14} />); });
+      return metin(r);
+    };
+    expect(ciz(g({ canli: { fiyat: 1, zamanMs: 1, acik: null, simdiGirersen: null, birakSonrasiAtr: 0.42 } }))).toContain('0.42x ATR');
+    expect(ciz(g({}))).toContain('OFFLINE · no live price');
   });
 });
 

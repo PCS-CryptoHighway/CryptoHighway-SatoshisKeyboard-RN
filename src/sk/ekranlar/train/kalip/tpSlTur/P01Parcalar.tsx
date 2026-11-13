@@ -12,14 +12,14 @@
  */
 import React from 'react';
 import { AccessibilityInfo, Animated, StyleSheet, View } from 'react-native';
-import { SkRozet, SkYuzeyDurumu, SkAksiyonTusu } from '../../../../ekran/SkYuzey';
+import { SkAksiyonTusu } from '../../../../ekran/SkYuzey';
 import { SkYazi } from '../../../../kabuk/SkYazi';
 import { renkCozucu, useSkTemaAdi, type SkRol } from '../../../../ekran/tema';
-import { carpanMetni, fiyatDolar, sayiMetni, seciliParaDili } from '../../../../sayi/sayi';
+import { carpanMetni, seciliParaDili } from '../../../../sayi/sayi';
 import { t, tf } from '../../dil';
-import { buyukHarf } from '../../../../harf/harf';
 import { para, pnl, pnlRolu } from '../../bicim';
 import { basaBasMetni, gecen } from '../../defter/sunum';
+import { fiyatMetni, rrMetni, tamSayi } from './ortak';
 import { KarneSatiri } from '../../karne/TrainKarne';
 import { cumleMetni, type CumleSatiri } from '../../karne/OgretmenCumlesi';
 import type { TrainCizgisi } from '../../grafik/kopru';
@@ -142,12 +142,6 @@ export const tostKimligi = (iz: OlayIzi): string => `${iz.turId}·${iz.olay?.ana
 // ═══ Biçim (birim çevirisi; hesap yok) ═══════════════════════════════════════
 
 const dil = () => seciliParaDili();
-/** ATR katı — EN «1.25x ATR» · TR «1,25x ATR» (KARAR 62). */
-export const katMetni = (k: number): string => `${carpanMetni(k, dil())} ATR`;
-export const fiyatMetni = (f: number): string => fiyatDolar(f, dil());
-export const tamSayi = (n: number): string => sayiMetni(n, dil(), { min: 0, max: 0 });
-/** R:R — `1 : 2.00` (iOS `SKTrainPlanSatirlari.rr`, hane 2). */
-export const rrMetni = (x: number): string => `1 : ${sayiMetni(x, dil(), { min: 2, max: 2 })}`;
 
 export const tusMetni = (t0: Tus, simdiMs = Date.now()): string => {
   switch (t0.tur) {
@@ -263,41 +257,6 @@ export const P01Tusu: React.FC<{ tus: Tus; mesgul: boolean; bas: () => void }> =
   }, [sayar]);
   return <SkAksiyonTusu testID="p01-tus" etiket={tusMetni(t0, simdi)} renk={renk('veri')} asgariYukseklik={44} acik={basilirMi(t0) && !mesgul} basildi={bas} />;
 };
-
-/** iOS `SKTrainPlanSatirlari`: R:R brüt · net · başa baş hareketi. */
-export const PlanSatirlari: React.FC<{ rrBrut: number; rrNet: number | null; basaBas: { d: number; p: number; x: number | null } }> = ({ rrBrut, rrNet, basaBas }) => (
-  <View testID="p01-plan" style={styles.dikey}>
-    <KarneSatiri etiket={t('sk.train.p01.rr')} deger={rrMetni(rrBrut)} rol="metin" />
-    <KarneSatiri etiket={t('sk.train.p01.rrNet')} deger={rrNet === null ? '—' : rrMetni(rrNet)} rol="metin" />
-    <KarneSatiri etiket={buyukHarf(t('sk.terminal.karne.basaBas'), 'dil')} deger={basaBasMetni(basaBas.d, basaBas.p, basaBas.x)} rol="veri" />
-  </View>
-);
-
-/** iOS `SKTrainCanliYok`. */
-export const CanliYok: React.FC = () => <SkYuzeyDurumu metin={t('sk.terminal.grafik.canliYok')} />;
-
-/** iOS `SKTrainCanliSonucSatirlari`: sunucunun açık sonucu (brüt · ücret · net · R); yoksa OFFLINE. */
-export const CanliSonucSatirlari: React.FC<{ acik: NonNullable<TpSlGorunurDurum['canli']>['acik'] | null | undefined }> = ({ acik }) => {
-  const renk = useRenk();
-  return (
-    <View testID="p01-canli-sonuc" style={styles.dikey}>
-      <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{t('sk.train.etiket.canliSonuc')}</SkYazi>
-      {acik ? (
-        <>
-          <KarneSatiri etiket={t('sk.train.etiket.brut')} deger={pnl(acik.brutP1x)} rol={pnlRolu(acik.brutP1x)} />
-          <KarneSatiri etiket={tf('sk.train.etiket.ucret', para(acik.ucretP1x))} rol="metin" />
-          <KarneSatiri etiket={t('sk.train.etiket.net')} deger={pnl(acik.netP1x)} rol={pnlRolu(acik.netP1x)} />
-          {acik.R !== null ? <KarneSatiri etiket="R" deger={sayiMetni(acik.R, dil(), { min: 2, max: 2 }, true)} rol={acik.R > 0 ? 'kazanc' : acik.R < 0 ? 'zarar' : 'metin'} /> : null}
-        </>
-      ) : <CanliYok />}
-    </View>
-  );
-};
-
-/** Yön rozeti (iOS `yonRozeti`, dolgu). */
-export const YonRozeti: React.FC<{ long: boolean }> = ({ long }) => (
-  <SkRozet metin={long ? t('sk.terminal.long') : t('sk.terminal.short')} rol={long ? 'veri' : 'zarar'} bicim="dolgu" />
-);
 
 /** Tost metni: sunucunun cümlesi katalogdan; şablon yoksa tost yok. */
 export const olayMetni = (iz: OlayIzi, sablonlar: Readonly<Record<string, string>>): string | null => (iz.olay ? cumleMetni(iz.olay, sablonlar) : null);
