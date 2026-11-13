@@ -40,7 +40,7 @@ import i18next from 'i18next';
 import { kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 import * as S from '../kalip/rejim/sunum';
 import { KalipRejim, onizlemeHali, p09HataMetni, p09Katmanlari, BOS_ONIZLEME } from '../kalip/KalipRejim';
-import { P09Karnesi } from '../kalip/rejim/P09Parcalar';
+import { P09Karnesi, P09OkumaAyrintisi } from '../kalip/rejim/P09Parcalar';
 import { cumleMetni } from '../karne/OgretmenCumlesi';
 import { KALIP_KAYDI, KalipIskeleti, type KalipBaglami } from '../kalip/kayit';
 import { dersOynanirMi, oynanirMi } from '../bicim';
@@ -461,6 +461,19 @@ describe('T4 görünüm', () => {
   it('grafik katmanları saf: OFFLINE taslak yok, süren okuma yoksa eşik yok', () => {
     const k = p09Katmanlari({ onizleme: null, okumalar: [], aralik: '15m', cevrimdisi: true, renk: r => r });
     expect(k).toEqual({ bantlar: [], cizgiler: [] });
+  });
+  olcumlu(iosVar, 'iOS')('biten okuma: eşik çizgisi yok · SON KAPANIŞ · KUTU sonKonum\'dan · PUANLANIYOR yalnız pencere dolunca', async () => {
+    const zs = gd('uc').okumalar;
+    const biten = zs.filter(z => !S.suruyor(z));
+    expect(p09Katmanlari({ onizleme: null, okumalar: biten, aralik: '15m', cevrimdisi: false, renk: r => r }).cizgiler).toEqual([]);
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await act(async () => { r = ReactTestRenderer.create(<P09OkumaAyrintisi okuma={zs[1]} bekliyor={null} />); });
+    expect([metin(r).includes('LAST CLOSE VS BOX'), metin(r).includes('+0.42 ATR'), metin(r).includes('PRICE VS BOX')]).toEqual([true, true, false]);
+    await act(async () => { r.update(<P09OkumaAyrintisi okuma={zs[0]} bekliyor="PUANLANIYOR" />); });
+    expect(say(r, 'p09-puanlaniyor')).toBe(0);
+    await act(async () => { r.update(<P09OkumaAyrintisi okuma={{ ...zs[0], k: 16 }} bekliyor="PUANLANIYOR" />); });
+    expect(say(r, 'p09-puanlaniyor')).toBe(1);
+    await act(async () => { r.unmount(); });
   });
 });
 
