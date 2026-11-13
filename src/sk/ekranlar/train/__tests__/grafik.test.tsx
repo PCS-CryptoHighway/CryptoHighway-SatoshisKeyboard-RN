@@ -17,7 +17,8 @@
  * Chrome; 5 katman p99 0,3 ms · 40 katman p99 0,6 ms); köprü turu ve Android WebView süresi emülatörde — DURUM.md 573.
  */
 import React from 'react';
-import { spawnSync } from 'child_process';
+// X218: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import TestRenderer, { act, type ReactTestRenderer } from 'react-test-renderer';
 import { StyleSheet } from 'react-native';
 import {

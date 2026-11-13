@@ -13,7 +13,8 @@
  *   T6 kayıt satırları: `tasfiye` kayıtlı ve oynanır; karne bölümü + tur bölümü (son kapanış, dersin FEE'siyle) bağlı.
  */
 import React from 'react';
-import { spawnSync } from 'child_process';
+// X218: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';

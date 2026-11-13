@@ -9,7 +9,8 @@
  *   P6 doktrin: kip dosyalarında ders adı yok, `/onizleme` ve `/sk/train` yok, para hesabı yok
  */
 import React from 'react';
-import { spawnSync } from 'child_process';
+// X218: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import * as fs from 'fs';
 import * as path from 'path';
 

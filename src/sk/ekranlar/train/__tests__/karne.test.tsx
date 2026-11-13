@@ -10,7 +10,8 @@
  *   K6 para: alan kalıp brüt → ücret → net + sefer çizer; parasız kalıpta $ rozeti ve para satırı yok; P08 tasfiyesi brüt/ücret yazmaz
  */
 import React from 'react';
-import { spawnSync } from 'child_process';
+// X218: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import TestRenderer, { act } from 'react-test-renderer';
 import { kardesKaynak, kosullu } from '../../../../../tools/jest/kardesDepo';
 
