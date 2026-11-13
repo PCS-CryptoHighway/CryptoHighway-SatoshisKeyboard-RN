@@ -14,6 +14,7 @@ import type { HamNesne, Sefer, Tur } from '../tipler';
 import type { KarneDersi } from './TrainKarne';
 import { P01Karnesi } from '../kalip/tpSlTur/P01Parcalar';
 import { P05Karnesi } from '../kalip/tpSlTur/P05Parcalar';
+import { P11Karnesi } from '../kalip/tpSlTur/P11Parcalar';
 import { P03Karnesi } from '../kalip/P03Parcalar';
 import { P06Karnesi } from '../kalip/zamanaYayma/IkiPlanTablosu';
 import { P07Karnesi } from '../kalip/DefterMerdiveni';
@@ -34,6 +35,7 @@ const P08Bolumu: React.FC<KalipKarnesiProps> = p => <P08Karnesi {...p} />;
 const P09Bolumu: React.FC<KalipKarnesiProps> = p => <P09Karnesi {...p} />;
 /** R-9 (iOS `SKP02Karnesi`): eğri dersin `TOTAL` ekseniyle (iOS `SKP02Sunum.toplam`). */
 const P02Bolumu: React.FC<KalipKarnesiProps> = p => <P02Karnesi karne={p.karne} toplam={toplam(p.ders.sabitler ?? {})} />;
+const P11Bolumu: React.FC<KalipKarnesiProps> = p => <P11Karnesi {...p} />;
 
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
@@ -49,7 +51,7 @@ export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipK
   P08: P08Bolumu,
   P09: P09Bolumu,
   P10: null,
-  P11: null,
+  P11: P11Bolumu,
   P12: null,
   P14: null,
   P15: null,

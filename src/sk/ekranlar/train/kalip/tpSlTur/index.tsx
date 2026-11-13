@@ -13,6 +13,7 @@ import { guncelleSozu } from '../../bicim';
 import { kipSec } from './kip';
 import { KalipP01 } from './P01';
 import { KalipP05 } from './P05';
+import { KalipP11 } from './P11';
 
 export const KalipTpSlTur: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   const kip = kipSec(baglam.ders.sabitler);
@@ -23,6 +24,7 @@ export const KalipTpSlTur: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => 
     case 'p05':
       return <KalipP05 baglam={baglam} />;
     case 'p11':
+      return <KalipP11 baglam={baglam} kurulum={kip.kurulum} />;
     case 'p12':
       // Kalıp kaydının yedeğiyle aynı satır ve kimlik (`KalipIskeleti`; kayda döngüsel içe aktarım yok).
       return <SkYuzeyDurumu testID="train-kalip-iskelet" metin={guncelleSozu()} />;
