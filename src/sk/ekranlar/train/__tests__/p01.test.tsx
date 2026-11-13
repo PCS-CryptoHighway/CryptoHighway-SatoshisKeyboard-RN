@@ -109,8 +109,8 @@ describe('P2 kip yalnız sabitlerden', () => {
   });
   olcumlu(serverVar, 'Server')("Server'ın dört tp-sl-tur dersi kendi kipini seçer; yalnız P01 oynanır", () => {
     expect(['P01', 'P05', 'P11', 'P12'].map(id => kipSec(dersSabitleri(id))?.tur)).toEqual(['p01', 'p05', 'p11', 'p12']);
-    expect(['P01', 'P05', 'P11', 'P12'].map(id => tpSlOynanirMi(dersSabitleri(id)))).toEqual([true, false, false, false]);
-    expect([...RN_OYNANAN_KIPLER]).toEqual(['p01']);
+    expect(['P01', 'P05', 'P11', 'P12'].map(id => tpSlOynanirMi(dersSabitleri(id)))).toEqual([true, true, false, false]);
+    expect([...RN_OYNANAN_KIPLER]).toEqual(['p01', 'p05']);
     const k = kipSec(dersSabitleri('P01'));
     expect(k?.tur === 'p01' && k.izgara).toEqual({ degerler: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3], varsayilan: 2, adim: 0.25 });
   });
@@ -317,7 +317,7 @@ describe('P7 kayıt satırları', () => {
   olcumlu(serverVar, 'Server')('tp-sl-tur kayıtlı; ders düzeyinde yalnız P01 oynanır (START), P02 aynen; P01 karne bölümü bağlı', () => {
     expect(KALIP_KAYDI['tp-sl-tur']).not.toBe(KalipIskeleti);
     const d = (id: string, kalip: string) => ({ kalip, sabitler: dersSabitleri(id) });
-    expect(['P01', 'P05', 'P11', 'P12'].map(id => dersOynanirMi(d(id, 'tp-sl-tur')))).toEqual([true, false, false, false]);
+    expect(['P01', 'P05', 'P11', 'P12'].map(id => dersOynanirMi(d(id, 'tp-sl-tur')))).toEqual([true, true, false, false]);
     expect(dersOynanirMi(d('P02', 'sinyal-seferi'))).toBe(true);
     expect(dersOynanirMi({ kalip: 'cagri', sabitler: {} })).toBe(false);
     const Bolum = KALIP_KARNELERI.P01!;

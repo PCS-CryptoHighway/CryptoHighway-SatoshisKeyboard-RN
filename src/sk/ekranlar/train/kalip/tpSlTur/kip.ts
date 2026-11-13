@@ -16,8 +16,8 @@ export type Izgara = { degerler: number[]; varsayilan: number; adim: number };
 export type P11Kurulum = { stop: Izgara; araliklar: string[]; varsayilanIv: string; tpKat: number };
 export type TpSlKip = { tur: 'p01'; izgara: Izgara } | { tur: 'p11'; kurulum: P11Kurulum } | { tur: 'p12' } | { tur: 'p05' };
 
-/** Bu build'de oynanan kipler (R-1: yalnız P01). Öteki kipler seçilir ama START kapalı kalır, söz «güncelle». */
-export const RN_OYNANAN_KIPLER: ReadonlySet<TpSlKip['tur']> = new Set(['p01']);
+/** Bu build'de oynanan kipler (R-1 P01 · R-2 P05). Öteki kipler seçilir ama START kapalı kalır, söz «güncelle». */
+export const RN_OYNANAN_KIPLER: ReadonlySet<TpSlKip['tur']> = new Set(['p01', 'p05']);
 
 const sayi = (s: Sabitler, ad: string): number | null => {
   const d = s[ad]?.deger;

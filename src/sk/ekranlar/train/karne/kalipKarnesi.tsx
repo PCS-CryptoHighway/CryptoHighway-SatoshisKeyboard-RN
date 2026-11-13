@@ -13,12 +13,14 @@ import { guncelleSozu, oynanirMi } from '../bicim';
 import type { HamNesne, Sefer } from '../tipler';
 import type { KarneDersi } from './TrainKarne';
 import { P01Karnesi } from '../kalip/tpSlTur/P01Parcalar';
+import { P05Karnesi } from '../kalip/tpSlTur/P05Parcalar';
 
 /**
  * Kalıp bölümü çizim anında çözülür: kalıp dosyası `KarneSatiri` için bu dosyayı da içe alan `TrainKarne`yi okur
  * (içe aktarım döngüsü); kayıt nesnesi kurulurken bölüm henüz tanımsız olabilir, canlı bağ çizimde doludur.
  */
 const P01Bolumu: React.FC<KalipKarnesiProps> = p => <P01Karnesi {...p} />;
+const P05Bolumu: React.FC<KalipKarnesiProps> = p => <P05Karnesi {...p} />;
 
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
@@ -28,7 +30,7 @@ export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipK
   P01: P01Bolumu,
   P02: null,
   P03: null,
-  P05: null,
+  P05: P05Bolumu,
   P06: null,
   P07: null,
   P08: null,
