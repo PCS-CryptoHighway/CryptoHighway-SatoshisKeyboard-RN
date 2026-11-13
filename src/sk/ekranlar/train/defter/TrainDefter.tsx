@@ -26,16 +26,16 @@ export const DefterParcasi: React.FC<{ p: DefterParca }> = ({ p }) =>
   p.rozet ? (
     <SkRozet metin={p.metin} rol={ROL_RENGI[p.rol]} />
   ) : (
-    <SkYazi rol={p.rol === 'etiket' ? 'etiket' : 'satirMetni'} renk={rolRengi(p.rol)} mono={p.sayisal} tekSatir>{p.metin}</SkYazi>
+    <SkYazi rol={p.rol === 'etiket' ? 'etiket' : 'satirMetni'} renk={rolRengi(p.rol)} mono={p.sayisal} tekSatir style={styles.parca}>{p.metin}</SkYazi>
   );
 
 /** Tek satır: sol · esnek boşluk · sağ, ya da kotasyon (etiket soluk · değer rol renginde). */
 export const DefterSatirGorunumu: React.FC<{ satir: DefterSatiri }> = ({ satir }) =>
   kotasyonMu(satir) ? (
     <View style={styles.satir}>
-      <SkYazi rol="etiket" renk={rolRengi('etiket')} tekSatir>{satir.etiket}</SkYazi>
+      <SkYazi rol="etiket" renk={rolRengi('etiket')} tekSatir style={styles.parca}>{satir.etiket}</SkYazi>
       <View style={styles.esnek} />
-      <SkYazi rol="satirMetni" renk={rolRengi(satir.rol)} mono tekSatir>{satir.deger}</SkYazi>
+      <SkYazi rol="satirMetni" renk={rolRengi(satir.rol)} mono tekSatir style={styles.parca}>{satir.deger}</SkYazi>
     </View>
   ) : (
     <View style={styles.satir}>
@@ -89,5 +89,7 @@ const styles = StyleSheet.create({
   tur: { gap: 4 },
   satir: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   esnek: { flex: 1 },
+  /** iOS `skTekSatir`: satır sığmazsa parça KÜÇÜLÜR, kenardan taşmaz (emülatör karesi: P05 «+1.50R» taşıyordu). */
+  parca: { flexShrink: 1 },
   cizgi: { height: 1 },
 });

@@ -124,6 +124,9 @@ describe('D4 tek ev', () => {
     expect(src).toMatch(/defterTuru\(/);
     expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|\.sonuc\?\.|\.sonuc\[|sayiMetni|fiyatDolar|p1xMetni|p1xIsaretli|pnl\(|\btf\(/);
     expect(src.match(/\bt\('[^']+'/g)).toEqual(["t('sk.train.etiket.defter'", "t('sk.m3.durum.bos'"]);
+    // emülatör karesi (P05 «+1.50R» kenardan taşıyordu): parça iOS `skTekSatir` gibi küçülür, satırdan taşmaz
+    expect(src.match(/style=\{styles\.parca\}/g)?.length).toBe(3);
+    expect(src).toMatch(/parca: \{ flexShrink: 1 \}/);
   });
   it('bilesen.tsx defteri yalnız dışa aktarır; kopyası yok', () => {
     const src = oku('bilesen.tsx');
