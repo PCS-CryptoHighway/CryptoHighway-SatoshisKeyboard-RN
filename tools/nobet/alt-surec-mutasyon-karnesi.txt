@@ -1,0 +1,17 @@
+taban: {'nobet': 0, 'jest': 0} tsc 0
+++ T1 p02 ham spawnSync'e döner: öldü {'nobet': 1}
+++ T2 node: önekli ham execFileSync: öldü {'nobet': 1}
+++ T3 çok satırlı ham import: öldü {'nobet': 1}
+++ T4 require biçimi: öldü {'nobet': 1}
+++ T5 jest.requireActual biçimi (eski lisanslar): öldü {'nobet': 1}
+++ T6 p11 satır içi ham kopya geri gelir: öldü {'nobet': 1}
+++ T7 jest yardımcısı (sabitDize) ham execSync: öldü {'nobet': 1}
+++ T8 yardımcı: SIGKILL düşer (SIGTERM'i yok sayan süreç sınırı aşar): öldü {'jest': 1}
+++ T9 yardımcı: girdisiz stdin boru olur: öldü {'jest': 1}
+++ T10 yardımcı: exec* sınır aşımı ham hatayla çıkar (metin kaybolur): öldü {'jest': 1}
+++ T11 yardımcı: çağıranın timeout'u sınırı ezer: öldü {'jest': 1}
+++ T12 nöbet kapsamı: tools/jest dışarıda kalır: öldü {'nobet': 1}
+ok C1 kontrol: yalnız tip importu: yeşil kaldı {'nobet': 0, 'jest': 0}
+ok C2 kontrol: yorumda modül adı: yeşil kaldı {'nobet': 0, 'jest': 0}
+geri alma tabanı: {'nobet': 0, 'jest': 0}
+SONUÇ: öldü 12 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0

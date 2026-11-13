@@ -7,9 +7,18 @@
  * takılmaz); `input` verilirse stdin borudur. Çağıranın `stdio`su korunur; süre ve sinyal ezilir.
  *
  * Kullanım — `child_process` yerine:  `import { sinirliSpawnSync as spawnSync } from '…/tools/jest/altSurec';`
+ * X222: `execFileSync` / `execSync` karşılıkları da burada (`sinirliExecFileSync` · `sinirliExecSync`); aynı sınır,
+ * aynı stdin kuralı, sınır aşımında aynı hata metni. Testte `child_process`ten doğrudan çağrı yok
+ * (nöbet `tools/nobet/alt_surec.py`).
  */
 import {
+  execFileSync,
+  execSync,
   spawnSync,
+  type ExecFileSyncOptions,
+  type ExecFileSyncOptionsWithStringEncoding,
+  type ExecSyncOptions,
+  type ExecSyncOptionsWithStringEncoding,
   type SpawnSyncOptions,
   type SpawnSyncOptionsWithStringEncoding,
   type SpawnSyncReturns,
@@ -50,4 +59,53 @@ export function sinirliSpawnSync(
     throw new Error(asimMetni(komut, argumanlar, ms));
   }
   return r;
+}
+
+/** Ortak sınır: çağıranın `stdio`su korunur (girdisizse stdin `ignore`); süre ve sinyal ezilir. */
+const sinirla = <T extends { input?: unknown; stdio?: unknown }>(secenek: T, ms: number) => ({
+  stdio: secenek.input === undefined ? (['ignore', 'pipe', 'pipe'] as const) : ('pipe' as const),
+  ...secenek,
+  timeout: ms,
+  killSignal: 'SIGKILL' as const,
+});
+
+/** `execFileSync` fırlatan çağrıdır (çıkış ≠ 0 → hata); sınır aşımında hata metni `asimMetni` olur. */
+const asimdaFirlat = <R>(komut: string, argumanlar: readonly string[], ms: number, kos: () => R): R => {
+  try {
+    return kos();
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ETIMEDOUT') throw new Error(asimMetni(komut, argumanlar, ms));
+    throw e;
+  }
+};
+
+export function sinirliExecFileSync(
+  komut: string,
+  argumanlar: readonly string[],
+  secenek: ExecFileSyncOptionsWithStringEncoding,
+  ms?: number,
+): string;
+export function sinirliExecFileSync(
+  komut: string,
+  argumanlar?: readonly string[],
+  secenek?: ExecFileSyncOptions,
+  ms?: number,
+): Buffer;
+export function sinirliExecFileSync(
+  komut: string,
+  argumanlar: readonly string[] = [],
+  secenek: ExecFileSyncOptions = {},
+  ms: number = ALT_SUREC_SINIRI_MS,
+): string | Buffer {
+  return asimdaFirlat(komut, argumanlar, ms, () => execFileSync(komut, argumanlar, sinirla(secenek, ms)));
+}
+
+export function sinirliExecSync(komut: string, secenek: ExecSyncOptionsWithStringEncoding, ms?: number): string;
+export function sinirliExecSync(komut: string, secenek?: ExecSyncOptions, ms?: number): Buffer;
+export function sinirliExecSync(
+  komut: string,
+  secenek: ExecSyncOptions = {},
+  ms: number = ALT_SUREC_SINIRI_MS,
+): string | Buffer {
+  return asimdaFirlat(komut, [], ms, () => execSync(komut, sinirla(secenek, ms)));
 }

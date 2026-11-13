@@ -17,7 +17,8 @@
  * düzeltme Server `sk-k6-ek`te. Aşağıdaki test istisnanın hâlâ GEREKLİ
  * olduğunu da ölçer: aynada çarpan ihlali kalmayınca kırmızı → istisnayı sil.
  */
-import { execSync } from 'node:child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecSync as execSync } from '../../tools/jest/altSurec';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 

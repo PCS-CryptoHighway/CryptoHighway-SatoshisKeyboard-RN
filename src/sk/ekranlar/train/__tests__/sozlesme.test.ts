@@ -9,7 +9,8 @@
  *   S6 RN `semaOku` hükmü = Server Zod `safeParse` hükmü (fikstür vakaları + her alanın düşürülmüşü / bozulmuşu)
  *   S7 `hataSinifla` iOS fikstürlerinin `hata` vektörlerine birebir (iOS `SKTrainHatasi.sinifla` beklenenleri)
  */
-import { spawnSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';

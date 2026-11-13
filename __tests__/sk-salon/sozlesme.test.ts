@@ -12,7 +12,8 @@
  */
 import * as fs from 'fs';
 import * as path from 'path';
-import { execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../../tools/jest/altSurec';
 
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
 const mockPost = jest.fn();

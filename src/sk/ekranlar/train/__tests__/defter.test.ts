@@ -9,7 +9,8 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { spawnSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import { kardesKaynak, kosullu } from '../../../../../tools/jest/kardesDepo';
 
 jest.mock('i18next', () => ({ language: 'en' }));

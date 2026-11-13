@@ -12,7 +12,8 @@
 import React from 'react';
 import { Text } from 'react-native';
 import ReactTestRenderer, { act } from 'react-test-renderer';
-import { execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../../../../tools/jest/altSurec';
 import * as fs from 'fs';
 import * as path from 'path';
 import { kardesKaynak, kosullu } from '../../../../tools/jest/kardesDepo';

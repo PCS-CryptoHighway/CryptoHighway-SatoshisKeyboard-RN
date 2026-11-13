@@ -5,6 +5,8 @@
  */
 import fs from 'fs';
 import path from 'path';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../../tools/jest/altSurec';
 import React from 'react';
 import ReactTestRenderer, { act } from 'react-test-renderer';
 
@@ -197,7 +199,6 @@ describe('X151 açık kaynak lisansları', () => {
   });
 
   const uretec = (girdi: unknown[], govde: string) => {
-    const { execFileSync } = jest.requireActual('child_process');
     const betik = `import(${JSON.stringify(path.join(KOK, 'tools/lisans/uret.mjs'))}).then(m => {
       const fs = require('fs'); const g = JSON.parse(fs.readFileSync(0, 'utf8'));
       process.stdout.write(JSON.stringify((${govde})(m, g)));

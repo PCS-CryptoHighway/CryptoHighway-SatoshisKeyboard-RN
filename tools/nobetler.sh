@@ -95,6 +95,7 @@ NOBETLER=(
   "tools/nobet/tirnak_461b.py"
   "tools/nobet/kalib_433.py"
   "tools/nobet/x127_siyah_rol.py"
+  "tools/nobet/alt_surec.py"
   # Ekran dilimlerinin sözleşme nöbetleri (A-14…A-25; RN-2 birleşiminde orkestra ekledi)
   "src/sk/ekranlar/sefer/nobet.sh"
   "src/sk/ekranlar/train/nobet.sh"

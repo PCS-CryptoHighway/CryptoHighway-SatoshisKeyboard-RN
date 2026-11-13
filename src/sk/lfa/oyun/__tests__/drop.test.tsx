@@ -2,7 +2,8 @@
  * Blok 569 (X137) · eşya düşüşü kartının saf katmanı: tür eşlemesi · kademe tablosu · beklenti · dikiş basamakları ·
  * haptik merdiveni · set ilerlemesi · zamanlama · parçacık · ölçüler. Sayılar iOS kaynağından çivilenir (iOS yoksa ⚪).
  */
-import { spawnSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import { kosulluBlok, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 import { HAT_KODLARI, HAT_RENGI } from '../../../ekranlar/salon/kimlik';
 import {

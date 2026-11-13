@@ -8,7 +8,8 @@
  *   L4 görünüm · L5 kayıt · L6 doktrin.
  */
 import React from 'react';
-import { spawnSync, execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync, sinirliExecFileSync as execFileSync } from '../../../../../tools/jest/altSurec';
 import { createHash } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';

@@ -5,7 +5,8 @@
  * Koyu temalarda rol, taşındığı eski sabit dizeyi BAYT BAYT verir (piksel farkı 0).
  * iOS kaynağı varsa formüllerin kendisi de çivilenir (kardeş depo yoksa ⚪ atlanır).
  */
-import { spawnSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../tools/jest/altSurec';
 import ios from '../sozlesme/ios-tema.json';
 import { kosulluBlok, kardesKaynak } from '../../../../tools/jest/kardesDepo';
 import { TEMALAR, type SkTemaAdi } from '../tokens';

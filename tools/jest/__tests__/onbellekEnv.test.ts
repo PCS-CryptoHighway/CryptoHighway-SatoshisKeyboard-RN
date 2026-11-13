@@ -3,7 +3,8 @@
  * gömer; önbellek klasörü env'den bağımsız olsaydı başka kardeş deponun (Server/iOS) sonucu
  * önbellekten dönerdi (RN-activity-2 ölçümü). Bu test yapılandırmayı ayrı süreçte okur.
  */
-import { execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../altSurec';
 import path from 'path';
 
 const KOK = path.resolve(__dirname, '../../..');

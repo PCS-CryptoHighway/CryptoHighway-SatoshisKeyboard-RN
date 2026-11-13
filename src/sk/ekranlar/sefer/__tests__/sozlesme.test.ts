@@ -18,7 +18,8 @@ jest.mock('../../../../services/apiClient', () => ({
 }));
 
 import path from 'path';
-import { execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../../../../../tools/jest/altSurec';
 import { apiClient } from '../../../../services/apiClient';
 import * as servis from '../servis';
 import {

@@ -6,7 +6,8 @@
  * ⚪ atlanır, RN sayıları yine sınanır).
  */
 import React from 'react';
-import { spawnSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import { AccessibilityInfo, Animated } from 'react-native';
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import { kosulluBlok, kardesKaynak } from '../../../../../tools/jest/kardesDepo';

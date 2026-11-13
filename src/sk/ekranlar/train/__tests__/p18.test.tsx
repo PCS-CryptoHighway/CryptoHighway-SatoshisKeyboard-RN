@@ -12,7 +12,8 @@
  *   T5 oynatıcı: X193 kendiliğinden kart sessiz (`kartSessizMi`) · idem kapsamı · 2 sn ritim (`ritimMs`). T6 doktrin + kayıt.
  */
 import React from 'react';
-import { spawnSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';

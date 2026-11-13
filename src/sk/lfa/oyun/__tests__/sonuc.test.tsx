@@ -2,7 +2,8 @@
  * X114-D4-6 (Blok 568) · Omegatsu sonuç ekranının saf katmanı: kademe rengi/şiddeti · sayılar · unvan bandı ·
  * mesaj havuzu · rekor · ısı · zamanlama · haptik merdiveni. Sayılar iOS kaynağından çivilenir (iOS yoksa ⚪).
  */
-import { spawnSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import { kosulluBlok, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 import { SABIT } from '../../../ekranlar/rehber/renk';
 import {

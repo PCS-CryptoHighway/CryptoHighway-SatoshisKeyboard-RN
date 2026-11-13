@@ -2,7 +2,8 @@
  * Kardeş depo kaynağı tek kural (Blok 162): JS `kardesKaynak` ile Python `kardes_kaynak`
  * aynı env'i aynı sırayla okur; env yoksa ../IOS · ../Server @ origin/sk.
  */
-import { execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../altSurec';
 import path from 'path';
 const { kardesKaynak, VARSAYILAN_REF } = require('../kardesRef');
 

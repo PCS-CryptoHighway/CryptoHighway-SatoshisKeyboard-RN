@@ -18,7 +18,8 @@
  *   S5 BİR istek: üst çubuk ve kart aynı sorgu anahtarını okur → `/sk/wallet` bir kez.
  */
 import React from 'react';
-import { execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../../../../tools/jest/altSurec';
 
 let mockDil: 'en' | 'tr' = 'en';
 jest.mock('i18next', () => ({

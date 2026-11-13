@@ -11,7 +11,8 @@
  * 3. ÖLÇÜ = Node `Intl` (CLDR): rastgele 20.000 girdi × 2 dil × 3 biçim,
  *    yarım kuruş, eşik ve kademe sınırları dâhil, BİREBİR.
  */
-import { execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../../../../tools/jest/altSurec';
 import * as fs from 'fs';
 import * as path from 'path';
 import { grupla, isaretli, kisa, metin, p1xIsaretli, p1xMetni, seciliParaDili, type ParaDili } from '../sanalDolar';

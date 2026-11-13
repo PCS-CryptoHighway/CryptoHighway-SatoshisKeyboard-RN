@@ -5,7 +5,8 @@
  * (`kardesKaynak`), ref dilim pin'i `SK_COGUL_IOS_REF` (iOS 156 = 2aa4c8a9); ayrıca env'in kendi
  * ref'i (iOS yardımcısı orada varsa üçlü, yoksa JS = Python).
  */
-import { execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../altSurec';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';

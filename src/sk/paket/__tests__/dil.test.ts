@@ -8,11 +8,13 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { spawnSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliSpawnSync as spawnSync } from '../../../../tools/jest/altSurec';
 import en from '../dil/en.json';
 import tr from '../dil/tr.json';
 import { kardesKaynak, kosullu } from '../../../../tools/jest/kardesDepo';
-import { execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../../../../tools/jest/altSurec';
 const { cogulYolu } = require('../../../../tools/jest/cogulMetin');
 
 const PAKET = path.resolve(__dirname, '..');

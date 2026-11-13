@@ -18,7 +18,8 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { execFileSync } from 'child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecFileSync as execFileSync } from '../../../../../tools/jest/altSurec';
 import ts from 'typescript';
 import { SK_YOLLAR } from '../../../kabuk/sozlesme';
 import { SEZON_IKONLARI } from '../parcalar';

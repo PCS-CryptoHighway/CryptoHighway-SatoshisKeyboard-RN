@@ -19,7 +19,8 @@
  *   `{koşul ? 'A' : 'B'}` JSX ifadeleri. `t('…')` / `i18n.t` içi sayılmaz.
  *   Kanonik terim (iki dilde aynı: COMBO, CPS, TP / SL, Gold …) sayılmaz.
  */
-import { execSync } from 'node:child_process';
+// X222: her alt süreç süre sınırlı (120 sn + SIGKILL, girdisiz stdin ignore); takılan çağrı testi kırmızı bitirir.
+import { sinirliExecSync as execSync } from '../jest/altSurec';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
