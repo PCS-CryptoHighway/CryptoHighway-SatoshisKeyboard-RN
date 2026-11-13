@@ -1,0 +1,32 @@
+taban yeşil
+S1 ok yönü ters: TUTTU
+S2 puanlanan yok → 0: TUTTU
+S3 sekme izliyor amber: TUTTU
+S4 izleme yüzdesi işaretli: TUTTU
+S5 puanlanıyor rolü veri: TUTTU
+S6 sıradaki mod yok: TUTTU
+S7 dolar hanesi farkın kendisi: TUTTU
+S8 dışarıda $ da yazılır: TUTTU
+S9 sayaç aşağı yuvarlar: TUTTU
+S10 sayaç 1'e kırpılmaz: TUTTU
+S11 seçim yazılmış BEKLIYOR amber: TUTTU
+S12 bekleme başı en eski: TUTTU
+S13 seçili sekme listede değilse de: TUTTU
+S14 seviye eşiği kenara eşitte ayrı: TUTTU
+S15 yön 0 işaret çizer: TUTTU
+S16 üçlü sefer sürerken ara sayı: TUTTU
+S17 kısa ad USDT'yi her yerde siler: TUTTU
+V1 yerel saat tuşları kilitler: TUTTU
+V2 409 tuşları bırakır: TUTTU
+V3 BEKLE yerine GEC: TUTTU
+V4 bant son N mum: TUTTU
+V5 aralık bekleyenden değil izlemeden: TUTTU
+V6 sınır çizgisi düz: TUTTU
+V7 okuma hatasında da izleniyor: TUTTU
+V8 sayılan turYeri sormaz: TUTTU
+V9 seçmediklerin eski üstte: TUTTU
+V10 başka cagri dersi de oynar: TUTTU
+R1 cagri kayıtsız: TUTTU
+R2 P03 karne bölümü yok: TUTTU
+K1 karne BRÜT → NET işlemsiz de: TUTTU
+30/30
