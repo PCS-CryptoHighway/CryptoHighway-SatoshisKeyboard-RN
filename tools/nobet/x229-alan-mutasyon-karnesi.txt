@@ -1,0 +1,15 @@
+taban: {'jest': 0} tsc 0
+++ T1 mum serisine döner: öldü {'jest': 1}
+++ T2 setData mumu ham yazar: öldü {'jest': 1}
+++ T3 canlı update mumu ham yazar: öldü {'jest': 1}
+++ T4 kapanış yerine açılış: öldü {'jest': 1}
+++ T5 çizgi kalınlığı 1: öldü {'jest': 1}
+++ T6 dolgu üstü çizgi rengi: öldü {'jest': 1}
+++ T7 dolgu altı üst renk: öldü {'jest': 1}
+++ T8 bileşen dolgu α 0.2: öldü {'jest': 1}
+++ T9 bileşen çizgi vurgu rengi: öldü {'jest': 1}
+++ T10 bileşen alt dolgu görünür: öldü {'jest': 1}
+++ T11 eksen gizlemesi alan serisinde planlanmaz: öldü {'jest': 1}
+ok C1 kontrol: nokta işlevinde alan sırası: yeşil kaldı {'jest': 0}
+geri alma tabanı: {'jest': 0}
+SONUÇ: öldü 11 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0

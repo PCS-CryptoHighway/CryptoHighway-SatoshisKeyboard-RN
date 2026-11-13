@@ -69,14 +69,16 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
       yazi: r.soluk,
       izgara: withAlpha(r.vurgu, 0.06),
       arti: withAlpha(r.soluk, 0.6),
-      // ⓘ terminal.chart: yükselen mum soğuk mavi (veri), düşen kor; yeşil yok.
+      // X229 · iOS `TradingChart` `.alan`: çizgi veri rengi, dolgu α 0.3 → 0 (yeşil yok). `artis` artı etiketi zemini.
+      cizgi: r.veri,
+      alanUst: withAlpha(r.veri, 0.3),
+      alanAlt: withAlpha(r.veri, 0),
       artis: r.veri,
-      dusus: r.kor,
       yaziTipi: yaziRolu('etiket').fontFamily,
       yaziBoyu: 10,
       yerel: skDil() === 'tr' ? 'tr-TR' : 'en-US',
     }),
-    [r.zemin, r.soluk, r.vurgu, r.veri, r.kor],
+    [r.zemin, r.soluk, r.vurgu, r.veri],
   );
 
   // Kuruluş + tam set: sayfa hazır, sembol/geçmiş değişti ya da odak döndü.
