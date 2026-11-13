@@ -660,6 +660,7 @@
     "chooseLanguage",
     "privacyPolicy",
     "termsOfUse",
+    "openSourceLicenses",
     "updatePassword",
     "onboarding",
     "arcade",
@@ -1077,6 +1078,13 @@
             }
           },
           {
+            "ad": "LICENSES",
+            "hedef": {
+              "tur": "yol",
+              "yol": "openSourceLicenses"
+            }
+          },
+          {
             "ad": "ONBOARDING",
             "hedef": {
               "tur": "yol",
@@ -1092,6 +1100,6 @@
     "pil": 5,
     "ray": 9,
     "cip": 60,
-    "yol": 90
+    "yol": 91
   }
 }

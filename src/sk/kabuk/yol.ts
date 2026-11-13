@@ -133,6 +133,7 @@ export const YOL_TABANI: Tablo = {
   chooseLanguage:       profil('LanguageSelect'),
   privacyPolicy:        { rota: 'PrivacyPolicy' },
   termsOfUse:           { rota: 'TermsOfUse' },
+  openSourceLicenses:   { rota: 'OpenSourceLicenses' },   // X151 — yasal alan (Terms/Privacy yanı)
   updatePassword:       { bos: 'RN 1.3: şifre değiştirme ekranı yok' },
   // Orkestra 10-01, iOS paritesi: iOS çekmecesinde ONBOARDING 1.3 turuna gider; tur A-23 grubunda
   // (`SkRehberOnboarding`). Uyanış (`SkUyanis`, A-8) çekmecede değil — yığında kayıtlı, dev probe açar.

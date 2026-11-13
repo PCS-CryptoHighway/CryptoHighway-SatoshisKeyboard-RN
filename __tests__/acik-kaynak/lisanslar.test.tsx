@@ -104,6 +104,15 @@ describe('X151 açık kaynak lisansları', () => {
     expect(kart).toMatch(/title: t\('legal\.privacy'\)[\s\S]*title: t\('legal\.terms'\)[\s\S]*title: t\('legal\.licenses'\),\s*onPress: openLicenses/);
   });
 
+  it('H · SK çekmecesi LOOK · SETTINGS: TERMS sonrası LICENSES → openSourceLicenses → kök yığındaki sayfa', () => {
+    const sozlesme = JSON.parse(oku('src/sk/kabuk/sozlesme/skDunya.json'));
+    const satirlar = sozlesme.cekmece.bolumler.flatMap((b: { satirlar: { ad: string; hedef: { yol?: string } }[] }) => b.satirlar);
+    const i = satirlar.findIndex((x: { ad: string }) => x.ad === 'TERMS');
+    expect(satirlar[i + 1]).toEqual({ ad: 'LICENSES', hedef: { tur: 'yol', yol: 'openSourceLicenses' } });
+    const { YOL_TABANI } = jest.requireActual('../../src/sk/kabuk/yol');
+    expect(YOL_TABANI.openSourceLicenses).toEqual({ rota: 'OpenSourceLicenses' });
+  });
+
   it('G · üretilmiş varlık: kayıttaki her bileşen sayfada, dış kaynak ve betik yok', () => {
     const html = oku(HTML);
     const kayit = JSON.parse(oku('tools/lisans/kayit.json'));

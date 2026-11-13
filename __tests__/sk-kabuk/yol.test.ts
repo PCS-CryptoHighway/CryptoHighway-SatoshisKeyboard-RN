@@ -57,14 +57,15 @@ test('sayı TABLODAN: 90 = ekran + boş kök; her grup yolu bir boş kökü ekra
   // RN-7 (iOS a8bb2aa0 I4-K2): +6 kabuk 2 yolu, Android'de hepsi dürüst boş kök ⇒ 27 / 57.
   // birlesim-6: +dailyQuests +4 Train, beşi de boş kök (57 → 62).
   // sk-rn-sk-streak (iOS 9a1a34fe): +skStreak tabanda boş kök (62 → 63); ilerleme grubu ekrana açar.
-  expect(say(YOL_TABANI)).toEqual({ ekran: 27, bos: 63 });
+  // X151: +openSourceLicenses tabanda gerçek ekran (OpenSourceLicenses, kök yığın) (27 → 28).
+  expect(say(YOL_TABANI)).toEqual({ ekran: 28, bos: 63 });
   // Dilimlerin açtığı yollar kendi `rotalar.ts`lerinden sayılır (tek satırlık ortak kilit yok).
   const grupYollari = Object.values(skGruplari()).flatMap(g => Object.keys(g.yollar));
   const acilan = grupYollari.filter(y => 'bos' in (YOL_TABANI[y] ?? {})).length;
   const birlesik = say(yolTablosu());
-  expect(birlesik).toEqual({ ekran: 27 + acilan, bos: 63 - acilan });
+  expect(birlesik).toEqual({ ekran: 28 + acilan, bos: 63 - acilan });
   expect(birlesik.ekran + birlesik.bos).toBe(SK_YOLLAR.length);
-  expect(SK_YOLLAR.length).toBe(90);
+  expect(SK_YOLLAR.length).toBe(91);
 });
 
 test('çift kayıt 0: grup kayıtları kendi aralarında ve kabukla çakışmaz', () => {
@@ -106,10 +107,10 @@ test('kayitDenetimi her ihlali yakalar (denetçinin kendisi kör olmasın)', () 
     .toEqual([]);
 });
 
-test('bindirme: grup yolu tabanın cevabının yerini alır, öteki 89 yol yerinde', () => {
+test('bindirme: grup yolu tabanın cevabının yerini alır, öteki 90 yol yerinde', () => {
   const t = tabloyaBindir(YOL_TABANI, { a: { yollar: { worldChat: { rota: 'SkA' } }, ekranlar: [] } });
   expect(t.worldChat).toEqual({ rota: 'SkA' });
-  expect(say(t)).toEqual({ ekran: 28, bos: 62 });
+  expect(say(t)).toEqual({ ekran: 29, bos: 62 });
   for (const y of SK_YOLLAR) if (y !== 'worldChat') expect(t[y]).toBe(YOL_TABANI[y]);
   expect(YOL_TABANI.worldChat).toHaveProperty('bos'); // taban değişmez
 });
