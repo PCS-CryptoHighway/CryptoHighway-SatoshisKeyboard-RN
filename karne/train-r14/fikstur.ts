@@ -53,6 +53,14 @@ const onizlemesi = (v: any, gunsuz = false) => p14Onizlemesi({
   canli: async (s: string) => (s === v.cfg.sym ? { sembol: s, fiyat: v.adimlar[0].dolum.p, zamanMs: v.cfg.basMs } : null),
 })
 
+// Kare 2: kurulumun VARSAYILAN planı (`CFG_*`, ilk başlangıç) için önizleme — o coinin vektördeki ilk seferinin başında,
+// onun ilk adım fiyatı canlı (öteki coinler `null`).
+const kurulumOnizlemesi = () => {
+  const cfg = { sym: SB.CFG_SYM.deger, amount: SB.CFG_AMOUNT.deger, n: SB.CFG_N.deger, iv: SB.CFG_IV.deger, start: String(SB.BASLANGICLAR.deger).split(',')[0].trim() }
+  const v = V.seferler.find((x: any) => x.cfg.sym === cfg.sym)
+  return onizlemesi({ ...v, cfg: { ...v.cfg, ...cfg, basMs: v.cfg.basMs } })
+}
+
 const main = async () => {
   const seferler: any[] = []
   const acilmayan: Array<{ ad: string; neden: unknown }> = []
@@ -77,6 +85,7 @@ const main = async () => {
     seferler,
     acilmayan,
     gostergesiz: await onizlemesi(V.seferler[0], true),
+    kurulum: await kurulumOnizlemesi(),
   }
   process.stdout.write(JSON.stringify(out))
 }

@@ -79,7 +79,7 @@ const artan = (xs: number[]) => xs.every((x, i) => x >= 0 && (i === 0 || x > xs[
 // ── Server fikstürü (Server'ın kendi işlevleri, gerçek vektör) ─────────────────
 
 type Sefer14 = { ad: string; onizleme: P14OnizlemeDto; gorunur: P14GorunurDurum; gorunurCanlisiz: P14GorunurDurum; karne: P14KarneDto };
-type Fikstur = { sabitler: DersDetay['sabitler']; sonucCumleleri: { en: Record<string, string>; tr: Record<string, string> }; seferler: Sefer14[]; acilmayan: Array<{ ad: string }>; gostergesiz: P14OnizlemeDto };
+type Fikstur = { sabitler: DersDetay['sabitler']; sonucCumleleri: { en: Record<string, string>; tr: Record<string, string> }; seferler: Sefer14[]; acilmayan: Array<{ ad: string }>; gostergesiz: P14OnizlemeDto; kurulum: P14OnizlemeDto };
 const SERVER_YOLLARI = ['src/features/sk-train', 'tests/sk/train/vektorler/p14.json', 'src/content/sk/train/dersler/p14.json'];
 /** Server kökünün çalışma ağacı ref'teki P14 kaynaklarıyla aynıysa fikstürü onun tsx'iyle üretir; değilse `null` (ölçülemedi). */
 const fiksturUret = (): Fikstur | null => {
@@ -270,6 +270,8 @@ describe('Y2 Server', () => {
       expect(karneOku.P14(s.karne as unknown as HamNesne)).not.toBeNull();
     }
     expect(onizlemeOku.P14(F!.gostergesiz)).not.toBeNull();
+    expect(onizlemeOku.P14(F!.kurulum)).not.toBeNull();
+    expect(F!.kurulum.plan).toEqual(varsayilanPlan());
     expect(F!.gostergesiz.gosterge).toBeNull();
   });
   olcumlu(fiksturVar, 'Server tsx fikstürü')('11 karne → kare 4 hâli: önde · fark · ucuz adım (nakit tükendi) · void · seçim — sunucunun sayısından', () => {
@@ -312,16 +314,12 @@ const dersOf = (dil: 'en' | 'tr' = 'en'): DersDetay => {
   const d = serverVar ? sunucuDersi() : null;
   return { id: 'P14', kalip: 'zamana-yayma', sabitler: d?.sabitler ?? {}, sonucCumleleri: d?.metin[dil].sonucCumleleri ?? {} } as unknown as DersDetay;
 };
-/** Varsayılan plana eşleşen önizleme: Server'ın gerçek cevabı, plan alanı kurulumun varsayılanına çevrilir (değerler aynen). */
-const varsayilanOnizleme = (): P14OnizlemeDto => {
+/** Kurulumun varsayılan planı için Server'ın kendi önizlemesi (fikstürün `kurulum`u). */
+const varsayilanPlan = () => {
   const k = P.p14Kurulumu(dersOf().sabitler)!;
-  const o = F ? sefer(ANA).onizleme : ({} as P14OnizlemeDto);
-  return {
-    ...o,
-    plan: { sembol: k.varsayilanSembol, tutar: k.varsayilanTutar, adim: k.varsayilanAdim, aralik: k.varsayilanAralik, baslangic: k.baslangiclar[0] as 'gentle' },
-    canli: { ...o.canli, [k.varsayilanSembol]: o.canli?.SOLUSDT ?? null },
-  };
+  return { sembol: k.varsayilanSembol, tutar: k.varsayilanTutar, adim: k.varsayilanAdim, aralik: k.varsayilanAralik, baslangic: k.baslangiclar[0] };
 };
+const varsayilanOnizleme = (): P14OnizlemeDto => (F ? F.kurulum : ({} as P14OnizlemeDto));
 const kur = async (o: { tur?: Tur | null; okumaHatasi?: TrainHatasi | null; onizlemeCevabi?: () => unknown; ders?: DersDetay; etkin?: boolean; turAcHatasi?: TrainHatasi | null }) => {
   const turlar: HamNesne[] = [];
   const kararlar: Array<[string, unknown]> = [];
@@ -509,7 +507,8 @@ describe('Y3 görünüm', () => {
     const a = await kur({ ders: dersOf('tr') });
     await onizlemeGelsin();
     expect(yazi(a.r, 'p14-kilit')).toBe(TR['sk.train.yayma.secimYok']);
-    expect(yazi(a.r, 'p14-gosterge-pay')).toMatch(/^hızlı: nakitten %/);
+    expect(yazi(a.r, 'p14-gosterge-pay')).toBe(P.payMetni(F!.kurulum.gosterge, F!.kurulum.plan.baslangic));
+    expect(yazilar(a.r, 'p14-gosterge-bolge')[0]).toBe(TR['sk.train.p14.bolge.pahali']);
     await act(async () => { a.r.unmount(); });
     const g = sefer(ANA).gorunur;
     jest.setSystemTime(g.canli!.zamanMs);
