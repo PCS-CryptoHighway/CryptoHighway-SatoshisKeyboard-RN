@@ -60,7 +60,7 @@ export const semboller = (d: Sabitli): string[] => {
 /** Seferin nöbeti (`SeferDto.p18Izleme`, üretilmiş okuyucudan); alan yoksa / okunamazsa `null` (yükleniyor). */
 export const izleme = (sefer: object): P18IzlemeSatiri[] | null => izlemeOku((sefer as { p18Izleme?: unknown }).p18Izleme ?? null);
 export const izlemeSatiri = (iz: readonly P18IzlemeSatiri[] | null, sembol: string | null): P18IzlemeSatiri | null =>
-  !iz || !sembol ? null : iz.find(s => A.kisa(s.sembol) === A.kisa(sembol)) ?? null;
+  !iz || !sembol ? null : iz.find(s => A.kisaSembol(s.sembol) === A.kisaSembol(sembol)) ?? null;
 
 export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   const renk = useRenk();
@@ -212,7 +212,7 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
         <View style={styles.satir}>
           {syms.map(s => (
             <SkSecimCipi
-              key={s} testID={`p18-sembol-${A.kisa(s)}`} metin={A.kisa(s)}
+              key={s} testID={`p18-sembol-${A.kisaSembol(s)}`} metin={A.kisaSembol(s)}
               secili={A.cipHali(s, etkin?.sym ?? null, secili, syms[0] ?? null) === 'secili'}
               siradaki={A.cipHali(s, etkin?.sym ?? null, secili, syms[0] ?? null) === 'siradaki' ? t('sk.train.p18.siradaki') : undefined}
               sec={() => { const x = A.cipDokunusu(s); setSecili(x); if (seferAcik) SecimKaydi.yaz(sefer.id, x); }}
@@ -222,7 +222,7 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
       ) : null}
       {grafikSembolu ? (
         <>
-          <TrainGrafigi sembol={A.kisa(grafikSembolu)} aralik="1m" bantlar={fiyatBandi} dikeyler={pencereCizgisi} mumSayisi={60} />
+          <TrainGrafigi sembol={A.kisaSembol(grafikSembolu)} aralik="1m" bantlar={fiyatBandi} dikeyler={pencereCizgisi} mumSayisi={60} />
           <P18FarkSeridi
             noktalar={noktalar}
             bant={etkin?.bant ? { alt: etkin.bant.farkAlt, ust: etkin.bant.farkUst } : null}

@@ -62,7 +62,8 @@ export const seritGeometrisi = (o: {
     const pencereBasi = o.winMs != null && o.winMs > 0 && n.dakikaMs % o.winMs === 0;
     const bagla = acik && onceki !== null && n.dakikaMs - onceki <= 60_000 && !pencereBasi;
     if (!bagla) parca += 1;
-    yol += `${bagla ? 'L' : 'M'}${x(n.dakikaMs).toFixed(2)} ${y(n.birikimli).toFixed(2)} `;
+    // SVG yol koordinatı (ekranda sayı değil): ham sayı, biçimleyicisiz (tek biçimleyici kuralı `sayi_bicim`).
+    yol += `${bagla ? 'L' : 'M'}${x(n.dakikaMs)} ${y(n.birikimli)} `;
     acik = true;
     onceki = n.dakikaMs;
   }

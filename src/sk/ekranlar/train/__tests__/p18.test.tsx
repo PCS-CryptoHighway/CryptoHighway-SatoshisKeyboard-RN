@@ -251,7 +251,7 @@ describe('T2 sunum = iOS sk_p18_t9_probe fikstürü', () => {
     expect(kararOku(A.kartGovdesi('BTCUSDT'))).not.toBeNull();
     expect(kararOku(A.secGovdesi('H'))).not.toBeNull();
     expect(A.OKUMALAR.map(A.okumaAnahtari)).toEqual(['sk.train.p18.okuma.H', 'sk.train.p18.okuma.A', 'sk.train.p18.okuma.D', 'sk.train.p18.okuma.B']);
-    expect([A.okumaAdi('·yeni·'), A.kisa('BTCUSDT'), A.kisa('ethusdt')]).toEqual(['—', 'BTC', 'ETH']);
+    expect([A.okumaAdi('·yeni·'), A.kisaSembol('BTCUSDT'), A.kisaSembol('ethusdt')]).toEqual(['—', 'BTC', 'ETH']);
     expect([A.olusanSozu({ dakikaMs: 1, birikimli: 35.5 }, 'en'), A.olusanSozu({ dakikaMs: 1, birikimli: -12.25 }, 'tr'), A.olusanSozu(null, 'en')]).toEqual(['+35.5', '-12,25', '—']);
     expect(A.bantSozu(0.3, 0.1, 'en')).toBe('Bands: flat < 0.3 units · no push < 10%');
     expect(A.bantSozu(null, 0.1, 'en')).toBeNull();
@@ -531,7 +531,7 @@ describe('T6 doktrin + kayıt', () => {
     }
     const k = fs.readFileSync(path.join(D, 'kalip/KalipAkis.tsx'), 'utf8');
     expect((k.match(/<TrainGrafigi /g) ?? []).length).toBe(1);
-    expect(k).toContain('<TrainGrafigi sembol={A.kisa(grafikSembolu)}');
+    expect(k).toContain('<TrainGrafigi sembol={A.kisaSembol(grafikSembolu)}');
   });
   it('P18 dosyalarının her anahtarı EN + TR katalogda', () => {
     const anahtarlar = new Set<string>();

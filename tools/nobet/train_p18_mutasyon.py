@@ -68,7 +68,7 @@ M = [
     ('V8 DOLUYOR yok', V, "durum={etkin?.durum === 'PENCERE' ? t('sk.train.p18.doluyor') : null}", "durum={null}"),
     ('V9 eksen yok', V, "eksen={etkin ? A.seritEkseni(etkin.W, winMs) : null}", "eksen={null}"),
     ('V10 okuma hatasında kart açılır', V, "!A.kartAcilir({ seferAcik, okumaDustu,", "!A.kartAcilir({ seferAcik, okumaDustu: false,"),
-    ('V11 ham sembol grafiğe', V, "<TrainGrafigi sembol={A.kisa(grafikSembolu)}", "<TrainGrafigi sembol={grafikSembolu}"),
+    ('V11 ham sembol grafiğe', V, "<TrainGrafigi sembol={A.kisaSembol(grafikSembolu)}", "<TrainGrafigi sembol={grafikSembolu}"),
     ('V12 son kart etkinle aynıyken de', V, "{son && (etkin === null || etkin.W !== son.W) ? <SonKart", "{son ? <SonKart"),
     ('V13 bant sözü yok', V, "{bant ? <SkYazi testID=\"p18-bant\"", "{false ? <SkYazi testID=\"p18-bant\""),
     ('V14 açma hatası yok', V, "{acmaHatasi ? <SkYuzeyDurumu testID=\"p18-acma-hatasi\"", "{false ? <SkYuzeyDurumu testID=\"p18-acma-hatasi\""),

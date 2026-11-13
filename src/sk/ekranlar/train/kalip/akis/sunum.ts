@@ -118,9 +118,9 @@ export const saat = (ms: number): string => {
   return `${p(d.getHours())}:${p(d.getMinutes())}`;
 };
 /** `BTCUSDT` → `BTC` (iOS `temizle`: büyük harf, `USDT` ve `USD` düşer). */
-export const kisa = (sym: string): string => buyukHarf(sym, 'kod').split('USDT').join('').split('USD').join('');
+export const kisaSembol = (sym: string): string => buyukHarf(sym, 'kod').split('USDT').join('').split('USD').join('');
 /** «WINDOW 14:15 · BTC». */
-export const pencereSozu = (W: number, sym: string): string => `${tf('sk.train.p18.pencere', saat(W))} · ${kisa(sym)}`;
+export const pencereSozu = (W: number, sym: string): string => `${tf('sk.train.p18.pencere', saat(W))} · ${kisaSembol(sym)}`;
 /** Okumanın adı — yalnız sunucunun anahtarı (`p18.okuma.<kod>`); bilinmeyen «—». */
 export const okumaAnahtari = (o: string | null | undefined): string | null => ((OKUMALAR as readonly string[]).includes(o ?? '') ? `sk.train.p18.okuma.${o}` : null);
 export const okumaAdi = (o: string | null | undefined): string => { const a = okumaAnahtari(o); return a ? t(a) : TIRE; };
