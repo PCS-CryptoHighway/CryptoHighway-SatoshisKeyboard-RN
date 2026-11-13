@@ -392,9 +392,9 @@ export const dolumSatiri = (d: Pick<Dolum, 'fiyat' | 'adet' | 'yon' | 'ucretP1x'
 
 /**
  * Fonlama oranı bir orandır; yüzde onun birimidir (iOS `oran * 100` → `SKSanalDolar.yuzde`), para değil — `nobet.sh`
- * hesap taramasının tek adlı istisnası (`oranYuzdesi`).
+ * hesap taramasının tek adlı istisnası (`oranYuzdesi`). Tek ev: P06 ders `FEE` etiketi de bunu okur (R-5, iOS `SKSayi.bps`).
  */
-const oranYuzdesi = (oran: number): number => oran * 100;
+export const oranYuzdesi = (oran: number): number => oran * 100;
 /**
  * P08 funding (KARAR 41): ücret değil, dolum değil — `sonuc.funding.satirlar[{anMs, oran, tutarP1x}]`; tutar ve işaret
  * sunucunun. FUNDING · HH:MM UTC · ±0.01% | ±$x.

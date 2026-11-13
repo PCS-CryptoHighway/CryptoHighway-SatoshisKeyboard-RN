@@ -20,8 +20,11 @@ import { para, pnl, pnlRolu } from '../bicim';
 import { t, tf } from '../dil';
 import type { DersDetay, DersKalibi, HamNesne, Sefer, Tur } from '../tipler';
 
-/** Karnenin okuduğu ders alanları (R-P sözleşmesi: `DersDetay` + `sonucCumleleri`). */
-export type KarneDersi = Pick<DersDetay, 'id' | 'kalip' | 'sonucCumleleri'>;
+/**
+ * Karnenin okuduğu ders alanları (R-P sözleşmesi: `DersDetay` + `sonucCumleleri`). `sabitler` isteğe bağlı: kalıp
+ * bölümü dersin `FEE` oranını okur (R-5 P06, iOS `SKKarne` › `ucretOrani: ders?.sabitler["FEE"]`).
+ */
+export type KarneDersi = Pick<DersDetay, 'id' | 'kalip' | 'sonucCumleleri'> & Partial<Pick<DersDetay, 'sabitler'>>;
 import { KalipKarnesi, kalipKarnesiVarMi } from './kalipKarnesi';
 import { cumleSatirlari, gelis, OgretmenCumlesi } from './OgretmenCumlesi';
 import { BolgeKarnesi } from '../kalip/KalipBolge';
