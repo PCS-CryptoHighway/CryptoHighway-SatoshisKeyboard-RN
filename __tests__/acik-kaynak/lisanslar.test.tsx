@@ -113,25 +113,91 @@ describe('X151 açık kaynak lisansları', () => {
     expect(YOL_TABANI.openSourceLicenses).toEqual({ rota: 'OpenSourceLicenses' });
   });
 
-  it('I · üreteç: Apache gövdesi çapaya döner, APPENDIX şablon cümlesi sızmaz, doldurulmuş telif kalır; akış sözcük kaybetmez', () => {
+  const uretec = (girdi: unknown[], govde: string) => {
     const { execFileSync } = jest.requireActual('child_process');
+    const betik = `import(${JSON.stringify(path.join(KOK, 'tools/lisans/uret.mjs'))}).then(m => {
+      const fs = require('fs'); const g = JSON.parse(fs.readFileSync(0, 'utf8'));
+      process.stdout.write(JSON.stringify((${govde})(m, g)));
+    });`;
+    return JSON.parse(execFileSync('node', ['-e', betik], { input: JSON.stringify(girdi), encoding: 'utf8' }));
+  };
+
+  it('I · üreteç: Apache gövdesi çapaya döner, APPENDIX şablon cümlesi sızmaz, doldurulmuş telif kalır', () => {
     const apache = oku('tools/lisans/sabit/metin/Apache-2.0.txt');
     const ornek = `NOTICE line kept\n\n${apache.replace('Copyright [yyyy] [name of copyright owner]', 'Copyright 2021 Example Corp.')}\nTrailing note kept\n`;
-    const girinti = 'Para one line\nwraps here.\n\n   same indent\n   flows too\n\n  mixed\n      indent stays\n\n- item one\n- item two\n';
-    const betik = `import(${JSON.stringify(path.join(KOK, 'tools/lisans/uret.mjs'))}).then(m => {
-      const fs = require('fs'); const [o, g] = JSON.parse(fs.readFileSync(0, 'utf8'));
-      process.stdout.write(JSON.stringify({ p: m.parcala(o), a: m.akit(g) }));
-    });`;
-    const { p, a } = JSON.parse(execFileSync('node', ['-e', betik], { input: JSON.stringify([ornek, girinti]), encoding: 'utf8' }));
+    const p = uretec([ornek], '(m, [o]) => m.parcala(o)');
     const metin = p.filter((x: { metin?: string }) => x.metin).map((x: { metin: string }) => x.metin).join('');
     expect(p.filter((x: { ortak?: string }) => x.ortak)).toEqual([{ ortak: 'Apache-2.0' }]);
     expect(metin).toContain('NOTICE line kept');
     expect(metin).toContain('Copyright 2021 Example Corp.');
     expect(metin).toContain('Trailing note kept');
     expect(metin).not.toMatch(/printed page|TERMS AND CONDITIONS|\[yyyy\]/);
-    expect(a).toBe('Para one line wraps here.\n\n   same indent flows too\n\n  mixed\n      indent stays\n\n- item one\n- item two\n');
     // Üretilmiş sayfada şablon cümlesi yalnız ortak Apache bölümünde (1 kez).
     expect(oku(HTML).split('printed page').length - 1).toBe(1);
+  });
+
+  it('J · akış (X177): düz paragraf ve numaralı madde asılı girintiyle akar; tablo, çizgi, karışık girinti aynen; sözcük kaybı 0', () => {
+    const girdi = [
+      'Para one line that is long enough to have been wrapped\nwraps here.',
+      '   same indent that is long enough to have been wrapped\n   flows too',
+      '  mixed indent first line that is long enough to have been wrapped\n      indent\n    stays',
+      '- item one\n- item two',
+      '   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide license.',
+      '   4. Redistribution. You may reproduce and distribute copies, provided\n      that You meet the following conditions:\n\n      (a) You must give any other recipients a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and',
+      'CRLF line one that is long enough to have been wrapped\r\nflows on Windows.\r\n\r\nNext para.',
+      'Above the rule a long line that keeps going on\n----------------------------------------\nLicense for third_party/x:',
+      'Component name for the table   Version   License   Notes\nfoo                             1.0       MIT       none',
+      '  First paragraph of a GPL copy starts indented that is long enough to have been wrapped\nand wraps to column zero here.\n  Second paragraph starts indented again that is long enough to have been wrapped\nwith no blank line before it.',
+      '    b) in the case of each subsequent Contributor:\n        i) changes to the Program, and\n        ii) additions to the Program;',
+      '1.1\t"Applicable Patent Rights" mean:  (a) in the case where Apple is the grantor\nof rights, (i) claims of patents that are now or hereafter acquired.',
+    ];
+    const r = uretec(girdi, '(m, g) => g.map((t) => { const b = m.bloklar(t); m.sozcukDenetimi(t, b); return b; })');
+    expect(r[0]).toEqual([{ t: 'p', g: 0, i: 0, x: 'Para one line that is long enough to have been wrapped wraps here.' }]);
+    expect(r[1]).toEqual([{ t: 'p', g: 0, i: 0, x: 'same indent that is long enough to have been wrapped flows too' }]);
+    expect(r[2]).toEqual([{ t: 'v', x: '  mixed indent first line that is long enough to have been wrapped\n      indent\n    stays' }]);
+    expect(r[3]).toEqual([{ t: 'm', g: 0, m: '-', x: 'item one' }, { t: 'm', g: 0, m: '-', x: 'item two' }]);
+    expect(r[4]).toEqual([{ t: 'm', g: 0, m: '2.', x: 'Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide license.' }]);
+    expect(r[5]).toEqual([
+      { t: 'm', g: 0, m: '4.', x: 'Redistribution. You may reproduce and distribute copies, provided that You meet the following conditions:' },
+      { t: 'm', g: 3, m: '(a)', x: 'You must give any other recipients a copy of this License; and' },
+      { t: 'm', g: 3, m: '(b)', x: 'You must cause any modified files to carry prominent notices stating that You changed the files; and' },
+    ]);
+    expect(r[6]).toEqual([{ t: 'p', g: 0, i: 0, x: 'CRLF line one that is long enough to have been wrapped flows on Windows.' }, { t: 'p', g: 0, i: 0, x: 'Next para.' }]);
+    expect(r[7]).toEqual([
+      { t: 'p', g: 0, i: 0, x: 'Above the rule a long line that keeps going on' },
+      { t: 'v', c: true, x: '----------------------------------------' },
+      { t: 'p', g: 0, i: 0, x: 'License for third_party/x:' },
+    ]);
+    expect(r[8]).toEqual([{ t: 'v', x: 'Component name for the table   Version   License   Notes\nfoo                             1.0       MIT       none' }]);
+    expect(r[9]).toEqual([
+      { t: 'p', g: 0, i: 2, x: 'First paragraph of a GPL copy starts indented that is long enough to have been wrapped and wraps to column zero here.' },
+      { t: 'p', g: 0, i: 2, x: 'Second paragraph starts indented again that is long enough to have been wrapped with no blank line before it.' },
+    ]);
+    expect(r[10]).toEqual([
+      { t: 'm', g: 0, m: 'b)', x: 'in the case of each subsequent Contributor:' },
+      { t: 'm', g: 4, m: 'i)', x: 'changes to the Program, and' },
+      { t: 'm', g: 4, m: 'ii)', x: 'additions to the Program;' },
+    ]);
+    expect(r[11]).toEqual([{ t: 'm', g: 0, m: '1.1', x: '"Applicable Patent Rights" mean:  (a) in the case where Apple is the grantor of rights, (i) claims of patents that are now or hereafter acquired.' }]);
+    // Sözcük sınavı kaybı yakalar: bloktan bir sözcük düşerse üretim durur.
+    const kayip = uretec(['one two\nthree four'], '(m, [t]) => { const b = m.bloklar(t); b[0].x = b[0].x.replace(/\\sthree/, ""); try { m.sozcukDenetimi(t, b); return "geçti"; } catch (e) { return String(e.message); } }');
+    expect(kayip).toMatch(/^akış sözcük kaybetti \(4 → 3\) ilk sapma #2/);
+  });
+
+  it('K · üretilmiş sayfa akıyor: akan blokta satır sonu 0, Apache §2–§9 asılı girintili madde, asılı girinti CSS\'i yerinde', () => {
+    const html = oku(HTML);
+    const akan = [...html.matchAll(/<(p class="d"|div class="m")[^>]*>([\s\S]*?)<\/(p|div)>/g)];
+    expect(akan.length).toBeGreaterThan(2000);
+    expect(akan.filter((m) => m[2].includes('\n'))).toEqual([]);
+    const apache = html.slice(html.indexOf('<section id="lisans-Apache-2.0">'));
+    for (const n of [2, 3, 4, 5, 6, 7, 8, 9]) expect(apache).toMatch(new RegExp(`<div class="m"><span class="i">${n}\\.</span><span>[A-Z]`));
+    expect(apache).toMatch(/<div class="m" style="margin-left:1\.5em"><span class="i">\(a\)<\/span>/);
+    // Apache bölümünde aynen kalan tek blok başlık (3 kısa satır); satır uzunluğu telefona sığar.
+    const pre = [...apache.slice(0, apache.indexOf('</section>')).matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/g)].map((m) => m[1]);
+    expect(pre).toHaveLength(1);
+    expect(Math.max(...pre[0].split('\n').map((x) => x.length))).toBeLessThanOrEqual(56);
+    expect(html).toContain('.m{display:flex}.m .i{flex:none;min-width:2em;padding-right:.4em}');
+    expect(html).toContain('.l pre.c{white-space:pre;overflow:hidden}');
   });
 
   it('G · üretilmiş varlık: kayıttaki her bileşen sayfada, dış kaynak ve betik yok', () => {

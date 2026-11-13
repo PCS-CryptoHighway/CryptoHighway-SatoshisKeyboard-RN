@@ -264,24 +264,109 @@ export function parcala(t) {
 }
 
 /**
- * Okuma için paragraf akışı: düz yazı paragrafındaki sabit satır kırılımı (72–80 sütun) boşluğa
- * döner; girintili, madde imli, numaralı ya da çizgi satırı olan paragrafa DOKUNULMAZ. Sözcük,
- * noktalama ve paragraf sırası aynen kalır — yalnız satır sonları.
+ * Okuma için paragraf akışı (X177): lisans metni blok dizisine döner; sözcük, noktalama ve sıra aynen kalır —
+ * yalnız sabit satır sonları (72–80 sütun) gider, telefonda taraklı satır kalmaz.
+ *   { t: 'p', g, i, x }  düz paragraf akar: g devam satırlarının girintisi, i ilk satırın ondan farkı (boşluk).
+ *   { t: 'm', g, m, x }  madde (`2.` · `(a)` · `ii)` · `-` · `*`): işaret + gövde, gövde asılı girintiyle akar;
+ *                        iç içe madde kendi girintisinde (g) ayrı blok.
+ *   { t: 'v', x }        aynen: çizgi/tablo satırı (iç sütun boşluğu), devamı karışık girintili ya da bütün
+ *                        satırları kısa (başlık, adres) olan madde imsiz paragraf.
+ * Girintiler metnin en sığ akan bloğuna göre görelidir. CRLF → LF; sekme 8 sütuna açılır.
  */
-export function akit(t) {
-  const MADDE = /^\s*([-*•]|\d+[.)]|\([a-z0-9]+\))\s/i;
-  const CIZGI = /^\s*[-=_*~#]{3,}/;
-  return t.split(/(\n[ \t]*\n)/).map((p) => {
-    if (/^\n[ \t]*\n$/.test(p)) return p;
-    const s = p.split('\n');
-    const dolu = s.filter((x) => x.trim());
-    // Girinti: tüm satırlar AYNI girintideyse (Apache tanım paragrafları) girinti korunur, satırlar akar; karışık girinti aynen.
-    const girintiler = new Set(dolu.map((x) => x.match(/^[ \t]*/)[0]));
-    if (dolu.length < 2 || girintiler.size !== 1 || dolu.some((x) => MADDE.test(x) || CIZGI.test(x))) return p;
-    const [girinti] = [...girintiler];
-    return girinti + dolu.map((x) => x.trim()).join(' ');
-  }).join('');
+const MADDE = /^([-*•+]|\d+(?:\.\d+)*[.)]|\d+(?:\.\d+)+|\(\d+\)|\(?[a-z]{1,4}\)|[IVX]+\.)\s+(?=\S)/;
+const CUMLE_SONU = /[.:;!?"')\]]\s*$/;
+const CIZGI = /^\s*[-=_*~#]{3,}/;
+const BOSLUK = /\S( {3,}|\t+)(?=\S)/g;
+/** Tablo: bir satırda iki sütun boşluğu ya da iki satırda aynı sütunda biten boşluk (madde işaretinden sonraki sekme sayılmaz). */
+function tabloMu(s) {
+  const bitisler = new Map();
+  for (const y of s) {
+    const m = y.trimStart().match(MADDE);
+    const govde = sutun(y).slice(m ? girintisi(y) + m[0].length : 0);
+    const kayma = sutun(y).length - govde.length;
+    const bosluklar = [...govde.matchAll(BOSLUK)];
+    if (bosluklar.length >= 2) return true;
+    for (const b of bosluklar) {
+      const sutunu = kayma + b.index + b[0].length;
+      if (bitisler.has(sutunu)) return true;
+      bitisler.set(sutunu, true);
+    }
+  }
+  return false;
 }
+const BOLUM_SONU = /([.:;,!?)]|\b(?:and|or))\s*$/i;
+const KISA = 50;
+const sutun = (x) => { let o = ''; for (const c of x) o += c === '\t' ? ' '.repeat(8 - (o.length % 8)) : c; return o; };
+const girintisi = (x) => sutun(x).match(/^ */)[0].length;
+
+function duzBlok(satirlar) {
+  const g0 = girintisi(satirlar[0]);
+  const x = satirlar.map((y) => y.trim()).join(' ');
+  if (satirlar.length === 1) return { t: 'p', g: g0, i: 0, x };
+  const devam = new Set(satirlar.slice(1).map(girintisi));
+  if (devam.size !== 1 || satirlar.every((y) => sutun(y).length <= KISA)) return { t: 'v', x: satirlar.join('\n') };
+  const [g] = [...devam];
+  return { t: 'p', g, i: g0 - g, x };
+}
+
+function paragrafBloklari(s) {
+  if (!s.length) return [];
+  if (tabloMu(s)) return [{ t: 'v', x: s.join('\n') }];
+  const gruplar = [];
+  s.forEach((y, k) => {
+    const m = y.trimStart().match(MADDE);
+    const son = gruplar[gruplar.length - 1];
+    if (m && (k === 0 || BOLUM_SONU.test(s[k - 1]) || (son && son.m && girintisi(y) <= son.g))) {
+      gruplar.push({ g: girintisi(y), m: m[1], satirlar: [y.trimStart().slice(m[0].length)] });
+    } else if (son && !son.m && girintisi(y) > girintisi(s[k - 1]) && CUMLE_SONU.test(s[k - 1]) && son.satirlar.length > 1) {
+      // Boş satırsız paragraf dizisi (GPL kopyaları): cümle bitip ilk satır içeri girince yeni paragraf.
+      gruplar.push({ satirlar: [y] });
+    } else if (son) son.satirlar.push(y);
+    else gruplar.push({ satirlar: [y] });
+  });
+  return gruplar.map((gr) => (gr.m ? { t: 'm', g: gr.g, m: gr.m, x: gr.satirlar.map((y) => y.trim()).join(' ') } : duzBlok(gr.satirlar)));
+}
+
+export function bloklar(t) {
+  const cikti = [];
+  for (const p of t.replace(/\r\n?/g, '\n').split(/\n[ \t]*\n/)) {
+    // Çizgi satırı (`-----`, `=====`) kendi bloğudur: paragrafın kalanını aynen tutmaz, kesip ayırır.
+    const parcalar = [[]];
+    for (const y of p.split('\n').filter((z) => z.trim()).map((z) => z.replace(/\s+$/, ''))) {
+      if (CIZGI.test(y) && !y.trimStart().match(MADDE)) { cikti.push(...paragrafBloklari(parcalar.pop()), { t: 'v', c: true, x: y }); parcalar.push([]); }
+      else parcalar[parcalar.length - 1].push(y);
+    }
+    cikti.push(...paragrafBloklari(parcalar.pop()));
+  }
+  const akan = cikti.filter((b) => b.t !== 'v');
+  const taban = akan.length ? Math.min(...akan.map((b) => Math.min(b.g, b.g + (b.i || 0)))) : 0;
+  for (const b of akan) b.g -= taban;
+  return cikti;
+}
+
+/** Sözcük kaybı sınavı: blokların sözcük dizisi kaynağınkiyle aynı değilse üretim durur. */
+export const sozcukleri = (t) => t.split(/\s+/).filter(Boolean);
+export function blokMetni(bl) { return bl.map((b) => (b.t === 'm' ? `${b.m} ${b.x}` : b.x)).join('\n\n'); }
+export function sozcukDenetimi(kaynak, bl) {
+  const a = sozcukleri(kaynak); const b = sozcukleri(blokMetni(bl));
+  const k = a.findIndex((w, j) => w !== b[j]);
+  if (k >= 0 || a.length !== b.length) {
+    const j = k >= 0 ? k : Math.min(a.length, b.length);
+    throw new Error(`akış sözcük kaybetti (${a.length} → ${b.length}) ilk sapma #${j}: «${a.slice(j, j + 6).join(' ')}» ≠ «${b.slice(j, j + 6).join(' ')}»`);
+  }
+  return bl;
+}
+
+const EM = 0.5;
+function blokHtml(b) {
+  if (b.t === 'v') return b.c ? `<pre class="c">${kacis(b.x)}</pre>` : `<pre>${kacis(b.x)}</pre>`;
+  const st = [];
+  if (b.g) st.push(`margin-left:${b.g * EM}em`);
+  if (b.t === 'p' && b.i) st.push(`text-indent:${b.i * EM}em`);
+  const s = st.length ? ` style="${st.join(';')}"` : '';
+  return b.t === 'p' ? `<p class="d"${s}>${kacis(b.x)}</p>` : `<div class="m"${s}><span class="i">${kacis(b.m)}</span><span>${kacis(b.x)}</span></div>`;
+}
+export const metinHtml = (t) => sozcukDenetimi(t, bloklar(t)).map(blokHtml).join('');
 
 const siraAnahtari = (ad) => ad.replace(/^[^a-z0-9]+/i, '').toLowerCase();
 
@@ -300,7 +385,7 @@ export function htmlUret(bilesenler, s) {
       const p = parcala(m);
       if (p.every((x) => x.ortak)) { for (const x of p) ortak.add(x.ortak); continue; }
       for (const x of p) if (x.ortak) kullanilan.add(x.ortak);
-      parcalar.push(`<pre>${p.map((x) => (x.ortak ? `<a href="#lisans-${kacis(x.ortak)}">${kacis(x.ortak)}</a>\n` : kacis(akit(x.metin)))).join('').trim()}</pre>`);
+      parcalar.push(`<div class="l">${p.map((x) => (x.ortak ? `<p><a href="#lisans-${kacis(x.ortak)}">${kacis(x.ortak)}</a></p>` : metinHtml(x.metin))).join('')}</div>`);
     }
     for (const o of [...ortak].sort()) { kullanilan.add(o); parcalar.push(`<p><a href="#lisans-${kacis(o)}">${kacis(o)}</a></p>`); }
     for (const u of b.sartlar || []) parcalar.push(`<p><a href="${kacis(u)}">${kacis(u)}</a></p>`);
@@ -311,7 +396,7 @@ export function htmlUret(bilesenler, s) {
     ust.push(`<span class="t">${TUR_ETIKETI[b.tur]}</span>`);
     return `<details><summary>${ust.join(' ')}</summary>${parcalar.join('')}</details>`;
   });
-  const ekler = [...kullanilan].sort().map((k) => `<section id="lisans-${kacis(k)}"><h2>${kacis(k)}</h2><pre>${kacis(akit(standart[k]).trim())}</pre></section>`);
+  const ekler = [...kullanilan].sort().map((k) => `<section id="lisans-${kacis(k)}"><h2>${kacis(k)}</h2><div class="l">${metinHtml(standart[k])}</div></section>`);
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -320,7 +405,7 @@ html{background:var(--zemin)}body{margin:0;padding:0 16px 40px;background:var(--
 details{border-bottom:1px solid var(--cizgi)}summary{list-style:none;padding:12px 0;cursor:pointer}summary::-webkit-details-marker{display:none}
 .ad{font-weight:600;word-break:break-word}.s,.t{color:var(--soluk);margin-left:6px;font-size:12px}.t{text-transform:uppercase;letter-spacing:.04em}
 pre{white-space:pre-wrap;word-break:break-word;font:12px/1.5 -apple-system,system-ui,Roboto,sans-serif;color:var(--soluk);margin:0 0 12px}
-p{margin:0 0 12px;font-size:12px}.k{color:var(--soluk)}a{color:var(--vurgu);word-break:break-all}h2{font-size:15px;margin:28px 0 8px}
+p{margin:0 0 12px;font-size:12px}.l{margin:0 0 12px;color:var(--soluk);font-size:12px;line-height:1.5}.l pre{margin:0 0 8px}.l p,.l .m{margin:0 0 8px;overflow-wrap:anywhere}.l pre.c{white-space:pre;overflow:hidden}.m{display:flex}.m .i{flex:none;min-width:2em;padding-right:.4em}.k{color:var(--soluk)}a{color:var(--vurgu);word-break:break-all}h2{font-size:15px;margin:28px 0 8px}
 </style></head><body>
 ${satirlar.join('\n')}
 ${ekler.join('\n')}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""X151 açık kaynak lisansları — mutasyon koşusu (elle koşulur, nöbet değil).
+"""X151 + X177 açık kaynak lisansları — mutasyon koşusu (elle koşulur, nöbet değil).
 
 Her mutasyon tek çapayı değiştirir; denetçisi (`nobet` = `acik_kaynak.py` → `uret.mjs --dogrula`,
 `jest` = `__tests__/acik-kaynak`, `sen` = `hata_sen.py`) KIRMIZI vermeli. Dosya her durumda geri
@@ -37,7 +37,18 @@ M = [
     ("M4 Gradle dosyası değişir (Maven kümesi bayat)", GRADLE, 'implementation("com.facebook.react:react-android")', 'implementation("com.facebook.react:react-android")  ', ["nobet"]),
     ("M5 kurulu paket sürümü listeden sapar", KURULU, '"version": "3.0.0"', '"version": "3.0.1"', ["nobet"]),
     ("M6 APPENDIX şablon cümlesi sızar (eski süzgeç)", URETEC, "/^\\s*copyright\\b/i.test(s)", "/copyright/i.test(s)", ["jest", "nobet"]),
-    ("M7 akış karışık girintili paragrafı da birleştirir", URETEC, "girintiler.size !== 1 || ", "", ["jest", "nobet"]),
+    ("M7 akış karışık girintili paragrafı da birleştirir", URETEC, "if (devam.size !== 1 || ", "if (", ["jest"]),
+    # X177 akış: üreteç değişince `nobet` iz farkıyla her zaman kızarır; anlamlı denetçi jest (J · K).
+    ("M15 madde işareti tanınmaz (numaralı madde akmaz)", URETEC, "const m = y.trimStart().match(MADDE);\n    const son", "const m = null;\n    const son", ["jest"]),
+    ("M16 CRLF normalleşmez", URETEC, "t.replace(/\\r\\n?/g, '\\n').split(", "t.split(", ["jest"]),
+    ("M17 sözcük sınavı kör", URETEC, "if (k >= 0 || a.length !== b.length) {", "if (false) {", ["jest"]),
+    ("M18 tablo kuralı kapalı (hizalı tablo akar)", URETEC, "if (tabloMu(s)) return", "if (false) return", ["jest"]),
+    ("M19 çizgi satırı paragrafı ayırmaz", URETEC, "if (CIZGI.test(y) && !y.trimStart().match(MADDE))", "if (false)", ["jest"]),
+    ("M20 boş satırsız GPL paragrafı ayrılmaz", URETEC, "&& CUMLE_SONU.test(s[k - 1]) && son.satirlar.length > 1", "&& false", ["jest"]),
+    ("M21 iç içe madde üst maddeye yapışır (bölüm sonu yok sayılır)", URETEC, "(k === 0 || BOLUM_SONU.test(s[k - 1]) || ", "(k === 0 || ", ["jest"]),
+    ("M22 göreli girinti tabanı düşer", URETEC, "for (const b of akan) b.g -= taban;", "", ["jest"]),
+    ("M23 asılı girinti CSS'i sayfadan düşer", HTML, ".m{display:flex}", ".m{}", ["jest", "nobet"]),
+    ("M24 sayfa eski akışla kalır (üretilmiş HTML'de akan blok satır sonlu)", HTML, '<h2>Apache-2.0</h2><div class="l"><pre>                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/</pre><p class="d">TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION</p>', '<h2>Apache-2.0</h2><div class="l"><pre>                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/</pre><p class="d">TERMS AND CONDITIONS FOR USE, REPRODUCTION,\nAND DISTRIBUTION</p>', ["jest", "nobet"]),
     ("M8 http bağlantısı WebView'de açılır", EKRAN, "if (url.startsWith(LISANS_KLASORU)) return true;", "if (url.startsWith(LISANS_KLASORU) || url.startsWith('http')) return true;", ["jest"]),
     ("M9 renk betiği true döndürmez", EKRAN, ".join('')}})();true;`;", ".join('')}})();`;", ["jest"]),
     ("M10 Classic Ayarlar satırı düşer", AYAR, "            {\n              title: t('legal.licenses'),\n              onPress: openLicenses,\n            },\n", "", ["jest"]),
