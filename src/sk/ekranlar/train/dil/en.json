@@ -1,4 +1,5 @@
 {
+  "common.retry": "Retry",
   "daily.return.cta.continue": "CONTINUE",
   "errors.backend.rateLimited": "Too many attempts. Give it a minute and try again.",
   "errors.http.badRequest": "Invalid request",

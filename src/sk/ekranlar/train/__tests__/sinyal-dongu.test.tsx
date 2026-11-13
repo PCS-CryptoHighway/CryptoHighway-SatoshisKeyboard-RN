@@ -64,7 +64,7 @@ const sinyal = (o: Partial<AcikSinyal> = {}): AcikSinyal => ({
   kesmeSecenekleri: [], olcum: { n: 2, gereken: 5 }, kisiselSure: null, ...o,
 });
 const kart = { id: 'P02', baslik: 'Pick your risk', vaat: 'Survive 30 trades', kalip: 'sinyal-seferi', tur: 'KARAR',
-  yol: 'temel', sure: { aralik: '15m', tur: 30 }, kaynakIzleri: ['a'], oyuncuDurumu: 'devam', kosul: null,
+  yol: 'temel', sure: { aralik: '15m', tur: 30 }, kaynakIzleri: ['a'], oyuncuDurumu: 'devam', kosul: null, sunucuAcar: true,
   nasilCalisir: ['20-candle breakout, 15m'], sabitler: {} };
 const ders = { ...kart } as never;
 
@@ -113,7 +113,10 @@ const p02 = async (s: Sefer = sefer({ turlar: [tur({ durum: 'BEKLIYOR' })] })) =
   let r!: ReactTestRenderer.ReactTestRenderer;
   await act(async () => {
     r = ReactTestRenderer.create(
-      <KalipSinyal baglam={{ ders, sefer: s, tur: null, turAc: async () => null, kararVer: async () => null }} />,
+      <KalipSinyal baglam={{
+        ders, sefer: s, tur: null, turAc: async () => null, kararVer: async () => null, okumaHatasi: null, yenidenSor: () => undefined,
+        etkin: true, onizleme: async () => ({ hata: { tur: 'bulunamadi' } }), gorunurDurum: null, sunucuAcar: true,
+      }} />,
     );
   });
   await bosalt();
@@ -335,25 +338,87 @@ describe('Ders oynatıcısı: hata · yarış · oturum', () => {
   };
   const seferGetSayisi = () => api.get.mock.calls.filter(c => String(c[0]).startsWith('/sk/train/sefer/')).length;
 
-  it('(B) tazeleme hatası eski seferi siler; öne geliş seferi geri getirir', async () => {
+  it('(B) R-A · iOS 535-a: tazeleme hatası seferi SİLMEZ; tek satır şeritte, ritim durur; dokunuş ve öne geliş yeniden sorar', async () => {
     let hata = false;
     const r = await kurOynatici(async () => (hata ? { error: { status: 503 } } : { data: sefer({ turlar: [tur()] }) }));
     expect(idVar(r, 'train-basla')).toBe(false);
+    expect(idVar(r, 'train-yeniden-sor')).toBe(false);
     hata = true;
     await ilerle(15_000);
     expect(seferGetSayisi()).toBe(1);
-    expect(idVar(r, 'train-basla')).toBe(true);
+    // Sefer yerinde (bayat değil: sebep satırı söyler), START dönmez; bağlam okuma hatasını kalıba taşır.
+    expect(idVar(r, 'train-basla')).toBe(false);
+    expect(idVar(r, 'train-tur-durumu')).toBe(true);
     expect(metin(r)).toContain('OFFLINE · NOT CONNECTED');
+    expect((mockNav.baglam as { okumaHatasi: unknown }).okumaHatasi).toEqual({ tur: 'ulasilamadi' });
     // Hata ritmi durdurur (sel yok).
     await ilerle(120_000);
     expect(seferGetSayisi()).toBe(1);
+    // Satıra dokunuş: önce tazeler, okuma dönünce satır ve okuma hatası düşer, ritim yeniden kurulur.
     hata = false;
     const post = api.post.mock.calls.length;
+    await act(async () => { r.root.findByProps({ testID: 'train-yeniden-sor' }).props.onPress(); });
+    await bosalt();
+    expect(seferGetSayisi()).toBe(2);
+    expect(idVar(r, 'train-yeniden-sor')).toBe(false);
+    expect(metin(r)).not.toContain('OFFLINE · NOT CONNECTED');
+    expect((mockNav.baglam as { okumaHatasi: unknown }).okumaHatasi).toBeNull();
+    await ilerle(15_000);
+    expect(seferGetSayisi()).toBe(3);
+    // Öne geliş de (sefer varken) POST değil GET ile sorar.
+    hata = true;
+    await ilerle(15_000);
+    expect(seferGetSayisi()).toBe(4);
+    hata = false;
     await oneGel('background');
     await oneGel('active');
-    expect(api.post.mock.calls.length).toBe(post + 1);
-    expect(idVar(r, 'train-basla')).toBe(false);
+    expect(seferGetSayisi()).toBe(5);
+    expect(api.post.mock.calls.length).toBe(post);
+    expect(idVar(r, 'train-yeniden-sor')).toBe(false);
     await act(async () => { r.unmount(); });
+  });
+
+  it('(E) R-A · Blok 527: ritim yalnız ekranda + öndeyken; arkada ya da odak dışıyken GET /sefer yok', async () => {
+    const r = await kurOynatici(async () => ({ data: sefer({ turlar: [tur()] }) }));
+    await ilerle(15_000);
+    expect(seferGetSayisi()).toBe(1);
+    await oneGel('background');
+    await ilerle(120_000);
+    expect(seferGetSayisi()).toBe(1);
+    expect((mockNav.baglam as { etkin: boolean }).etkin).toBe(false);
+    await oneGel('active'); // öne geliş önce tazeler
+    expect(seferGetSayisi()).toBe(2);
+    expect((mockNav.baglam as { etkin: boolean }).etkin).toBe(true);
+    mockNav.odakta = false;
+    await act(async () => { r.update(<DersOynatici />); });
+    await bosalt();
+    await ilerle(120_000);
+    expect(seferGetSayisi()).toBe(2);
+    mockNav.odakta = true;
+    await act(async () => { r.unmount(); });
+  });
+
+  it('(F) R-A · Blok 532: turu sunucu açan derste (kart sunucuAcar) tur yokken de 15 sn; açmayan derste ritim durur', async () => {
+    const say = async (sunucuAcar: boolean) => {
+      api.get.mockReset();
+      api.get.mockImplementation(async (yol: string) => {
+        if (yol === '/sk/train/dersler/P02') return { data: { ...kart, sunucuAcar } };
+        if (yol === '/sk/train/sinyaller') return { data: [] };
+        if (yol.startsWith('/sk/train/sefer/')) return { data: sefer() };
+        return { error: { status: 404 } };
+      });
+      api.post.mockImplementation(async () => ({ data: sefer() }));
+      let r!: ReactTestRenderer.ReactTestRenderer;
+      await act(async () => { r = ReactTestRenderer.create(<DersOynatici />); });
+      await bosalt();
+      expect((mockNav.baglam as { sunucuAcar: boolean }).sunucuAcar).toBe(sunucuAcar);
+      await ilerle(45_000);
+      const n = seferGetSayisi();
+      await act(async () => { r.unmount(); });
+      return n;
+    };
+    expect(await say(true)).toBe(3);
+    expect(await say(false)).toBe(0);
   });
 
   it('(C) sonra dönen eski tazeleme cevabı yeniyi ezmez', async () => {

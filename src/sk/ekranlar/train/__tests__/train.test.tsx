@@ -39,7 +39,7 @@ const yurut = yolYurut as unknown as jest.Mock;
 
 const kart = (o: Partial<Record<string, unknown>> = {}) => ({
   id: 'P02', baslik: 'Pick your risk', vaat: 'Survive 30 trades', kalip: 'sinyal-seferi', tur: 'KARAR',
-  yol: 'temel', sure: { aralik: '15m', tur: 30 }, kaynakIzleri: ['a'], oyuncuDurumu: 'acik', kosul: null, ...o,
+  yol: 'temel', sure: { aralik: '15m', tur: 30 }, kaynakIzleri: ['a'], oyuncuDurumu: 'acik', kosul: null, sunucuAcar: true, ...o,
 });
 const home = (o: Partial<Record<string, unknown>> = {}) => ({
   bugununDersi: kart(),

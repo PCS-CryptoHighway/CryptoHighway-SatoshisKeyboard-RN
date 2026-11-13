@@ -21,7 +21,8 @@ import {
   guncelleSozu,
   oynanirMi,
 } from './bicim';
-import { hataMetni, type TrainHatasi } from './servis';
+import { hataMetni, kararReddiMi, type TrainHatasi } from './servis';
+import { fx } from '../../fx/fx';
 import type { DersKarti, Dolum, HamNesne, Sefer, Tur } from './tipler';
 
 const renk = (rol: SkRol): string => (rdl() as unknown as Record<string, string>)[rol];
@@ -76,8 +77,10 @@ export const TrainTurDurumu: React.FC<{
   sefer: Sefer;
   tur: Tur | null;
   hata: TrainHatasi | null;
+  /** R-A (iOS `SKTurDurumu.yenidenSor`, Blok 535-a): okuma düştüyse satır dokunulur ve oynatıcı yeniden sorar. */
+  yenidenSor?: () => void;
   sureDoldu: () => void;
-}> = ({ sefer, tur, hata, sureDoldu }) => {
+}> = ({ sefer, tur, hata, yenidenSor, sureDoldu }) => {
   const n = tur?.sira ?? sefer.bitenTur;
   const sayac = sefer.hedefTur !== null
     ? tf('sk.train.durum.turSayaci', String(n), String(sefer.hedefTur))
@@ -96,7 +99,11 @@ export const TrainTurDurumu: React.FC<{
         {Number.isFinite(bitis) ? <GeriSayim bitis={bitis} doldu={sureDoldu} /> : null}
         <SkRozet metin={rozetMetni} rol={rozetRolu} />
       </View>
-      {sebep ? <SkYuzeyDurumu metin={sebep} renk={hata?.tur === 'gecersizKarar' ? renk('zarar') : undefined} /> : null}
+      {sebep && yenidenSor ? (
+        <Pressable testID="train-yeniden-sor" accessibilityRole="button" accessibilityHint={t('common.retry')} onPress={() => { fx.eylem('action', 'light'); yenidenSor(); }} style={styles.yenidenSor}>
+          <SkYuzeyDurumu metin={sebep} renk={hata && kararReddiMi(hata) ? renk('zarar') : undefined} />
+        </Pressable>
+      ) : sebep ? <SkYuzeyDurumu metin={sebep} renk={hata && kararReddiMi(hata) ? renk('zarar') : undefined} /> : null}
     </SkYuzeyKarti>
   );
 };
@@ -265,6 +272,8 @@ const styles = StyleSheet.create({
   govde: { padding: 12, gap: 12 },
   satir: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   esnek: { flex: 1 },
+  /** iOS `minHeight: 44` dokunma alanı; satırın görünümü aynı. */
+  yenidenSor: { minHeight: 44, justifyContent: 'center' },
   tus: { flexShrink: 0 },
   cizgi: { height: 1, marginVertical: 4 },
   defterTuru: { gap: 4 },

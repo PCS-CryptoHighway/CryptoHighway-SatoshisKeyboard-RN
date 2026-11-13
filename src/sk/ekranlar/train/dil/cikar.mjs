@@ -42,6 +42,8 @@ export const EK = [
   // R-B (Blok 573): Train grafiğinin yükleme/canlılık satırı (iOS `SKGrafikCanlilikKatmani` + `SKTerminalHatasi.metinAnahtari`).
   'errors.backend.rateLimited', 'errors.http.badRequest', 'sk.terminal.grafik.bekliyor', 'sk.terminal.grafik.canliYok',
   'sk.terminal.grafik.cizimYok', 'sk.terminal.hata.ag', 'sk.terminal.hata.kaynak', 'sk.terminal.kapali',
+  // R-A: şeridin okuma düşüşü satırı dokunulur (iOS `SKTurDurumu` a11y ipucu `common.retry`).
+  'common.retry',
 ];
 
 const oku = (yol, zorunlu) => {

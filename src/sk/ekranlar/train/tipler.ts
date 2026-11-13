@@ -12,7 +12,10 @@
  * `SKTrainHatasi.sinifla` varsayılanı `.ulasilamadi`dır (ayrı "sözleşme" hâli yok).
  */
 
-import { DERS_TURLERI, OYUNCU_DERS_DURUMLARI, SEFER_DURUMLARI, TRAIN_KALIPLARI, TUR_DURUMLARI } from './sozlesme/sunucu';
+import {
+  DERS_TURLERI, OYUNCU_DERS_DURUMLARI, SEFER_DURUMLARI, TRAIN_KALIPLARI, TUR_DURUMLARI,
+  type DersDetayDto, type DersKartiDto, type Hosgorulu, type SeferDto, type TurDto,
+} from './sozlesme/sunucu';
 
 export type HamNesne = Record<string, unknown>;
 
@@ -21,8 +24,9 @@ export { TRAIN_KALIPLARI };
 /**
  * Hoşgörülü sayım (iOS I-P09c `SKHosgoruluSayim`): Server bu build'in tanımadığı yeni ham değer
  * gönderirse DTO düşmez (ders listesi OFFLINE olmaz); o alan soluk «—» çizilir, kalıp oynanmaz.
+ * Tanım üretilmiş sözleşmede (`sozlesme/sunucu.ts`), tek ev.
  */
-export type Hosgorulu<T extends string> = T | (string & {});
+export type { Hosgorulu };
 
 export type TrainKalip = (typeof TRAIN_KALIPLARI)[number];
 export type DersKalibi = Hosgorulu<TrainKalip>;
@@ -47,6 +51,11 @@ export type DersKarti = {
   kaynakIzleri: string[];
   oyuncuDurumu: OyuncuDurumu;
   kosul: string | null;
+  /**
+   * Blok 532 (Server `sunucuAcarMi`, kalıp kaydından): turu SUNUCU açar (P02 sinyal · P03 kırılım · P05 işaret) → süren tur
+   * yokken de ritim sürer. İstemci kalıp adından TÜRETMEZ (iOS `SKKalipKaydi.sunucuAcar(kart)`).
+   */
+  sunucuAcar: boolean;
 };
 
 export type DersDetay = DersKarti & {
@@ -162,6 +171,18 @@ export type TrainHome = {
 
 export type YollarCevabi = { yollar: Yol[]; ustalik: Ustalik };
 
+// ── Alan adı çivisi (R-P, TRAIN-ESLIK K6) ─────────────────────────────────
+// Kabuğun tiplerindeki her alan adı Server şemasında VAR olmalı (üretilmiş `sozlesme/sunucu.ts`): Server bir alanı
+// yeniden adlandırırsa tsc burada kırılır, ekran sessizce «—» çizmez (K6 kanıtı: bileşen `start time`, DB `start date`).
+type FazlaAlan<Bizim, Server> = Exclude<keyof Bizim, keyof Server>;
+type Yok<T extends never> = T;
+export type AlanCivisi = [
+  Yok<FazlaAlan<DersKarti, DersKartiDto>>,
+  Yok<FazlaAlan<DersDetay, DersDetayDto>>,
+  Yok<FazlaAlan<Tur, TurDto>>,
+  Yok<FazlaAlan<Sefer, SeferDto>>,
+];
+
 // ── Çözücüler ──────────────────────────────────────────────────────────────
 
 const nesne = (v: unknown): v is HamNesne => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -178,7 +199,7 @@ const kartMi = (v: unknown): v is DersKarti =>
   nesne(v) && metin(v.id) && metin(v.baslik) && metin(v.vaat) && metin(v.kalip) &&
   metin(v.tur) && metin(v.oyuncuDurumu) &&
   yaDaNull(v.sure, (s): s is Sure => nesne(s) && metin(s.aralik) && sayi(s.tur)) &&
-  yaDaNull(v.kosul, metin) && dizi(v.kaynakIzleri);
+  yaDaNull(v.kosul, metin) && dizi(v.kaynakIzleri) && typeof v.sunucuAcar === 'boolean';
 
 const turMu = (v: unknown): v is Tur =>
   nesne(v) && metin(v.id) && sayi(v.sira) && metin(v.kalip) && metin(v.durum) &&

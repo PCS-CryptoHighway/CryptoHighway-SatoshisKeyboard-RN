@@ -1,4 +1,5 @@
 {
+  "common.retry": "Tekrar dene",
   "daily.return.cta.continue": "DEVAM",
   "errors.backend.rateLimited": "Çok fazla deneme oldu. Bir dakika bekle, tekrar dene.",
   "errors.http.badRequest": "Geçersiz istek",

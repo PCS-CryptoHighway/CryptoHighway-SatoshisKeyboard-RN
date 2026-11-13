@@ -19,7 +19,7 @@
  */
 import React from 'react';
 import { AppState, StyleSheet, View } from 'react-native';
-import { useFocusEffect, useRoute } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused, useRoute } from '@react-navigation/native';
 import { SkAksiyonTusu, SkRozet, SkYuzeyDurumu, SkYuzeyKarti } from '../../ekran/SkYuzey';
 import { SkYazi } from '../../kabuk/SkYazi';
 import { rdl } from '../../kabuk/tema';
@@ -27,12 +27,12 @@ import { fx } from '../../fx/fx';
 import { t } from './dil';
 import { dersBilgiKimligi, guncelleSozu, oynanirMi, sureMetni, turAdi } from './bicim';
 import {
-  dersOku, durumMetni, hataMetni, kararVer as kararGonder, kokDurumu, seferAc as seferAcIstegi, seferOku,
-  turAc as turAcIstegi, yeniAnahtar, type KokDurumu, type TrainHatasi,
+  dersOku, durumMetni, hataMetni, kararReddiMi, kararVer as kararGonder, kokDurumu, onizlemeOku, seferAc as seferAcIstegi,
+  seferOku, turAc as turAcIstegi, yeniAnahtar, type KokDurumu, type OnizlemeSorgusu, type TrainHatasi,
 } from './servis';
 import { trainKalipMi, turBittiMi, type DersDetay, type HamNesne, type Sefer, type Tur } from './tipler';
 import { TrainDefter, TrainItilenEkran, TrainKarne, TrainSanalSatiri, TrainTurDurumu } from './bilesen';
-import { KalipGorunumu } from './kalip/kayit';
+import { KalipGorunumu, type KalipBaglami } from './kalip/kayit';
 import { useAuthStore } from '../../../store/authStore';
 
 /** Açık ya da en son tur (sıraya göre). */
@@ -57,12 +57,16 @@ export const gecisSesi = (eski: Sefer | null, yeni: Sefer): 'win' | 'loss' | 'di
   return 'dismiss';
 };
 
-/** Sıradaki tazelemeye kadar (ms): sıradaki tur anı 1–30 sn; yoksa süren tur 15 sn; yoksa dur. */
-export const ritimMs = (s: Sefer | null, simdi = Date.now()): number | null => {
+/**
+ * Sıradaki tazelemeye kadar (ms): sıradaki tur anı 1–30 sn; yoksa süren tur 15 sn; turu SUNUCU açan derste (kartın
+ * `sunucuAcar`ı: P02 · P03 · P05) tur yokken de 15 sn — yeni turu ancak sorarak görür (iOS `tazelemeRitmi`); yoksa dur.
+ */
+export const ritimMs = (s: Sefer | null, simdi = Date.now(), sunucuAcar = false): number | null => {
   if (!s || s.durum !== 'ACIK') return null;
   const an = s.siradakiTur ? Date.parse(s.siradakiTur) : NaN;
   if (Number.isFinite(an)) return Math.min(30_000, Math.max(1_000, an - simdi));
-  return s.turlar.some(x => !turBittiMi(x.durum)) ? 15_000 : null;
+  if (s.turlar.some(x => !turBittiMi(x.durum))) return 15_000;
+  return sunucuAcar ? 15_000 : null;
 };
 
 export const DersOynatici: React.FC = () => {
@@ -72,6 +76,16 @@ export const DersOynatici: React.FC = () => {
   const [ders, setDers] = React.useState<DersDetay | null>(null);
   const [sefer, setSefer] = React.useState<Sefer | null>(null);
   const [hata, setHata] = React.useState<TrainHatasi | null>(null);
+  /** R-A (iOS Blok 535-a): son `GET /sefer` okunamadı → sebebi (ritim durdu); başarılı okumada düşer. */
+  const [okumaHatasi, setOkumaHatasi] = React.useState<TrainHatasi | null>(null);
+  const okumaHatasiRef = React.useRef<TrainHatasi | null>(null);
+  /** Ritim YALNIZ ekran görünür + uygulama öndeyken döner (iOS Blok 527 `gorunur && onde`). */
+  const odakta = useIsFocused();
+  const [onde, setOnde] = React.useState(AppState.currentState !== 'background' && AppState.currentState !== 'inactive');
+  const etkin = odakta && onde;
+  /** Ritim artışı (öne geliş · yeniden sor) döngüyü ÖNCE tazeleyerek kurar; tur açılışı yalnız yeniden kurar. */
+  const onceTazele = React.useRef(false);
+  const [kurulum, setKurulum] = React.useState(0);
   const [calisiyor, setCalisiyor] = React.useState(false);
   const [ritim, setRitim] = React.useState(0);
   const seferRef = React.useRef<Sefer | null>(null);
@@ -103,11 +117,19 @@ export const DersOynatici: React.FC = () => {
     if (!yasiyor.current) return false;
     if (no !== istek.current) return seferRef.current !== null;
     if (c.hata) {
-      // Hata = eski sefer çizilmez (TrainKoku/DersListesi emsali); odak ya da öne geliş
-      // `yukle()` ile geri getirir (devam eden sefer `seferAc` idempotent).
-      seferSil();
+      // R-A (iOS Blok 535-a): okuma düşüşü seferi SİLMEZ — sebebin tek satırı şeritte, dokununca yeniden sorar;
+      // ritim durur (sel yok). Öne geliş ya da `yenidenSor` ritmi baştan kurar (önce tazeler).
       setHata(c.hata);
+      okumaHatasiRef.current = c.hata;
+      setOkumaHatasi(c.hata);
       return false;
+    }
+    // Okuma döndüyse o satır da düşer (bayat sebep kalmaz).
+    if (okumaHatasiRef.current) {
+      const eski = okumaHatasiRef.current;
+      setHata(h => (h === eski ? null : h));
+      okumaHatasiRef.current = null;
+      setOkumaHatasi(null);
     }
     const ses = gecisSesi(seferRef.current, c.veri);
     if (ses === 'win') fx.eylem('win', 'success');
@@ -117,8 +139,9 @@ export const DersOynatici: React.FC = () => {
     return true;
   }, []);
 
+  /** Yalnız karar reddi (400 ailesi) `error` sesi; 409 ailesi sessiz (iOS `kararReddi`). */
   const hataSesi = (h: TrainHatasi) => {
-    if (h.tur === 'gecersizKarar') fx.eylem('error', 'uyari');
+    if (kararReddiMi(h)) fx.eylem('error', 'uyari');
   };
 
   const seferiGetir = React.useCallback(async () => {
@@ -155,15 +178,21 @@ export const DersOynatici: React.FC = () => {
   useFocusEffect(React.useCallback(() => { yukle(); }, [yukle]));
   const yukleRef = React.useRef(yukle);
   yukleRef.current = yukle;
-  // Öne geliş: sefer varsa ritim yeniden kurulur; hata seferi sildiyse ders + sefer baştan okunur.
+  const yenidenSor = React.useCallback(() => {
+    onceTazele.current = true;
+    setRitim(x => x + 1);
+  }, []);
+
+  // Öne geliş: sefer varsa ritim önce tazelenerek yeniden kurulur; sefer yoksa ders + sefer baştan okunur.
   React.useEffect(() => {
     const abone = AppState.addEventListener('change', s => {
+      setOnde(s === 'active');
       if (s !== 'active') return;
-      if (seferRef.current) setRitim(x => x + 1);
+      if (seferRef.current) yenidenSor();
       else yukleRef.current();
     });
     return () => abone.remove();
-  }, []);
+  }, [yenidenSor]);
 
   // Oturum değişimi: önceki oyuncunun seferi, hatası ve bekleyen tur anahtarı düşer;
   // uçan cevaplar (sayaç + nesil) yazılmaz; yeni oyuncu için ders baştan okunur.
@@ -176,26 +205,33 @@ export const DersOynatici: React.FC = () => {
     bekleyenAnahtar.current = null;
     seferSil();
     setHata(null);
+    okumaHatasiRef.current = null;
+    setOkumaHatasi(null);
     setCalisiyor(false);
     yukleRef.current();
   }, [uid]);
 
-  // Tazeleme ritmi (WS yok): tek zamanlayıcı; sefer değişince ya da öne gelişte yeniden kurulur.
+  // Tazeleme ritmi (WS yok): tek zamanlayıcı; YALNIZ ekranda + öndeyken (Blok 527). Sefer, sıradaki tur, öne geliş,
+  // yeniden sor ya da tur açılışı yeniden kurar; öne geliş / yeniden sor önce tazeler (iOS `ritim > 0`).
+  const sunucuAcar = ders?.sunucuAcar ?? false;
   React.useEffect(() => {
+    if (!etkin) return;
     let iptal = false;
     let id: ReturnType<typeof setTimeout> | undefined;
     const kur = () => {
-      const ms = ritimMs(seferRef.current);
+      const ms = ritimMs(seferRef.current, Date.now(), sunucuAcar);
       if (ms === null) return;
       id = setTimeout(async () => {
         if (iptal) return;
         if (await tazele()) kur(); // hata DURDURUR (sel yok)
       }, ms);
     };
-    if (ritim > 0) tazele().then(ok => { if (ok && !iptal) kur(); });
-    else kur();
+    if (onceTazele.current) {
+      onceTazele.current = false;
+      tazele().then(ok => { if (ok && !iptal) kur(); });
+    } else kur();
     return () => { iptal = true; if (id) clearTimeout(id); };
-  }, [sefer?.id, sefer?.siradakiTur, ritim, tazele]);
+  }, [sefer?.id, sefer?.siradakiTur, ritim, kurulum, etkin, sunucuAcar, tazele]);
 
   const turAc = async (karar: HamNesne): Promise<TrainHatasi | null> => {
     const s = seferRef.current;
@@ -221,6 +257,9 @@ export const DersOynatici: React.FC = () => {
     bekleyenAnahtar.current = null;
     fx.eylem('tradeOpen', 'medium');
     await tazele();
+    // iOS d3 (P06 canlı bulgu): tur açılınca ritim yeniden kurulur — açılıştan önce «süren bir şey yok» diye biten
+    // döngü oyuncunun açtığı turu (P01 · P04 · P06) hiç tazelemiyordu.
+    setKurulum(x => x + 1);
     return null;
   };
 
@@ -243,6 +282,19 @@ export const DersOynatici: React.FC = () => {
 
   const tur = guncelTur(sefer);
   const kapanan = sonKapananTur(sefer);
+  const baglam = (d: DersDetay, s: Sefer): KalipBaglami => ({
+    ders: d,
+    sefer: s,
+    tur,
+    turAc,
+    kararVer,
+    okumaHatasi,
+    yenidenSor,
+    etkin,
+    onizleme: <T,>(coz: (v: unknown) => T | null, sorgu?: OnizlemeSorgusu) => onizlemeOku(s.id, coz, sorgu),
+    gorunurDurum: tur?.gorunurDurum ?? null,
+    sunucuAcar: d.sunucuAcar,
+  });
 
   return (
     <TrainItilenEkran testID="sk-train-ders" baslik={t('sk.cip.lessons')}>
@@ -262,8 +314,8 @@ export const DersOynatici: React.FC = () => {
           </SkYuzeyKarti>
           {sefer ? (
             <>
-              <TrainTurDurumu sefer={sefer} tur={tur} hata={hata} sureDoldu={() => { tazele(); }} />
-              {sefer.durum === 'ACIK' ? <KalipGorunumu baglam={{ ders, sefer, tur, turAc, kararVer }} /> : null}
+              <TrainTurDurumu sefer={sefer} tur={tur} hata={hata} yenidenSor={okumaHatasi ? yenidenSor : undefined} sureDoldu={() => { tazele(); }} />
+              {sefer.durum === 'ACIK' ? <KalipGorunumu baglam={baglam(ders, sefer)} /> : null}
               {sefer.durum !== 'ACIK' || kapanan ? <TrainKarne sefer={sefer} tur={kapanan} /> : null}
               {sefer.durum !== 'ACIK' ? (
                 <SkAksiyonTusu testID="train-yeni-sefer" etiket={oynanirMi(ders.kalip) ? t('sk.train.eylem.yeniSefer') : guncelleSozu()} bicim="birincil" acik={oynanirMi(ders.kalip) && !calisiyor} basildi={seferiGetir} />
@@ -280,7 +332,7 @@ export const DersOynatici: React.FC = () => {
                 basildi={seferiGetir}
               />
               {ders.oyuncuDurumu === 'kilitli' ? <SkYuzeyDurumu metin={ders.kosul ?? t('sk.train.hata.LESSON_LOCKED')} /> : null}
-              {hata ? <SkYuzeyDurumu metin={hataMetni(hata)} renk={hata.tur === 'gecersizKarar' ? r.zarar : undefined} /> : null}
+              {hata ? <SkYuzeyDurumu metin={hataMetni(hata)} renk={kararReddiMi(hata) ? r.zarar : undefined} /> : null}
             </View>
           )}
         </>
