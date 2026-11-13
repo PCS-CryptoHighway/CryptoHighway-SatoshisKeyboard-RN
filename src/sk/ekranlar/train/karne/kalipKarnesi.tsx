@@ -22,6 +22,7 @@ import { P08Karnesi, P08SonKapanis } from '../kalip/tasfiye/P08Parcalar';
 import { P09Karnesi } from '../kalip/rejim/P09Parcalar';
 import { P02Karnesi, toplam } from '../kalip/SinyalParcalar';
 import { P18Karnesi } from '../kalip/akis/P18Parcalar';
+import { P17Karnesi } from '../kalip/kabulRet/P17Parcalar';
 
 /**
  * Kalıp bölümü çizim anında çözülür: kalıp dosyası `KarneSatiri` için bu dosyayı da içe alan `TrainKarne`yi okur
@@ -38,12 +39,13 @@ const P09Bolumu: React.FC<KalipKarnesiProps> = p => <P09Karnesi {...p} />;
 const P02Bolumu: React.FC<KalipKarnesiProps> = p => <P02Karnesi karne={p.karne} toplam={toplam(p.ders.sabitler ?? {})} />;
 const P11Bolumu: React.FC<KalipKarnesiProps> = p => <P11Karnesi {...p} />;
 const P18Bolumu: React.FC<KalipKarnesiProps> = p => <P18Karnesi karne={p.karne} seferAcik={p.sefer.durum === 'ACIK'} seferId={p.sefer.id} />;
+const P17Bolumu: React.FC<KalipKarnesiProps> = p => <P17Karnesi {...p} />;
 
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
 /** iOS `SKKalipKarnesi.varMi` listesi, aynı sıra. `null` = bölüm henüz yazılmadı (kalıp dilimi doldurur). */
 export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipKarnesiProps> | null>> = {
-  P17: null,
+  P17: P17Bolumu,
   P01: P01Bolumu,
   P02: P02Bolumu,
   P03: P03Bolumu,

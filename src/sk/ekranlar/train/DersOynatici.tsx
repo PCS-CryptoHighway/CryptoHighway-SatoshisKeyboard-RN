@@ -34,6 +34,7 @@ import { trainKalipMi, turBittiMi, type DersDetay, type HamNesne, type Sefer, ty
 import { gorunurOku as akisGorunurOku } from './tipler/akis';
 import { idemKapsami as p18IdemKapsami, kartSessizMi as p18KartSessizMi, ritim as p18Ritim } from './kalip/akis/sunum';
 import { TrainDefter, TrainItilenEkran, TrainKarne, TrainSanalSatiri, TrainTurDurumu } from './bilesen';
+import { okunanVar as p17OkunanVar } from './kalip/kabulRet/sunum';
 import { defterGosterilirMi, dersSureleri } from './defter/sunum';
 import { okumaVar } from './kalip/rejim/sunum';
 import { KalipGorunumu, type KalipBaglami } from './kalip/kayit';
@@ -339,6 +340,8 @@ export const DersOynatici: React.FC = () => {
             <>
               <TrainTurDurumu sefer={sefer} tur={tur} hata={hata} yenidenSor={okumaHatasi ? yenidenSor : undefined} sureDoldu={() => { tazele(); }} />
               {sefer.durum === 'ACIK' ? <KalipGorunumu baglam={baglam(ders, sefer)} /> : null}
+              {/* iOS I-P17b: P17 sefer = 1 tur — sefer sürerken karne yalnız okuma varken (sunucunun `tur.okunan`ı). */}
+              {ders.kalip === 'kabul-ret' && sefer.durum === 'ACIK' && !kapanan && p17OkunanVar(sefer.araKarne) ? <TrainKarne sefer={sefer} tur={null} ders={ders} /> : null}
               {/* iOS `SKDersOynatici` :533 — P09 seferi sürerken karne, seferde en az bir okuma varken (`okumaVar`, sayı sunucunun). */}
               {sefer.durum !== 'ACIK' || kapanan || (ders.kalip === 'rejim' && okumaVar(sefer.araKarne)) ? <TrainKarne sefer={sefer} tur={kapanan} ders={ders} /> : null}
               {sefer.durum !== 'ACIK' ? (
