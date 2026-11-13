@@ -1,0 +1,3 @@
+FAIL src/sk/ekranlar/train/__tests__/x156_fark.test.ts
+Test Suites: 1 failed, 16 passed, 17 total
+Tests:       1 failed, 1 skipped, 310 passed, 312 total

@@ -1,0 +1,43 @@
+taban yeşil
+S1 gösterge alt sınırı yok: TUTTU
+S2 çentik ölçek ucunda çizilir: TUTTU
+S3 teminat sıralanmaz: TUTTU
+S4 kapı: RED saatten sonra: TUTTU
+S5 bakiye null açılır: TUTTU
+S6 funding tasfiyeden önce: TUTTU
+S7 bayat kaldıraç notu: TUTTU
+S8 RED de gönderilir: TUTTU
+S9 yarım canlı canlı sayılır: TUTTU
+S10 ATR eşiği 10: KAÇTI
+S11 çizgi 0 fiyat yazılır: TUTTU
+S12 ücret eksisiz: TUTTU
+S13 formülde SHORT da eksi: KAÇTI
+S14 ⓘ canlı yokken de: TUTTU
+S15 durum: uyarı akıştan önce: KAÇTI
+S16 kurulum varsayılan aralık dışı: KAÇTI
+S17 kısa adet hanesi 2: TUTTU
+S18 başa baş short da artı: TUTTU
+S19 tasfiye dökümü oyuncuda da: TUTTU
+S20 iflas satırı yok: TUTTU
+S21 mesafe yüzdesi okunmaz: KAÇTI
+S22 ölçek 0 kabul: TUTTU
+V1 erteleme yok: KAÇTI
+V2 saat başı beklemez: TUTTU
+V3 tazeleme okuma hatasında sürer: TUTTU
+V4 okuma hatası canlı sayılır: TUTTU
+V5 kaydırıcı aynı taslağı yeniden sorar: TUTTU
+V6 RED kapısı bypass: TUTTU
+V7 spot kaynak: TUTTU
+V8 LIQ önizleme düz: TUTTU
+V9 şerit pozisyonsuz canlı: KAÇTI
+V10 fiyatYok genel satır: TUTTU
+V11 bozuk görünürde kutu: TUTTU
+P1 kapat canlı yokken açık: TUTTU
+P2 MARK OFFLINE da yazılır: TUTTU
+P3 LIQUIDATING yerine CLOSE: TUTTU
+P4 funding bekleme satırı yok: TUTTU
+P5 başa baş ek ATR düşer: TUTTU
+R1 kayıt iskelet: TUTTU
+R2 tur bölümü yok: TUTTU
+R3 karne bölümü yok: TUTTU
+34/41
