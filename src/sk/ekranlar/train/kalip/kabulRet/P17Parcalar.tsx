@@ -170,7 +170,7 @@ const DersBolumu: React.FC<{ d: ReturnType<typeof S.ders> }> = ({ d }) => {
 const Tablo: React.FC<{ baslik: string[]; satirlar: S.Hucre[][] }> = ({ baslik, satirlar }) => {
   const renk = useRenk();
   const hucre = (m: string, i: number, rolu: SkRol, b: boolean) => (
-    <View key={i} style={[i === 3 ? styles.esnek : styles.sutun, (i === 2 || i === 4) && styles.sag]}>
+    <View key={i} style={[i === 3 ? styles.sonucSutunu : styles.sutun, (i === 2 || i === 4) && styles.sag]}>
       <SkYazi rol={b ? 'etiket' : 'satirMetni'} renk={renk(rolu)} mono tekSatir>{m}</SkYazi>
     </View>
   );
@@ -191,6 +191,8 @@ const styles = StyleSheet.create({
   satir: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   esnek: { flex: 1 },
   sutun: { minWidth: 44 },
+  /** SONUÇ kalan yeri alır; FİTİL sağa yaslı olduğundan arada boşluk (kare: «WICK RESULT» bitişikti). */
+  sonucSutunu: { flex: 1, paddingLeft: 8 },
   sag: { alignItems: 'flex-end' },
   tabloSatiri: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   ustBosluk: { paddingTop: 4 },
