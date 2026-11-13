@@ -1,5 +1,6 @@
 {
   "common.retry": "Tekrar dene",
+  "common.skip": "Atla",
   "daily.return.cta.continue": "DEVAM",
   "errors.backend.rateLimited": "Çok fazla deneme oldu. Bir dakika bekle, tekrar dene.",
   "errors.http.badRequest": "Geçersiz istek",
@@ -21,8 +22,10 @@
   "sk.m3.piyasa.bilet.shortAc": "SHORT AÇ",
   "sk.m3.piyasa.emir.al": "AL",
   "sk.m3.piyasa.emir.sat": "SAT",
+  "sk.m3.piyasa.grafik.bos": "HENÜZ MUM YOK",
   "sk.m3.piyasa.grafik.giris": "GİRİŞ",
   "sk.m3.piyasa.pozisyon.likide": "LİKİDE EDİLDİ",
+  "sk.m3.piyasa.sen": "SEN",
   "sk.paket.hata.hesap": "Önce hesabını Apple ya da Google ile bağla.",
   "sk.pil.dojo": "DŌJŌ",
   "sk.rozet.baglaniyor": "BAĞLANIYOR",

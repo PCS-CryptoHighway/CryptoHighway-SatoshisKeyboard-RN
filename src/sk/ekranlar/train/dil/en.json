@@ -1,5 +1,6 @@
 {
   "common.retry": "Retry",
+  "common.skip": "Skip",
   "daily.return.cta.continue": "CONTINUE",
   "errors.backend.rateLimited": "Too many attempts. Give it a minute and try again.",
   "errors.http.badRequest": "Invalid request",
@@ -21,8 +22,10 @@
   "sk.m3.piyasa.bilet.shortAc": "OPEN SHORT",
   "sk.m3.piyasa.emir.al": "BUY",
   "sk.m3.piyasa.emir.sat": "SELL",
+  "sk.m3.piyasa.grafik.bos": "NO CANDLES YET",
   "sk.m3.piyasa.grafik.giris": "ENTRY",
   "sk.m3.piyasa.pozisyon.likide": "LIQUIDATED",
+  "sk.m3.piyasa.sen": "YOU",
   "sk.paket.hata.hesap": "Connect your account with Apple or Google first.",
   "sk.pil.dojo": "DŌJŌ",
   "sk.rozet.baglaniyor": "CONNECTING",

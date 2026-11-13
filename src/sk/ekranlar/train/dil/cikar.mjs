@@ -48,6 +48,8 @@ export const EK = [
   'sk.m3.piyasa.pozisyon.likide', 'sk.terminal.karne.basaBas',
   // R-1 (P01 tuşu, iOS `SKP01Tusu.metin`): bağlantı hâlinin iki sözü.
   'sk.rozet.baglaniyor', 'sk.rozet.cevrimdisi',
+  // R-2 (P05, iOS `SKP05Parcalari` + `SKKalipTpSlTur` P05 dalı): iz «YOU» · tekrar «henüz mum yok» · BIRAK tuşu.
+  'sk.m3.piyasa.sen', 'sk.m3.piyasa.grafik.bos', 'common.skip',
 ];
 
 const oku = (yol, zorunlu) => {

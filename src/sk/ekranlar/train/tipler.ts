@@ -110,6 +110,8 @@ export type Sefer = {
   /** R-D: sefer sürerken sunucunun ara karnesi (bitince `karne`); karne `karne ?? araKarne` okur. Tip üretilmiş sözleşmeden. */
   araKarne?: SeferDto['araKarne'];
   siradakiTur: string | null;
+  /** R-2 (P05): sunucunun ölçer satırları, HAM — her satır `tipler/tp-sl-tur › izlemeOku` ile sınanır (null = OFFLINE). */
+  p05Olcer?: unknown;
   /** Server `OdulDtoSemasi.optional()`: KARAR 4 satırı yoksa alan HİÇ gelmez (null değil). */
   odul?: Odul;
 };
