@@ -211,7 +211,7 @@ describe('L2 tur defteri = Server S-P07 gerçek çıktısı → pilotun ekranı'
     expect(K.karneSatirlari(f.karne, 'en').map(r => [r.etiket, metni(r)])).toEqual([['TOTAL SCORE', '506/900']]);
     dilSec('tr');
     expect(K.karneSatirlari(f.karne, 'tr').map(r => [r.etiket, metni(r)])).toEqual([['TOPLAM PUAN', '506/900']]);
-    expect(K.karneSatirlari({}, 'tr')).toEqual([]);
+    expect([K.karneSatirlari({}, 'tr'), K.karneSatirlari({ puanToplam: 506 }, 'tr'), K.karneSatirlari({ puanTavani: 900 }, 'tr')]).toEqual([[], [], []]);
   });
   olcumlu(iosVar, 'iOS')('K3 aktarılan guard satır içi bloğu ve iOS karne P07-SAF bloğu ref\'tekiyle aynı', () => {
     const g = git(IOS, 'tools/numbers/sk_p07_karne_guard.py')!;
@@ -359,15 +359,19 @@ describe('L4 görünüm', () => {
     const kf = karneFikstur();
     const t0 = kf.turlar[0];
     const tur = turOf({ durum: 'KAPANDI', sira: t0.sira, sembol: t0.sembol, sonuc: t0.sonuc as never, netP1x: -5220, ucretP1x: 2998 });
+    // CAMPAIGN: yalnız KAPANAN turların puanları, sıra numarasıyla (açık turun puanı girmez).
+    const ikinci = turOf({ id: 't2', durum: 'KAPANDI', sira: 2, sonuc: { puan: 150 } as never, netP1x: 0 });
+    const acikTur = turOf({ id: 't3', durum: 'ACIK', sira: 3, sonuc: { puan: 999 } as never });
     let r!: ReactTestRenderer.ReactTestRenderer;
     await act(async () => {
-      r = ReactTestRenderer.create(<TrainKarne sefer={seferOf({ durum: 'BITTI', turlar: [tur], karne: kf.karne as never })} tur={tur}
+      r = ReactTestRenderer.create(<TrainKarne sefer={seferOf({ durum: 'BITTI', turlar: [acikTur, ikinci, tur], karne: kf.karne as never })} tur={tur}
         ders={{ id: 'P07', kalip: 'likidite', sonucCumleleri: {}, sabitler: { ...sunucuSabitleri() } }} />);
     });
     acik.push(r);
     expect([say(r, 'p07-tur-defteri'), say(r, 'p07-parite-karti'), say(r, 'p07-iz'), say(r, 'p07-karne')]).toEqual([1, 3, 3, 1]);
     const m = metin(r);
-    for (const x of ['Round 1 · fill', 'SPREAD 0.059%', '100 PTS', 'ROUND 1/3 DONE', 'TOTAL SCORE', '506/900', 'Guess vs book']) expect([x, m.includes(x)]).toEqual([x, true]);
+    for (const x of ['Round 1 · fill', 'SPREAD 0.059%', '100 PTS', 'ROUND 1/3 DONE', 'TOTAL SCORE', '506/900', 'Guess vs book', '281 · 150']) expect([x, m.includes(x)]).toEqual([x, true]);
+    expect(m.includes('999')).toBe(false);
     expect(kalipKarnesiVarMi('P07')).toBe(true);
   });
 });
