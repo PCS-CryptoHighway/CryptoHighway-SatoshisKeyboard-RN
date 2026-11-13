@@ -493,12 +493,17 @@ describe('Z4 görünüm', () => {
     expect(yazi(b.r, 'p06-fark')).toBe('+$56,18');
     await act(async () => { b.r.unmount(); });
   });
-  olcumlu(serverVar, 'Server')('P14 sabitleri → dürüst iskelet (P14 kendi dilimine dek)', async () => {
+  olcumlu(serverVar, 'Server')('P14 sabitleri P06 kurulumunu açmaz: okunur → P14 görünümü (R-14), okunmaz → dürüst iskelet', async () => {
     const p14 = sunucuDersi('P14');
     const { r } = await kur({ ders: { id: 'P14', kalip: 'zamana-yayma', sabitler: p14.sabitler, sonucCumleleri: {} } as unknown as DersDetay });
-    expect(say(r, 'train-kalip-iskelet')).toBe(1);
+    expect(say(r, 'p14-kurulum')).toBe(1);
     expect(say(r, 'p06-kurulum')).toBe(0);
     await act(async () => { r.unmount(); });
+    const bozuk = { ...p14.sabitler, ADIMLAR: { deger: '7,x' } } as unknown as DersDetay['sabitler'];
+    const b = await kur({ ders: { id: 'P14', kalip: 'zamana-yayma', sabitler: bozuk, sonucCumleleri: {} } as unknown as DersDetay });
+    expect(say(b.r, 'train-kalip-iskelet')).toBe(1);
+    expect(say(b.r, 'p06-kurulum')).toBe(0);
+    await act(async () => { b.r.unmount(); });
   });
   olcumlu(iosVar, 'iOS')('karne bölümü: iOS BTC vakası çizilir (tablo · çizgi · tam satır · YOUR PICK · not şablonla)', async () => {
     const { GIRDI } = iosTablosu();

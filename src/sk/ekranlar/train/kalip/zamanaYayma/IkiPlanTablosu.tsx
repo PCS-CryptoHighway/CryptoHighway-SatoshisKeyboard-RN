@@ -16,7 +16,7 @@ import { renkCozucu, useSkTemaAdi, type SkRol } from '../../../../ekran/tema';
 import { t } from '../../dil';
 import { cumleMetni, cumleSatiriCoz } from '../../karne/OgretmenCumlesi';
 import type { KalipKarnesiProps } from '../../karne/kalipKarnesi';
-import { HUCRE_ROLU, PLAN_ROLU, PLANLAR, p06Karnesi, planAdi, type Hucre, type PlanAnahtari, type TabloSatiri } from './sunum';
+import { HUCRE_ROLU, PLANLAR, p06Karnesi, planAdi, type Hucre, type HucreRolu, type PlanAnahtari, type TabloSatiri } from './sunum';
 
 const useRenk = () => {
   const r = renkCozucu(useSkTemaAdi());
@@ -31,13 +31,28 @@ const Satir: React.FC<{ sol: React.ReactNode; simdi: React.ReactNode; parcali: R
   </View>
 );
 
+/** Tam satır (karne): etiket + iki sütuna yayılan değer; rol yoksa `veri` (P06 CAMPAIGN LOW–HIGH). */
+export type TamSatir = { etiket: string; deger: string; rol?: HucreRolu };
+
+/**
+ * R-14 (iOS `SKIkiPlanTablosu` G8 emsali: başlık çağırandan, P06 çizimi aynen): `basliklar` · `secimSutunu` ·
+ * `secimRozeti` · `basliktanSonraCizgi` · `ekTamSatirlar` İSTEĞE BAĞLI; verilmezse P06'nın tablosu bayt bayt aynı.
+ */
 export const IkiPlanTablosu: React.FC<{
   satirlar: readonly TabloSatiri[];
   secim?: PlanAnahtari | null;
   ek?: readonly TabloSatiri[];
-  tamSatir?: { etiket: string; deger: string } | null;
+  tamSatir?: TamSatir | null;
+  ekTamSatirlar?: readonly TamSatir[];
+  basliklar?: readonly { ad: string; rol: HucreRolu }[];
+  secimSutunu?: number | null;
+  secimRozeti?: string;
+  basliktanSonraCizgi?: boolean;
   testID?: string;
-}> = ({ satirlar, secim = null, ek = [], tamSatir = null, testID = 'ikiplan-tablo' }) => {
+}> = ({
+  satirlar, secim = null, ek = [], tamSatir = null, ekTamSatirlar = [], basliklar, secimSutunu, secimRozeti, basliktanSonraCizgi = false,
+  testID = 'ikiplan-tablo',
+}) => {
   const renk = useRenk();
   const etiket = (m: string) => <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{m}</SkYazi>;
   const hucre = (h: Hucre) => <SkYazi rol="satirMetni" renk={renk(HUCRE_ROLU[h.rol])} mono tekSatir>{h.metin}</SkYazi>;
@@ -45,32 +60,34 @@ export const IkiPlanTablosu: React.FC<{
     <Satir key={`${s.etiket}·${i}`} testID={`${testID}-satir`} sol={etiket(s.etiket)} simdi={hucre(s.simdi)} parcali={hucre(s.parcali)} />
   );
   const [simdiP, parcaliP] = PLANLAR;
+  const [b0, b1] = basliklar ?? [{ ad: planAdi(simdiP) ?? '', rol: 'simdi' as HucreRolu }, { ad: planAdi(parcaliP) ?? '', rol: 'parcali' as HucreRolu }];
+  const sutun = secimSutunu !== undefined ? secimSutunu : secim === simdiP ? 0 : secim === parcaliP ? 1 : null;
+  const rozet = <SkRozet metin={secimRozeti ?? t('sk.train.ikiplan.secimin')} rol="vurgu" />;
+  const cizgi = (ad: string) => <View testID={`${testID}-${ad}`} style={[styles.cizgi, { backgroundColor: renk('cizgi') }]} />;
+  const tam = (s: TamSatir, i: number) => (
+    <View key={`tam·${i}`} testID={`${testID}-tam`} style={styles.satir}>
+      <View style={styles.etiket}>{etiket(s.etiket)}</View>
+      <View style={styles.tam}>
+        <SkYazi rol="satirMetni" renk={renk(HUCRE_ROLU[s.rol ?? 'veri'])} mono tekSatir>{s.deger}</SkYazi>
+      </View>
+    </View>
+  );
   return (
     <View testID={testID} style={styles.tablo}>
       <Satir
         sol={null}
-        simdi={<SkYazi rol="rozet" renk={renk(PLAN_ROLU[simdiP])} tekSatir>{planAdi(simdiP)}</SkYazi>}
-        parcali={<SkYazi rol="rozet" renk={renk(PLAN_ROLU[parcaliP])} tekSatir>{planAdi(parcaliP)}</SkYazi>}
+        simdi={<SkYazi rol="rozet" renk={renk(HUCRE_ROLU[b0.rol])} tekSatir>{b0.ad}</SkYazi>}
+        parcali={<SkYazi rol="rozet" renk={renk(HUCRE_ROLU[b1.rol])} tekSatir>{b1.ad}</SkYazi>}
       />
-      {secim ? (
-        <Satir
-          testID={`${testID}-secim`}
-          sol={null}
-          simdi={secim === simdiP ? <SkRozet metin={t('sk.train.ikiplan.secimin')} rol="vurgu" /> : null}
-          parcali={secim === parcaliP ? <SkRozet metin={t('sk.train.ikiplan.secimin')} rol="vurgu" /> : null}
-        />
+      {sutun !== null ? (
+        <Satir testID={`${testID}-secim`} sol={null} simdi={sutun === 0 ? rozet : null} parcali={sutun === 1 ? rozet : null} />
       ) : null}
+      {basliktanSonraCizgi ? cizgi('baslik-cizgi') : null}
       {satirlar.map(satir)}
-      {ek.length > 0 ? <View testID={`${testID}-cizgi`} style={[styles.cizgi, { backgroundColor: renk('cizgi') }]} /> : null}
+      {ek.length > 0 ? cizgi('cizgi') : null}
       {ek.map(satir)}
-      {tamSatir ? (
-        <View testID={`${testID}-tam`} style={styles.satir}>
-          <View style={styles.etiket}>{etiket(tamSatir.etiket)}</View>
-          <View style={styles.tam}>
-            <SkYazi rol="satirMetni" renk={renk('veri')} mono tekSatir>{tamSatir.deger}</SkYazi>
-          </View>
-        </View>
-      ) : null}
+      {tamSatir ? tam(tamSatir, 0) : null}
+      {ekTamSatirlar.map((s, i) => tam(s, i + 1))}
     </View>
   );
 };
