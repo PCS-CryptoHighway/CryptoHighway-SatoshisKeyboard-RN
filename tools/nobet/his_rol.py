@@ -443,6 +443,7 @@ TUM = {
     "src/sk/ekranlar/train/parcalar/SkSegmentSecici.tsx": {"light": 1},  # R-F · iOS SKSegmentSecici haptic(.light)
     "src/sk/ekranlar/train/parcalar/SkKaydirici.tsx": {"light": 2, "secim": 1},  # R-F · iOS SKKaldiracKaydirici surukle + dokun haptic(.light) · katTusu haptic(.selectionChange)
     "src/sk/ekranlar/train/parcalar/SkIkiDokunusTusu.tsx": {"light": 1},  # R-F · iOS SKPiyasaIkincilTus haptic(.light) (P06/P14 LEAVE CAMPAIGN)
+    "src/sk/ekranlar/train/kalip/tpSlTur/P12Parcalar.tsx": {"light": 1},  # R-12 · iOS SKP12KararCifti ŞİMDİ KAPAT / TUT basışı SKTrainRolSunum.cal(.karar) = playEnhanced(.action, haptic: .light) — tek `ortak` görünümü, iki tuş
     "src/sk/ekranlar/ilerleme/LfaModSecici.tsx": {"secim": 1},
     "src/sk/ekranlar/ilerleme/OdullerEkrani.tsx": {"secim": 1},
     "src/sk/ekranlar/ilerleme/SkStreakEkrani.tsx": {"light": 6, "medium": 1},

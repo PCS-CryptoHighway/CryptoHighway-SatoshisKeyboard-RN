@@ -51,6 +51,7 @@ KAPILAR = {
     "src/sk/ekranlar/salon/dil.ts": {"salonT": 0},
     "src/sk/ekranlar/sefer/dil.ts": {"tf": 0},
     "src/sk/ekranlar/sezon/dil.ts": {"sT": 1},
+    "src/sk/ekranlar/train/dil.ts": {"tf": 0},  # R-12 · Train `tf` = sefer `tf` gövdesi (sayiEkiDuzelt + .replace kapısı); ilk sayı+ekli Train anahtarı P12 `sonraVardi` (%3$@'ye)
 }
 # S7 — kapısız geçişi bilerek taşıyan anahtarlar (gerekçe zorunlu; bayatı 🔴). Bugün boş: kapısız geçiş 0.
 KAPI_ISTISNA = {}
