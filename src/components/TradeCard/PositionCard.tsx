@@ -258,7 +258,7 @@ const PositionCardSummaryBody = React.memo(
         >
           <Text
             style={[styles.headerText, { color: pnlColor }, soluk]}
-            testID={satir ? 'pnl-bayat' : undefined}
+            testID={satir ? 'pnl-soluk' : undefined}
           >
             {displayPnl}
           </Text>

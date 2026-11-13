@@ -35,7 +35,7 @@ const PnlDisplay = ({ pnlUsd, pnlPercent, isProfit, yas }: PnlDisplayProps) => {
   const deger = (
     <View
       style={[styles.container, satir ? styles.bayat : null]}
-      testID={satir ? 'pnl-bayat' : undefined}
+      testID={satir ? 'pnl-soluk' : undefined}
     >
       <Text style={[styles.usd, { color }]}>{pnlUsd}</Text>
       <View style={[styles.percentBadge, { backgroundColor: bgColor }]}>

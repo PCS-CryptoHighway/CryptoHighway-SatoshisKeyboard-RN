@@ -106,7 +106,7 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
                 <View style={styles.degerSutunu}>
                   <Text
                     style={[styles.infoValue, { color: pnlColor }, satir ? styles.bayat : null]}
-                    testID={satir ? 'pnl-bayat' : undefined}
+                    testID={satir ? 'pnl-soluk' : undefined}
                   >
                     {formatPnl(pnl)}
                   </Text>

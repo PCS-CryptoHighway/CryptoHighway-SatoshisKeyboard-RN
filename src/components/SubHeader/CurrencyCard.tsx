@@ -53,7 +53,7 @@ const CurrencyCard: React.FC<CurrencyCardProps> = ({
           { color: numberColor ?? theme.colors.text.muted2 },
           yasSatiri ? styles.bayat : null,
         ]}
-        testID={yasSatiri ? 'pnl-bayat' : undefined}
+        testID={yasSatiri ? 'pnl-soluk' : undefined}
       >
         {number}
       </Text>

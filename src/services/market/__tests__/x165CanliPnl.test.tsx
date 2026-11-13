@@ -247,11 +247,11 @@ describe('K3 · yaş', () => {
       r = ReactTestRenderer.create(<PnlDisplay pnlUsd="+$0.12" pnlPercent="+1.2%" isProfit yas={{ bayat: true, sn: 6 }} />);
     });
     expect(metinler(r)).toContain('last seen · 6 s');
-    expect(opaklik(r.root.findByProps({ testID: 'pnl-bayat' }).props.style)).toBe(BAYAT_GORUNURLUK);
+    expect(opaklik(r.root.findByProps({ testID: 'pnl-soluk' }).props.style)).toBe(BAYAT_GORUNURLUK);
     for (const yas of [{ bayat: false, sn: 2 }, null, undefined]) {
       act(() => r.update(<PnlDisplay pnlUsd="+$0.12" pnlPercent="+1.2%" isProfit yas={yas} />));
       expect(r.root.findAllByProps({ testID: 'pnl-yas' })).toHaveLength(0);
-      expect(r.root.findAllByProps({ testID: 'pnl-bayat' })).toHaveLength(0);
+      expect(r.root.findAllByProps({ testID: 'pnl-soluk' })).toHaveLength(0);
     }
     act(() => r.unmount());
   });
@@ -262,10 +262,10 @@ describe('K3 · yaş', () => {
       r = ReactTestRenderer.create(<CurrencyCard currency="uPNL" number="$35.12" yasSatiri="last seen · 7 s" />);
     });
     expect(metinler(r)).toEqual(['last seen · 7 s', '$35.12']);
-    expect(opaklik(r.root.findByProps({ testID: 'pnl-bayat' }).props.style)).toBe(BAYAT_GORUNURLUK);
+    expect(opaklik(r.root.findByProps({ testID: 'pnl-soluk' }).props.style)).toBe(BAYAT_GORUNURLUK);
     act(() => r.update(<CurrencyCard currency="uPNL" number="$35.12" yasSatiri={null} />));
     expect(metinler(r)[1]).toBe('$35.12');
-    expect(r.root.findAllByProps({ testID: 'pnl-bayat' })).toHaveLength(0);
+    expect(r.root.findAllByProps({ testID: 'pnl-soluk' })).toHaveLength(0);
     act(() => r.unmount());
   });
 
@@ -277,12 +277,12 @@ describe('K3 · yaş', () => {
         r = ReactTestRenderer.create(<El />);
       });
       expect(metinler(r)).toContain('last seen · 7 s');
-      expect(opaklik(r.root.findByProps({ testID: 'pnl-bayat' }).props.style)).toBe(BAYAT_GORUNURLUK);
+      expect(opaklik(r.root.findByProps({ testID: 'pnl-soluk' }).props.style)).toBe(BAYAT_GORUNURLUK);
       for (const yas of [{ bayat: false, sn: 3 }, null]) {
         mockUstBar = { ...mockUstBar, yas };
         act(() => r.update(<El />));
         expect(r.root.findAllByProps({ testID: 'pnl-yas' })).toHaveLength(0);
-        expect(r.root.findAllByProps({ testID: 'pnl-bayat' })).toHaveLength(0);
+        expect(r.root.findAllByProps({ testID: 'pnl-soluk' })).toHaveLength(0);
       }
       act(() => r.unmount());
     }

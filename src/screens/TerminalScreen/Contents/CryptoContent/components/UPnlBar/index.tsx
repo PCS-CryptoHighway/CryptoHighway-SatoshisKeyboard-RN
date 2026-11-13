@@ -78,7 +78,7 @@ const UPnlBar = ({ onPress }: UPnlBarProps) => {
       <Text style={styles.label}>uPNL</Text>
       <Text
         style={[styles.value, { color: pnlColor }, satir ? styles.bayat : null]}
-        testID={satir ? 'pnl-bayat' : undefined}
+        testID={satir ? 'pnl-soluk' : undefined}
       >
         {formatPnl(pnl)}
       </Text>
