@@ -405,7 +405,7 @@ describe('C4 görünüm', () => {
     expect(m).toContain(TR['sk.train.p04.taraf.S']);
   });
 
-  it('başka bolge dersi (P17) dürüst iskelet; P04 karne bölümü anahtarda yok (tur kısmında)', async () => {
+  it('bolge kalıbıyla gelen başka ders (ör. P17 kimliği) dürüst iskelet; P04 karne bölümü anahtarda yok (tur kısmında)', async () => {
     const { r } = await kur({ sefer: seferOf(), ders: dersOf('P17') });
     expect(say(r, 'train-kalip-iskelet')).toBe(1);
     expect(say(r, 'kalip-p04')).toBe(0);
@@ -431,6 +431,26 @@ describe('C4 görünüm', () => {
   it('p04Katmanlari: önceki turun pencere dışı sonucu bant değil', () => {
     const tum = B.bolgeler(gorunurOku(gd([bolge({ st: 'held', resT: 1, bitisMs: null })])));
     expect(p04Katmanlari({ tum, acik: [], aralikSn: 300, simdiMs: Date.now(), renk: x => x }).bantlar).toEqual([]);
+  });
+});
+
+describe('C6 kayıt satırları', () => {
+  it('bolge kayıtlı; ders düzeyinde yalnız P04 oynanır; karnenin tur bölümü P04 tablosunu çizer', () => {
+    const { KALIP_KAYDI, KalipIskeleti } = require('../kalip/kayit') as typeof import('../kalip/kayit');
+    const { dersOynanirMi, oynanirMi } = require('../bicim') as typeof import('../bicim');
+    const { TrainKarne } = require('../karne/TrainKarne') as typeof import('../karne/TrainKarne');
+    expect(KALIP_KAYDI.bolge).toBe(KalipBolge);
+    expect(KALIP_KAYDI.bolge).not.toBe(KalipIskeleti);
+    expect(oynanirMi('bolge')).toBe(true);
+    expect([dersOynanirMi({ id: 'P04', kalip: 'bolge', sabitler: {} }), dersOynanirMi({ id: 'P17', kalip: 'bolge', sabitler: {} }), dersOynanirMi({ kalip: 'bolge', sabitler: {} })])
+      .toEqual([true, false, false]);
+    const tur = turOf({ durum: 'KAPANDI', netP1x: 0, sonuc: { bolgeler: [{ ad: 'S1', side: 'S', wAtr: 0.4, dAtr: 1.8, turns: 2, st: 'held' }] } });
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    act(() => { r = ReactTestRenderer.create(<TrainKarne sefer={seferOf({ durum: 'BITTI' })} tur={tur} ders={{ id: 'P04', kalip: 'bolge', sonucCumleleri: {} }} />); });
+    expect(say(r, 'p04-karne')).toBe(1);
+    act(() => { r.update(<TrainKarne sefer={seferOf({ durum: 'BITTI' })} tur={{ ...tur, kalip: 'cagri' }} ders={{ id: 'P03', kalip: 'cagri', sonucCumleleri: {} }} />); });
+    expect(say(r, 'p04-karne')).toBe(0);
+    r.unmount();
   });
 });
 

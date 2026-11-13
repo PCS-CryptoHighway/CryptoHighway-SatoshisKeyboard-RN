@@ -70,7 +70,7 @@ export const seferDurumSozu = (d: SeferDurumu): string => anahtarSozu(SEFER_DURU
  * START rolündeki her tuş KAPALI: sunucuda oynanamayan sefer açılmaz, 14 gün asılı kalmaz. `kalip/kayit.tsx`
  * ile eşitliğini test sayar.
  */
-export const RN_OYNANAN_KALIPLAR: ReadonlySet<string> = new Set(['tp-sl-tur', 'sinyal-seferi', 'cagri']);
+export const RN_OYNANAN_KALIPLAR: ReadonlySet<string> = new Set(['tp-sl-tur', 'sinyal-seferi', 'cagri', 'bolge']);
 export const oynanirMi = (k: string): boolean => RN_OYNANAN_KALIPLAR.has(k);
 /**
  * Ders düzeyinde (R-1): kip ailesi olan kalıpta kip de yazılmış olmalı — `tp-sl-tur` yalnız `kip.ts RN_OYNANAN_KIPLER`
@@ -79,10 +79,11 @@ export const oynanirMi = (k: string): boolean => RN_OYNANAN_KALIPLAR.has(k);
  * `SKKalipCagri.oynanirMi`: karar tuşları sabit GIR/BEKLE/GEC; kalıbı paylaşan başka ders bu build'de açılmaz).
  */
 export const cagriOynanirMi = (dersId: string | undefined): boolean => dersId === 'P03';
-/** `bolge` yalnız P04 (R-4, iOS `SKKalipBolge` P04 görünümü; kalıbı paylaşan P17 kendi dilimini bekler). */
+/** `bolge` yalnız P04 (R-4; Server'da bugün `bolge` kalıbında tek ders P04 — ölçüldü; yeni bir ders kendi dilimini bekler, sessiz açılmaz). */
 export const bolgeOynanirMi = (dersId: string | undefined): boolean => dersId === 'P04';
 export const dersOynanirMi = (d: { id?: string; kalip: string; sabitler: Readonly<Record<string, { deger: unknown } | undefined>> }): boolean =>
-  oynanirMi(d.kalip) && (d.kalip !== 'tp-sl-tur' || tpSlOynanirMi(d.sabitler)) && (d.kalip !== 'cagri' || cagriOynanirMi(d.id));
+  oynanirMi(d.kalip) && (d.kalip !== 'tp-sl-tur' || tpSlOynanirMi(d.sabitler)) && (d.kalip !== 'cagri' || cagriOynanirMi(d.id))
+  && (d.kalip !== 'bolge' || bolgeOynanirMi(d.id));
 /** Kapalı tuşun tek sözü (Onay 217, iOS `SKTrainDurumSozu.guncelle`). */
 export const guncelleSozu = (): string => t('sk.train.kart.guncelle');
 export const seferDurumRolu = (d: SeferDurumu): SkRol => (d === 'ACIK' ? 'vurgu' : d === 'IFLAS' ? 'zarar' : 'soluk');

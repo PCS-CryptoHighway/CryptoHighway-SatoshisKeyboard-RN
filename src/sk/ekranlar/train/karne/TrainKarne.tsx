@@ -24,6 +24,10 @@ import type { DersDetay, DersKalibi, HamNesne, Sefer, Tur } from '../tipler';
 export type KarneDersi = Pick<DersDetay, 'id' | 'kalip' | 'sonucCumleleri'>;
 import { KalipKarnesi, kalipKarnesiVarMi } from './kalipKarnesi';
 import { cumleSatirlari, gelis, OgretmenCumlesi } from './OgretmenCumlesi';
+import { BolgeKarnesi } from '../kalip/KalipBolge';
+
+/** P04 kapanan turun bölgeleri (iOS `SKKarne` › `SKBolgeKarnesi`, tur bölümünde). Çizimde çözülür: `KalipBolge` bu dosyayı içe alır. */
+const BolgeTuru: React.FC<{ tur: Tur }> = ({ tur }) => <BolgeKarnesi tur={tur} />;
 
 // ── Saf satırlar ─────────────────────────────────────────────────────────
 
@@ -93,6 +97,7 @@ export const TrainKarne: React.FC<{ sefer: Sefer; tur: Tur | null; ders?: KarneD
   const cumleler = ders ? cumleSatirlari(karne, ders.kalip) : [];
   return (
     <SkYuzeyKarti testID="train-karne" baslik={t('sk.train.etiket.karne')} bilgi="train.lesson" rozet={parasiz ? undefined : <SkSanalDolarRozeti />}>
+      {tur && tur.netP1x !== null && tur.kalip === 'bolge' ? <BolgeTuru tur={tur} /> : null}
       {tur && tur.netP1x !== null && !parasiz ? (
         <>
           {turSonucuSatirlari(tur, tur.netP1x).map((s, i) => <KarneSatiri key={`t${i}`} {...s} />)}
