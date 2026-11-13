@@ -1,0 +1,17 @@
+ÖLDÜ     M1 TR bundled onaylı bayttan sapar · 🔴 nobet, jest
+ÖLDÜ     M2 TR notice çıplak BİLDİRİM'e döner (okuma DÜZELT geri) · 🔴 nobet, jest
+ÖLDÜ     M3 TR notice noktasız I ile yazılır · 🔴 nobet, jest
+ÖLDÜ     M4 EN etiket kaynak bayttan sapar (EN sayfa değişir) · 🔴 nobet, jest
+ÖLDÜ     M5 yeni köken türü sözlüksüz gelir · 🔴 nobet
+ÖLDÜ     M6 sayfaya elle etiket yazılır · 🔴 nobet
+ÖLDÜ     M7 ekran notice'ı çevirmez · 🔴 nobet, jest
+ÖLDÜ     M8 betik çevrilen etikete lang yazmaz · 🔴 nobet, jest
+ÖLDÜ     M9 betik lang'ı sabit en yazar · 🔴 nobet, jest
+ÖLDÜ     M10 betik kaynağa eşit değere de dokunur (EN sayfa değişir) · 🔴 jest
+ÖLDÜ     M11 betik sözlükte olmayan etiketi bozar · 🔴 jest
+ÖLDÜ     M12 betik gövdeyi beklemez (BeforeContentLoaded'da boş sorgu) · 🔴 jest
+ÖLDÜ     M13 ekran etiket betiğini enjekte etmez · 🔴 jest
+ÖLDÜ     M14 dil kodu bölünmez (tr-TR sözlüğü bulunamaz) · 🔴 jest
+
+14/14 öldü
+git status (mutasyon dosyaları): temiz
