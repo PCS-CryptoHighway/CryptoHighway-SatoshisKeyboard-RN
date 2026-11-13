@@ -33,6 +33,7 @@ jest.mock('../../../fx/fx', () => ({ fx: { eylem: (...a: unknown[]) => mockFx.ey
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import i18next from 'i18next';
 import { kardesKaynak } from '../../../../../tools/jest/kardesDepo';
+import { cogulMetinleri, cogulYolu } from '../../../../../tools/jest/cogulMetin';
 import * as S from '../kalip/tpSlTur/P12Parcalar';
 import { KalipP12, p12Cizgileri, p12TusMetni } from '../kalip/tpSlTur/P12';
 import { KalipTpSlTur } from '../kalip/tpSlTur';
@@ -94,15 +95,17 @@ const kahin = (karneler: KFikstur['durumlar']): KahinCevabi => {
     blok,
     'G = json.loads(sys.stdin.read())',
     'en = dict(re.findall(r\'^"([^"]+)"\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)";\', G["strings"], re.M))',
-    'sd = plistlib.loads(G["sd"].encode("utf-8"))',
-    'cogul = {a: sd.get(a, {}).get("n", {}) for a in COGULLAR}',
+    'cogul = G["cogul"]',
     'K = {x["ad"]: kahin(x["karne"], x["durum"] == "ACIK", en, cogul) for x in G["karneler"]}',
     'print(json.dumps({"K": K, "TR": TR_ELLE, "HEDEF": HEDEF}, ensure_ascii=False))',
   ].join('\n');
-  const girdi = JSON.stringify({
-    strings: git(IOS, 'CryptoHighway/Localization/en.lproj/Localizable.strings'),
-    sd: git(IOS, 'CryptoHighway/Localization/en.lproj/Localizable.stringsdict'), karneler,
-  });
+  // Çoğul tablo ortak yardımcıyla açılır (`cogul_okuyucu` C1/C2): kâhinin `cogul[anahtar][one|other]` girdisi.
+  const strings = 'CryptoHighway/Localization/en.lproj/Localizable.strings';
+  const sd = git(IOS, cogulYolu(strings));
+  const one = cogulMetinleri(sd, { kategori: 'one' });
+  const other = cogulMetinleri(sd);
+  const cogul = Object.fromEntries(['sk.train.p12.turSayisi', 'sk.train.p12.kalan', 'sk.train.p12.cumle.izleniyor'].map(a => [a, { one: one[a], other: other[a] }]));
+  const girdi = JSON.stringify({ strings: git(IOS, strings), cogul, karneler });
   const r = spawnSync('python3', ['-I', '-c', py], { encoding: 'utf8', input: girdi, maxBuffer: 16 * 1024 * 1024 });
   if (r.status !== 0) throw new Error(r.stderr);
   return JSON.parse(r.stdout);
