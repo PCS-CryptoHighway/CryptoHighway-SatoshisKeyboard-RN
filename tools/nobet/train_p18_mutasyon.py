@@ -78,7 +78,8 @@ M = [
     ('P4 süre rozeti yok', P, "{x.rozet === 'SURESI_DOLDU' ? <SkRozet", "{false ? <SkRozet"),
     ('P5 nodata dipnotu yok', P, "{x.void.nodata > 0 ? metin(", "{false ? metin("),
     ('P6 geometri pencere başı bağlar', P, "&& !pencereBasi;", ";"),
-    ('P7 geometri delik bağlar', P, "    if (n.birikimli == null) { acik = false; onceki = null; continue; }", "    if (n.birikimli == null) continue;"),
+    # P7 (ilk tur) «delik sıfırlamaz» EŞDEĞER mutanttı: dakika aralığı kuralı delikten sonra çizgiyi zaten kırar (iOS'ta da ikisi birlikte).
+    ('P7 geometri boşluk eşiği 120 sn', P, "n.dakikaMs - onceki <= 60_000", "n.dakikaMs - onceki <= 120_000"),
     ('O1 X193 kart sesli', O, "    if (!sessiz) fx.eylem('action', 'light');", "    fx.eylem('action', 'light');"),
     ('O2 X193 kabul sesli', O, "    if (!sessiz) fx.eylem('tradeOpen', 'medium');", "    fx.eylem('tradeOpen', 'medium');"),
     ('O3 ritim P18 kolu yok', O, "  if (r !== null) return r * 1000;\n", ""),

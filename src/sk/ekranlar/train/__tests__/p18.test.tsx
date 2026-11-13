@@ -210,6 +210,9 @@ describe('T1 kapı = iOS sk_p18_akis_probe (X195 dalı)', () => {
     expect(g.sifirY).toBe(32);
     expect(g.bant!.boy).toBeGreaterThan(0);
     expect(seritGeometrisi({ noktalar: [], bant: null, eksen: null, winMs: win, w: 300, h: 64 }).yol).toBe('');
+    // Pencere sınırını geçen ARDIŞIK iki dakika (60 sn): yine ayrı parça (nöbetin ardışık pencereleri bağlanmaz).
+    expect(seritGeometrisi({ noktalar: [N(14, 1), N(15, 2)], bant: null, eksen: null, winMs: win, w: 300, h: 64 }).parca).toBe(2);
+    expect(seritGeometrisi({ noktalar: [N(13, 1), N(14, 2)], bant: null, eksen: null, winMs: win, w: 300, h: 64 }).parca).toBe(1);
   });
 });
 
