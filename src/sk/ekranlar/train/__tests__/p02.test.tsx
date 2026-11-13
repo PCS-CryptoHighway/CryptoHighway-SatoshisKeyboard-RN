@@ -271,3 +271,50 @@ describe('T5 kayıt', () => {
     expect(KALIP_KARNELERI.P02).not.toBeNull();
   });
 });
+
+// ── T6 · sınır vakaları (iOS `SKP02Parcalari` guard'larının aynısı; mutasyon S2 · S5 · S10 · S11 · S12 · S21) ──
+
+describe('T6 sınır vakaları', () => {
+  const nk = (islem: number, bakiyeP1x: number, zamanMs: number | null = null) => ({ islem, bakiyeP1x, zamanMs });
+  const karne = (egri: unknown[], ek: Record<string, unknown> = {}) => ({ egri, ...ek });
+  const DUSUS = { enDerinDususYuzde: 3, dususTepeP1x: 1_020_000, dususDipP1x: 990_000, geriCikisYuzde: 3 };
+  const UC = [nk(0, 1_000_000), nk(1, 1_020_000), nk(2, 990_000)];
+
+  it('islem sırası 0…n değilse eğri yok (iOS allSatisfy offset == islem)', () => {
+    expect(S.egri(karne([nk(0, 1_000_000), nk(2, 1_010_000)]), null)).toBeNull();
+    expect(S.egri(karne([nk(1, 1_000_000), nk(0, 1_010_000)]), null)).toBeNull();
+    expect(S.egri(karne([nk(0, 1_000_000), nk(1, 1_010_000)]), null)).not.toBeNull();
+  });
+
+  it('düşüş yalnız 0 ≤ tepe ≤ dip ≤ n iken', () => {
+    expect(S.egri(karne(UC, { ...DUSUS, tepeIslem: 1, dususIslem: 2 }), null)!.dusus).not.toBeNull();
+    expect(S.egri(karne(UC, { ...DUSUS, tepeIslem: 2, dususIslem: 1 }), null)!.dusus).toBeNull();
+    expect(S.egri(karne(UC, { ...DUSUS, tepeIslem: 1, dususIslem: 3 }), null)!.dusus).toBeNull();
+    expect(S.egri(karne(UC, { ...DUSUS, tepeIslem: -1, dususIslem: 2 }), null)!.dusus).toBeNull();
+  });
+
+  it('düz ölçek (alt = üst) bir birim aşağı kaçar', () => {
+    const e = S.egri(karne([nk(0, 0), nk(1, 0)]), null)!;
+    expect([e.alt, e.ust]).toEqual([-1, 0]);
+  });
+
+  it('gün ayracı başlangıç noktasından kurulmaz (iOS 2..<n)', () => {
+    const G = 86_400_000;
+    expect(S.gunAyraclari([nk(0, 1, 10 * G), nk(1, 1, 11 * G + 1000), nk(2, 1, 11 * G + 2000)])).toEqual([]);
+    expect(S.gunAyraclari([nk(0, 1), nk(1, 1, 10 * G), nk(2, 1, 11 * G)])).toEqual([1]);
+  });
+
+  it('gün UTC günüdür, yerel gün değil', () => {
+    const G = 86_400_000;
+    const g0 = 20_000 * G;
+    // Aynı UTC gününde yerel günü değişen bir saat çifti (TZ UTC ise yok → yalnız UTC sınırı sınanır).
+    const h = Array.from({ length: 23 }, (_, i) => i).find(i => new Date(g0 + i * 3_600_000).getDate() !== new Date(g0 + (i + 1) * 3_600_000).getDate());
+    if (h !== undefined) expect(S.gunAyraclari([nk(0, 1), nk(1, 1, g0 + h * 3_600_000), nk(2, 1, g0 + (h + 1) * 3_600_000)])).toEqual([]);
+    expect(S.gunAyraclari([nk(0, 1), nk(1, 1, g0 - 1), nk(2, 1, g0)])).toEqual([1]);
+  });
+
+  it('kapananlar yalnız KAPANDI turlar (açık turun ara neti sayılmaz)', () => {
+    const t = (sira: number, durum: string, netP1x: number | null) => ({ kalip: 'sinyal-seferi', durum, netP1x, sira }) as never;
+    expect(S.kapananlar([t(1, 'KAPANDI', 5), t(2, 'ACIK', 7), t(3, 'KAPANDI', -2)])).toEqual([{ sira: 1, netP1x: 5 }, { sira: 3, netP1x: -2 }]);
+  });
+});
