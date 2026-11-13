@@ -14,7 +14,6 @@
  *   T6 kayıt satırları.
  */
 import React from 'react';
-import { spawnSync } from 'child_process';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -26,6 +25,8 @@ jest.mock('../../../fx/fx', () => ({ fx: { eylem: jest.fn(), sistem: jest.fn() }
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import i18next from 'i18next';
 import { kardesKaynak } from '../../../../../tools/jest/kardesDepo';
+// X218: her git / python3 çağrısı süre sınırlı (120 sn + SIGKILL; girdisizde stdin kapalı) — test asılı kalmaz.
+import { sinirliSpawnSync as spawnSync } from '../../../../../tools/jest/altSurec';
 import { fx } from '../../../fx/fx';
 import { fiyatDolar } from '../../../sayi/sayi';
 import * as S from '../kalip/ikili/sunum';
@@ -476,6 +477,11 @@ describe('T4 görünüm', () => {
     await sec(ag.r, 'p10-a', 'BTC');
     await sec(ag.r, 'p10-b', 'JUP');
     expect(yazi(ag.r, 'p10-sebep')).toBe(EN['sk.train.p10.offline']);
+    // Başka çiftin önizlemesi (cevap eski çift için) çizilmez: yükleniyor satırı, iki çizgi yok.
+    const eski = await kur({ onizlemeCevabi: () => ({ ...t9On('tam'), a: 'BTC', b: 'JUP' }) });
+    await sec(eski.r, 'p10-a', 'BTC');
+    await sec(eski.r, 'p10-b', 'ETH');
+    expect([say(eski.r, 'p10-iki-cizgi'), yazi(eski.r, 'p10-grafik-satiri')]).toEqual([0, EN['sk.train.p10.yukleniyor']]);
     const dolu = await kur({ onizlemeCevabi: s => ({ ...t9On('turDolu'), a: s.a, b: s.b }) });
     await sec(dolu.r, 'p10-a', 'BTC');
     await sec(dolu.r, 'p10-b', 'JUP');
@@ -640,7 +646,7 @@ describe('T6 kayıt', () => {
   it('oynatıcı kancaları (iOS SKDersOynatici :519 · :534 · :547): şerit ROUND sabiti · sefer sürerken karne · NEXT ROUND', () => {
     const s = fs.readFileSync(path.join(D, 'DersOynatici.tsx'), 'utf8');
     expect(s).toContain("ikiliTurBoyu={ders.kalip === 'ikili' ? ikiliTurBoyu(ders.sabitler) : undefined}");
-    expect(s).toContain("sefer.durum !== 'ACIK' || kapanan || (ders.kalip === 'ikili' && ikiliTahminVar(sefer.araKarne)) ? <TrainKarne");
+    expect(s).toContain("|| (ders.kalip === 'ikili' && ikiliTahminVar(sefer.araKarne)) ? <TrainKarne sefer={sefer} tur={kapanan} ders={ders} />");
     expect(s).toContain("t(ders.kalip === 'ikili' ? 'sk.train.p10.sonrakiTur' : 'sk.train.eylem.yeniSefer')");
     expect(EN['sk.train.p10.sonrakiTur']).toBe('NEXT ROUND');
   });
