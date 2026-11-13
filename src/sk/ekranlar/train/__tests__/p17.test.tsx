@@ -415,9 +415,12 @@ describe('T4 görünüm (iOS vitrin fikstürü)', () => {
     k = await kur('cevrimdisi');
     expect([say(k.r, 'p17-panel-cevrimdisi'), say(k.r, 'p17-kilit'), yazi(k.r, 'p17-fiyat')]).toEqual([1, 1, '—']);
     await act(async () => { k.r.unmount(); });
+    k = await kur('bos');
+    expect(yazi(k.r, 'p17-fiyat')).not.toBe('—');
+    await act(async () => { k.r.unmount(); });
     mockSoket.bagli = false;
     k = await kur('bos');
-    expect([say(k.r, 'p17-panel-cevrimdisi'), say(k.r, 'p17-kilit')]).toEqual([1, 1]);
+    expect([say(k.r, 'p17-panel-cevrimdisi'), say(k.r, 'p17-kilit'), yazi(k.r, 'p17-fiyat')]).toEqual([1, 1, '—']);
     await act(async () => { k.r.unmount(); });
     mockSoket.bagli = true;
     k = await kur('bekliyor', { okumaHatasi: { tur: 'ulasilamadi' } });
@@ -532,6 +535,11 @@ describe('T4 görünüm (iOS vitrin fikstürü)', () => {
   olcumlu(iosVar, 'iOS')('karne: bitti (Daily Streak, kare 5 hazır) · ara (OPEN) · az (bekleme sözü) · süre · VOID', async () => {
     let x = await karne('karne-bitti');
     expect(say(x.r, 'p17-karne-satiri')).toBe(karneBolgeleri(x.sefer).length);
+    // Kapanan turda sunucunun `sonuc.bolgeKayitlari`, görünür durum değil (iOS `SKKarne.p17Bolgeler`).
+    expect(karneBolgeleri(x.sefer)).toEqual((x.sefer.turlar[0].sonuc as { bolgeKayitlari: unknown[] }).bolgeKayitlari);
+    expect(karneBolgeleri({ turlar: [{ ...x.sefer.turlar[0], sonuc: null }] })).toEqual((x.sefer.turlar[0].gorunurDurum as { bolgeler: unknown[] }).bolgeler);
+    const kayit1 = (x.sefer.turlar[0].sonuc as { bolgeKayitlari: unknown[] }).bolgeKayitlari.slice(0, 1);
+    expect(karneBolgeleri({ turlar: [{ ...x.sefer.turlar[0], sonuc: { bolgeKayitlari: kayit1 } }] })).toEqual(kayit1);
     expect(yazi(x.r, 'p17-dogru-okuma')).toBe('3 / 5');
     expect(metin(x.r)).toContain('6 called · 5 scored · 3 right');
     await act(async () => { x.r.unmount(); });
