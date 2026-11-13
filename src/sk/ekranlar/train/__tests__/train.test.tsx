@@ -188,7 +188,7 @@ describe('kalıp kaydı', () => {
     expect(TRAIN_KALIPLARI).toHaveLength(13);
     expect(Object.keys(KALIP_KAYDI).sort()).toEqual([...TRAIN_KALIPLARI].sort());
     const iskelet = TRAIN_KALIPLARI.filter(k => KALIP_KAYDI[k] === KalipIskeleti);
-    expect(iskelet).toEqual(['rejim', 'ikili', 'sikisma', 'itki', 'kabul-ret', 'akis']);
+    expect(iskelet).toEqual(['ikili', 'sikisma', 'itki', 'kabul-ret', 'akis']);
   });
   it('oynanırlık = kayıt: gerçek görünümü olan kalıp oynanır, iskelet ve tanınmayan oynanmaz', () => {
     for (const k of TRAIN_KALIPLARI) expect([k, oynanirMi(k)]).toEqual([k, KALIP_KAYDI[k] !== KalipIskeleti]);
@@ -209,9 +209,9 @@ describe('kalıp kaydı', () => {
       act(() => { r = ReactTestRenderer.create(<TrainDersKarti kart={k} ac={ac} />); });
       return r;
     };
-    const kapali = ciz(kart({ id: 'P09', kalip: 'rejim' }));
-    expect(kapali.root.findAllByProps({ testID: 'train-basla-P09' })).toHaveLength(0);
-    const tus = kapali.root.findAllByProps({ testID: 'train-guncelle-P09' })[0];
+    const kapali = ciz(kart({ id: 'P10', kalip: 'ikili' }));
+    expect(kapali.root.findAllByProps({ testID: 'train-basla-P10' })).toHaveLength(0);
+    const tus = kapali.root.findAllByProps({ testID: 'train-guncelle-P10' })[0];
     expect(tus.props.acik).toBe(false);
     // X82: uzun söz süre satırında kalmaz (kartın dışına taşıyordu); iOS `SKDersKarti` gibi tam genişlik.
     expect(tus.props.asgariYukseklik).toBe(44);
@@ -384,17 +384,18 @@ describe('oynatıcı + P02', () => {
     expect(api.post).toHaveBeenCalledWith('/sk/train/tur/g/karar', { karar: { riskYuzde: 2 } });
   });
   it('RN X66 · oynanmayan kalıp: START kapalı «güncelle», sefer açılmaz; AÇIK seferde yedek satır, yeni sefer kapalı', async () => {
-    const detay = { ...kart({ id: 'P09', kalip: 'rejim', oyuncuDurumu: 'acik' }), nasilCalisir: ['x'], sabitler: {} };
+    // R-8: P09 artık oynanır — «oynanmayan kalıp» örneği P10 `ikili` (yazılmamış ders).
+    const detay = { ...kart({ id: 'P10', kalip: 'ikili', oyuncuDurumu: 'acik' }), nasilCalisir: ['x'], sabitler: {} };
     api.get.mockResolvedValue({ data: detay });
-    const { r } = await kur('SkTrainDers', { id: 'P09' });
+    const { r } = await kur('SkTrainDers', { id: 'P10' });
     const tus = r.root.findAllByProps({ testID: 'train-basla' })[0];
     expect(tus.props.acik).toBe(false);
     expect(tus.props.etiket).toBe(t('sk.train.kart.guncelle'));
     expect(api.post).not.toHaveBeenCalled();
     // iOS'ta açılmış sefer: görünür kalır, oyun değil yedek satır.
     api.get.mockImplementation(async (yol: string) => (yol.startsWith('/sk/train/dersler/') ? { data: { ...detay, oyuncuDurumu: 'devam' } } : { error: { status: 500 } }));
-    api.post.mockResolvedValue({ data: sefer({ dersId: 'P09', durum: 'SURESI_DOLDU', turlar: [tur({ kalip: 'rejim', durum: 'SURESI_DOLDU' })] }) });
-    const { r: r2 } = await kur('SkTrainDers', { id: 'P09' });
+    api.post.mockResolvedValue({ data: sefer({ dersId: 'P10', durum: 'SURESI_DOLDU', turlar: [tur({ kalip: 'ikili', durum: 'SURESI_DOLDU' })] }) });
+    const { r: r2 } = await kur('SkTrainDers', { id: 'P10' });
     const yeni = r2.root.findAllByProps({ testID: 'train-yeni-sefer' })[0];
     expect(yeni.props.acik).toBe(false);
     expect(yeni.props.etiket).toBe(t('sk.train.kart.guncelle'));

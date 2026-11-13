@@ -33,6 +33,7 @@ import {
 import { trainKalipMi, turBittiMi, type DersDetay, type HamNesne, type Sefer, type Tur } from './tipler';
 import { TrainDefter, TrainItilenEkran, TrainKarne, TrainSanalSatiri, TrainTurDurumu } from './bilesen';
 import { defterGosterilirMi, dersSureleri } from './defter/sunum';
+import { okumaVar } from './kalip/rejim/sunum';
 import { KalipGorunumu, type KalipBaglami } from './kalip/kayit';
 import { useAuthStore } from '../../../store/authStore';
 
@@ -317,7 +318,8 @@ export const DersOynatici: React.FC = () => {
             <>
               <TrainTurDurumu sefer={sefer} tur={tur} hata={hata} yenidenSor={okumaHatasi ? yenidenSor : undefined} sureDoldu={() => { tazele(); }} />
               {sefer.durum === 'ACIK' ? <KalipGorunumu baglam={baglam(ders, sefer)} /> : null}
-              {sefer.durum !== 'ACIK' || kapanan ? <TrainKarne sefer={sefer} tur={kapanan} ders={ders} /> : null}
+              {/* iOS `SKDersOynatici` :533 — P09 seferi sürerken karne, seferde en az bir okuma varken (`okumaVar`, sayı sunucunun). */}
+              {sefer.durum !== 'ACIK' || kapanan || (ders.kalip === 'rejim' && okumaVar(sefer.araKarne)) ? <TrainKarne sefer={sefer} tur={kapanan} ders={ders} /> : null}
               {sefer.durum !== 'ACIK' ? (
                 <SkAksiyonTusu testID="train-yeni-sefer" etiket={dersOynanirMi(ders) ? t('sk.train.eylem.yeniSefer') : guncelleSozu()} bicim="birincil" acik={dersOynanirMi(ders) && !calisiyor} basildi={seferiGetir} />
               ) : null}

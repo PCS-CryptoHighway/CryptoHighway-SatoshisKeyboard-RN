@@ -71,7 +71,7 @@ export const seferDurumSozu = (d: SeferDurumu): string => anahtarSozu(SEFER_DURU
  * START rolündeki her tuş KAPALI: sunucuda oynanamayan sefer açılmaz, 14 gün asılı kalmaz. `kalip/kayit.tsx`
  * ile eşitliğini test sayar.
  */
-export const RN_OYNANAN_KALIPLAR: ReadonlySet<string> = new Set(['tp-sl-tur', 'sinyal-seferi', 'cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye']);
+export const RN_OYNANAN_KALIPLAR: ReadonlySet<string> = new Set(['tp-sl-tur', 'sinyal-seferi', 'cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye', 'rejim']);
 export const oynanirMi = (k: string): boolean => RN_OYNANAN_KALIPLAR.has(k);
 /**
  * Ders düzeyinde (R-1): kip ailesi olan kalıpta kip de yazılmış olmalı — `tp-sl-tur` yalnız `kip.ts RN_OYNANAN_KIPLER`
