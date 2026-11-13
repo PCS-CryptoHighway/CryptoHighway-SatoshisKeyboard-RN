@@ -2,6 +2,7 @@
 # sk_train — Blok 519 (SK TRAIN kökü + liste + oynatıcı + P02) nöbeti.
 #   1. dil tablosu iOS `origin/sk` Localizable ile birebir (`dil/cikar.mjs --dogrula`)
 #      sayımlar Server ile birebir (`sozlesme/uret.mjs --dogrula`, RN X66)
+#      grafik birleştirme + son görülen iOS 578 tablosu ve kaynağıyla birebir (`grafik/ios578.mjs`, X152)
 #   2. doktrin taraması (kaynak, testler hariç):
 #      · hesap yok — kalıp/karne dosyalarında `* 100` · `/ 100` · `Math.round(` para işlemi yok
 #        (birim çevirisi yalnız `para/sanalDolar`; karne puanı yuvarlaması kökte, sayaçta)
@@ -21,6 +22,10 @@ case $? in 0) ;; 2) olculemedi=1 ;; *) kirmizi=1 ;; esac
 
 # RN X66: kalıp + ders/oyuncu/tur/sefer sayımları Server'dan üretilir, elle yazılmaz.
 node "$D/sozlesme/uret.mjs" --dogrula
+case $? in 0) ;; 2) olculemedi=1 ;; *) kirmizi=1 ;; esac
+
+# X152: Train grafiği `gecmisBirlestir` + `sonGorulen` iOS 578'e çivili (iOS tabloları RN'de koşulur + iOS kaynağı).
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$D/grafik/ios578.mjs" --ios-repo "$IOS" --ref "$IOS_REF"
 case $? in 0) ;; 2) olculemedi=1 ;; *) kirmizi=1 ;; esac
 
 KAYNAK=$(git ls-files -co --exclude-standard -- "$D/*.ts" "$D/*.tsx" | grep -v -e '/__tests__/')

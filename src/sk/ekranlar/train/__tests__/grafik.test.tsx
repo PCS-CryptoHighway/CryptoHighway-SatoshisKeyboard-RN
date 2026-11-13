@@ -1758,88 +1758,29 @@ describe('B · TrainGrafigi bileşeni', () => {
   });
 });
 
-describe('gecmisBirlestir (RN 573 · iOS 578 BIRLESTIR tablosu)', () => {
-  // iOS 578 `tools/numbers/sk_train_grafik_578_guard.py` BIRLESTIR 0–6, değerler birebir (iOS dalı sk-578-grafik henüz
-  // inmedi → `SK_IOS_REF` ile git show yerine elle; inince çiviye çevrilir).
-  const A0 = 1_699_999_200;
-  const K = 899.999;
-  const m = (
-    a: number,
-    o: number,
-    h: number,
-    l: number,
-    c: number,
-    v: number,
-  ): S.Mum => ({
-    acilis: a,
-    open: o,
-    high: h,
-    low: l,
-    close: c,
-    hacim: v,
-    kapanis: a + K,
-  });
-  const S0 = m(A0, 100, 105, 99, 101, 20);
-  const S1 = m(A0 + 900, 101, 108, 96, 104, 9); // sunucu (bayat): oluşan mum önbellek anında
-  const Y1 = m(A0 + 900, 101, 112, 94, 111, 5); // yerel: aynı mum kapanışa dek tiklerle
-  const Y2 = m(A0 + 1800, 111, 111, 111, 111, 0); // yerel: canlı tikin açtığı yeni mum
-  const B1 = m(A0 + 900, 101, 112, 94, 111, 9); // birleşik
-  const S1G = m(A0 + 900, 101, 113, 93, 110, 30); // sunucu (güncel)
-  const S2G = m(A0 + 1800, 110, 112, 109, 111.5, 2);
-  it.each([
-    [
-      '0 güncel yanıt → aynen',
-      [S0, Y1, Y2],
-      [S0, S1G, S2G],
-      40,
-      [S0, S1G, S2G],
-    ],
-    [
-      '1 bayat yanıt → yeni mum korunur, son mum birleşir',
-      [S0, Y1, Y2],
-      [S0, S1],
-      40,
-      [S0, B1, Y2],
-    ],
-    ['2 pencere', [S0, Y1, Y2], [S0, S1], 2, [B1, Y2]],
-    ['3 boş yanıt → boş (çağıran silmez)', [S0, Y1, Y2], [], 40, []],
-    ['4 yerel boş → yanıt', [], [S0, S1], 40, [S0, S1]],
-    [
-      '5 yerelde yanıtın son mumu yok → birleşme yok, ek var',
-      [S0, Y2],
-      [S0, S1],
-      40,
-      [S0, S1, Y2],
-    ],
-    ['6 yanıt yerelden ileri → aynen', [S0], [S0, S1G], 40, [S0, S1G]],
-    [
-      '7 (RN eki) yerel hacim büyükse hacim yerelin — iOS tablosunda hacim hep yanıtınki büyüktü (M52 kaçtı)',
-      [S0, { ...Y1, hacim: 12 }, Y2],
-      [S0, S1],
-      40,
-      [S0, { ...B1, hacim: 12 }, Y2],
-    ],
-  ])('%s', (_ad, yerel, yeni, n, beklenen) => {
-    expect(S.gecmisBirlestir(yerel, yeni, n)).toStrictEqual(beklenen);
-  });
-  it('sonGorulen · iOS 578 ekleri: bayat yanıtın son mumu, kapanışı geçmiş olsa da kaynak değil', () => {
-    expect(S.sonGorulen(null, [S0, S1], (A0 + 1800 + 16) * 1000)).toStrictEqual(
-      {
-        fiyat: 101,
-        zaman: (A0 + K) * 1000,
-      },
-    );
-    expect(S.sonGorulen(null, [S0, Y1], (A0 + 900 + K) * 1000)).toStrictEqual({
-      fiyat: 101,
-      zaman: (A0 + K) * 1000,
+kosulluBlok(iosVar, 'IOS')(
+  'X152 · gecmisBirlestir + sonGorulen iOS 578e çivili (SK_IOS_REF)',
+  () => {
+    // Elle kopyalı BIRLESTIR 0–7 yerine iOS'un kendi tabloları ve kaynağı (`grafik/ios578.mjs`, Train nöbetinde de koşar).
+    // iOS 578 öncesi ref'te (25d54998) tablo yok → açık kırmızı, ölçülemedi değil.
+    it('iOS tabloları RN işlevlerinde birebir, iOS kaynağında kural aynı', () => {
+      const kos = spawnSync(
+        process.execPath,
+        [
+          '--disable-warning=MODULE_TYPELESS_PACKAGE_JSON',
+          'src/sk/ekranlar/train/grafik/ios578.mjs',
+          '--ios-repo',
+          IOS.kok,
+          '--ref',
+          IOS.ref,
+        ],
+        { encoding: 'utf8' },
+      );
+      expect(kos.stdout + kos.stderr).toMatch(/🟢 train_grafik_578/);
+      expect(kos.status).toBe(0);
     });
-    // 578 sim ölçümü biçimi: gerçek son tik yanıtın son mumunun kapanışından ESKİ → yine tik (son mum aday değil).
-    const tik = { fiyat: 70.5, zaman: (A0 + 1800 - 16) * 1000 };
-    expect(S.sonGorulen(tik, [S0, S1], (A0 + 1800 + 16) * 1000)).toStrictEqual(
-      tik,
-    );
-  });
-});
+  },
+);
 
 describe('sonGorulen (X150 · KARAR 97)', () => {
   const m = (acilis: number, close: number): S.Mum => ({

@@ -1,0 +1,14 @@
+# RN X152 · train/grafik/ios578.mjs çivisi — mutasyon karnesi (2026-11-13)
+# Koşum: SK_IOS_KOK=<proje>/IOS-ayna-730b SK_IOS_REF=730bf32d python3 tools/nobet/train_grafik_578_civi_mutasyon.py
+# iOS mutantları geçici kopyada (iOS aynasına yazılmaz) · RN mutantları sunum.ts · çivi 🔴 = TUTTU
+taban YEŞİL
+I1 iOS birleşik kapanış yanıtın TUTTU
+I2 iOS son görülen yanıtın son mumunu alır TUTTU
+I3 iOS eşit anda mum TUTTU
+I4 iOS birleşik hacim yanıtın TUTTU
+I5 iOS tablosu: birleşik mumun kapanışı TUTTU
+I6 iOS tablosu: son görülen ilk beklenen TUTTU
+R1 RN birleşik kapanış yanıtın TUTTU
+R2 RN son görülen yanıtın son mumunu alır TUTTU
+R3 RN eşit anda mum TUTTU
+== 9/9 tuttu
