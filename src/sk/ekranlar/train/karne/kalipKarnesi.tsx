@@ -14,12 +14,18 @@ import type { HamNesne, Sefer } from '../tipler';
 import type { KarneDersi } from './TrainKarne';
 import { P01Karnesi } from '../kalip/tpSlTur/P01Parcalar';
 
+/**
+ * Kalıp bölümü çizim anında çözülür: kalıp dosyası `KarneSatiri` için bu dosyayı da içe alan `TrainKarne`yi okur
+ * (içe aktarım döngüsü); kayıt nesnesi kurulurken bölüm henüz tanımsız olabilir, canlı bağ çizimde doludur.
+ */
+const P01Bolumu: React.FC<KalipKarnesiProps> = p => <P01Karnesi {...p} />;
+
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
 /** iOS `SKKalipKarnesi.varMi` listesi, aynı sıra. `null` = bölüm henüz yazılmadı (kalıp dilimi doldurur). */
 export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipKarnesiProps> | null>> = {
   P17: null,
-  P01: P01Karnesi,
+  P01: P01Bolumu,
   P02: null,
   P03: null,
   P05: null,

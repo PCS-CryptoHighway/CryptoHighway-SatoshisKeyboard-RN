@@ -309,7 +309,14 @@ describe('P7 kayıt satırları', () => {
     expect(['P01', 'P05', 'P11', 'P12'].map(id => dersOynanirMi(d(id, 'tp-sl-tur')))).toEqual([true, false, false, false]);
     expect(dersOynanirMi(d('P02', 'sinyal-seferi'))).toBe(true);
     expect(dersOynanirMi({ kalip: 'cagri', sabitler: {} })).toBe(false);
-    expect(KALIP_KARNELERI.P01).toBe(S.P01Karnesi);
+    const Bolum = KALIP_KARNELERI.P01!;
+    expect(Bolum).not.toBeNull();
+    // Sunucunun karnesi yokken (n = 0) her sayı «—» (uydurma yok); bölüm P01 karnesini çizer.
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    act(() => { r = ReactTestRenderer.create(<Bolum ders={{ id: 'P01', kalip: 'tp-sl-tur', sonucCumleleri: {} }} sefer={seferOf()} karne={{ n: 0 }} />); });
+    expect(r.root.findAll(n => n.props.testID === 'p01-karne' && typeof n.type === 'string')).toHaveLength(1);
+    expect(metin(r)).toContain('Round ledger');
+    expect(metin(r)).not.toMatch(/\$\d/);
   });
 });
 
