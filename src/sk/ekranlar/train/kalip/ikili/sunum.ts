@@ -9,7 +9,7 @@
  * İstemcinin tek sayısı oyuncunun girdisi: tahmin = adım × STEP (gösterim). Saat ve dilim parametredir (React yok).
  */
 import { seciliParaDili } from '../../../../para/sanalDolar';
-import { sayiMetni } from '../../../../sayi/sayi';
+import { sayiMetni, yuzdeEki } from '../../../../sayi/sayi';
 import { cogulTf, t, tf } from '../../dil';
 import type { CumleSatiri, IkiliCanli, IkiliGorunurDurum, IkiliOnizlemeDto, IkiliOlcum, TurYeri } from '../../sozlesme/sunucu';
 import { gorunurOku, onizlemeOku } from '../../tipler/ikili';
@@ -423,10 +423,7 @@ export const kare4 = (k: unknown, simdiMs: number, timeZone?: string): Kare4 => 
 };
 
 /** iOS `SKSayi.yuzdeIsaretsiz(hane: 0)`: EN `80%` · TR `%80`. */
-export const yuzdeTam = (yuzde: number): string => {
-  const g = sayiMetni(Math.abs(yuzde), dil(), { min: 0, max: 0 });
-  return dil() === 'tr' ? `%${g}` : `${g}%`;
-};
+export const yuzdeTam = (yuzde: number): string => yuzdeEki(sayiMetni(Math.abs(yuzde), dil(), { min: 0, max: 0 }), dil());
 
 /** Kare 5 (iOS `kare5`): sayılar yalnız tur bitince (`olculen ≥ boyu`); bitmeden «—» + boş hâl satırı; süresi dolan tur rozet + sebep. */
 export const kare5 = (k: unknown): Kare5 => {
