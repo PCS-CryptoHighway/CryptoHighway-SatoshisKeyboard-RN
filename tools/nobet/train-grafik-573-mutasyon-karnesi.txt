@@ -144,3 +144,60 @@ M48 terminal: yeniden yüklenen sayfa kurulmaz TUTTU
 M49 terminal: kuruluş sayfa sayısına bağlı değil TUTTU
 == 48/49 tuttu
 ## Eşdeğer: M25 (yukarıdaki gerekçe).
+
+## Tur 5 (iOS 578 eşi birleştirme kuralı M50–M53):
+M1 mumSayisi 39 TUTTU
+M2 zaman payı 30 TUTTU
+M3 tik hacmi sıfırlanır TUTTU
+M4 yeni mum floor yerine ceil TUTTU
+M5 konum en az 1 yok TUTTU
+M6 mum fitil denetimi yok TUTTU
+M7 OFFLINE renk ters TUTTU
+M8 ay aralığı kabul TUTTU
+M9 geri çekilme tavanı 60 TUTTU
+M10 4xx kalıcı değil TUTTU
+M11 503 ulaşılamadı TUTTU
+M12 isaretY tek tur TUTTU
+M13 sayfa: kırpma yok TUTTU
+M14 sayfa: eksen genişliği düşülmez TUTTU
+M15 sayfa: bant başlangıcı x1 TUTTU
+M16 sayfa: bar önceliği yok TUTTU
+M17 sayfa: fiyat ekseni sürüklemesi açık TUTTU
+M18 sayfa: log eksen yok TUTTU
+M19 sayfa: hacim rengi ters TUTTU
+M20 sayfa: ölçek kapsamı yok TUTTU
+M21 sayfa: dikey kesir yok TUTTU
+M22 sayfa: ölçek her seferinde TUTTU
+M23 sayfa: eksen etiketi hep açık TUTTU
+M24 sayfa: işaret etiket kaçışı yok TUTTU
+M25 KATMAN_JS kirp sınırı KAÇTI
+M26 köprü: </ kaçışı yok TUTTU
+M27 çevirici: alan sınırı yok TUTTU
+M28 çevirici: sıfır fiyat kabul TUTTU
+M29 bileşen: IV yokken istek TUTTU
+M30 bileşen: tik kısılmaz TUTTU
+M31 bileşen: yeni mumda yeniden istek yok TUTTU
+M32 bileşen: perp spot tik alır TUTTU
+M33 bileşen: soluk örtü yok TUTTU
+M34 bileşen: 40 yerine sabit 50 TUTTU
+M35 bileşen: boş yanıt mumları siler TUTTU
+M36 bileşen: cizimYok satırı yok TUTTU
+M37 bileşen: ortalama rengi OFFLINE amber kalır TUTTU
+M38 bileşen: yükleme olayı hazırı siler TUTTU
+M39 bileşen: yeniden yüklenen sayfa kurulmaz TUTTU
+M40 bileşen: yanıt bayat hazırla yazılır TUTTU
+M41 bileşen: bayat yanıt canlı mumu siler TUTTU
+M42 birleştirme penceresi yok TUTTU
+M43 son görülen oluşan mumu kullanır TUTTU
+M44 son görülen hep mum (tik ezilir) TUTTU
+M45 son görülen eşit anda mum TUTTU
+M46 perp spot tiki son görülene karışır TUTTU
+M50 birleşik kapanış yanıtın TUTTU
+M51 birleşik tepe yanıtın TUTTU
+M52 birleşik hacim yanıtın KAÇTI
+M53 son mum birleşmez TUTTU
+M47 terminal: yükleme olayı hazırı siler TUTTU
+M48 terminal: yeniden yüklenen sayfa kurulmaz TUTTU
+M49 terminal: kuruluş sayfa sayısına bağlı değil TUTTU
+== 51/53 tuttu
+## M52 sonrası: BIRLESTIR tablosuna RN eki vaka 7 (yerel hacim büyük) → M52 elle yeniden: TUTTU → 52/53. Eşdeğer: M25.

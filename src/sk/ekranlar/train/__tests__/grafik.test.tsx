@@ -1731,46 +1731,67 @@ describe('B · TrainGrafigi bileşeni', () => {
   });
 });
 
-describe('gecmisBirlestir (RN 573 · bayat önbellek)', () => {
-  const m = (acilis: number, close = 1): S.Mum => ({
-    acilis,
-    open: close,
-    high: close,
-    low: close,
-    close,
-    hacim: 0,
-    kapanis: acilis + 899,
+describe('gecmisBirlestir (RN 573 · iOS 578 BIRLESTIR tablosu)', () => {
+  // iOS 578 `tools/numbers/sk_train_grafik_578_guard.py` BIRLESTIR 0–6, değerler birebir (iOS dalı sk-578-grafik henüz
+  // inmedi → `SK_IOS_REF` ile git show yerine elle; inince çiviye çevrilir).
+  const A0 = 1_699_999_200;
+  const K = 899.999;
+  const m = (
+    a: number,
+    o: number,
+    h: number,
+    l: number,
+    c: number,
+    v: number,
+  ): S.Mum => ({
+    acilis: a,
+    open: o,
+    high: h,
+    low: l,
+    close: c,
+    hacim: v,
+    kapanis: a + K,
   });
+  const S0 = m(A0, 100, 105, 99, 101, 20);
+  const S1 = m(A0 + 900, 101, 108, 96, 104, 9); // sunucu (bayat): oluşan mum önbellek anında
+  const Y1 = m(A0 + 900, 101, 112, 94, 111, 5); // yerel: aynı mum kapanışa dek tiklerle
+  const Y2 = m(A0 + 1800, 111, 111, 111, 111, 0); // yerel: canlı tikin açtığı yeni mum
+  const B1 = m(A0 + 900, 101, 112, 94, 111, 9); // birleşik
+  const S1G = m(A0 + 900, 101, 113, 93, 110, 30); // sunucu (güncel)
+  const S2G = m(A0 + 1800, 110, 112, 109, 111.5, 2);
   it.each([
     [
-      'yanıt güncel → aynen',
-      [m(0), m(900)],
-      [m(0, 2), m(900, 2)],
+      '0 güncel yanıt → aynen',
+      [S0, Y1, Y2],
+      [S0, S1G, S2G],
       40,
-      [m(0, 2), m(900, 2)],
+      [S0, S1G, S2G],
     ],
     [
-      'yanıt yerelden yeni → aynen',
-      [m(0)],
-      [m(0, 2), m(900, 2)],
+      '1 bayat yanıt → yeni mum korunur, son mum birleşir',
+      [S0, Y1, Y2],
+      [S0, S1],
       40,
-      [m(0, 2), m(900, 2)],
+      [S0, B1, Y2],
     ],
+    ['2 pencere', [S0, Y1, Y2], [S0, S1], 2, [B1, Y2]],
+    ['3 boş yanıt → boş (çağıran silmez)', [S0, Y1, Y2], [], 40, []],
+    ['4 yerel boş → yanıt', [], [S0, S1], 40, [S0, S1]],
     [
-      'bayat yanıt → canlı mum sona',
-      [m(0), m(900), m(1800, 7)],
-      [m(0, 2), m(900, 2)],
+      '5 yerelde yanıtın son mumu yok → birleşme yok, ek var',
+      [S0, Y2],
+      [S0, S1],
       40,
-      [m(0, 2), m(900, 2), m(1800, 7)],
+      [S0, S1, Y2],
     ],
+    ['6 yanıt yerelden ileri → aynen', [S0], [S0, S1G], 40, [S0, S1G]],
     [
-      'pencere n',
-      [m(0), m(900), m(1800, 7)],
-      [m(0, 2), m(900, 2)],
-      2,
-      [m(900, 2), m(1800, 7)],
+      '7 (RN eki) yerel hacim büyükse hacim yerelin — iOS tablosunda hacim hep yanıtınki büyüktü (M52 kaçtı)',
+      [S0, { ...Y1, hacim: 12 }, Y2],
+      [S0, S1],
+      40,
+      [S0, { ...B1, hacim: 12 }, Y2],
     ],
-    ['boş yanıt → boş (çağıran ayrıca karar verir)', [m(0)], [], 40, []],
   ])('%s', (_ad, yerel, yeni, n, beklenen) => {
     expect(S.gecmisBirlestir(yerel, yeni, n)).toStrictEqual(beklenen);
   });

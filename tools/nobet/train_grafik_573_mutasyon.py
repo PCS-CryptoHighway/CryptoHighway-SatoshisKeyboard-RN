@@ -55,6 +55,11 @@ M = [
  ('M44 son görülen hep mum (tik ezilir)', G+'sunum.ts', 'return tik.zaman >= g.zaman ? tik : g;', 'return g;'),
  ('M45 son görülen eşit anda mum', G+'sunum.ts', 'return tik.zaman >= g.zaman ? tik : g;', 'return tik.zaman > g.zaman ? tik : g;'),
  ('M46 perp spot tiki son görülene karışır', G+'TrainGrafigi.tsx', '      const nokta = perp\n        ? null\n        : sonGorulen(', '      const nokta = false\n        ? null\n        : sonGorulen('),
+ # iOS 578 eşi: bayat yanıtın son mumu yerelle birleşir (BIRLESTIR tablosu).
+ ('M50 birleşik kapanış yanıtın', G+'sunum.ts', '      close: y.close,', '      close: sonYeni.close,'),
+ ('M51 birleşik tepe yanıtın', G+'sunum.ts', '      high: Math.max(sonYeni.high, y.high),', '      high: sonYeni.high,'),
+ ('M52 birleşik hacim yanıtın', G+'sunum.ts', '      hacim: Math.max(sonYeni.hacim, y.hacim),', '      hacim: sonYeni.hacim,'),
+ ('M53 son mum birleşmez', G+'sunum.ts', '    if (y.acilis !== sonYeni.acilis) continue;', '    if (true) continue;'),
  # X149 terminal grafiği hazır yarışı (sınav: grafikHazir149).
  ('M47 terminal: yükleme olayı hazırı siler', T+'SkTerminalGrafigi.tsx', '        androidLayerType="hardware"', '        onLoadStart={() => setSayfa(0)}\n        androidLayerType="hardware"', T149),
  ('M48 terminal: yeniden yüklenen sayfa kurulmaz', T+'SkTerminalGrafigi.tsx', "setSayfa(n => n + 1)", "setSayfa(1)", T149),

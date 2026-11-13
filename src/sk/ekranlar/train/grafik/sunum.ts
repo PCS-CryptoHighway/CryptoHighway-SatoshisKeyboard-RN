@@ -87,12 +87,14 @@ export const sonGorulen = (
 };
 
 /**
- * Yeniden istenen geçmişi elde olanla birleştirir (RN 573; iOS'ta karşılığı yok, rapor edildi).
+ * Yeniden istenen geçmişi elde olanla birleştirir (RN 573 · iOS 578 `SKTrainGrafikSunum.gecmisBirlestir` eşi).
  * Sunucunun klines önbelleği aralığın yarısı kadar eski olabilir (Server `klines.route`: «Redis TTL = aralık/2»).
  * Canlı tik yeni aralığın mumunu açıp geçmişi yeniden isteyince bayat yanıt o mumu silerdi; sonraki tik mumu yeniden
  * açar, yine ister — önbellek düşene dek (15m'de ≤ 7,5 dk) saniyede ~4 istek ve donmuş grafik (573 emülatörü).
  * Kural: yanıtın son mumundan YENİ yerel mumlar (yalnız canlı tikten doğmuş olabilirler) sona eklenir, pencere `n`.
- * Yanıt güncelse (son açılışı yerelinkinden eski değil) yanıt aynen alınır — kapanan mum sunucunun kesin değerine oturur.
+ * Bayat yanıtın SON mumu önbellek anında oluşuyordu (iOS 578 bulgusu): aynı açılışlı yerel mumla birleşir — open
+ * yanıtın, high en büyük, low en küçük, close YERELİN, hacim en büyük, kapanış anı yanıtın; yoksa kapanan mumun kapanışı
+ * 7,5 dk'ya kadar eski fiyata geri sıçrardı. Yanıt güncelse (ek yok) aynen alınır — kapanan mum sunucunun kesin değeri.
  */
 export const gecmisBirlestir = (
   yerel: Mum[],
@@ -103,7 +105,20 @@ export const gecmisBirlestir = (
   if (!sonYeni) return yeni;
   const ek = yerel.filter(m => m.acilis > sonYeni.acilis);
   if (!ek.length) return yeni;
-  const birlesik = yeni.concat(ek);
+  const birlesik = yeni.slice();
+  for (let i = yerel.length - 1; i >= 0; i--) {
+    const y = yerel[i];
+    if (y.acilis !== sonYeni.acilis) continue;
+    birlesik[birlesik.length - 1] = {
+      ...sonYeni,
+      high: Math.max(sonYeni.high, y.high),
+      low: Math.min(sonYeni.low, y.low),
+      close: y.close,
+      hacim: Math.max(sonYeni.hacim, y.hacim),
+    };
+    break;
+  }
+  birlesik.push(...ek);
   return birlesik.length > n ? birlesik.slice(birlesik.length - n) : birlesik;
 };
 
