@@ -15,6 +15,7 @@ import type { KarneDersi } from './TrainKarne';
 import { P01Karnesi } from '../kalip/tpSlTur/P01Parcalar';
 import { P05Karnesi } from '../kalip/tpSlTur/P05Parcalar';
 import { P11Karnesi } from '../kalip/tpSlTur/P11Parcalar';
+import { P12Karnesi } from '../kalip/tpSlTur/P12Parcalar';
 import { P03Karnesi } from '../kalip/P03Parcalar';
 import { P06Karnesi } from '../kalip/zamanaYayma/IkiPlanTablosu';
 import { P07Karnesi } from '../kalip/DefterMerdiveni';
@@ -44,6 +45,7 @@ const P18Bolumu: React.FC<KalipKarnesiProps> = p => <P18Karnesi karne={p.karne} 
 const P17Bolumu: React.FC<KalipKarnesiProps> = p => <P17Karnesi {...p} />;
 const P14Bolumu: React.FC<KalipKarnesiProps> = p => <P14Karnesi {...p} />;
 const P16Bolumu: React.FC<KalipKarnesiProps> = p => <P16Karnesi {...p} />;
+const P12Bolumu: React.FC<KalipKarnesiProps> = p => <P12Karnesi {...p} />;
 
 export type KalipKarnesiProps = { ders: KarneDersi; sefer: Sefer; karne: HamNesne };
 
@@ -60,7 +62,7 @@ export const KALIP_KARNELERI: Readonly<Record<string, React.ComponentType<KalipK
   P09: P09Bolumu,
   P10: null,
   P11: P11Bolumu,
-  P12: null,
+  P12: P12Bolumu,
   P14: P14Bolumu,
   P15: null,
   P16: P16Bolumu,
