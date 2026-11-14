@@ -489,7 +489,7 @@ const YuvaKutusu: React.FC<{ yuva: Yuva; sira: number; aksan: string; r: ReturnT
       ]}
     >
       {yuva.sahip ? (
-        <EsyaIkonu imageUrl={yuva.imageUrl ?? null} boy={moderateScale(34)} />
+        <EsyaIkonu imageUrl={yuva.imageUrl ?? null} itemCode={yuva.kod} boy={moderateScale(34)} />
       ) : yuva.sahip === false ? (
         <Ikon ad="lock.fill" boy={moderateScale(12)} renk={saydam(soluk, 0.4)} />
       ) : null}

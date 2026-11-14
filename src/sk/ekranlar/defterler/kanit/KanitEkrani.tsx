@@ -260,7 +260,7 @@ const KaroGorseli: React.FC<{ karo: KanitKarosu; acik: boolean }> = ({ karo, aci
     if (acik && g.itemCode) {
       return (
         <TierCercevesi tier={g.tier} motif={cerceveMotifi(g.itemCode)}>
-          <EsyaIkonu imageUrl={g.imageUrl} boy={40 - 2 * KADEME_KENARI[g.tier]} />
+          <EsyaIkonu imageUrl={g.imageUrl} itemCode={g.itemCode} boy={40 - 2 * KADEME_KENARI[g.tier]} />
         </TierCercevesi>
       );
     }

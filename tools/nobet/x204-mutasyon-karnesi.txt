@@ -1,0 +1,13 @@
+X204 · RN eşya görseli iOS ItemIcon aynası mutasyon karnesi · 2026-11-14 · taban 4f18704d
+hedef: src/sk/esya/__tests__/yerelIkon + src/sk/lfa/__tests__/klasikKatalog (SK_IOS_KOK IOS-ayna-d2cb · SK_SUNUCU_KOK Server-x204)
+r01-uzak-once	ÖLDÜ
+r02-varsayilan-yok	ÖLDÜ
+r03-aps-eslemesi-yok	ÖLDÜ
+r04-yanlis-asset-adi	ÖLDÜ
+r05-itemcard-kodsuz	ÖLDÜ
+r06-salon-kodu-yok-sayar	ÖLDÜ
+r07-kanit-kodu-yok-sayar	ÖLDÜ
+r08-svg-bayti-farkli	ÖLDÜ
+r09-vektore-flaticon	ÖLDÜ
+r10-urun-kodunda-adres	ÖLDÜ
+öldü 10 / 10

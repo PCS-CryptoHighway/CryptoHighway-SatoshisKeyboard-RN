@@ -3,7 +3,8 @@ import { View, Text, ScrollView, Pressable, Image, ActivityIndicator } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useQueryClient } from '@tanstack/react-query';
-import { verticalScale } from '../../utils/metrics';
+import { horizontalScale, moderateScale, verticalScale } from '../../utils/metrics';
+import { YerelEsyaSvg, yerelEsyaIkonu } from '../../sk/esya/yerelIkon';
 import BackHeader from '../../components/BackHeader';
 import { useAuthStore } from '../../store/authStore';
 import {
@@ -233,7 +234,12 @@ const LfaEquipmentScreen = () => {
                     >
                       {equipped ? (
                         <>
-                          {equipped.imageUrl ? (
+                          {/* X204: iOS ItemIcon sırası — bilinen itemCode yerel SVG, sonra sunucu görseli, yoksa emoji. */}
+                          {yerelEsyaIkonu(equipped.itemCode) ? (
+                            <View testID="lfa-slot-yerel" style={{ marginBottom: verticalScale(6) }}>
+                              <YerelEsyaSvg itemCode={equipped.itemCode} boy={moderateScale(36)} />
+                            </View>
+                          ) : equipped.imageUrl ? (
                             <Image
                               source={{ uri: equipped.imageUrl }}
                               style={styles.slotImage}
@@ -317,7 +323,11 @@ const LfaEquipmentScreen = () => {
 
                 return (
                   <View key={kart.anahtar} style={styles.itemCard}>
-                    {kart.imageUrl ? (
+                    {yerelEsyaIkonu(kart.itemCode) ? (
+                      <View testID="lfa-kart-yerel" style={{ marginRight: horizontalScale(12) }}>
+                        <YerelEsyaSvg itemCode={kart.itemCode} boy={moderateScale(40)} />
+                      </View>
+                    ) : kart.imageUrl ? (
                       <Image
                         source={{ uri: kart.imageUrl }}
                         style={styles.itemImage}

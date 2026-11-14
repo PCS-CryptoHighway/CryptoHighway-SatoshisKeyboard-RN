@@ -125,7 +125,9 @@ describe('klasikKatalog — kaynak Server', () => {
     });
     expect(aps.ad).toBe('APS Master');
     expect(aps.aciklama).toBe(SEED.APS_MASTER.description);
-    expect(aps.imageUrl).toBe(SEED.APS_MASTER.imageUrl);
+    // X204: seed adresi boş dize → katalog boşu null'a çevirir (adsız satırla aynı kural); iOS/RN yerel SVG'yi itemCode'dan çizer.
+    expect(SEED.APS_MASTER.imageUrl).toBe('');
+    expect(aps.imageUrl).toBe(SEED.APS_MASTER.imageUrl || null);
     expect(adsiz.ad).toBe('ATACK_MASTER');
     expect(adsiz.aciklama).toBeNull();
     expect(adsiz.imageUrl).toBeNull();

@@ -5,20 +5,30 @@
  * Android'de yok (ölçüldü: `src/**` BUSHIDO/TEMPEST/TETSU 0 isabet). Burada
  * sunucunun verdiği `imageUrl` çizilir; adres yoksa (sahip olunmayan parça)
  * boş silüet — eksiklik GİZLENMEZ, görünür kalır.
+ * X204: `itemCode` verilir ve iOS'un yerel SVG'si taşınmışsa (`sk/esya/yerelIkon`) önce o çizilir (iOS `ItemIcon` sırası).
  */
 import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { useTema } from '../../../tema';
 import { alfa } from './temel';
+import { YerelEsyaSvg, yerelEsyaIkonu } from '../../../esya/yerelIkon';
 
-export const EsyaIkonu: React.FC<{ imageUrl?: string | null; boy: number; soluk?: boolean; testID?: string }> = ({
+export const EsyaIkonu: React.FC<{ imageUrl?: string | null; itemCode?: string | null; boy: number; soluk?: boolean; testID?: string }> = ({
   imageUrl,
+  itemCode,
   boy,
   soluk,
   testID,
 }) => {
   const r = useTema().renk;
   const kose = Math.round(boy / 6);
+  if (yerelEsyaIkonu(itemCode)) {
+    return (
+      <View testID={testID} style={[soluk && styles.soluk, { width: boy, height: boy }]}>
+        <YerelEsyaSvg itemCode={itemCode!} boy={boy} />
+      </View>
+    );
+  }
   if (!imageUrl) {
     return (
       <View

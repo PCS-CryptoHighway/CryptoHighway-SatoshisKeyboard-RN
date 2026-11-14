@@ -28,6 +28,7 @@ import { Glif } from '../sicil/Glif';
 import type { EsyaKademesi } from '../sicil/envanter';
 import type { KimlikHatti } from './kanitKozmetikleri';
 import { KADEME_CERCEVE_RENGI, KADEME_ZEMINI, KIMLIK_AKSANI, KOSE_TASI_RENGI, MOTIF_RENGI } from './kimlikRenkleri';
+import { YerelEsyaSvg, yerelEsyaIkonu } from '../../../esya/yerelIkon';
 
 /** iOS `TierFrameSize` (`dim` · `cornerRadius` · `gemSize`): small (raf) · large (envanter / drop kartı) · hero (Primal drop). */
 export const CERCEVE_BOYLARI = {
@@ -225,6 +226,8 @@ const Motif: React.FC<{ motif: KimlikHatti; m: number; my: number; d: number }> 
 
 type IkonProps = {
   imageUrl: string | null;
+  /** X204: bilinen kodda iOS'un yerel SVG'si önce (`sk/esya/yerelIkon`). */
+  itemCode?: string | null;
   boy: number;
   /** iOS `ItemIcon(gilded:)` — sol altta altın yıldız. */
   yaldizli?: boolean;
@@ -232,11 +235,13 @@ type IkonProps = {
 };
 
 /** iOS `ItemIcon` — sunucu görseli ya da nötr kutu; yaldızlıysa sol altta yıldız. */
-export const EsyaIkonu: React.FC<IkonProps> = ({ imageUrl, boy, yaldizli = false, testID }) => {
+export const EsyaIkonu: React.FC<IkonProps> = ({ imageUrl, itemCode, boy, yaldizli = false, testID }) => {
   const r = useTema().renk;
   return (
     <View testID={testID} style={{ width: boy, height: boy }}>
-      {imageUrl ? (
+      {yerelEsyaIkonu(itemCode) ? (
+        <YerelEsyaSvg itemCode={itemCode!} boy={boy} />
+      ) : imageUrl ? (
         <Image source={{ uri: imageUrl }} style={styles.gorsel} resizeMode="contain" />
       ) : (
         <View style={styles.yerTutucu}>

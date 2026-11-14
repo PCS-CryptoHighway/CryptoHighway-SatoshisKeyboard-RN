@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View, StyleSheet, Image, Pressable } from 'react-native';
+import { Text, View, StyleSheet, Pressable } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
   horizontalScale,
@@ -8,6 +8,7 @@ import {
 } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
 import { IUserItem } from '../../services/inventory/inventory.types';
+import { EsyaGorseli } from '../../sk/esya/yerelIkon';
 
 type ItemCardProps = {
   item: IUserItem;
@@ -19,10 +20,13 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onPress }) => {
 
   const content = (
     <View style={[styles.itemCard, { backgroundColor: COLORS.surface2Active }]}>
-      <Image
-        source={{ uri: item.imageUrl }}
+      {/* X204: iOS ItemIcon sırası — bilinen itemCode yerel SVG · adres · yoksa item-default (boş görsel çizilmez). */}
+      <EsyaGorseli
+        testID="item-card-gorsel"
+        itemCode={item.itemCode}
+        imageUrl={item.imageUrl}
+        boy={moderateScale(30)}
         style={styles.itemImage}
-        resizeMode="cover"
       />
       <View style={styles.itemContent}>
         <Text style={[styles.itemName, { color: theme.colors.onBackground }]}>
