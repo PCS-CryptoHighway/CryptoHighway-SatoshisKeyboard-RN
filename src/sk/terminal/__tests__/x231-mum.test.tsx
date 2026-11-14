@@ -6,7 +6,7 @@
  *  S2 seriye OHLC olduğu gibi yazılır (setData + canlı update)
  *  S3 görünür aralık (son 60) yalnız kuruluştan sonraki ilk dolu veride; dakikalık yeni veri kaydırmayı bozmaz
  *  S4 X221 eksen gizlemesi mum serisinde ölçer
- *  B1 bileşen: yükselen veri rengi, düşen kor; alan anahtarları yok
+ *  B1 bileşen: yükselen veri rengi, düşen zarar (X243); alan anahtarları yok
  *  B2 geçmiş `terminalMum` sorgusundan; yeni geçmiş yeniden KURMAZ, yalnız veri yazar
  *  B3 canlı tik yeni dakikayı açınca geçmiş bir kez yeniden istenir; aynı dakikanın tikleri istemez
  *  B4 bayat yanıt (Server klines önbelleği ≤ 30 sn) tikin açtığı dakikayı silmez (Train X148)
@@ -195,11 +195,11 @@ describe('X231 bileşen', () => {
     jest.useRealTimers();
   });
 
-  it('B1 yükselen veri rengi, düşen kor; alan anahtarları yok', () => {
+  it('B1 yükselen veri rengi, düşen zarar (X243); alan anahtarları yok', () => {
     const kur = enjekte.find(j => j.startsWith('window.skGrafik.kur('))!;
     const ayar = JSON.parse(kur.slice('window.skGrafik.kur('.length, kur.lastIndexOf(')')));
     const t = rdl();
-    expect([ayar.artis, ayar.dusus]).toStrictEqual([t.veri, t.kor]);
+    expect([ayar.artis, ayar.dusus]).toStrictEqual([t.veri, t.zarar]);
     expect(Object.keys(ayar)).not.toEqual(expect.arrayContaining(['alanUst']));
     expect(ayar).not.toHaveProperty('cizgi');
   });

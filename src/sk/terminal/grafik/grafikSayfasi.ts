@@ -4,7 +4,7 @@
  *
  * SERİ (X231 · KARAR 159): CandlestickSeries — gerçek 1 dk OHLC (`/market/klines`
  * 1m ×300, web Terminal ve prototip ile aynı; X229'un alan serisi ara adımdı).
- * Yükselen `ayar.artis` (veri), düşen `ayar.dusus` (kor); gövde, kenar, fitil
+ * Yükselen `ayar.artis` (veri), düşen `ayar.dusus` (zarar, X243); gövde, kenar, fitil
  * aynı renk. Görünür aralık (son 60 mum) yalnız kuruluştan sonraki ilk dolu
  * veride kurulur: dakikalık yeniden istek kaydırılmış grafiği zıplatmaz.
  *

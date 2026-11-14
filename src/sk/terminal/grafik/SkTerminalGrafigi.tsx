@@ -35,6 +35,7 @@ import { YuzeyDurumu, withAlpha } from '../bilesen/temel';
 import { GRAFIK_SAYFASI, GRAFIK_TABANI } from './grafikSayfasi';
 import { mumBirlestir, tikIsle, type FiyatCizgisi, type Mum } from './cizgiler';
 import { cevrimdisiSatiri, sonGorulenMum, sonIslemSatiri, SOLUK_OPAKLIK } from './cevrimdisi';
+import { SATIR_ZEMINI } from '../../ekranlar/train/grafik/sunum';
 import { useTerminalBesleme } from '../SkPazarListesi';
 
 /** Canlı tikin grafiğe iniş kadansı (M1-D §6: ≤ 4 Hz). */
@@ -82,14 +83,15 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
       yazi: r.soluk,
       izgara: withAlpha(r.vurgu, 0.06),
       arti: withAlpha(r.soluk, 0.6),
-      // ⓘ terminal.chart: yükselen mum soğuk mavi (veri), düşen kor; yeşil yok (X231 · KARAR 159).
+      // X243 · KARAR 142: yükselen veri, düşen ZARAR — Train grafiği ve iOS Terminal (`SKTrainGrafikSunum.renkler`)
+      // aynı rolü okur (plan §0.3: grafikler rol okur). Yeşil yok.
       artis: r.veri,
-      dusus: r.kor,
+      dusus: r.zarar,
       yaziTipi: yaziRolu('etiket').fontFamily,
       yaziBoyu: 10,
       yerel: skDil() === 'tr' ? 'tr-TR' : 'en-US',
     }),
-    [r.zemin, r.soluk, r.vurgu, r.veri, r.kor],
+    [r.zemin, r.soluk, r.vurgu, r.veri, r.zarar],
   );
 
   // Kuruluş: sayfa hazır, sembol/ayar değişti ya da odak döndü. Dakikalık yeniden istek grafiği YENİDEN KURMAZ.
@@ -194,8 +196,12 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
         nestedScrollEnabled
       />
       {katman !== null ? (
+        // X240 · iOS `SKGrafikCanlilikKatmani`: sol üst, zemin kapsülü — ortada TP/giriş etiketlerinin üstüne biniyordu
+        // (fiyat ölçeği ve çizgi etiketleri sağda, sol üst boş). Train grafiğinin satırıyla aynı yapı.
         <View style={styles.katman} pointerEvents="none" testID="sk-terminal-grafik-cevrimdisi">
-          <YuzeyDurumu metin={katman} />
+          <View style={[styles.kapsul, { backgroundColor: withAlpha(r.zemin, SATIR_ZEMINI) }]}>
+            <YuzeyDurumu metin={katman} />
+          </View>
         </View>
       ) : bos ? (
         <View style={styles.not} pointerEvents="none">
@@ -211,6 +217,8 @@ const styles = StyleSheet.create({
   web: { flex: 1, backgroundColor: 'transparent' },
   gizli: { opacity: 0 },
   soluk: { opacity: SOLUK_OPAKLIK },
-  katman: { position: 'absolute', left: 8, right: 8, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
+  katman: { position: 'absolute', left: 0, top: 0, padding: 8, alignItems: 'flex-start' },
+  // iOS `rdlTusIcBoslugu(.satirMetni, 8)` + dikey 4 · `Capsule()` (Train `TrainGrafigi.kapsul` ile aynı).
+  kapsul: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999 },
   not: { position: 'absolute', left: 8, bottom: 8 },
 });

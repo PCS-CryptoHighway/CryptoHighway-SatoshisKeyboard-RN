@@ -1,0 +1,9 @@
+taban: jest 0 tsc 0
+++ T1 düşen mum kor rolüne döner: öldü
+++ T2 düşen mum veri rengi (yön kaybolur): öldü
+++ T3 OFFLINE satırı ortaya döner (X240 öncesi): öldü
+++ T4 kapsül zemini düşer: öldü
+++ T5 kapsül zemini opak: öldü
+ok C1 kontrol: kapsül stil sırası: yeşil kaldı
+geri alma tabanı: jest 0
+SONUÇ: öldü 5 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
