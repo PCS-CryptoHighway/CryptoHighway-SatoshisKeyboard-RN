@@ -1,0 +1,7 @@
+taban: jest 0 tsc 0
+++ T1 tickers depoya yazar (iOS X157 hatası): öldü
+++ T2 OFFLINE'da ticker fiyatına düşer: öldü
+++ T3 gösterilen fiyat ticker'dan: öldü
+ok C1 kontrol: 24 sa yüzde yine ticker'dan (eşdeğer yazım): yeşil kaldı
+geri alma tabanı: jest 0
+SONUÇ: öldü 3 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
