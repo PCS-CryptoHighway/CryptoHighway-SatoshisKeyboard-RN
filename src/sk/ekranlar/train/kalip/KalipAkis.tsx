@@ -12,7 +12,9 @@
  * X194 / 566: geçici sonuç (`servis.yinelenirMi`) aynı pencerede 2 · 4 · 8 sn geri çekilerek en çok 4 deneme. İstek effect
  * temizliğiyle kesilmez (cevabı yazılır). X193: bu açılış SESSİZ — oynatıcı `kartSessizMi` ile basış ve kabul sesini atlar.
  * ŞERİT (X195): kart PENCERE'deyken kartın sembolünün nöbet şeridi pencereye süzülür; «This window» satırı kart yokken ve
- * PENCERE iken görünür. ÖLÇÜ (X196): BOUGHT / SOLD iki taraf 2 hane.
+ * PENCERE iken görünür. ÖLÇÜ (X196 → X224): BOUGHT / SOLD kısa adet çifti (hane çiftin büyüğünden).
+ * X224 (KARAR 158, iOS d2cb76cb): çip 2. satırı (`dX` 0 hane · çağrı açık coinde CALL / ÇAĞRI) · grafiğin üstünde RANGE UNIT · PRICE
+ * (canlı tik) · WINDOW VOL. · «This window» üç satır; kaynak Server X223 `pencere`, yalnız `pencere.W` şimdiki pencereyse.
  * ARA HÂLLER (plan §3, on üç): yükleniyor · ÇEVRİMDIŞI · seri yetersiz · nöbet kartsız · pencere sürüyor · kayıt bekleniyor ·
  * çağrı açık · kilitlendi (+ İSABET/ISKA) · SEÇİLMEDİ · VOID nodata · VOID offline · ret · sefer bitti (karne oynatıcıda).
  * HESAP YOK (KARAR 61 · 146): ölçü, okuma, isabet, deneme, bantlar sunucudan; geri sayım yalnız gösterim, tuşları yerel saat
@@ -38,7 +40,8 @@ import { KarneSatiri } from '../karne/TrainKarne';
 import { geriSayimRolu } from './tpSlTur/ortak';
 import type { KalipBaglami } from './kayit';
 import * as A from './akis/sunum';
-import { P18FarkSeridi, P18PiyasaTablosu } from './akis/P18Parcalar';
+import { P18FarkSeridi, P18PiyasaTablosu, P18Uclusu } from './akis/P18Parcalar';
+import { fiyatDeposu } from '../../../../providers/Price/fiyatDeposu';
 import * as SecimKaydi from './akis/secimKaydi';
 
 const dil = () => seciliParaDili();
@@ -61,6 +64,26 @@ export const semboller = (d: Sabitli): string[] => {
 export const izleme = (sefer: object): P18IzlemeSatiri[] | null => izlemeOku((sefer as { p18Izleme?: unknown }).p18Izleme ?? null);
 export const izlemeSatiri = (iz: readonly P18IzlemeSatiri[] | null, sembol: string | null): P18IzlemeSatiri | null =>
   !iz || !sembol ? null : iz.find(s => A.kisaSembol(s.sembol) === A.kisaSembol(sembol)) ?? null;
+
+/** X224: PRICE hücresinin canlı tiki — grafikle aynı kaynak (`fiyatDeposu`, iOS `RealTimeCenter.marketPriceUpdates`), 0,25 sn'de bir
+ * son değer (iOS `throttle(0.25, latest)`); LIVE değilse `null` («—», bayat fiyat yazılmaz). */
+export const FIYAT_TIK_MS = 250;
+export const useCanliFiyat = (sembol: string | null): number | null => {
+  const [fiyat, setFiyat] = React.useState<number | null>(() => (sembol ? fiyatDeposu.oku(sembol).fiyat : null));
+  React.useEffect(() => {
+    if (!sembol) { setFiyat(null); return undefined; }
+    setFiyat(fiyatDeposu.oku(sembol).fiyat);
+    let id: ReturnType<typeof setTimeout> | null = null;
+    let son: number | null = null;
+    const birak = fiyatDeposu.abone(sembol, a => {
+      son = a.durum === 'LIVE' && a.fiyat !== null && a.fiyat > 0 ? a.fiyat : null;
+      if (id !== null) return;
+      id = setTimeout(() => { id = null; setFiyat(son); }, FIYAT_TIK_MS);
+    });
+    return () => { birak(); if (id !== null) clearTimeout(id); };
+  }, [sembol]);
+  return fiyat;
+};
 
 export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   const renk = useRenk();
@@ -92,6 +115,10 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   const grafikSembolu = A.grafikSembolu(etkin?.sym ?? null, secili, syms[0] ?? null);
   const acmaSembolu = A.acmaSembolu(secili, syms[0] ?? null);
   const satir = izlemeSatiri(iz, grafikSembolu);
+  // X224 (KARAR 158): oluşan pencere ölçüsü yalnız şimdiki pencereninse · çağrı açık coin · canlı fiyat (grafikle aynı depo).
+  const bp = A.gecerliPencere(satir, pencere);
+  const cagriSym = etkin?.durum === 'CAGRI' ? etkin.sym : null;
+  const canliFiyat = useCanliFiyat(grafikSembolu ? A.kisaSembol(grafikSembolu) : null);
   const sayilan = (g?.kartlar ?? []).filter(k => k.durum === 'KILITLI').length;
   const okumaDustu = baglam.okumaHatasi !== null;
 
@@ -215,6 +242,7 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
               key={s} testID={`p18-sembol-${A.kisaSembol(s)}`} metin={A.kisaSembol(s)}
               secili={A.cipHali(s, etkin?.sym ?? null, secili, syms[0] ?? null) === 'secili'}
               siradaki={A.cipHali(s, etkin?.sym ?? null, secili, syms[0] ?? null) === 'siradaki' ? t('sk.train.p18.siradaki') : undefined}
+              altSatir={A.cipAltSozu(A.cipAlti(s, cagriSym, A.gecerliPencere(izlemeSatiri(iz, s), pencere)?.dX), dil())}
               sec={() => { const x = A.cipDokunusu(s); setSecili(x); if (seferAcik) SecimKaydi.yaz(sefer.id, x); }}
             />
           ))}
@@ -222,6 +250,7 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
       ) : null}
       {grafikSembolu ? (
         <>
+          <P18Uclusu kolonlar={A.uclu(satir?.atr, canliFiyat, bp?.hacim, dil())} />
           <TrainGrafigi sembol={A.kisaSembol(grafikSembolu)} aralik="1m" bantlar={fiyatBandi} dikeyler={pencereCizgisi} mumSayisi={60} />
           <P18FarkSeridi
             noktalar={noktalar}
@@ -230,8 +259,15 @@ export const KalipAkis: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
             winMs={winMs}
             durum={etkin?.durum === 'PENCERE' ? t('sk.train.p18.doluyor') : null}
           />
-          {A.buPencereGorunur(etkin ? String(etkin.durum) : null) && seferAcik && satir ? (
-            <View testID="p18-bu-pencere"><KarneSatiri etiket={t('sk.train.p18.buPencere')} deger={A.olusanSozu(satir.olusan, dil())} rol="metin" /></View>
+          {A.buPencereGorunur(etkin ? String(etkin.durum) : null) && seferAcik ? (
+            // X224 (KARAR 158 d · pilot bekleme kartı :127-133): pilot sırasıyla FİYAT · BİRİM · FARK · PAY · ALINAN / SATILAN; ölçü
+            // yalnız şimdiki pencereninse (`gecerliPencere`), yoksa her satır «—» (uydurma sayı yok).
+            <View testID="p18-bu-pencere" style={styles.dikey4}>
+              <SkYazi rol="satirMetni" renk={renk('metin')} tekSatir>{t('sk.train.p18.buPencere')}</SkYazi>
+              <View testID="p18-bu-pencere-fiyat"><KarneSatiri etiket={t('sk.train.p18.olcu.fiyat')} deger={A.fiyatBirimi(bp?.pX, dil())} rol="metin" /></View>
+              <View testID="p18-bu-pencere-fark"><KarneSatiri etiket={t('sk.train.p18.olcu.fark')} deger={bp ? A.farkPayi(bp.dX, dil()) : '—'} rol="metin" /></View>
+              <View testID="p18-bu-pencere-alinan"><KarneSatiri etiket={t('sk.train.p18.olcu.alinanSatilan')} deger={bp ? A.alinanSatilan(bp.alinan, bp.satilan, dil()) : '—'} rol="metin" /></View>
+            </View>
           ) : null}
         </>
       ) : null}
@@ -344,6 +380,7 @@ const SonKart: React.FC<{ s: NonNullable<A.Gorunur['son']>; ders: KalipBaglami['
 };
 
 const styles = StyleSheet.create({
+  dikey4: { gap: 4 },
   dikey6: { gap: 6 },
   dikey8: { gap: 8 },
   dikey12: { gap: 12 },

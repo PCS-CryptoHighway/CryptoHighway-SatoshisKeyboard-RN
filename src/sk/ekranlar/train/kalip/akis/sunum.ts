@@ -5,16 +5,19 @@
  * iOS ikizi X195 dalı (`sk-x195` 046485ac; X195 + X196 burada BAŞTAN doğru): kart PENCERE'deyken CUM. DELTA şeridi kartın
  * sembolünün nöbet şeridinden [W, W + WIN_MS) süzülür, kapanışta kartın kendi `seri`sine sıçramasız geçilir; «This window»
  * satırı kart yokken ve PENCERE iken görünür (`seritNoktalari` · `buPencereGorunur`) · BOUGHT / SOLD iki taraf sabit 2 hane
- * (`olcuSatirlari`). X193: kendiliğinden kart sessiz (`kartSessizMi`, oynatıcı okur). X194: geçici sonuç (iOS
+ * (`olcuSatirlari`; X224 → kısa adet çifti). X224 (KARAR 158, iOS d2cb76cb): çip 2. satırı `cipAlti` · «This window» üç satır
+ * (`fiyatBirimi` · `farkPayi` · `alinanSatilan`, kaynak `pencere` yalnız şimdiki pencereninse `gecerliPencere`) · üç hücre `uclu`. X193: kendiliğinden kart sessiz (`kartSessizMi`, oynatıcı okur). X194: geçici sonuç (iOS
  * `SKTrainHatasi.yinelenir`) aynı pencerede 2 · 4 · 8 sn geri çekilerek en çok 4 deneme (`kartGeriCekilme`).
  *
  * HESAP YOK (KARAR 61 · KARAR 146): okuma, dX, pX, alınan/satılan, ATR, isabet, deneme, bantlar, W sunucunun. İstemci pencere
  * başını yalnız «bu pencereye kart açıldı mı» sorusu için kendi saatinden bölüştürür. Tek birim çevirisi oran 0–1 → %
  * (`defter/sunum.oranYuzdesi`, hesap taramasının adlı istisnası).
  */
-import type { AkisDefterSatiri, AkisEtkinKart, AkisGorunurDurum, AkisHukmu, AkisKesik, AkisOlcu, AkisOnizlemeDto, AkisSeritNoktasi, AkisTurKarnesi } from '../../sozlesme/sunucu';
+import type {
+  AkisDefterSatiri, AkisEtkinKart, AkisGorunurDurum, AkisHukmu, AkisKesik, AkisOlcu, AkisOlusanPenceresi, AkisOnizlemeDto, AkisSeritNoktasi, AkisTurKarnesi,
+} from '../../sozlesme/sunucu';
 import { oranYuzdesi } from '../../defter/sunum';
-import { oranMetni, sayiMetni, yuzdeEki, type SayiDili } from '../../../../sayi/sayi';
+import { farkDolar, fiyatDolar, kisaAdet, kisaAdetCifti, oranMetni, sayiMetni, yuzdeEki, type SayiDili } from '../../../../sayi/sayi';
 import { buyukHarf } from '../../../../harf/harf';
 import { cogulTf, t, tf } from '../../dil';
 
@@ -157,11 +160,8 @@ export const voidDipnotu = (n: string | null | undefined): string =>
 export const bantSozu = (pFlat: number | null, dFlat: number | null, dil: SayiDili): string | null =>
   pFlat === null || dFlat === null ? null
     : tf('sk.train.p18.bant', sayiMetni(pFlat, dil, { min: 0, max: 2 }), sayiMetni(oranYuzdesi(dFlat), dil, { min: 0, max: 1 }));
-/** Nöbetin oluşan dakikasındaki birikimli fark; yoksa (delik / bütçe kapalı) «—». */
-export const olusanSozu = (n: SeritNoktasi | null | undefined, dil: SayiDili): string => {
-  const v = n?.birikimli;
-  return v == null ? TIRE : `${v > 0 ? '+' : ''}${sayiMetni(v, dil, { min: 0, max: 2 })}`;
-};
+// X224: `olusanSozu` (oluşan dakikanın ham birikimli farkı, değişken hane) KALKTI — pilot ham birikimli sayı yazmaz; «This window»
+// pencere ölçüsünün üç satırıdır (iOS d2cb76cb `olusanSozu`/`olusanMetni` kaldırdı).
 /** X211 (iOS 0bcd01ce · pilot P18-T095 `pcS(dX*100,0)`): DELTA · SHARE SABİT 0 hane — «−13%» ile «−10.6%» yan yana gelmez. */
 export const FARK_HANESI = 0;
 /** Fark payı (`dX`, 0…1 kesir) yüzde, işaretli, sabit `FARK_HANESI`: 0.106 → EN `+11%` · TR `+%11`; sıfıra yuvarlanan işaretsiz. */
@@ -190,11 +190,47 @@ export const secimKaydiSilinir = (kayit: string | null | undefined, seferId: str
   return k === null || (!seferAcik && k.sefer === seferId);
 };
 
-/** Kilit sonrası ölçü satırları (sunucunun `ol`u). X196: BOUGHT / SOLD iki taraf sabit 2 hane · X211 fark 0 hane. */
+// ── X224 (KARAR 158 · iOS d2cb76cb · pilot P18-T095 kare 2 `:115-134` · `:811`): oluşan pencerenin canlı ölçüsü (Server X223 `pencere`). ──
+
+/** Pencere ölçüsü bu pencerenin mi: sunucunun `pencere.W`si istemcinin bölüştürdüğü şimdiki pencere başına eşit (saat kurulmamışsa
+ * ya da pencere döndüyse eski ölçü «—»; pilot `liveWin` yalnız şimdiki pencere). */
+export const pencereGecerli = (W: number | null | undefined, simdiW: number): boolean => W != null && simdiW > 0 && W === simdiW;
+/** Sembolün oluşan pencere ölçüsü, yalnız şimdiki pencereninse; yoksa `null` («—»). */
+export const gecerliPencere = (satir: { pencere?: AkisOlusanPenceresi | null } | null | undefined, simdiW: number): AkisOlusanPenceresi | null => {
+  const p = satir?.pencere ?? null;
+  return p && pencereGecerli(p.W, simdiW) ? p : null;
+};
+/** FİYAT · BİRİM (`pX`, ATR birimi): işaretli sabit 2 hane (pilot `sgn(pX,2)`; kilit ölçü kartıyla aynı kural); yoksa «—». */
+export const fiyatBirimi = (pX: number | null | undefined, dil: SayiDili): string =>
+  sonlu(pX) ? `${pX > 0 ? '+' : ''}${iki(pX, dil)}` : TIRE;
+/** ALINAN / SATILAN (KARAR 158 a): adet kısa biçimi, hane çiftin büyüğünden (`kisaAdetCifti`) — kilit kartı ve «This window» aynı kural. */
+export const alinanSatilan = (a: number, s: number, dil: SayiDili): string => {
+  const [x, y] = kisaAdetCifti(a, s, dil);
+  return `${x} / ${y}`;
+};
+/** Çipin 2. satırı (pilot `:811`): çağrısı açık coinde CALL, yoksa oluşan pencerenin `dX`i, o da yoksa yok. */
+export type CipAlti = { tur: 'cagri' } | { tur: 'fark'; dX: number } | { tur: 'yok' };
+export const cipAlti = (sembol: string, cagriSym: string | null | undefined, dX: number | null | undefined): CipAlti => {
+  if (cagriSym != null && cagriSym === sembol) return { tur: 'cagri' };
+  return dX == null ? { tur: 'yok' } : { tur: 'fark', dX };
+};
+/** Çipin 2. satır sözü: CALL / ÇAĞRI (`sk.train.p18.cagri.kisa`) · `farkPayi(dX)` 0 hane · «—». */
+export const cipAltSozu = (c: CipAlti, dil: SayiDili): string =>
+  c.tur === 'cagri' ? t('sk.train.p18.cagri.kisa') : c.tur === 'fark' ? farkPayi(c.dX, dil) : TIRE;
+/** Grafiğin üstündeki üç hücre (pilot `:118-124`, KARAR 158 b; P16 üçlüsünün rolü): RANGE UNIT (`atr`, canlı fiyatın hanesiyle) ·
+ * PRICE (canlı tik) · WINDOW VOL. (`pencere.hacim` kısa adet); değer yoksa `null` («—»). */
+export const uclu = (atr: number | null | undefined, fiyat: number | null | undefined, hacim: number | null | undefined, dil: SayiDili):
+  { etiket: string; deger: string | null; rol: Rol }[] => [
+  { etiket: t('sk.train.p16.aralikBirim'), deger: sonlu(atr) ? farkDolar(atr, sonlu(fiyat) ? fiyat : null, dil) : null, rol: 'veri' },
+  { etiket: t('sk.train.p15.fiyat'), deger: sonlu(fiyat) && fiyat > 0 ? fiyatDolar(fiyat, dil) : null, rol: 'metin' },
+  { etiket: t('sk.train.p18.pencereHacmi'), deger: sonlu(hacim) ? kisaAdet(hacim, dil) : null, rol: 'veri' },
+];
+
+/** Kilit sonrası ölçü satırları (sunucunun `ol`u). X211 fark 0 hane · X224 FİYAT · BİRİM `fiyatBirimi` · ALINAN / SATILAN `alinanSatilan`. */
 export const olcuSatirlari = (o: AkisOlcu, dil: SayiDili): { fiyat: string; fark: string; alinanSatilan: string; atr: string } => ({
-  fiyat: `${o.pX > 0 ? '+' : ''}${iki(o.pX, dil)}`,
+  fiyat: fiyatBirimi(o.pX, dil),
   fark: farkPayi(o.dX, dil),
-  alinanSatilan: `${iki(o.alinan, dil)} / ${iki(o.satilan, dil)}`,
+  alinanSatilan: alinanSatilan(o.alinan, o.satilan, dil),
   atr: sonlu(o.atr) ? `$${iki(o.atr, dil)}` : TIRE,
 });
 /** Başlık sayacı «n WINDOWS · 3 COINS» (çoğul). */

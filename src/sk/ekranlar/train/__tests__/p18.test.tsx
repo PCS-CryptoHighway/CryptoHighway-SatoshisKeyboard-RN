@@ -1,6 +1,7 @@
 /**
  * R-18 · P18 `akis` (TRAIN-ESLIK dalga 2, yayın kapısındaki ders) — iOS `SKKalipAkis` + `SKP18Parcalari` + `SKP18Karnesi` +
- * `SKP18PiyasaTablosu` ikizine (iOS `sk` dd9a09f9; ref `SK_IOS_X195_REF` ile ezilebilir) ve Server'a çivili.
+ * `SKP18PiyasaTablosu` ikizine (iOS `sk` d2cb76cb = X224; ref `SK_IOS_X195_REF` ile ezilebilir) ve Server'a çivili.
+ *   X224 (KARAR 158): kısa adet + çift · pencereGecerli · fiyatBirimi · cipAlti · üç hücre · «This window» üç satır · çip 2. satırı.
  *   T1 kapı = iOS probe'u `sk_p18_akis_probe.swift` (ritim · pencere başı · kendiliğinden kart kapısı · idem kapsamı · şerit ekseni ·
  *      X194 geri çekilme 2·4·8 · X195 şerit süzgeci + «This window») elle aktarıldı; P18-SAF, probe, parçalar, kalıp, karne, tablo,
  *      iki fikstür sha ile çivili. X194: RN `yinelenirMi` kümesi = iOS `SKTrainHatasi.yinelenir` − `istemde` (RN'de iptal hata üretmez).
@@ -34,7 +35,9 @@ import i18next from 'i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 import * as A from '../kalip/akis/sunum';
-import { KalipAkis } from '../kalip/KalipAkis';
+import { FIYAT_TIK_MS, KalipAkis } from '../kalip/KalipAkis';
+import { kisaAdet, kisaAdetCifti } from '../../../sayi/sayi';
+import { fiyatDeposu } from '../../../../providers/Price/fiyatDeposu';
 import { P18FarkSeridi, P18Karnesi, seritGeometrisi } from '../kalip/akis/P18Parcalar';
 import { KALIP_KAYDI, KalipIskeleti, type KalipBaglami } from '../kalip/kayit';
 import { dersOynanirMi, oynanirMi } from '../bicim';
@@ -47,8 +50,8 @@ import { dersCoz, seferCoz, type HamNesne, type Sefer } from '../tipler';
 const D = path.resolve(__dirname, '..');
 const IOS = kardesKaynak('IOS');
 const SERVER = kardesKaynak('Server');
-/** iOS ikizi indi: varsayılan ref = iOS `sk`ya inen sha dd9a09f9 (7ab19c90'ın yeniden tabanlanmış kopyası; okunan 10 dosya bayt bayt aynı). */
-const X195 = { kok: IOS.kok, ref: process.env.SK_IOS_X195_REF ?? 'dd9a09f9' }; // sk-x195 X195 + X196 (046485ac) · X200 (407f9ae8) · sk-x211 X211 (0bcd01ce) + X210 (4a783bda)
+/** iOS ikizi: varsayılan ref = iOS X224 d2cb76cb (KARAR 158; önceki dd9a09f9 = X195 + X196 + X200 + X211 + X210 inişi). */
+const X195 = { kok: IOS.kok, ref: process.env.SK_IOS_X195_REF ?? 'd2cb76cb' }; // sk-x195 X195 + X196 (046485ac) · X200 (407f9ae8) · sk-x211 X211 (0bcd01ce) + X210 (4a783bda)
 const git = (k: { kok: string; ref: string }, yol: string): string | null => {
   const r = spawnSync('git', ['-C', k.kok, 'show', `${k.ref}:${yol}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   return r.status === 0 ? r.stdout : null;
@@ -78,7 +81,7 @@ describe('T1 kapı = iOS sk_p18_akis_probe (X195 dalı)', () => {
       t9probe: sha12(git(X195, 'tools/numbers/sk_p18_t9_probe.swift')!),
       t9: sha12(git(X195, 'tools/numbers/sk_p18_t9_fikstur.json')!),
       vitrin: sha12(git(X195, 'tools/numbers/sk_p18_vitrin_fikstur.json')!),
-    }).toEqual({ saf: 'f5d4eaecd613', parca: '9ed0fb76e395', kalip: 'c45c7aa4bc5e', karne: 'af0811560178', tablo: '3416d4e396da', probe: '36ad5b0c2785', t9probe: '5ea5748a1c55', t9: '0cf79e6d9688', vitrin: 'fabbceb0b78e' });
+    }).toEqual({ saf: '63de23efe148', parca: 'af86610c56c5', kalip: 'a6c713e9c26a', karne: 'af0811560178', tablo: '3416d4e396da', probe: '0b3044aff377', t9probe: 'cb1d8fa73c98', t9: '99172234601f', vitrin: 'ccf780592481' });
   });
 
   const win = 900_000;
@@ -224,15 +227,21 @@ const t9 = () => JSON.parse(git(X195, 'tools/numbers/sk_p18_t9_fikstur.json')!) 
 const vaka = (k: string, ad: string) => t9()[k].find(x => x.ad === ad)!.yanit;
 
 describe('T2 sunum = iOS sk_p18_t9_probe fikstürü', () => {
-  olcumlu(iosVar, 'iOS X195')('okuyucular t9 vakalarını çözer; X196 BOUGHT / SOLD iki taraf 2 hane EN + TR; ölçü satırları', () => {
+  olcumlu(iosVar, 'iOS X195')('okuyucular t9 vakalarını çözer; X224 BOUGHT / SOLD kısa adet çifti EN + TR; ölçü satırları', () => {
     for (const ad of ['bos', 'cagri', 'kayit', 'pencere']) expect([ad, gorunurOku(vaka('gorunurDurum', ad)) !== null]).toEqual([ad, true]);
     for (const ad of ['ara', 'bitti']) expect([ad, karneOku(vaka('karne', ad)) !== null]).toEqual([ad, true]);
     expect([izlemeOku(vaka('izleme', 'dolu'))?.length, izlemeOku(vaka('izleme', 'bos'))?.length]).toEqual([2, 0]);
+    // X223 · X224 ayna (iOS t9 probe): pencere dolu birebir · null → null.
+    const iz = izlemeOku(vaka('izleme', 'dolu'))!;
+    expect(iz[0].pencere).toEqual({ W: 1762470000000, dX: 0.1464, pX: 0.16, alinan: 25.61, satilan: 19.07, hacim: 44.68 });
+    expect(iz[1].pencere).toBeNull();
     const g = gorunurOku(vaka('gorunurDurum', 'cagri'))!;
     const en = A.olcuSatirlari(g.son!.ol, 'en');
-    expect(en.alinanSatilan).toBe('812.50 / 331.25');
-    expect(A.olcuSatirlari(g.son!.ol, 'tr').alinanSatilan).toBe('812,50 / 331,25');
-    expect(A.olcuSatirlari({ ...g.son!.ol, alinan: 520.4, satilan: 351.3 }, 'en').alinanSatilan).toBe('520.40 / 351.30');
+    // X224 (KARAR 158 a): kilit kartı da kısa adet çifti — 100–999 0 hane, aşağı yuvarlama (iOS `412.80 / 310.10` → `412 / 310`).
+    expect(en.alinanSatilan).toBe('812 / 331');
+    expect(A.olcuSatirlari(g.son!.ol, 'tr').alinanSatilan).toBe('812 / 331');
+    expect(A.olcuSatirlari({ ...g.son!.ol, alinan: 520.4, satilan: 351.3 }, 'en').alinanSatilan).toBe('520 / 351');
+    expect(A.olcuSatirlari({ ...g.son!.ol, alinan: 412.8, satilan: 310.1 }, 'en').alinanSatilan).toBe('412 / 310');
     expect(en.fark).toBe('+42%');
     expect(A.olcuSatirlari({ ...g.son!.ol, dX: -0.194 }, 'tr').fark).toBe('-%19');
     expect(en.atr).toBe('$412.75');
@@ -256,7 +265,7 @@ describe('T2 sunum = iOS sk_p18_t9_probe fikstürü', () => {
     expect(kararOku(A.secGovdesi('H'))).not.toBeNull();
     expect(A.OKUMALAR.map(A.okumaAnahtari)).toEqual(['sk.train.p18.okuma.H', 'sk.train.p18.okuma.A', 'sk.train.p18.okuma.D', 'sk.train.p18.okuma.B']);
     expect([A.okumaAdi('·yeni·'), A.kisaSembol('BTCUSDT'), A.kisaSembol('ethusdt')]).toEqual(['—', 'BTC', 'ETH']);
-    expect([A.olusanSozu({ dakikaMs: 1, birikimli: 35.5 }, 'en'), A.olusanSozu({ dakikaMs: 1, birikimli: -12.25 }, 'tr'), A.olusanSozu(null, 'en')]).toEqual(['+35.5', '-12,25', '—']);
+    expect((A as Record<string, unknown>).olusanSozu).toBeUndefined(); // X224: ham birikimli söz kalktı (pilot yazmaz)
     expect(A.bantSozu(0.3, 0.1, 'en')).toBe('Bands: flat < 0.3 units · no push < 10%');
     expect(A.bantSozu(null, 0.1, 'en')).toBeNull();
     dilde('tr');
@@ -315,6 +324,16 @@ const kur = async (hal: string, o: { simdi?: number; okumaHatasi?: TrainHatasi |
 const metin = (r: ReactTestRenderer.ReactTestRenderer) => JSON.stringify(r.toJSON());
 const say = (r: ReactTestRenderer.ReactTestRenderer, id: string) => r.root.findAll(n => n.props.testID === id && typeof n.type === 'string').length;
 const serit = (r: ReactTestRenderer.ReactTestRenderer) => r.root.findByType(P18FarkSeridi).props as { noktalar: Array<{ dakikaMs: number; birikimli: number | null }>; durum: string | null; eksen: [number, number] | null };
+const yazilar = (n: ReactTestRenderer.ReactTestInstance): string[] =>
+  n.findAll(x => (x.type as unknown) === 'Text').map(x => (x.children as unknown[]).filter(c => typeof c === 'string').join(''));
+const satirDegerleri = (r: ReactTestRenderer.ReactTestRenderer) =>
+  ['p18-bu-pencere-fiyat', 'p18-bu-pencere-fark', 'p18-bu-pencere-alinan'].map(id => [id, ...yazilar(r.root.find(n => n.props.testID === id && typeof n.type === 'string'))]);
+const hucreler = (r: ReactTestRenderer.ReactTestRenderer) => {
+  const u = r.root.find(n => n.props.testID === 'p18-uclu' && typeof n.type === 'string');
+  const y = yazilar(u);
+  return [0, 2, 4].map(i => [y[i], y[i + 1]]);
+};
+const cipAltlari = (r: ReactTestRenderer.ReactTestRenderer) => Object.fromEntries(['BTC', 'ETH', 'SOL'].map(c => [c, yazilar(r.root.find(n => n.props.testID === `p18-sembol-${c}-alt` && typeof n.type === 'string')).join('')]));
 const ilerle = async (ms: number) => { await act(async () => { jest.advanceTimersByTime(ms); await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); }); };
 
 describe('T4 görünüm (iOS vitrin fikstürü)', () => {
@@ -330,7 +349,16 @@ describe('T4 görünüm (iOS vitrin fikstürü)', () => {
     expect(s.durum).toBe(EN['sk.train.p18.doluyor']);
     expect(s.eksen).toEqual([v.T0, v.T0 + 840_000]);
     expect(say(r, 'p18-bu-pencere')).toBe(1);
-    expect(metin(r)).toContain('-26.91');
+    // X224 (KARAR 158 d): «This window» pilot sırasıyla üç satır — FİYAT · BİRİM · FARK · PAY · ALINAN / SATILAN (iOS kare `-0,64 · -%2 · 37,23 / 39,07`).
+    expect(satirDegerleri(r)).toEqual([['p18-bu-pencere-fiyat', EN['sk.train.p18.olcu.fiyat'], '-0.64'], ['p18-bu-pencere-fark', EN['sk.train.p18.olcu.fark'], '-2%'], ['p18-bu-pencere-alinan', EN['sk.train.p18.olcu.alinanSatilan'], '37.23 / 39.07']]);
+    expect(metin(r)).not.toContain('-26.91');
+    const sira = r.root.find(n => n.props.testID === 'p18-bu-pencere' && typeof n.type === 'string')
+      .findAll(n => typeof n.type === 'string' && String(n.props.testID ?? '').startsWith('p18-bu-pencere-')).map(n => n.props.testID);
+    expect(sira).toEqual(['p18-bu-pencere-fiyat', 'p18-bu-pencere-fark', 'p18-bu-pencere-alinan']); // pilot sırası
+    // X224 (KARAR 158 b): üç hücre RANGE UNIT · PRICE (tik yok → «—») · WINDOW VOL.
+    expect(hucreler(r)).toEqual([[EN['sk.train.p16.aralikBirim'], '$177.31'], [EN['sk.train.p15.fiyat'], '—'], [EN['sk.train.p18.pencereHacmi'], '76.30']]);
+    // X224 (KARAR 158 c): çip 2. satırı her coinin dX'i 0 hane (iOS kare `-%2 · +%14 · -%3`).
+    expect(cipAltlari(r)).toEqual({ BTC: '-2%', ETH: '+14%', SOL: '-3%' });
     expect(say(r, 'p18-kart-PENCERE')).toBe(1);
     expect((mockGrafik.p.at(-1) as { sembol: string; aralik: string }).sembol).toBe('BTC');
     expect(turAc).toEqual([]);
@@ -358,7 +386,7 @@ describe('T4 görünüm (iOS vitrin fikstürü)', () => {
     expect(k.turAc).toEqual([{ islem: 'kart', sym: 'BTCUSDT' }]);
     await ilerle(10_000);
     expect(k.turAc).toHaveLength(1); // kabul: aynı pencere yeniden denenmez
-    expect(metin(k.r)).toContain('520.40 / 351.30');
+    expect(metin(k.r)).toContain('520 / 351'); // X224: kilit kartı kısa adet çifti (X196 «iki taraf aynı hane» korunur)
     expect(say(k.r, 'p18-son')).toBe(1);
     expect(say(k.r, 'p18-defter')).toBe(1);
     expect(say(k.r, 'p18-void-dipnot')).toBeGreaterThan(0);
@@ -458,7 +486,7 @@ describe('T4 görünüm (iOS vitrin fikstürü)', () => {
     await act(async () => { k.r.unmount(); });
     dilde('tr');
     k = await kur('kilitli', { simdi: v.T0 + 60_000, tr: true, turAc: async () => ({ tur: 'kartAcik' }) });
-    expect(metin(k.r)).toContain('520,40 / 351,30');
+    expect(metin(k.r)).toContain('520 / 351'); // X224 kısa adet çifti (TR 100–999 harfsiz)
     expect(metin(k.r)).toContain(TR['sk.train.p18.olcu.alinanSatilan']);
     await act(async () => { k.r.unmount(); });
   });
@@ -498,6 +526,88 @@ describe('T4 görünüm (iOS vitrin fikstürü)', () => {
     await act(async () => { r = ReactTestRenderer.create(<P18Karnesi karne={{ tur: 1 }} seferAcik />); });
     expect(say(r, 'p18-karne-bozuk')).toBe(1);
     await act(async () => { r.unmount(); });
+  });
+});
+
+// ── T7 · X224 (KARAR 158 · iOS d2cb76cb `sk_p18_akis_probe` D2 vektörleri) ─────────
+
+describe('T7 X224 pencere ölçüsü (KARAR 158)', () => {
+  const nb = ' ';
+  it('kisaAdet: ≥1e12 T/Tn 2 · ≥1e9 B/Mr 2 · ≥1e6 M/Mn 2 · ≥1e3 K/B 1 · 100–999 0 · <100 2; aşağı; TR harften önce U+00A0', () => {
+    const v: Array<[number, string, string]> = [
+      [44.68, '44.68', '44,68'], [99.999, '99.99', '99,99'], [412.9, '412', '412'], [999.99, '999', '999'],
+      [51_234.56, '51.2K', `51,2${nb}B`], [1_250, '1.2K', `1,2${nb}B`], [999_999, '999.9K', `999,9${nb}B`],
+      [3_456_789, '3.45M', `3,45${nb}Mn`], [1.2e9, '1.20B', `1,20${nb}Mr`], [2.5e12, '2.50T', `2,50${nb}Tn`], [0, '0.00', '0,00'],
+      // ikilik payı (iOS `+ 1e-9`): 0.29 × 100 = 28.999…, 1.15 × 100 = 114.999… — pay olmadan aşağı yuvarlama bir hane çalar
+      [0.29, '0.29', '0,29'], [1.15, '1.15', '1,15'],
+    ];
+    for (const [n, en, tr] of v) expect([n, kisaAdet(n, 'en'), kisaAdet(n, 'tr')]).toEqual([n, en, tr]);
+    expect([kisaAdet(NaN, 'en'), kisaAdet(Infinity, 'tr'), kisaAdetCifti(1, Infinity, 'en')]).toEqual(['—', '—', ['—', '—']]);
+    expect(kisaAdet(-51_234.56, 'en')).toBe('-51.2K');
+  });
+  it('kisaAdetCifti: hane ve harf çiftin BÜYÜĞÜNDEN (aynı roldeki iki sayı aynı hanede)', () => {
+    const v: Array<[number, number, string, string]> = [
+      [25.61, 19.07, '25.61 / 19.07', '25,61 / 19,07'], [412.9, 99.1, '412 / 99', '412 / 99'],
+      [51_234.56, 48_000.12, '51.2K / 48.0K', `51,2${nb}B / 48,0${nb}B`], [1_500, 800, '1.5K / 0.8K', `1,5${nb}B / 0,8${nb}B`],
+      [0, 0, '0.00 / 0.00', '0,00 / 0,00'],
+    ];
+    for (const [a, b, en, tr] of v) expect([a, b, A.alinanSatilan(a, b, 'en'), A.alinanSatilan(a, b, 'tr')]).toEqual([a, b, en, tr]);
+  });
+  it('pencereGecerli yalnız şimdiki pencere · fiyatBirimi sabit 2 hane · cipAlti (çağrı coini CALL)', () => {
+    const W = 1_762_470_000_000;
+    expect([A.pencereGecerli(W, W), A.pencereGecerli(W - 900_000, W), A.pencereGecerli(null, W), A.pencereGecerli(W, 0)]).toEqual([true, false, false, false]);
+    const p = { W, dX: 0.1, pX: 0.2, alinan: 1, satilan: 2, hacim: 3 };
+    expect([A.gecerliPencere({ pencere: p }, W), A.gecerliPencere({ pencere: p }, W + 900_000), A.gecerliPencere({ pencere: null }, W), A.gecerliPencere(null, W)]).toEqual([p, null, null, null]);
+    for (const [px, en, tr] of [[0.16, '+0.16', '+0,16'], [-0.5, '-0.50', '-0,50'], [0, '0.00', '0,00'], [null, '—', '—']] as const)
+      expect([px, A.fiyatBirimi(px, 'en'), A.fiyatBirimi(px, 'tr')]).toEqual([px, en, tr]);
+    expect(A.cipAlti('BTCUSDT', 'BTCUSDT', 0.15)).toEqual({ tur: 'cagri' });
+    expect(A.cipAlti('ETHUSDT', 'BTCUSDT', 0.21)).toEqual({ tur: 'fark', dX: 0.21 });
+    expect(A.cipAlti('SOLUSDT', null, null)).toEqual({ tur: 'yok' });
+    expect([A.cipAltSozu({ tur: 'cagri' }, 'en'), A.cipAltSozu({ tur: 'fark', dX: 0.106 }, 'en'), A.cipAltSozu({ tur: 'fark', dX: 0.106 }, 'tr'), A.cipAltSozu({ tur: 'yok' }, 'en')])
+      .toEqual(['CALL', '+11%', '+%11', '—']);
+    expect([EN['sk.train.p18.cagri.kisa'], TR['sk.train.p18.cagri.kisa'], EN['sk.train.p18.pencereHacmi'], TR['sk.train.p18.pencereHacmi']]).toEqual(['CALL', 'ÇAĞRI', 'WINDOW VOL.', 'PENCERE HACMİ']);
+  });
+  it('üç hücre: RANGE UNIT canlı fiyatın hanesiyle · PRICE canlı · WINDOW VOL. kısa adet; değer yoksa null', () => {
+    expect(A.uclu(177.3143, 68_233.27, 76.306, 'en').map(k => [k.deger, k.rol])).toEqual([['$177.31', 'veri'], ['$68,233.27', 'metin'], ['76.30', 'veri']]);
+    expect(A.uclu(177.3143, 68_233.27, 76.306, 'tr').map(k => k.deger)).toEqual(['$177,31', '$68.233,27', '76,30']);
+    expect(A.uclu(null, null, null, 'en').map(k => k.deger)).toEqual([null, null, null]);
+    expect(A.uclu(1.92, null, 40_628.861, 'en').map(k => k.deger)[2]).toBe('40.6K');
+  });
+
+  describe('görünüm', () => {
+    beforeEach(async () => { await AsyncStorage.clear(); jest.useFakeTimers(); dilde('en'); mockGrafik.p = []; });
+    afterEach(() => jest.useRealTimers());
+
+    olcumlu(iosVar, 'iOS X224')('eski pencerenin ölçüsü (pencere.W ≠ şimdiki W) → çip, hücre ve üç satır «—»', async () => {
+      const v = vitrin();
+      const { r } = await kur('pencere', { degistir: s => { for (const x of s.p18Izleme) if (x.pencere) x.pencere.W = v.T0 - 900_000; } });
+      expect(satirDegerleri(r).map(x => x[2])).toEqual(['—', '—', '—']);
+      expect(hucreler(r)[2]).toEqual([EN['sk.train.p18.pencereHacmi'], '—']);
+      expect(cipAltlari(r)).toEqual({ BTC: '—', ETH: '—', SOL: '—' });
+      expect(hucreler(r)[0][1]).toBe('$177.31'); // ATR sunucunun, pencereye bağlı değil
+      await act(async () => { r.unmount(); });
+    });
+    olcumlu(iosVar, 'iOS X224')('çağrı açık coinde çip 2. satırı CALL; öteki coinler kendi dX\'i; «This window» gizli', async () => {
+      const { r } = await kur('cagri');
+      expect(cipAltlari(r)).toEqual({ BTC: EN['sk.train.p18.cagri.kisa'], ETH: '+14%', SOL: '-3%' });
+      expect(say(r, 'p18-bu-pencere')).toBe(0);
+      await act(async () => { r.unmount(); });
+    });
+    olcumlu(iosVar, 'iOS X224')('TR: üç satır ve hücreler TR biçimiyle (iOS kare `-0,64 · -%2 · 37,23 / 39,07` · `76,30`)', async () => {
+      dilde('tr');
+      const { r } = await kur('pencere', { tr: true });
+      expect(satirDegerleri(r).map(x => x[2])).toEqual(['-0,64', '-%2', '37,23 / 39,07']);
+      expect(hucreler(r).map(x => x[1])).toEqual(['$177,31', '—', '76,30']);
+      expect(cipAltlari(r)).toEqual({ BTC: '-%2', ETH: '+%14', SOL: '-%3' });
+      await act(async () => { r.unmount(); });
+    });
+    olcumlu(iosVar, 'iOS X224')('PRICE canlı tik (fiyatDeposu LIVE) 0,25 sn sonra yazılır; ATR o fiyatın hanesiyle', async () => {
+      const { r } = await kur('pencere');
+      await act(async () => { fiyatDeposu.baglantiDegisti(true); fiyatDeposu.fiyatlariAl({ prices: { BTCUSDT: 68_233.27 } }); jest.advanceTimersByTime(20); });
+      await ilerle(FIYAT_TIK_MS);
+      expect(hucreler(r)[1]).toEqual([EN['sk.train.p15.fiyat'], '$68,233.27']);
+      await act(async () => { r.unmount(); fiyatDeposu.baglantiDegisti(false); });
+    });
   });
 });
 

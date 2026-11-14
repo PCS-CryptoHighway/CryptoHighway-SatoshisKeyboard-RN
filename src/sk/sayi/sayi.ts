@@ -197,6 +197,39 @@ export const kisaSayiMetni = (n: number, dil: SayiDili): string => {
   return (metin.endsWith('.0') ? metin.slice(0, -2) : metin.replace('.', ondalik)) + ekler[kat];
 };
 
+// ═══ KISA ADET (KARAR 52 f+i · KARAR 158 a; iOS `SKSayi.kisaAdet` d2cb76cb) ═══════════════════════════════
+// Adet (taban birim hacim, alınan / satılan) `$`sız kısa biçim — pilot `CK.kisaAdet(n, {dM: 2, alt: |n| ≥ 100 ? 0 : 2})`:
+// ≥ 1e12 `T`/`Tn` 2 hane · ≥ 1e9 `B`/`Mr` 2 · ≥ 1e6 `M`/`Mn` 2 · ≥ 1e3 `K`/`B` 1 · 100–999 0 hane · < 100 2 hane; yuvarlama
+// AŞAĞI (pilot `Math.floor`). Harfler `KISA_EK` (TR U+00A0 + harf). Depoda TEK adet biçimleyicisi (KARAR 158 a).
+
+type AdetDilimi = { bolen: number; hane: number; harf: number };
+const kisaAdetDilimi = (buyuk: number): AdetDilimi =>
+  buyuk >= 1e12 ? { bolen: 1e12, hane: 2, harf: 4 }
+    : buyuk >= 1e9 ? { bolen: 1e9, hane: 2, harf: 3 }
+      : buyuk >= 1e6 ? { bolen: 1e6, hane: 2, harf: 2 }
+        : buyuk >= 1e3 ? { bolen: 1e3, hane: 1, harf: 1 }
+          : buyuk >= 100 ? { bolen: 1, hane: 0, harf: 0 }
+            : { bolen: 1, hane: 2, harf: 0 };
+const adetMetni = (n: number, d: AdetDilimi, dil: SayiDili): string => {
+  const olcek = Math.pow(10, d.hane);
+  const v = Math.floor((Math.abs(n) / d.bolen) * olcek + 1e-9) / olcek;
+  return (n < 0 && v > 0 ? '-' : '') + sayiMetni(v, dil, { min: d.hane, max: d.hane }) + KISA_EK[dil][d.harf];
+};
+
+/** Tek adet: 44.68 → `44.68` · 412.9 → `412` · 51 234.56 → EN `51.2K` · TR `51,2 B`. Sonlu değilse `—`. */
+export const kisaAdet = (n: number, dil: SayiDili): string =>
+  Number.isFinite(n) ? adetMetni(n, kisaAdetDilimi(Math.abs(n)), dil) : '—';
+
+/**
+ * Adet ÇİFTİ (KARAR 158 a, KARAR 154 b emsali): hane ve harf çiftin BÜYÜĞÜNDEN — aynı roldeki iki sayı aynı hanede:
+ * `25,61 / 19,07` · `412 / 99` · `51,2 B / 48,0 B`. Biri sonlu değilse ikisi de `—`.
+ */
+export const kisaAdetCifti = (a: number, b: number, dil: SayiDili): [string, string] => {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return ['—', '—'];
+  const d = kisaAdetDilimi(Math.max(Math.abs(a), Math.abs(b)));
+  return [adetMetni(a, d, dil), adetMetni(b, d, dil)];
+};
+
 /**
  * EKSEN biçimleyicisi, WebView için ES5 metni: `function(n, hane, binlik, ondalik)`.
  * `eksenSayisi` ile aynı çıktı (vektörle sınanır). İki grafik sayfası bu metni

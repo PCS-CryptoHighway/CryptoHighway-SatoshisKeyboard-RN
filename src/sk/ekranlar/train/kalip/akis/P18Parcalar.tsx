@@ -2,6 +2,7 @@
  * TRAIN · P18 `akis` parçaları (R-18) — iOS `SKP18FarkSeridi` (`SKP18Parcalari.swift`) + `SKP18PiyasaTablosu` +
  * `SKP18Karnesi` eşi (X195 dalı 046485ac).
  *
+ *   · ÜÇLÜ (X224, KARAR 158 b) — RANGE UNIT · PRICE · WINDOW VOL. (iOS `SKP18Uclusu` d2cb76cb).
  *   · FARK ŞERİDİ — birikimli fark, dakika başına bir nokta, pencere başında 0; delikte (`birikimli` null) ve dakika atlamasında
  *     çizgi kırılır; pencere başı yeni parça açar (nöbetin ardışık pencereleri bağlanmaz). «İtiş yok» bandı (sunucunun
  *     `farkAlt/Ust`u) soluk dolgu, sıfır çizgisi kesik. `react-native-svg` (A-5 KARARI: SVG + katman, Skia yok); animasyon yok.
@@ -30,6 +31,24 @@ const tam = (n: number) => sayiMetni(n, dil(), { min: 0, max: 0 });
 const useRenk = () => {
   const r = renkCozucu(useSkTemaAdi());
   return (rol: SkRol, alfa?: number) => r(rol, '', alfa);
+};
+
+// ── Üçlü (X224 · pilot :118-124 · KARAR 158 b) ─────────────────────────────
+
+/** RANGE UNIT (veri) · PRICE (metin) · WINDOW VOL. (veri), büyük değer — P16 üçlüsünün görünümü (aynı rol, `P16Uclusu`); değer
+ * `sunum.uclu`dan (sunucunun `atr` / `pencere.hacim`, canlı tik), yoksa «—» soluk. */
+export const P18Uclusu: React.FC<{ kolonlar: ReturnType<typeof A.uclu> }> = ({ kolonlar }) => {
+  const renk = useRenk();
+  return (
+    <View testID="p18-uclu" style={styles.sira}>
+      {kolonlar.map(k => (
+        <View key={k.etiket} style={styles.kolon}>
+          <SkYazi rol="etiket" renk={renk('soluk')} tekSatir>{k.etiket}</SkYazi>
+          <SkYazi rol="buyukDeger" renk={renk(k.deger === null ? 'soluk' : k.rol)} mono tekSatir>{k.deger ?? '—'}</SkYazi>
+        </View>
+      ))}
+    </View>
+  );
 };
 
 // ── Fark şeridi ──────────────────────────────────────────────────────────
@@ -196,6 +215,8 @@ export const P18Karnesi: React.FC<{ karne: HamNesne; seferAcik: boolean; seferId
 const styles = StyleSheet.create({
   dikey4: { gap: 4 },
   dikey6: { gap: 6 },
+  sira: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
+  kolon: { flex: 1, gap: 2 },
   satir: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   esnek: { flex: 1 },
   sayiSutunu: { width: 64, alignItems: 'flex-end' },

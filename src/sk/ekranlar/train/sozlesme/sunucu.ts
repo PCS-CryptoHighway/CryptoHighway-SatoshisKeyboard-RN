@@ -548,6 +548,14 @@ export type AkisHukmu = {
   pX: number;
 };
 export type AkisKesik = { W: number; sym: string; kesik: true };
+export type AkisOlusanPenceresi = {
+  W: number;
+  dX: number;
+  pX: number | null;
+  alinan: number;
+  satilan: number;
+  hacim: number;
+};
 export type P18IzlemeSatiri = {
   sembol: string;
   atr: number | null;
@@ -561,6 +569,7 @@ export type P18IzlemeSatiri = {
   serit: Array<AkisSeritNoktasi>;
   olusan: AkisSeritNoktasi | null;
   hukumler: Array<AkisHukmu | AkisKesik>;
+  pencere: AkisOlusanPenceresi | null;
 };
 export type P18Izleme = Array<P18IzlemeSatiri>;
 export type SeferDto = {
@@ -1965,6 +1974,7 @@ export type TrainSemalari = {
   AkisSeritNoktasi: AkisSeritNoktasi;
   AkisHukmu: AkisHukmu;
   AkisKesik: AkisKesik;
+  AkisOlusanPenceresi: AkisOlusanPenceresi;
   P18IzlemeSatiri: P18IzlemeSatiri;
   P18Izleme: P18Izleme;
   SeferDto: SeferDto;
@@ -2542,6 +2552,11 @@ const SEKILLER: Record<SemaAdi, Sekil> = {
     [],
   ],
   AkisKesik: ['o', { W: 'i', sym: 's', kesik: ['l', true] }, []],
+  AkisOlusanPenceresi: [
+    'o',
+    { W: 'i', dX: 'n', pX: ['N', 'n'], alinan: 'n', satilan: 'n', hacim: 'n' },
+    [],
+  ],
   P18IzlemeSatiri: [
     'o',
     {
@@ -2563,6 +2578,7 @@ const SEKILLER: Record<SemaAdi, Sekil> = {
           ],
         ],
       ],
+      pencere: ['N', ['@', 'AkisOlusanPenceresi']],
     },
     [],
   ],
