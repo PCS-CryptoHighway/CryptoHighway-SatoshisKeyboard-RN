@@ -28,6 +28,12 @@ K0 bozulmamış kopya: ✅
 ✓ M26 onaylı satır onaysız deftere döner (Y7c) → 🔴
 ✓ M27 çapa zinciri koptu (Y4, RN 471) → 🔴
 ✓ M28 canlı bayt ara halkaya döner (Y4, RN 471) → 🔴
+✓ M29 yapışık «stopsuz» (Y9, X36) → 🔴
+✓ M30 yapışık «stopun» (Y9, X36) → 🔴
+✓ M31 EN ikizi istisnası kalkar → kanon «shortened» (Y9, X36) → 🔴
+✓ M32 kanon satırı TR'de değişir → istisna düşer (Y9, X36) → 🔴
+✓ M33 Y9 söz listesi CINS yerine OZEL'den → «stopsuz» geçer (Y9, X36) → 🔴
+✓ C8 TR sözü «bonusu» · ekisiz «stop emri» ✅ (Y9) → ✅
 ✓ C1 özel ad «Standard'a» ✅ → ✅
 ✓ C2 özel ad «Daily Streak'in» ✅ → ✅
 ✓ C3 sayı «+9'a» · kısaltma «LFA'ya» · marka «Binance'ten» ✅ → ✅
@@ -35,4 +41,4 @@ K0 bozulmamış kopya: ✅
 ✓ C5 kademe adı «COMBO'dan» özel ad ✅ (onay 87 D-2) → ✅
 ✓ C6 hamle adı «Dash'tir» özel ad ✅ (KARAR 123 d) → ✅
 ✓ C7 yer tutucu «{{tier}}» · anahtar «pass.tier» · özel ad «Highway Pass · Premium Pass» ✅ (Y7) → ✅
-SONUÇ 35/35 · K0 ✅
+SONUÇ 41/41 · K0 ✅

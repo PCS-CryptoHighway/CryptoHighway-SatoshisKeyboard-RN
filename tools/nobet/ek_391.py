@@ -31,6 +31,13 @@ EK 391 NÖBETİ — İngilizce söze TR ek · DERSLER KARAR 121 dalga 1 (+ 57 d 
      Y7c ONAY 94-I (iOS) / iOS İKİZİ (RN, Blok 432-R): `ek391_onay94.txt`deki her satırın canlı baytı okunan
      sha256[:12]'ye eşit (RN: iOS 5ffac2fa onaylı baytın sha'sı — 10-22 kuralı), satır onaylı defterde; her k123s1
      çapası bu dosyada ya da onaysız defterde; dosya ≥ depo vakumu (iOS 33 · RN 24).
+  Y9 YAPIŞIK EK (Onay 237 bulgusu, Server X34 07cd2cbd aynası · iOS X36 `ek_391_guard.py:34` · RN X36) — İngilizce cins
+     isme (CINS) yapışık TR eki 0: «stopsuz», «stopun» Y3'ün kesme kalıbından kaçıyordu. Dışarıda: TR'de de kullanılan söz
+     (`Y9_TR_SOZU`: bonus) ve eşleşmenin kendisi başka bir söz olduğunda (eşleşen bütün söz CINS ya da OZEL'deyse). Kalıp
+     iOS/Server ile bayt bayt aynı. RN farkı (tek): TR değeri EN ikiziyle (`…/tr.json` ↔ `…/en.json`, aynı anahtar) bayt
+     bayt aynıysa çevrilmemiş kanondur, TR eki taşımaz — iOS'ta bu satırlar `/* [K] */` önekiyle `.strings` satır
+     kalıbına hiç girmez (ör. `whatRemains.lore.5`). Deneme: `--y9-dene "metin"`. Y10 (iOS onay 239 mührü) RN'de yok:
+     RN TR'de Y9 isabeti 0, değişen metin ve `x36-y9` çapası yok.
   Y4 ÇAPA — bu deponun dalga 1 satırları yeni bayta bayt bayt eşit (`ek391_capa.json`). Aynı alan sonraki bir blokta
      yeniden yazıldıysa çapalar zincir olur (Server Blok 466, RN 471 aynası): canlı bayta yalnız son halka eşit, her
      halkanın «yeni»si sonrakinin «eski»sine eşit (zincir kopamaz, ara bayt kaybolmaz).
@@ -188,6 +195,35 @@ KADEME = re.compile(r"(?<![\w.{])(tier|Tier|TIER)(?![\w}])")
 KADEME_SWIFT = re.compile(r'"(TIER|Tier) \\\(')
 KADEME_TS = re.compile(r"`(TIER|Tier) \$\{")
 VAKUM94 = {"iOS": 33, "RN": 24}
+# Y9 · yapışık ek (Server ek_391_guard X34 ile bayt bayt aynı): token / coin Y1'de (DALGA1); bonus TR sözlüğünde de var.
+Y9_TR_SOZU = kume("bonus")
+Y9_EK = (r"(?:suz|süz|sız|siz|lu|lü|lı|li|un|ün|ın|in|nun|nün|u|ü|ı|i|a|e|ya|ye|da|de|ta|te|dan|den|tan|ten|"
+         r"lar|ler|la|le|cu|cü|cı|ci|çu|çü|çı|çi|luk|lük|lık|lik)[a-zçğıöşü]*")
+_Y9_SOZ = sorted(CINS - Y9_TR_SOZU - kume("coin token Coin Token COIN TOKEN"), key=len, reverse=True)
+Y9_KALIP = re.compile(rf"(?<![\w.'’-])({'|'.join(map(re.escape, _Y9_SOZ))})({Y9_EK})(?![\w'’])")
+
+
+def y9_eslesme(v: str) -> list[str]:
+    return [m.group(0) for m in Y9_KALIP.finditer(v) if m.group(0) not in CINS | OZEL and m.group(0).lower() not in {c.lower() for c in CINS | OZEL}]
+
+
+_EN_IKIZ: dict[str, dict] = {}
+
+
+def en_ikizi(f: str, k: str):
+    """RN · TR JSON'un EN ikizindeki aynı anahtarın değeri (`…/tr.json` → `…/en.json`, `.tr.json` → `.en.json`); yoksa None."""
+    if f.endswith("/tr.json") or f == "tr.json":
+        en = f[: -len("tr.json")] + "en.json"
+    elif f.endswith(".tr.json"):
+        en = f[: -len(".tr.json")] + ".en.json"
+    else:
+        return None
+    if en not in _EN_IKIZ:
+        try:
+            _EN_IKIZ[en] = dict(json_degerleri(json.loads((KOK / en).read_text(encoding="utf-8"))))
+        except Exception:
+            _EN_IKIZ[en] = {}
+    return _EN_IKIZ[en].get(k)
 META = re.compile(r"KARAR \d|Blok \d|onay \d|20\d\d-\d\d-\d\d|\.swift|icerik\.json|denetleyen|\['’\]|\\[bdw]|\(\?:")
 
 
@@ -232,6 +268,9 @@ def main() -> int:
             bulgu.append(f"Y7 ekisiz tier → kademe: {f} {k} «{m.group(0)}» — {v[:90]}")
         if "’" in v:
             bulgu.append(f"Y2 kıvrık ’: {f} {k} — {v[:90]}")
+        if en_ikizi(f, k) != v:
+            for e in y9_eslesme(v):
+                bulgu.append(f"Y9 cins isme yapışık ek «{e}» (KARAR 121 b): {f} {k} — {v[:90]}")
         for m in KALIP.finditer(v):
             kok, _, ek = m.groups()
             s = sinif(kok, ek)
@@ -343,4 +382,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--y9-dene":
+        print(json.dumps(y9_eslesme(sys.argv[2]), ensure_ascii=False))
+        sys.exit(0)
     sys.exit(main())

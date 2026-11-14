@@ -45,6 +45,10 @@ def kopya() -> tuple[pathlib.Path, pathlib.Path, list]:
     for f in dosyalar:
         (kok / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(KOK / f, kok / f)
+        # X36 (RN Y9): TR JSON'un EN ikizi de kopyalanır — çevrilmemiş kanon istisnası ikize bakar
+        for tr_son, en_son in (("/tr.json", "/en.json"), (".tr.json", ".en.json")):
+            if f.endswith(tr_son) and (KOK / (f[: -len(tr_son)] + en_son)).exists():
+                shutil.copy2(KOK / (f[: -len(tr_son)] + en_son), kok / (f[: -len(tr_son)] + en_son))
     # Blok 432-R: yalnız gerçek deponun işaretleri kurulur (önce dördü birden kuruluyordu → kopya her depoda iOS sanılırdı)
     for isaret in ("CryptoHighway/Localization", "src/sk/bilgi", "src/localization", "src/content/sk/i18n", "src/i18n/tr"):
         if (KOK / isaret).exists():
@@ -198,6 +202,20 @@ def main() -> int:
         assert t.count(a) == 1
         p.write_text(t.replace(a, '"Tek bir coin için kilitli süreli seans."', 1), encoding="utf-8")
 
+    def kaynak_oynat(eski: str, yeni: str):
+        # X36: nöbetin kendi kaynağı kopyada bozulur (tek çapa)
+        def fn(k):
+            assert kaynak.count(eski) == 1, eski
+            return kaynak.replace(eski, yeni, 1)
+        return fn
+
+    kanon = next((x for x in degerler if x[1] == "whatRemains.lore.5"), None)
+
+    def kanon_degisir(k):
+        # EN ikizinden farklı TR değeri artık kanon değil: Y9 onu görür
+        assert kanon is not None, "whatRemains.lore.5 TR değeri yok"
+        enjekte(k, kanon, " Again.")
+
     MUT = [
         ("M1 çapa eski bayta döner (Y1+Y4)", capa_geri, True, ("Y1", "Y4")),
         ("M2 yapışık «coinin» (Y1)", lambda k: enjekte(k, hedef, " coinin fiyatı"), True, ("Y1",)),
@@ -227,6 +245,13 @@ def main() -> int:
         ("M26 onaylı satır onaysız deftere döner (Y7c)", onaysiza_doner94, True, ("Y7c",)),
         ("M27 çapa zinciri koptu (Y4, RN 471)", zincir_kopar, True, ("Y4",)),
         ("M28 canlı bayt ara halkaya döner (Y4, RN 471)", ara_halka_canli, True, ("Y4",)),
+        ("M29 yapışık «stopsuz» (Y9, X36)", lambda k: enjekte(k, hedef, " stopsuz işlem"), True, ("Y9",)),
+        ("M30 yapışık «stopun» (Y9, X36)", lambda k: enjekte(k, hedef, " stopun yeri"), True, ("Y9",)),
+        ("M31 EN ikizi istisnası kalkar → kanon «shortened» (Y9, X36)", kaynak_oynat("        if en_ikizi(f, k) != v:\n", "        if True:\n"), True, ("Y9",)),
+        ("M32 kanon satırı TR'de değişir → istisna düşer (Y9, X36)", kanon_degisir, True, ("Y9",)),
+        # «suz»u kalıptan silmek eşdeğer mutant: `[a-zçğıöşü]*` kuyruğu «stopsuz»u «u»/«su…» yoluyla yine yakalar (ölçüldü).
+        ("M33 Y9 söz listesi CINS yerine OZEL'den → «stopsuz» geçer (Y9, X36)", lambda k: (enjekte(k, hedef, " stopsuz işlem"), kaynak.replace("_Y9_SOZ = sorted(CINS - Y9_TR_SOZU", "_Y9_SOZ = sorted(OZEL - Y9_TR_SOZU", 1))[1], True, ("Y9",)),
+        ("C8 TR sözü «bonusu» · ekisiz «stop emri» ✅ (Y9)", lambda k: enjekte(k, hedef, " bonusu stop emri"), False, ()),
         ("C1 özel ad «Standard'a» ✅", lambda k: enjekte(k, hedef, " Standard'a"), False, ()),
         ("C2 özel ad «Daily Streak'in» ✅", lambda k: enjekte(k, hedef, " Daily Streak'in"), False, ()),
         ("C3 sayı «+9'a» · kısaltma «LFA'ya» · marka «Binance'ten» ✅", lambda k: enjekte(k, hedef, " +9'a LFA'ya Binance'ten"), False, ()),
