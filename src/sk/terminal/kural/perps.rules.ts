@@ -1,4 +1,4 @@
-// ⚠ ÜRETİLDİ — elle düzenleme. Kaynak: Server e9c40d31:src/features/sk-piyasa/perps.rules.ts
+// ⚠ ÜRETİLDİ — elle düzenleme. Kaynak: Server 2465258e:src/features/sk-piyasa/perps.rules.ts
 // (`src/sk/terminal/araclar/ayna.mjs`). Gövde bayt bayt; yalnız iki `import type` yolu.
 /**
  * perps — prototipten AYNEN taşındı (M1-B, 2026-09-21).
