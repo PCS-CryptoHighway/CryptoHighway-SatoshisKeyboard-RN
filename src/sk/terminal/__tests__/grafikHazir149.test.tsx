@@ -20,10 +20,13 @@ import { SkTerminalGrafigi } from '../grafik/SkTerminalGrafigi';
 import { beslemeSaati } from '../besleme';
 
 const SAAT = Date.parse('2026-11-13T05:00:00.000Z');
-const GECMIS = [
-  { time: (SAAT - 120_000) / 1000, value: 83_000 },
-  { time: (SAAT - 60_000) / 1000, value: 83_160 },
-];
+const GECMIS = {
+  mumlar: [
+    { time: (SAAT - 120_000) / 1000, open: 82_990, high: 83_010, low: 82_980, close: 83_000 },
+    { time: (SAAT - 60_000) / 1000, open: 83_000, high: 83_170, low: 82_995, close: 83_160 },
+  ],
+  kaynak: 'klines',
+};
 
 let r: ReactTestRenderer;
 let enjekte: string[] = [];
@@ -37,7 +40,7 @@ beforeEach(() => {
   beslemeSaati.sifirla();
   enjekte = [];
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  qc.setQueryData(['pazar', 'chart', 'BTC', '1m'], GECMIS);
+  qc.setQueryData(['pazar', 'terminalMum', 'BTC', '1m'], GECMIS);
   act(() => {
     r = TestRenderer.create(
       <QueryClientProvider client={qc}>

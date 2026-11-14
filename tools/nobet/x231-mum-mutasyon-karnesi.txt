@@ -1,0 +1,20 @@
+taban: {'jest': 0} tsc 0
+++ T1 alan serisi geri gelir (X229): öldü {'jest': 1}
+++ T2 yükselen düşen rengini alır: öldü {'jest': 1}
+++ T3 görünür aralık her veride kurulur: öldü {'jest': 1}
+++ T4 kuruluş aralığı sıfırlamaz: öldü {'jest': 1}
+++ T5 yeni geçmiş grafiği yeniden kurar: öldü {'jest': 1}
+++ T6 bayat yanıt birleştirilmez (X148): öldü {'jest': 1}
+++ T7 yeni dakikada geçmiş istenmez: öldü {'jest': 1}
+++ T8 her tikte geçmiş istenir: öldü {'jest': 1}
+++ T9 oluşan mum son görülen sayılır (X150): öldü {'jest': 1}
+++ T10 kapanış anı yerine açılış anı: öldü {'jest': 1}
+++ T11 birleştirmede kapanış sunucunun (bayat): öldü {'jest': 1}
+++ T12 pencere 500 mum: öldü {'jest': 1}
+++ T13 yedek mum kendi fiyatından açılır (sıçrama): öldü {'jest': 1}
+++ T14 iki uç düşünce ikinci hata: öldü {'jest': 1}
+++ T15 klines bozuk satırı geçirir: öldü {'jest': 1}
+++ T16 sorgu anahtarı eski chart'a döner: öldü {'jest': 1}
+ok C1 kontrol: ayar anahtar sırası: yeşil kaldı {'jest': 0}
+geri alma tabanı: {'jest': 0}
+SONUÇ: öldü 16 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0

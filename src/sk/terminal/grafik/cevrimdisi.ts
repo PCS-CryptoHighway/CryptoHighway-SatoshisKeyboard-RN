@@ -31,6 +31,29 @@ export const sonGercekNokta = (tik: GercekNokta | null, gecmis: readonly GrafikN
   return tik.zaman >= g.zaman ? tik : g;
 };
 
+/**
+ * Mum geçmişiyle son gerçek gözlem (X231; Train `sunum.sonGorulen` · iOS X150 kuralı, 1 dk). Yanıtın son mumu
+ * OLUŞAN mumdur: kapanışı yanıtın alındığı ana aittir, o an bilinmez — yaş uydurulmaz. Kapanışı geçmiş en yeni mum
+ * (`(time + 60) s ≤ şimdi`) kendi kapanış anıyla gözlemdir; canlı tik ondan yeniyse tik.
+ */
+export const sonGorulenMum = (
+  tik: GercekNokta | null,
+  yanit: ReadonlyArray<{ time: number; close: number }>,
+  simdiMs: number,
+): GercekNokta | null => {
+  let g: GercekNokta | null = null;
+  for (let i = yanit.length - 2; i >= 0; i--) {
+    const kapanisMs = (yanit[i].time + 60) * 1000;
+    if (kapanisMs <= simdiMs) {
+      g = { fiyat: yanit[i].close, zaman: kapanisMs };
+      break;
+    }
+  }
+  if (!tik) return g;
+  if (!g) return tik;
+  return tik.zaman >= g.zaman ? tik : g;
+};
+
 export const cevrimdisiSatiri = (nokta: GercekNokta | null, simdi: number): string =>
   nokta
     ? tTf('sk.terminal.grafik.sonGorulen', fiyatIkiHane(nokta.fiyat, seciliParaDili()), yasYazisi(simdi - nokta.zaman))

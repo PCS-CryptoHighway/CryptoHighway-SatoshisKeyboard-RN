@@ -48,6 +48,6 @@ describe('istemci taraması — sarmalayıcılar', () => {
 
   it('içteki geçiş çağrıları (yol değişken) çift sayılmaz', () => {
     expect(cagrilar.filter(c => c.yer.startsWith('src/providers/Price/pazarIstemcisi.ts:'))
-      .map(c => c.key).sort()).toEqual(['GET /market/chart', 'GET /market/tickers']);
+      .map(c => c.key).sort()).toEqual(['GET /market/chart', 'GET /market/klines', 'GET /market/tickers']); // X231 klines
   });
 });

@@ -110,3 +110,29 @@ export function tikIsle(mumlar: Mum[], zamanMs: number, fiyat: number, enCok = 4
   if (mumlar.length > enCok) mumlar.splice(0, mumlar.length - enCok);
   return yeni;
 }
+
+/**
+ * Yeniden istenen geçmişi elde olanla birleştirir (X231; Train `sunum.gecmisBirlestir` · iOS 578 X148 kuralı, 1 dk).
+ * Server'ın klines önbelleği 1m'de ≤ 30 sn eski olabilir: canlı tikin açtığı dakikayı bayat yanıt silmesin. Yanıtın
+ * son mumundan YENİ yerel mumlar (yalnız canlı tikten doğmuş olabilirler) sona eklenir; yanıtın son mumu aynı dakikada
+ * yerelde daha geniş/yeniyse fitil genişler, kapanış yerelin (son tik) olur. Pencere `n`.
+ */
+export function mumBirlestir(yerel: readonly Mum[], yeni: readonly Mum[], n: number): Mum[] {
+  const sonYeni = yeni[yeni.length - 1];
+  if (!sonYeni) return yerel.slice(-n);
+  const birlesik = yeni.map(m => ({ ...m }));
+  const ek = yerel.filter(m => m.time > sonYeni.time).map(m => ({ ...m }));
+  if (ek.length) {
+    const ayni = yerel.find(m => m.time === sonYeni.time);
+    if (ayni) {
+      birlesik[birlesik.length - 1] = {
+        ...sonYeni,
+        high: Math.max(sonYeni.high, ayni.high),
+        low: Math.min(sonYeni.low, ayni.low),
+        close: ayni.close,
+      };
+    }
+    birlesik.push(...ek);
+  }
+  return birlesik.length > n ? birlesik.slice(birlesik.length - n) : birlesik;
+}

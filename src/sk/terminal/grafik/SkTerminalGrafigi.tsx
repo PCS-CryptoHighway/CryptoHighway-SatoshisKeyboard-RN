@@ -1,27 +1,31 @@
 /**
  * Fiyat grafiği (A-9; iOS `SKFiyatGrafigi`) — 240 yükseklik, yerleşim B.
  *
- *  · Geçmiş: `GET /market/chart?symbol=…&interval=1m` (A-2 `grafikGetir`,
- *    sorgu anahtarı A-2'ninkiyle AYNI → tek istek, ortak önbellek). Gerçek
- *    noktalar 1 dakikalık mumlara toplanır (ⓘ terminal.chart "One-minute
- *    candles"); uydurma nokta yok.
+ *  · Geçmiş (X231 · KARAR 159): gerçek 1 dk OHLC — `GET /market/klines?symbol&
+ *    interval=1m&limit=300` (`terminalMumlariGetir`; web Terminal + prototip
+ *    emsali). Uç yoksa Server'ın fiyat kaydı (`/market/chart` 1m; her dakika
+ *    öncekinin kapanışından açılır). ⓘ terminal.chart "One-minute candles".
  *  · Canlı: WS `market:price_update` (A-2 deposu) her tikte son mumu işler;
  *    WebView'e iniş ≤ 4 Hz (250 ms, M1-D §6). Tik React durumuna YAZILMAZ —
- *    mumlar ref'te, yeniden çizim yok (kök/yaprak kuralı).
+ *    mumlar ref'te, yeniden çizim yok (kök/yaprak kuralı). Tik yeni dakikayı
+ *    açınca geçmiş bir kez yeniden istenir (kapanan mum sunucunun kesin
+ *    değerine oturur); bayat yanıt yerel yeni mumu silmez (`mumBirlestir`,
+ *    Train X148). Akış LIVE'a dönünce de geçmiş yeniden istenir (web emsali).
  *  · Ekran odak dışındayken WebView beslenmez; odak dönünce tam set yeniden.
  *  · Çizgiler (`cizgiler.ts`) değişince yeniden kurulur.
  *  · Geçmiş gelmezse grafik boş kalır ve tek satır söyler; canlı tik yoksa
  *    son mum durur (FK6JTC1W).
  *  · OFFLINE (Blok 259 · KARAR 97): eski veri soluklaşır ve üstünde tek satır
- *    son GERÇEK fiyatı + yaşını söyler (`cevrimdisi.ts`; tik yoksa geçmişin
- *    son noktası). Saniyede bir yenilenir; iz kodu tek başına durmaz.
+ *    son GERÇEK fiyatı + yaşını söyler (`cevrimdisi.ts`; tik yoksa son
+ *    KAPANMIŞ mum, Train X150 — oluşan mumun yaşı bilinmez). Saniyede bir
+ *    yenilenir; iz kodu tek başına durmaz.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { useOdak } from '../odak';
 import { useQuery } from '@tanstack/react-query';
-import { grafikGetir } from '../../../providers/Price/pazarIstemcisi';
+import { terminalMumlariGetir, TERMINAL_MUM_SAYISI, type TerminalMumu } from '../../../providers/Price/pazarIstemcisi';
 import { fiyatDeposu } from '../../../providers/Price/fiyatDeposu';
 import { skDil } from '../../kabuk/dil';
 import { rdl, YERLESIM, yaziRolu } from '../tema';
@@ -29,12 +33,15 @@ import { tT } from '../dil';
 import { HATA_METNI } from '../hata';
 import { YuzeyDurumu, withAlpha } from '../bilesen/temel';
 import { GRAFIK_SAYFASI, GRAFIK_TABANI } from './grafikSayfasi';
-import { dakikaMumlari, tikIsle, type FiyatCizgisi, type Mum } from './cizgiler';
-import { cevrimdisiSatiri, sonGercekNokta, sonIslemSatiri, SOLUK_OPAKLIK } from './cevrimdisi';
+import { mumBirlestir, tikIsle, type FiyatCizgisi, type Mum } from './cizgiler';
+import { cevrimdisiSatiri, sonGorulenMum, sonIslemSatiri, SOLUK_OPAKLIK } from './cevrimdisi';
 import { useTerminalBesleme } from '../SkPazarListesi';
 
 /** Canlı tikin grafiğe iniş kadansı (M1-D §6: ≤ 4 Hz). */
 export const TIK_ARALIGI_MS = 250;
+/** Server klines önbelleği 1m'de aralık/2 = 30 sn (`klines.route`); daha sık istemek yeni veri getirmez. */
+export const GECMIS_TAZE_MS = 30_000;
+const BOS: TerminalMumu[] = [];
 
 type Props = { sembol: string; cizgiler: FiyatCizgisi[] };
 
@@ -55,11 +62,17 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
   const zamanlayici = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const gecmis = useQuery({
-    queryKey: ['pazar', 'chart', sembol, '1m'],
-    queryFn: () => grafikGetir(sembol, '1m'),
-    staleTime: 60_000,
+    queryKey: ['pazar', 'terminalMum', sembol, '1m'],
+    queryFn: () => terminalMumlariGetir(sembol),
+    staleTime: GECMIS_TAZE_MS,
     retry: 2,
   });
+  const yanit = gecmis.data?.mumlar ?? BOS;
+  /** Tikin içinden yeniden istek (abonelik kapanışı eski `refetch`i tutmasın). */
+  const yenidenIste = useRef(gecmis.refetch);
+  yenidenIste.current = gecmis.refetch;
+  /** Yerel mumların sembolü: başka sembolün mumu birleştirilmez. */
+  const mumSembolu = useRef(sembol);
 
   const calistir = useCallback((js: string) => web.current?.injectJavaScript(`${js}; true;`), []);
 
@@ -69,40 +82,49 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
       yazi: r.soluk,
       izgara: withAlpha(r.vurgu, 0.06),
       arti: withAlpha(r.soluk, 0.6),
-      // X229 · iOS `TradingChart` `.alan`: çizgi veri rengi, dolgu α 0.3 → 0 (yeşil yok). `artis` artı etiketi zemini.
-      cizgi: r.veri,
-      alanUst: withAlpha(r.veri, 0.3),
-      alanAlt: withAlpha(r.veri, 0),
+      // ⓘ terminal.chart: yükselen mum soğuk mavi (veri), düşen kor; yeşil yok (X231 · KARAR 159).
       artis: r.veri,
+      dusus: r.kor,
       yaziTipi: yaziRolu('etiket').fontFamily,
       yaziBoyu: 10,
       yerel: skDil() === 'tr' ? 'tr-TR' : 'en-US',
     }),
-    [r.zemin, r.soluk, r.vurgu, r.veri],
+    [r.zemin, r.soluk, r.vurgu, r.veri, r.kor],
   );
 
-  // Kuruluş + tam set: sayfa hazır, sembol/geçmiş değişti ya da odak döndü.
+  // Kuruluş: sayfa hazır, sembol/ayar değişti ya da odak döndü. Dakikalık yeniden istek grafiği YENİDEN KURMAZ.
   useEffect(() => {
     if (!hazir || !odakta) return;
-    mumlar.current = dakikaMumlari(gecmis.data ?? []);
     calistir(`window.skGrafik.kur(${JSON.stringify(ayar)})`);
+  }, [hazir, sayfa, odakta, ayar, sembol, calistir]);
+
+  // Tam set: kuruluştan sonra ve her yeni geçmişte; bayat yanıt yerel yeni mumu silmez (X148).
+  useEffect(() => {
+    if (!hazir || !odakta) return;
+    const yeni = yanit.map(m => ({ ...m }));
+    mumlar.current =
+      mumSembolu.current === sembol ? mumBirlestir(mumlar.current, yeni, TERMINAL_MUM_SAYISI) : yeni;
+    mumSembolu.current = sembol;
     calistir(`window.skGrafik.veri(${JSON.stringify(mumlar.current)})`);
-  }, [hazir, sayfa, odakta, gecmis.data, ayar, sembol, calistir]);
+  }, [hazir, sayfa, odakta, yanit, ayar, sembol, calistir]);
 
   // Çizgiler (kuruluştan sonra; kuruluş çizgileri siler).
   const cizgiJson = JSON.stringify(cizgiler);
   useEffect(() => {
     if (!hazir || !odakta) return;
     calistir(`window.skGrafik.cizgiler(${cizgiJson})`);
-  }, [hazir, sayfa, odakta, cizgiJson, gecmis.data, ayar, sembol, calistir]);
+  }, [hazir, sayfa, odakta, cizgiJson, ayar, sembol, calistir]);
 
   // Canlı tik → son mum (ref), ≤ 4 Hz WebView'e.
   useEffect(() => {
     if (!hazir || !odakta) return;
     const birak = fiyatDeposu.abone(sembol, ani => {
       if (ani.durum !== 'LIVE' || ani.fiyat === null || ani.zaman === null) return;
-      const m = tikIsle(mumlar.current, ani.zaman, ani.fiyat);
+      const onceki = mumlar.current[mumlar.current.length - 1]?.time ?? null;
+      const m = tikIsle(mumlar.current, ani.zaman, ani.fiyat, TERMINAL_MUM_SAYISI);
       if (!m) return;
+      // Yeni dakika (dakikanın İLK tiki): kapanan mum sunucunun kesin OHLC'sine otursun diye geçmiş bir kez istenir.
+      if (onceki !== null && m.time > onceki) yenidenIste.current();
       bekleyen.current = { ...m };
       if (zamanlayici.current) return;
       zamanlayici.current = setTimeout(() => {
@@ -139,14 +161,22 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
     const saat = setInterval(() => setSimdi(Date.now()), 1_000);
     return () => clearInterval(saat);
   }, [yasSaati]);
+  // Akış LIVE'a dönünce geçmiş yeniden istenir (web `followCandles` emsali): arada kapanan mumlar gerçeğe oturur.
+  const oncekiHal = useRef(besleme.hal);
+  useEffect(() => {
+    const once = oncekiHal.current;
+    oncekiHal.current = besleme.hal;
+    if (besleme.hal === 'canli' && once === 'cevrimdisi') yenidenIste.current();
+  }, [besleme.hal]);
+
   const tik = besleme.fiyat !== null && besleme.yasMs !== null ? { fiyat: besleme.fiyat, zaman: Date.now() - besleme.yasMs } : null;
   const katman = cevrimdisi
-    ? cevrimdisiSatiri(sonGercekNokta(tik, gecmis.data ?? []), simdi)
+    ? cevrimdisiSatiri(sonGorulenMum(tik, yanit, simdi), simdi)
     : sonIslem
-      ? sonIslemSatiri(sonGercekNokta(tik, gecmis.data ?? []), simdi)
+      ? sonIslemSatiri(sonGorulenMum(tik, yanit, simdi), simdi)
       : null;
 
-  const bos = (gecmis.data?.length ?? 0) === 0 && !gecmis.isLoading;
+  const bos = yanit.length === 0 && !gecmis.isLoading;
   return (
     <View style={styles.kap} testID="sk-terminal-grafik">
       <WebView

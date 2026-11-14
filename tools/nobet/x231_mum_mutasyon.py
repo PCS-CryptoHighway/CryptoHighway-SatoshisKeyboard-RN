@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""X229 Terminal grafiği alan serisi mutasyon koşusu (elle koşulur, nöbet değil).
+"""X231 Terminal grafiği 1 dk mum mutasyon koşusu (KARAR 159; elle koşulur, nöbet değil).
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi KIRMIZI
 vermeli — biri yeşil kalırsa mutasyon YAŞADI. C* kontrolleri eşdeğer değişikliktir:
 hepsi YEŞİL kalmalı. Dosya her durumda geri yazılır. Koşu sürerken bu dosyalar düzenlenmez.
 Her alt süreç süre sınırlı (jest 300 sn, tsc 300 sn; SIGKILL).
-  `jest` = `src/sk/terminal/__tests__/x229-alan.test.tsx` + `src/sk/sayi/__tests__/x221-eksen.test.ts`
+  `jest` = `x231-mum.test` + `grafikCevrimdisi259.test` + `grafikHazir149.test` + `x221-eksen.test`
 """
 import os
 import subprocess
@@ -14,27 +14,39 @@ import sys
 KOK = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, timeout=120).stdout.strip()
 SAY = "src/sk/terminal/grafik/grafikSayfasi.ts"
 BIL = "src/sk/terminal/grafik/SkTerminalGrafigi.tsx"
+CEV = "src/sk/terminal/grafik/cevrimdisi.ts"
+CIZ = "src/sk/terminal/grafik/cizgiler.ts"
+IST = "src/providers/Price/pazarIstemcisi.ts"
 TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
 DENETCI = {
     "jest": ["node", "node_modules/.bin/jest", "--ci", "--silent",
-             "src/sk/terminal/__tests__/x229-alan.test.tsx", "src/sk/sayi/__tests__/x221-eksen.test.ts"],
+             "src/sk/terminal/__tests__/x231-mum.test.tsx", "src/sk/terminal/__tests__/grafikCevrimdisi259.test.tsx",
+             "src/sk/terminal/__tests__/grafikHazir149.test.tsx", "src/sk/sayi/__tests__/x221-eksen.test.ts"],
 }
 SURE = {"jest": 300}
 J = ("jest",)
 M = [
     # (ad, dosya, eski, yeni, denetçiler)
-    ("T1 mum serisine döner", SAY, "seri=chart.addAreaSeries(", "seri=chart.addCandlestickSeries(", J),
-    ("T2 setData mumu ham yazar", SAY, "seri.setData(d.map(nokta));", "seri.setData(d);", J),
-    ("T3 canlı update mumu ham yazar", SAY, "seri.update(nokta(m));", "seri.update(m);", J),
-    ("T4 kapanış yerine açılış", SAY, "return {time:m.time,value:m.close};", "return {time:m.time,value:m.open};", J),
-    ("T5 çizgi kalınlığı 1", SAY, "lineWidth:2,priceFormat", "lineWidth:1,priceFormat", J),
-    ("T6 dolgu üstü çizgi rengi", SAY, "topColor:a.alanUst", "topColor:a.cizgi", J),
-    ("T7 dolgu altı üst renk", SAY, "bottomColor:a.alanAlt", "bottomColor:a.alanUst", J),
-    ("T8 bileşen dolgu α 0.2", BIL, "alanUst: withAlpha(r.veri, 0.3),", "alanUst: withAlpha(r.veri, 0.2),", J),
-    ("T9 bileşen çizgi vurgu rengi", BIL, "      cizgi: r.veri,\n", "      cizgi: r.vurgu,\n", J),
-    ("T10 bileşen alt dolgu görünür", BIL, "alanAlt: withAlpha(r.veri, 0),", "alanAlt: withAlpha(r.veri, 0.3),", J),
-    ("T11 eksen gizlemesi alan serisinde planlanmaz", SAY, "sonKapanis=n?d[n-1].close:null;gizleyiPlanla();},", "sonKapanis=n?d[n-1].close:null;},", J),
-    ("C1 kontrol: nokta işlevinde alan sırası", SAY, "return {time:m.time,value:m.close};", "return {value:m.close,time:m.time};", ()),
+    ("T1 alan serisi geri gelir (X229)", SAY, "seri=chart.addCandlestickSeries(", "seri=chart.addAreaSeries(", J),
+    ("T2 yükselen düşen rengini alır", SAY, "{upColor:a.artis,", "{upColor:a.dusus,", J),
+    ("T3 görünür aralık her veride kurulur", SAY, "if(n&&!aralikKuruldu){", "if(n){", J),
+    ("T4 kuruluş aralığı sıfırlamaz", SAY, "  aralikKuruldu=false;\n};", "};", J),
+    ("T5 yeni geçmiş grafiği yeniden kurar", BIL, "  }, [hazir, sayfa, odakta, ayar, sembol, calistir]);",
+     "  }, [hazir, sayfa, odakta, yanit, ayar, sembol, calistir]);", J),
+    ("T6 bayat yanıt birleştirilmez (X148)", BIL, "mumBirlestir(mumlar.current, yeni, TERMINAL_MUM_SAYISI)", "yeni", J),
+    ("T7 yeni dakikada geçmiş istenmez", BIL, "if (onceki !== null && m.time > onceki) yenidenIste.current();", "", J),
+    ("T8 her tikte geçmiş istenir", BIL, "if (onceki !== null && m.time > onceki) yenidenIste.current();",
+     "if (onceki !== null && m.time >= onceki) yenidenIste.current();", J),
+    ("T9 oluşan mum son görülen sayılır (X150)", CEV, "for (let i = yanit.length - 2; i >= 0; i--) {", "for (let i = yanit.length - 1; i >= 0; i--) {", J),
+    ("T10 kapanış anı yerine açılış anı", CEV, "const kapanisMs = (yanit[i].time + 60) * 1000;", "const kapanisMs = yanit[i].time * 1000;", J),
+    ("T11 birleştirmede kapanış sunucunun (bayat)", CIZ, "        close: ayni.close,\n", "        close: sonYeni.close,\n", J),
+    ("T12 pencere 500 mum", IST, "export const TERMINAL_MUM_SAYISI = 300;", "export const TERMINAL_MUM_SAYISI = 500;", J),
+    ("T13 yedek mum kendi fiyatından açılır (sıçrama)", IST, "const open = son ? son.close : p.value;", "const open = p.value;", J),
+    ("T14 iki uç düşünce ikinci hata", IST, "throw ilkHata ?? e;", "throw e;", J),
+    ("T15 klines bozuk satırı geçirir", IST, "    if (son && time <= son.time) continue;\n    sonuc.push({ time, open: o.open",
+     "    sonuc.push({ time, open: o.open", J),
+    ("T16 sorgu anahtarı eski chart'a döner", BIL, "queryKey: ['pazar', 'terminalMum', sembol, '1m'],", "queryKey: ['pazar', 'chart', sembol, '1m'],", J),
+    ("C1 kontrol: ayar anahtar sırası", BIL, "      artis: r.veri,\n      dusus: r.kor,\n", "      dusus: r.kor,\n      artis: r.veri,\n", ()),
 ]
 
 

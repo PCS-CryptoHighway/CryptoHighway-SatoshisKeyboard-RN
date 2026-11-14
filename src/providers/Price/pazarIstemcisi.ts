@@ -4,13 +4,14 @@
  *
  *   GET /market/tickers                  24 sa istatistik (CoinGecko, 30 sn önbellek)
  *   GET /market/chart?symbol=&interval=  `[ms, fiyat][]`
+ *   GET /market/klines?symbol=&interval=1m&limit=300  gerçek 1 dk OHLC (SK Terminal, X231 · KARAR 159)
  *
  * Canlı fiyat bu uçlardan DEĞİL, WS `market:price_update`ten gelir.
  * Şekiller çalışma anında denetlenir; `as` ile susturulmaz.
  */
 import { API_URL } from '@env';
 import { PazarAraligi } from './araliklar';
-import { GrafikNoktasi, noktalaraCevir } from './grafikVerisi';
+import { GrafikNoktasi, noktalaraCevir, type Mum } from './grafikVerisi';
 import { tabanSembol } from './sembol';
 
 export type PazarTicker = {
@@ -92,4 +93,84 @@ export async function grafikGetir(
   const q = `symbol=${encodeURIComponent(s)}&interval=${encodeURIComponent(aralik)}`;
   const govde = await jsonGetir(`/market/chart?${q}`, getir, taban);
   return noktalaraCevir((govde as { data?: unknown } | null)?.data);
+}
+
+// ── SK Terminal 1 dk mum geçmişi (X231 · KARAR 159; web `src/sim/candles.ts` `fetchCandles` emsali) ──────────────
+
+/** Terminal grafiğinin mumu (LWC çubuğu: açılış dakikası, saniye). `grafikVerisi.Mum` ile aynı şekil. */
+export type TerminalMumu = Mum;
+export type TerminalGecmisi = { mumlar: TerminalMumu[]; kaynak: 'klines' | 'chart' };
+/** Web Terminal ile aynı pencere: `GET /market/klines?interval=1m&limit=300`. */
+export const TERMINAL_MUM_SAYISI = 300;
+
+const sonlu = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
+
+/**
+ * `{ data: { candles: [{ openTime, open, high, low, close, volume, closeTime }] } }` (Server `klines.service.ts › Mum`)
+ * → artan, tekil dakika mumları. Bozuk satır atılır, değer uydurulmaz.
+ */
+export function klinesCoz(govde: unknown): TerminalMumu[] {
+  const ham = (govde as { data?: { candles?: unknown } } | null)?.data?.candles;
+  if (!Array.isArray(ham)) return [];
+  const sonuc: TerminalMumu[] = [];
+  for (const k of ham) {
+    const o = k as Record<string, unknown> | null;
+    if (!o || !sonlu(o.openTime) || !sonlu(o.open) || !sonlu(o.high) || !sonlu(o.low) || !sonlu(o.close)) continue;
+    const time = Math.floor(o.openTime / 1000);
+    const son = sonuc[sonuc.length - 1];
+    if (son && time <= son.time) continue;
+    sonuc.push({ time, open: o.open, high: o.high, low: o.low, close: o.close });
+  }
+  return sonuc;
+}
+
+/**
+ * Yedek: `/market/chart` dakika noktaları (o dakikanın son fiyatı) → mum. Web `candlesFromPoints` kuralı: her dakika
+ * bir öncekinin kapanışından açılır (fiyat arada sıçramadı), yüksek/düşük açılış ile nokta arasıdır. İlk dakikanın
+ * öncesi bilinmez: o mum tek fiyattır.
+ */
+export function noktalardanMumlar(noktalar: readonly GrafikNoktasi[]): TerminalMumu[] {
+  const sonuc: TerminalMumu[] = [];
+  for (const p of noktalar) {
+    const time = Math.floor(p.time / 60) * 60;
+    const son = sonuc[sonuc.length - 1];
+    if (son && time < son.time) continue;
+    if (son && time === son.time) {
+      son.high = Math.max(son.high, p.value);
+      son.low = Math.min(son.low, p.value);
+      son.close = p.value;
+      continue;
+    }
+    const open = son ? son.close : p.value;
+    sonuc.push({ time, open, high: Math.max(open, p.value), low: Math.min(open, p.value), close: p.value });
+  }
+  return sonuc;
+}
+
+/**
+ * Terminal geçmişi: önce Server'ın gerçek 1 dk OHLC'si (`/market/klines`, kimlik öncesi, SK şemsiyesi arkasında;
+ * ilan edilen coinler). Uç yoksa / kaynak düşmüşse (404 · 400 kapsam dışı · 503 `KLINES_OFFLINE`) ya da boşsa Server'ın
+ * fiyat kaydı (`/market/chart` 1m). İkisi de düşerse ilk hata fırlar (ekran OFFLINE der).
+ */
+export async function terminalMumlariGetir(
+  sembol: string,
+  getir: Getir = fetch,
+  taban: string | undefined = API_URL,
+): Promise<TerminalGecmisi> {
+  const s = tabanSembol(sembol);
+  if (!s) return { mumlar: [], kaynak: 'klines' };
+  const q = `symbol=${encodeURIComponent(s)}&interval=1m&limit=${TERMINAL_MUM_SAYISI}`;
+  let ilkHata: unknown = null;
+  try {
+    const mumlar = klinesCoz(await jsonGetir(`/market/klines?${q}`, getir, taban));
+    if (mumlar.length > 0) return { mumlar: mumlar.slice(-TERMINAL_MUM_SAYISI), kaynak: 'klines' };
+  } catch (e) {
+    ilkHata = e;
+  }
+  try {
+    const mumlar = noktalardanMumlar(await grafikGetir(s, '1m', getir, taban));
+    return { mumlar: mumlar.slice(-TERMINAL_MUM_SAYISI), kaynak: 'chart' };
+  } catch (e) {
+    throw ilkHata ?? e;
+  }
 }

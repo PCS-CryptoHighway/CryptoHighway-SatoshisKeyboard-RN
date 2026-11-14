@@ -3,7 +3,8 @@
  *
  *  G1 OFFLINE + son tik varken grafiğin üstünde tek satır: "OFFLINE · last seen $X · <yaş> ago" (TR "ÇEVRİMDIŞI ·
  *     son görülen $X · <yaş> önce"); yaş web `ago` kalıbı (42s · 7m · 31h 05m / 42 sn · 7 dk · 31 sa 05 dk).
- *  G2 WS tiki hiç gelmediyse "son görülen" grafiğin son GERÇEK noktasından (geçmiş `/market/chart`), yaşıyla.
+ *  G2 WS tiki hiç gelmediyse "son görülen" grafiğin son KAPANMIŞ mumundan (X231 geçmiş `/market/klines`; oluşan son
+ *     mumun yaşı bilinmez, Train X150), kapanış anıyla.
  *  G3 ne tik ne nokta: "OFFLINE · no live price" (iOS `sk.terminal.grafik.canliYok`), uydurma fiyat yok.
  *  G4 OFFLINE'da eski veri soluk (WebView opaklığı < 1); LIVE'da katman yok, soluk yok.
  *  G5 iz kodu (KARAR 13, FK6JTC1W) grafikte tek başına görünmez.
@@ -29,9 +30,11 @@ const dil = (d: 'en' | 'tr') => {
 };
 
 let r: ReactTestRenderer;
-const ciz = (gecmis: Array<{ time: number; value: number }>) => {
+/** Tek fiyatlı 1 dk mum (açılış saniyesi `t`). */
+const mum = (t: number, f: number) => ({ time: t, open: f, high: f, low: f, close: f });
+const ciz = (gecmis: Array<ReturnType<typeof mum>>) => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  qc.setQueryData(['pazar', 'chart', 'BTC', '1m'], gecmis);
+  qc.setQueryData(['pazar', 'terminalMum', 'BTC', '1m'], { mumlar: gecmis, kaynak: 'klines' });
   act(() => {
     r = TestRenderer.create(
       <QueryClientProvider client={qc}>
@@ -101,9 +104,10 @@ describe('SkTerminalGrafigi OFFLINE katmanı', () => {
     expect(metin()).toContain('ÇEVRİMDIŞI · son görülen $83.160,00 · 1 dk önce');
   });
 
-  it('G2 tik yoksa grafiğin son gerçek noktasından', () => {
+  it('G2 tik yoksa grafiğin son KAPANMIŞ mumundan (oluşan mum yaş vermez)', () => {
     beslemeSaati.soketDegisti('kapali', SAAT);
-    ciz([{ time: (SAAT - (31 * 60 + 5) * 60_000) / 1000, value: 83_160 }]);
+    const kapanis = (SAAT - (31 * 60 + 5) * 60_000) / 1000;
+    ciz([mum(kapanis - 60, 83_160), mum(kapanis, 83_175)]);
     expect(metin()).toContain('OFFLINE · last seen $83,160.00 · 31h 05m ago');
     expect(webOpakligi()).toBeLessThan(1);
   });
@@ -118,7 +122,7 @@ describe('SkTerminalGrafigi OFFLINE katmanı', () => {
   it('G4 LIVE: katman yok, soluk yok', () => {
     beslemeSaati.soketDegisti('acik', SAAT - 1_000);
     beslemeSaati.tik('BTC', 83_160, SAAT - 1_000);
-    ciz([{ time: (SAAT - 60_000) / 1000, value: 83_100 }]);
+    ciz([mum((SAAT - 60_000) / 1000, 83_100)]);
     expect(metin()).not.toMatch(/OFFLINE|last seen/);
     expect(webOpakligi()).toBe(1);
   });

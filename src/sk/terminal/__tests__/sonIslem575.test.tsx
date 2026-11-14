@@ -152,7 +152,8 @@ describe('S4 · çizim (SOL sessiz, BTC akıyor)', () => {
   };
   const ciz = (dugum: React.ReactElement) => {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
-    qc.setQueryData(['pazar', 'chart', 'SOL', '1m'], [{ time: (SAAT - 120_000) / 1000, value: 142.1 }]);
+    const m = (t: number) => ({ time: t / 1000, open: 142.1, high: 142.1, low: 142.1, close: 142.1 });
+    qc.setQueryData(['pazar', 'terminalMum', 'SOL', '1m'], { mumlar: [m(SAAT - 180_000), m(SAAT - 120_000)], kaynak: 'klines' });
     act(() => {
       r = TestRenderer.create(<QueryClientProvider client={qc}>{dugum}</QueryClientProvider>);
     });
